@@ -1,0 +1,562 @@
+[
+  {
+    "id": "tk1a-1",
+    "setId": "tk1a",
+    "number": "1",
+    "name": "Bagon",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "hp": 40,
+    "stage": "Basic",
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "retreat": 1,
+    "evolvesFrom": null,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Headbutt",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Flare",
+        "cost": "RC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "statusImmune": false,
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "stages": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "ex3-49"
+  },
+  {
+    "id": "tk1a-2",
+    "setId": "tk1a",
+    "number": "2",
+    "name": "Combusken",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "stages": []
+    },
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "evolvesFrom": "Torchic",
+    "hp": 70,
+    "retreat": 1,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Flare",
+        "cost": "R",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Deal 20 damage.",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Double Kick",
+        "cost": "CCC",
+        "damage": 0,
+        "damageText": "40×",
+        "text": "Double Kick: 40 times the heads on two flips.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 2,
+          "amount": 40,
+          "mode": "replace"
+        }
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "ex1-27"
+  },
+  {
+    "id": "tk1a-3",
+    "setId": "tk1a",
+    "number": "3",
+    "name": "Delcatty",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": []
+    },
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "evolvesFrom": "Skitty",
+    "hp": 80,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Scratch",
+        "cost": "CC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "Deal 30 damage.",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Ultra Energy Source",
+        "cost": "CCC",
+        "damage": 0,
+        "damageText": "10×",
+        "text": "Deal 10 damage for each basic Energy attached to both Active Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex2:ultraEnergy"
+        }
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "ex2-34"
+  },
+  {
+    "name": "Latias",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 70,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": "Colorless",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Dragon Dew",
+        "cost": "R",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Heal 10 damage from one of your Pokémon.",
+        "effect": {
+          "type": "chooseTarget",
+          "target": "selfPokemon",
+          "effect": {
+            "type": "heal",
+            "target": "selfPokemon",
+            "amount": 10
+          }
+        }
+      },
+      {
+        "name": "Heat Blast",
+        "cost": "RRC",
+        "damage": 40,
+        "damageText": "40",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "healing"
+      ],
+      "energyTypes": [
+        "Fire"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "tk1a-4",
+    "setId": "tk1a",
+    "number": "4",
+    "rarity": "Rare Holo"
+  },
+  {
+    "id": "tk1a-5",
+    "setId": "tk1a",
+    "number": "5",
+    "name": "Numel",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "hp": 40,
+    "stage": "Basic",
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "retreat": 1,
+    "evolvesFrom": null,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Firebreathing",
+        "cost": "R",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "Flip a coin. If heads, this attack does 10 damage plus 10 more damage.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 20
+          },
+          "tails": {
+            "type": "noop"
+          }
+        }
+      },
+      {
+        "name": "Tackle",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "statusImmune": false,
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "stages": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "ex3-69"
+  },
+  {
+    "id": "tk1a-6",
+    "setId": "tk1a",
+    "number": "6",
+    "name": "Skitty",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": []
+    },
+    "kind": "pokemon",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Tackle",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Deal 10 damage.",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Lunge",
+        "cost": "CC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "Tails: the attack does no damage or effects.",
+        "effect": {
+          "type": "coinAttackGate",
+          "heads": {
+            "type": "noop"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "ex1-71"
+  },
+  {
+    "id": "tk1a-7",
+    "setId": "tk1a",
+    "number": "7",
+    "name": "Torchic",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "hp": 50,
+    "stage": "Basic",
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "retreat": 1,
+    "evolvesFrom": null,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Firebreathing",
+        "cost": "RC",
+        "damage": 20,
+        "damageText": "20+",
+        "text": "Flip a coin. If heads, this attack does 20 damage plus 20 more damage.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 20
+          },
+          "tails": {
+            "type": "noop"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "statusImmune": false,
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "stages": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "ex3-77"
+  },
+  {
+    "id": "tk1a-8",
+    "setId": "tk1a",
+    "number": "8",
+    "name": "Potion",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": []
+    },
+    "kind": "trainer",
+    "trainerType": "Item",
+    "effect": {
+      "type": "heal",
+      "target": "selfPokemon",
+      "amount": 20
+    },
+    "text": "Uses the verified legacy Classic battle action.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "ex1-91"
+  },
+  {
+    "id": "tk1a-9",
+    "setId": "tk1a",
+    "number": "9",
+    "name": "Energy Search",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "deckMeta": {
+      "roles": [
+        "search",
+        "energy"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": []
+    },
+    "kind": "trainer",
+    "trainerType": "Item",
+    "effect": {
+      "type": "neoRule",
+      "rule": "ex1:basicSearch1"
+    },
+    "text": "Uses the verified legacy Classic battle action.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "ex1-90"
+  },
+  {
+    "id": "tk1a-10",
+    "setId": "tk1a",
+    "number": "10",
+    "name": "Fire Energy",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": []
+    },
+    "kind": "energy",
+    "basicEnergy": true,
+    "specialEnergy": false,
+    "subtype": "Fire",
+    "types": [
+      "Fire"
+    ],
+    "deckEligible": false,
+    "text": "Basic Energy is generated by the separate Classic Energy Zone rather than drawn from the 30-card deck.",
+    "battleEnabled": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "ex1-108"
+  }
+]

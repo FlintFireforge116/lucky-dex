@@ -1,0 +1,1474 @@
+[
+  {
+    "id": "pop9-1",
+    "setId": "pop9",
+    "number": "1",
+    "name": "Garchomp",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "kind": "pokemon",
+    "stage": "Stage 2",
+    "hp": 130,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "retreat": 0,
+    "evolvesFrom": "Gabite",
+    "weakness": "Colorless",
+    "weaknessValue": "+30",
+    "weaknesses": [
+      {
+        "type": "Colorless",
+        "value": "+30"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Dragon Rage",
+        "cost": "C",
+        "damage": 80,
+        "damageText": "80",
+        "text": "Two heads required.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "pop9:dragonRage"
+        }
+      },
+      {
+        "name": "Jet Sword",
+        "cost": "CCC",
+        "damage": 100,
+        "damageText": "100",
+        "text": "Discard two attached Energy and damage every opposing Benched Pokémon for 10.",
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "discardEnergyCard",
+              "target": "self",
+              "amount": 2,
+              "chooseEachEnergy": true
+            },
+            {
+              "type": "benchDamage",
+              "side": "opponent",
+              "amount": 10,
+              "all": true
+            }
+          ]
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "spread",
+        "energy-denial"
+      ],
+      "synergy": [
+        "spread",
+        "energy-denial"
+      ],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    }
+  },
+  {
+    "id": "pop9-2",
+    "setId": "pop9",
+    "number": "2",
+    "name": "Manaphy",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "stage": "Basic",
+    "hp": 70,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "retreat": 1,
+    "evolvesFrom": null,
+    "weakness": "Lightning",
+    "weaknessValue": "+20",
+    "weaknesses": [
+      {
+        "type": "Lightning",
+        "value": "+20"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Dive",
+        "cost": "W",
+        "damage": 0,
+        "damageText": null,
+        "text": "Choose one of the top seven cards, then shuffle.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "pop9:dive"
+        }
+      },
+      {
+        "name": "Water Glow",
+        "cost": "W",
+        "damage": 0,
+        "damageText": null,
+        "text": "Deal 20 damage to a chosen opposing Pokémon; heal the damage dealt.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "pop9:waterGlow"
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "heal"
+      ],
+      "synergy": [
+        "draw",
+        "heal"
+      ],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    }
+  },
+  {
+    "id": "pop9-3",
+    "setId": "pop9",
+    "number": "3",
+    "name": "Raichu",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 90,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "retreat": 1,
+    "evolvesFrom": "Pikachu",
+    "weakness": "Fighting",
+    "weaknessValue": "+20",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "+20"
+      }
+    ],
+    "resistance": "Metal",
+    "resistanceValue": "-20",
+    "resistances": [
+      {
+        "type": "Metal",
+        "value": "-20"
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Slam",
+        "cost": "CC",
+        "damage": 0,
+        "damageText": "30×",
+        "text": "30 per heads.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 2,
+          "amount": 30,
+          "mode": "replace"
+        }
+      },
+      {
+        "name": "High Volt",
+        "cost": "LLL",
+        "damage": 60,
+        "damageText": "60",
+        "text": "100 damage if evolved from Pikachu this turn.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "pop9:evolved",
+          "fromName": "Pikachu",
+          "bonus": 40
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    }
+  },
+  {
+    "id": "pop9-4",
+    "setId": "pop9",
+    "number": "4",
+    "name": "Regigigas",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "hp": 100,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "retreat": 4,
+    "evolvesFrom": null,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Body Slam",
+        "cost": "CCC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Heads: Paralyze.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          }
+        }
+      },
+      {
+        "name": "Double Stomp",
+        "cost": "CCCC",
+        "damage": 50,
+        "damageText": "50+",
+        "text": "Add 20 per heads.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 2,
+          "amount": 20,
+          "mode": "add"
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    }
+  },
+  {
+    "id": "pop9-5",
+    "setId": "pop9",
+    "number": "5",
+    "name": "Rotom",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 70,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "retreat": 1,
+    "evolvesFrom": null,
+    "weakness": "Darkness",
+    "weaknessValue": "+20",
+    "weaknesses": [
+      {
+        "type": "Darkness",
+        "value": "+20"
+      }
+    ],
+    "resistance": "Colorless",
+    "resistanceValue": "-20",
+    "resistances": [
+      {
+        "type": "Colorless",
+        "value": "-20"
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Poltergeist",
+        "cost": "PC",
+        "damage": 30,
+        "damageText": "30+",
+        "text": "Reveal opposing hand; add 10 per Trainer.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "pop9:poltergeist"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Type Shift",
+        "type": "activated",
+        "printedPowerType": "power",
+        "oncePerTurn": true,
+        "disabledByStatus": false,
+        "activeOnly": false,
+        "text": "Become Psychic until end of turn.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "pop9:typeShift"
+        }
+      }
+    ],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    }
+  },
+  {
+    "id": "pop9-6",
+    "setId": "pop9",
+    "number": "6",
+    "name": "Buizel",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Basic",
+    "hp": 60,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "retreat": 1,
+    "evolvesFrom": null,
+    "weakness": "Lightning",
+    "weaknessValue": "+10",
+    "weaknesses": [
+      {
+        "type": "Lightning",
+        "value": "+10"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Whirlpool",
+        "cost": "W",
+        "damage": 0,
+        "damageText": null,
+        "text": "Heads: discard an opposing attached Energy.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "discardEnergyCard",
+            "target": "opponentActive",
+            "amount": 1
+          }
+        }
+      },
+      {
+        "name": "Super Fast",
+        "cost": "WW",
+        "damage": 30,
+        "damageText": "30",
+        "text": "With Pachirisu in play, heads protects against attacks next turn.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "pop9:partner",
+          "partner": "Pachirisu",
+          "after": {
+            "type": "coinFlip",
+            "heads": {
+              "type": "preventDamage",
+              "target": "self",
+              "duration": "opponentTurn",
+              "preventEffects": true
+            }
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "energy-denial"
+      ],
+      "synergy": [
+        "energy-denial"
+      ],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "preferredPartners": [
+        "Pachirisu"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    }
+  },
+  {
+    "id": "pop9-7",
+    "setId": "pop9",
+    "number": "7",
+    "name": "Croagunk",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 60,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "retreat": 1,
+    "evolvesFrom": null,
+    "weakness": "Psychic",
+    "weaknessValue": "+10",
+    "weaknesses": [
+      {
+        "type": "Psychic",
+        "value": "+10"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Knock Off",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Heads: discard a random opposing hand card.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "discardHand",
+            "side": "opponent",
+            "amount": 1
+          }
+        }
+      },
+      {
+        "name": "Nimble",
+        "cost": "PP",
+        "damage": 30,
+        "damageText": "30",
+        "text": "With Turtwig in play, heal damage dealt.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "pop9:partner",
+          "partner": "Turtwig",
+          "after": {
+            "type": "drain"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "heal"
+      ],
+      "synergy": [
+        "heal"
+      ],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "preferredPartners": [
+        "Turtwig"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    }
+  },
+  {
+    "id": "pop9-8",
+    "setId": "pop9",
+    "number": "8",
+    "name": "Gabite",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 80,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "retreat": 1,
+    "evolvesFrom": "Gible",
+    "weakness": "Colorless",
+    "weaknessValue": "+20",
+    "weaknesses": [
+      {
+        "type": "Colorless",
+        "value": "+20"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Burrow",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Heads: prevent attack damage next turn.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "preventDamage",
+            "target": "self",
+            "duration": "opponentTurn",
+            "preventEffects": false
+          }
+        }
+      },
+      {
+        "name": "Distorted Wave",
+        "cost": "CCC",
+        "damage": 60,
+        "damageText": "60",
+        "text": "Heal 20 from the defender before damage.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "pop9:distortedWave"
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    }
+  },
+  {
+    "id": "pop9-9",
+    "setId": "pop9",
+    "number": "9",
+    "name": "Lopunny",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Stage 1",
+    "hp": 80,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "retreat": 1,
+    "evolvesFrom": "Buneary",
+    "weakness": "Fighting",
+    "weaknessValue": "+20",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "+20"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Jump Kick",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Also deal 20 to one opposing Benched Pokémon.",
+        "effect": {
+          "type": "benchDamage",
+          "side": "opponent",
+          "amount": 20
+        }
+      },
+      {
+        "name": "Jazzed",
+        "cost": "CCC",
+        "damage": 50,
+        "damageText": "50",
+        "text": "Heal all damage if evolved from Buneary this turn.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "pop9:evolved",
+          "fromName": "Buneary",
+          "after": {
+            "type": "heal",
+            "target": "self",
+            "amount": 999
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "heal",
+        "spread"
+      ],
+      "synergy": [
+        "heal",
+        "spread"
+      ],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    }
+  },
+  {
+    "id": "pop9-10",
+    "setId": "pop9",
+    "number": "10",
+    "name": "Pachirisu",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Basic",
+    "hp": 70,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "retreat": 1,
+    "evolvesFrom": null,
+    "weakness": "Fighting",
+    "weaknessValue": "+20",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "+20"
+      }
+    ],
+    "resistance": "Metal",
+    "resistanceValue": "-20",
+    "resistances": [
+      {
+        "type": "Metal",
+        "value": "-20"
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Thunder Wave",
+        "cost": "L",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Heads: Paralyze.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          }
+        }
+      },
+      {
+        "name": "Poison Berry",
+        "cost": "LC",
+        "damage": 20,
+        "damageText": "20+",
+        "text": "With Croagunk in play, add 20 and Poison.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "pop9:partner",
+          "partner": "Croagunk",
+          "bonus": 20,
+          "after": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "poison"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning"
+      ],
+      "preferredPartners": [
+        "Croagunk"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    }
+  },
+  {
+    "id": "pop9-11",
+    "setId": "pop9",
+    "number": "11",
+    "name": "Pichu",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 40,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "retreat": 1,
+    "evolvesFrom": null,
+    "weakness": "Fighting",
+    "weaknessValue": "+10",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "+10"
+      }
+    ],
+    "resistance": "Metal",
+    "resistanceValue": "-20",
+    "resistances": [
+      {
+        "type": "Metal",
+        "value": "-20"
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Find a Friend",
+        "cost": "",
+        "damage": 0,
+        "damageText": null,
+        "text": "Heads: search for a Pokémon.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "searchChosen",
+            "source": "deck",
+            "amount": 1,
+            "filter": {
+              "kind": "pokemon"
+            }
+          }
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Baby Evolution",
+        "type": "activated",
+        "printedPowerType": "power",
+        "oncePerTurn": true,
+        "disabledByStatus": false,
+        "text": "Once during your turn, evolve this Baby Pokémon into Pikachu from your hand and remove its damage counters.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "dp1:babyEvolve",
+          "targetName": "Pikachu"
+        }
+      }
+    ],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "search"
+      ],
+      "synergy": [
+        "search"
+      ],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": [
+        "Pikachu"
+      ]
+    }
+  },
+  {
+    "id": "pop9-12",
+    "setId": "pop9",
+    "number": "12",
+    "name": "Buneary",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "hp": 50,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "retreat": 1,
+    "evolvesFrom": null,
+    "weakness": "Fighting",
+    "weaknessValue": "+10",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "+10"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Dizzy Punch",
+        "cost": "C",
+        "damage": 0,
+        "damageText": "10×",
+        "text": "10 per heads.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 2,
+          "amount": 10,
+          "mode": "replace"
+        }
+      },
+      {
+        "name": "Defense Curl",
+        "cost": "CC",
+        "damage": 0,
+        "damageText": null,
+        "text": "Heads: prevent attack damage next turn.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "preventDamage",
+            "target": "self",
+            "duration": "opponentTurn",
+            "preventEffects": false
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    }
+  },
+  {
+    "id": "pop9-13",
+    "setId": "pop9",
+    "number": "13",
+    "name": "Chimchar",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 40,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "retreat": 1,
+    "evolvesFrom": null,
+    "weakness": "Water",
+    "weaknessValue": "+10",
+    "weaknesses": [
+      {
+        "type": "Water",
+        "value": "+10"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Serial Swipes",
+        "cost": "R",
+        "damage": 0,
+        "damageText": "10×",
+        "text": "10 per heads.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 4,
+          "amount": 10,
+          "mode": "replace"
+        }
+      },
+      {
+        "name": "Sleepy",
+        "cost": "RCC",
+        "damage": 40,
+        "damageText": "40+",
+        "text": "With Piplup in play, add 20 and inflict Sleep.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "pop9:partner",
+          "partner": "Piplup",
+          "bonus": 20,
+          "after": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "sleep"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Fire"
+      ],
+      "preferredPartners": [
+        "Piplup"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    }
+  },
+  {
+    "id": "pop9-14",
+    "setId": "pop9",
+    "number": "14",
+    "name": "Gible",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 50,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "retreat": 1,
+    "evolvesFrom": null,
+    "weakness": "Colorless",
+    "weaknessValue": "+10",
+    "weaknesses": [
+      {
+        "type": "Colorless",
+        "value": "+10"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Push Down",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Opponent switches the Defending Pokémon.",
+        "effect": {
+          "type": "forceOpponentSwitch"
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop9-15",
+    "setId": "pop9",
+    "number": "15",
+    "name": "Pikachu",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 60,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "retreat": 1,
+    "evolvesFrom": null,
+    "weakness": "Fighting",
+    "weaknessValue": "+10",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "+10"
+      }
+    ],
+    "resistance": "Metal",
+    "resistanceValue": "-20",
+    "resistances": [
+      {
+        "type": "Metal",
+        "value": "-20"
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Growl",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Defender deals 20 less damage next turn.",
+        "effect": {
+          "type": "modifier",
+          "stat": "attackDamage",
+          "amount": -20,
+          "scope": "opponentActive",
+          "duration": "opponentTurn"
+        }
+      },
+      {
+        "name": "Numb",
+        "cost": "LCC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "Paralyze if evolved from Pichu this turn.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "pop9:evolved",
+          "fromName": "Pichu",
+          "after": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    }
+  },
+  {
+    "id": "pop9-16",
+    "setId": "pop9",
+    "number": "16",
+    "name": "Piplup",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 50,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "retreat": 1,
+    "evolvesFrom": null,
+    "weakness": "Lightning",
+    "weaknessValue": "+10",
+    "weaknesses": [
+      {
+        "type": "Lightning",
+        "value": "+10"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Water Sport",
+        "cost": "W",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "Add 10 if the defender has more attached Energy.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "pop9:waterSport"
+        }
+      },
+      {
+        "name": "Wavelet",
+        "cost": "WCC",
+        "damage": 40,
+        "damageText": "40",
+        "text": "With Buizel in play, deal 10 to each opposing Benched Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "pop9:partner",
+          "partner": "Buizel",
+          "after": {
+            "type": "benchDamage",
+            "side": "opponent",
+            "amount": 10,
+            "all": true
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "spread"
+      ],
+      "synergy": [
+        "spread"
+      ],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "preferredPartners": [
+        "Buizel"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    }
+  },
+  {
+    "id": "pop9-17",
+    "setId": "pop9",
+    "number": "17",
+    "name": "Turtwig",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "hp": 60,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "retreat": 2,
+    "evolvesFrom": null,
+    "weakness": "Fire",
+    "weaknessValue": "+10",
+    "weaknesses": [
+      {
+        "type": "Fire",
+        "value": "+10"
+      }
+    ],
+    "resistance": "Water",
+    "resistanceValue": "-20",
+    "resistances": [
+      {
+        "type": "Water",
+        "value": "-20"
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Absorb",
+        "cost": "G",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Heal 10 damage.",
+        "effect": {
+          "type": "heal",
+          "target": "self",
+          "amount": 10
+        }
+      },
+      {
+        "name": "Parboil",
+        "cost": "GCC",
+        "damage": 40,
+        "damageText": "40+",
+        "text": "With Chimchar in play, add 20 and Burn.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "pop9:partner",
+          "partner": "Chimchar",
+          "bonus": 20,
+          "after": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "burn"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "heal"
+      ],
+      "synergy": [
+        "heal"
+      ],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "preferredPartners": [
+        "Chimchar"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    }
+  }
+]

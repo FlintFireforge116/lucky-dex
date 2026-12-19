@@ -1,0 +1,8005 @@
+[
+  {
+    "id": "ex7-1",
+    "setId": "ex7",
+    "number": "1",
+    "name": "Azumarill",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "stage": "Stage 1",
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "hp": 80,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Marill",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Water Punch",
+        "cost": "WC",
+        "damage": 20,
+        "damageText": "20+",
+        "text": "Flip a coin for each Water Energy attached to Azumarill. This attack does 20 damage plus 20 more damage for each heads.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:1:0"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Froth",
+        "type": "passive",
+        "oncePerTurn": false,
+        "disabledByStatus": false,
+        "benchOnly": false,
+        "printedPowerType": "body",
+        "text": "Once during your turn, when you play Azumarill from your hand to evolve 1 of your Active Pokémon, you may use this power. Each Defending Pokémon is now Paralyzed.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:power:1"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [
+        "paralysis"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-2",
+    "setId": "ex7",
+    "number": "2",
+    "name": "Dark Ampharos",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "stage": "Stage 2",
+    "types": [
+      "Lightning",
+      "Darkness"
+    ],
+    "subtype": "Lightning",
+    "hp": 120,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Dark Flaaffy",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Ram",
+        "cost": "CC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Shock Bolt",
+        "cost": "LCC",
+        "damage": 70,
+        "damageText": "70",
+        "text": "Discard all Lightning Energy attached to Dark Ampharos.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:2:1"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Darkest Impulse",
+        "type": "passive",
+        "oncePerTurn": false,
+        "disabledByStatus": false,
+        "benchOnly": false,
+        "printedPowerType": "body",
+        "text": "As long as Dark Ampharos is in play, whenever your opponent plays an Evolution card from his or her hand to evolve 1 of his or her Pokémon, put 2 damage counters on that Pokémon. You can't use more than 1 Darkest Impulse Poké-Body each turn.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:power:2"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "disruption",
+        "damage",
+        "rocket",
+        "rocket-family"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "stages": [
+        "Stage 2"
+      ],
+      "team": "rocket",
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-3",
+    "setId": "ex7",
+    "number": "3",
+    "name": "Dark Crobat",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "stage": "Stage 2",
+    "types": [
+      "Grass",
+      "Darkness"
+    ],
+    "subtype": "Grass",
+    "hp": 90,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Dark Golbat",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Dark Drain",
+        "cost": "GC",
+        "damage": 0,
+        "damageText": null,
+        "text": "Does 10 damage to each of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.) Remove from Dark Crobat a number of damage counters equal to the number of your opponent's Pokémon in play.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:3:0"
+        }
+      },
+      {
+        "name": "Skill Dive",
+        "cost": "GC",
+        "damage": 0,
+        "damageText": null,
+        "text": "Does 30 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:3:1"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Black Beam",
+        "type": "activated",
+        "oncePerTurn": true,
+        "disabledByStatus": true,
+        "benchOnly": false,
+        "printedPowerType": "power",
+        "text": "Once during your turn (before your attack), if Dark Crobat is your Active Pokémon, you may choose 1 of the Defending Pokémon. That Pokémon is now Poisoned. This power can't be used if Dark Crobat is affected by a Special Condition.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:power:3"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "healing",
+        "disruption",
+        "damage",
+        "rocket",
+        "rocket-family"
+      ],
+      "inflicts": [
+        "poison"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Grass"
+      ],
+      "stages": [
+        "Stage 2"
+      ],
+      "team": "rocket",
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-4",
+    "setId": "ex7",
+    "number": "4",
+    "name": "Dark Electrode",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "stage": "Stage 1",
+    "types": [
+      "Lightning",
+      "Darkness"
+    ],
+    "subtype": "Lightning",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Voltorb",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Energy Bomb",
+        "cost": "L",
+        "damage": 30,
+        "damageText": "30",
+        "text": "You may move all Energy cards attached to Dark Electrode to your Benched Pokémon in any way you like.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:4:0"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Darkness Navigation",
+        "type": "activated",
+        "oncePerTurn": true,
+        "disabledByStatus": true,
+        "benchOnly": false,
+        "printedPowerType": "power",
+        "text": "Once during your turn (before your attack), if Dark Electrode has no Energy attached to it, you may search your deck for a Darkness or Dark Metal Energy and attach it to Dark Electrode. Shuffle your deck afterward. This power can't be used if Dark Electrode is affected by a Special Condition.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:power:4"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "search",
+        "energy",
+        "rocket",
+        "rocket-family"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "rocket",
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-5",
+    "setId": "ex7",
+    "number": "5",
+    "name": "Dark Houndoom",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "stage": "Stage 1",
+    "types": [
+      "Fire",
+      "Darkness"
+    ],
+    "subtype": "Fire",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Houndour",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Shakedown",
+        "cost": "DC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Choose a card from your opponent's hand without looking and discard it.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:5:0"
+        }
+      },
+      {
+        "name": "Dark Fire",
+        "cost": "RCC",
+        "damage": 40,
+        "damageText": "40+",
+        "text": "You may discard a Fire Energy or Darkness Energy attached to Dark Houndoom. If you do, this attack does 40 damage plus 20 more damage.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:5:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption",
+        "rocket",
+        "rocket-family"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Darkness",
+        "Fire"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "rocket",
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-6",
+    "setId": "ex7",
+    "number": "6",
+    "name": "Dark Hypno",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "stage": "Stage 1",
+    "types": [
+      "Psychic",
+      "Darkness"
+    ],
+    "subtype": "Psychic",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Drowzee",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Dark Link",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip a coin. If heads, choose an attack on 1 of your Pokémon in play that has Dark in its name (excluding this one). Dark Link copies that attack except for its Energy cost. (You must still do anything else required for that attack.) (No matter what type that Pokémon is, Dark Hypno's type is still Psychic Darkness.) Dark Hypno performs that attack.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "copyAttack",
+            "source": "selfBench",
+            "allowedNamePrefix": "Dark "
+          }
+        }
+      },
+      {
+        "name": "Black Magic",
+        "cost": "PC",
+        "damage": 0,
+        "damageText": "20×",
+        "text": "Does 20 damage times the number of your opponent's Benched Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:6:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "rocket",
+        "rocket-family"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "rocket",
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-7",
+    "setId": "ex7",
+    "number": "7",
+    "name": "Dark Marowak",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "stage": "Stage 1",
+    "types": [
+      "Fighting",
+      "Darkness"
+    ],
+    "subtype": "Fighting",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Cubone",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Brick Smash",
+        "cost": "CC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "This attack's damage isn't affected by Resistance, Poké-Powers, Poké-Bodies, or any other effects on the Defending Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:7:0"
+        }
+      },
+      {
+        "name": "Hard Bone",
+        "cost": "FFC",
+        "damage": 70,
+        "damageText": "70",
+        "text": "Discard a Basic Pokémon or Evolution card from your hand or this attack does nothing.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:7:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption",
+        "rocket",
+        "rocket-family"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "rocket",
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-8",
+    "setId": "ex7",
+    "number": "8",
+    "name": "Dark Octillery",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "stage": "Stage 1",
+    "types": [
+      "Water",
+      "Darkness"
+    ],
+    "subtype": "Water",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Remoraid",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Black Suction Cups",
+        "cost": "W",
+        "damage": 0,
+        "damageText": null,
+        "text": "Does 10 damage to each Defending Pokémon. Flip a coin. If heads, each Defending Pokémon is now Paralyzed.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:8:0"
+        }
+      },
+      {
+        "name": "Ink Blast",
+        "cost": "CC",
+        "damage": 30,
+        "damageText": "30+",
+        "text": "Does 30 damage plus 10 more damage for each Energy attached to Dark Octillery but not used to pay for this attack's Energy cost. You can't add more than 20 damage in this way.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:8:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption",
+        "damage",
+        "rocket",
+        "rocket-family"
+      ],
+      "inflicts": [
+        "paralysis"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "rocket",
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-9",
+    "setId": "ex7",
+    "number": "9",
+    "name": "Dark Slowking",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "stage": "Stage 1",
+    "types": [
+      "Psychic",
+      "Darkness"
+    ],
+    "subtype": "Psychic",
+    "hp": 80,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Slowpoke",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Litter",
+        "cost": "PC",
+        "damage": 20,
+        "damageText": "20+",
+        "text": "You may discard a combination of up to 2 Pokémon Tool cards and Rocket's Secret Machine cards from your hand. If you do, this attack does 20 damage plus 30 more damage for each card you discarded.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:9:0"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Cunning",
+        "type": "activated",
+        "oncePerTurn": true,
+        "disabledByStatus": true,
+        "benchOnly": false,
+        "printedPowerType": "power",
+        "text": "Once during your turn (before your attack), you may look at the top card of your opponent's deck. Then, you may shuffle his or her deck. This power can't be used if Dark Slowking is affected by a Special Condition.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:power:9"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "disruption",
+        "rocket",
+        "rocket-family"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "rocket",
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-10",
+    "setId": "ex7",
+    "number": "10",
+    "name": "Dark Steelix",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "stage": "Stage 1",
+    "types": [
+      "Darkness",
+      "Metal"
+    ],
+    "subtype": "Darkness",
+    "hp": 110,
+    "retreat": 4,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Onix",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Energy Link",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Search your discard pile for an Energy card and attach it to Dark Steelix.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:10:0"
+        }
+      },
+      {
+        "name": "Heavy Impact",
+        "cost": "FCCC",
+        "damage": 60,
+        "damageText": "60",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption",
+        "rocket",
+        "rocket-family"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "rocket",
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-11",
+    "setId": "ex7",
+    "number": "11",
+    "name": "Jumpluff",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "stage": "Stage 2",
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "hp": 90,
+    "retreat": 0,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Water",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Skiploom",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Energy Crush",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "Does 10 damage plus 10 more damage for each Energy attached to all of your opponent's Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:11:0"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Buffer",
+        "type": "passive",
+        "oncePerTurn": false,
+        "disabledByStatus": false,
+        "benchOnly": false,
+        "printedPowerType": "body",
+        "text": "If Jumpluff would be Knocked Out by an opponent's attack, flip a coin. If heads, Jumpluff is not Knocked Out and its remaining HP becomes 10 instead.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:power:11"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "damage"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [
+        "Stage 2"
+      ],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-12",
+    "setId": "ex7",
+    "number": "12",
+    "name": "Kingdra",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "stage": "Stage 2",
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "hp": 120,
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Seadra",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Hyper Whirlpool",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Flip a coin until you get tails. For each heads, discard an Energy card attached to the Defending Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:12:0"
+        }
+      },
+      {
+        "name": "Aqua Sonic",
+        "cost": "WCC",
+        "damage": 50,
+        "damageText": "50",
+        "text": "This attack's damage is not affected by Resistance.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:12:1"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Dragon Veil",
+        "type": "passive",
+        "oncePerTurn": false,
+        "disabledByStatus": false,
+        "benchOnly": false,
+        "printedPowerType": "body",
+        "text": "As long as Kingdra is in play, each of your Active Pokémon has no Weakness.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:power:12"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "stages": [
+        "Stage 2"
+      ],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-13",
+    "setId": "ex7",
+    "number": "13",
+    "name": "Piloswine",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "stage": "Stage 1",
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "hp": 100,
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Swinub",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Sheer Cold",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Flip a coin. If heads, each Defending Pokémon can't attack during your opponent's next turn.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:13:0"
+        }
+      },
+      {
+        "name": "Tonnage",
+        "cost": "FFCC",
+        "damage": 60,
+        "damageText": "60+",
+        "text": "You may do 60 damage plus 40 more damage. If you do, Piloswine does 30 damage to itself.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:13:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-14",
+    "setId": "ex7",
+    "number": "14",
+    "name": "Togetic",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "stage": "Stage 1",
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Togepi",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Dive",
+        "cost": "CC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Rainbow Moves",
+        "cost": "CCC",
+        "damage": 0,
+        "damageText": null,
+        "text": "Choose 1 of your opponent's Benched Pokémon's attacks. Rainbow Moves copies that attack except for its Energy cost. (You must still do anything else required for that attack.) (No matter what type that Pokémon is, Togetic's type is still Colorless.) Togetic performs that attack.",
+        "effect": {
+          "type": "copyAttack",
+          "source": "opponentBench"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Holy Shield",
+        "type": "passive",
+        "oncePerTurn": false,
+        "disabledByStatus": false,
+        "benchOnly": false,
+        "printedPowerType": "body",
+        "text": "Prevent all effects of attacks, including damage, done to Togetic by your opponent's Pokémon that has Dark in its name.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:power:14"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "stall"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [
+        "Stage 1"
+      ],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-15",
+    "setId": "ex7",
+    "number": "15",
+    "name": "Dark Dragonite",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "stage": "Stage 2",
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "hp": 120,
+    "retreat": 2,
+    "weakness": "Colorless",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Dark Dragonair",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Double Wing Attack",
+        "cost": "WL",
+        "damage": 0,
+        "damageText": null,
+        "text": "Does 30 damage to each Defending Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:15:0"
+        }
+      },
+      {
+        "name": "Claw Swipe",
+        "cost": "CCC",
+        "damage": 50,
+        "damageText": "50",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Dark Trance",
+        "type": "activated",
+        "oncePerTurn": false,
+        "disabledByStatus": true,
+        "benchOnly": false,
+        "printedPowerType": "power",
+        "text": "As often as you like during your turn (before your attack), you may move a Darkness Energy card attached to 1 of your Pokémon to another of your Pokémon. This power can't be used if Dark Dragonite is affected by a Special Condition.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:power:15"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "energy",
+        "damage",
+        "rocket",
+        "rocket-family"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Water",
+        "Lightning"
+      ],
+      "stages": [
+        "Stage 2"
+      ],
+      "team": "rocket",
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-16",
+    "setId": "ex7",
+    "number": "16",
+    "name": "Dark Muk",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "stage": "Stage 1",
+    "types": [
+      "Grass",
+      "Darkness"
+    ],
+    "subtype": "Grass",
+    "hp": 80,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Grimer",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Slimy Water",
+        "cost": "CC",
+        "damage": 0,
+        "damageText": "10×",
+        "text": "Does 10 damage times the number of Colorless Energy in the Defending Pokémon's Retreat Cost (after applying effects to the Retreat Cost).",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:16:0"
+        }
+      },
+      {
+        "name": "Acidic Poison",
+        "cost": "GC",
+        "damage": 10,
+        "damageText": "10",
+        "text": "The Defending Pokémon is now Burned and Poisoned.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:16:1"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Sticky Goo",
+        "type": "passive",
+        "oncePerTurn": false,
+        "disabledByStatus": false,
+        "benchOnly": false,
+        "printedPowerType": "body",
+        "text": "As long as Dark Muk is your Active Pokémon, your opponent pays ColorlessColorless more to retreat his or her Active Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:power:16"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "disruption",
+        "damage",
+        "rocket",
+        "rocket-family"
+      ],
+      "inflicts": [
+        "burn"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Grass"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "rocket",
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-17",
+    "setId": "ex7",
+    "number": "17",
+    "name": "Dark Raticate",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "stage": "Stage 1",
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "hp": 70,
+    "retreat": 0,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Rattata",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Dark Seed",
+        "cost": "D",
+        "damage": 0,
+        "damageText": null,
+        "text": "The Defending Pokémon can't retreat during your opponent's next turn. Put 5 damage counters on the Defending Pokémon at the end of your opponent's next turn.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:17:0"
+        }
+      },
+      {
+        "name": "Spread Poison",
+        "cost": "CC",
+        "damage": 10,
+        "damageText": "10",
+        "text": "The Defending Pokémon is now Poisoned. This attack does 20 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:17:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "stall",
+        "disruption",
+        "damage",
+        "rocket",
+        "rocket-family"
+      ],
+      "inflicts": [
+        "poison"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "rocket",
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-18",
+    "setId": "ex7",
+    "number": "18",
+    "name": "Dark Sandslash",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "stage": "Stage 1",
+    "types": [
+      "Fighting",
+      "Darkness"
+    ],
+    "subtype": "Fighting",
+    "hp": 70,
+    "retreat": 0,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Sandshrew",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Swift",
+        "cost": "CCC",
+        "damage": 50,
+        "damageText": "50",
+        "text": "This attack's damage isn't affected by Weakness, Resistance, Poké-Powers, Poké-Bodies, or any other effects on the Defending Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:18:0"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Poison Payback",
+        "type": "passive",
+        "oncePerTurn": false,
+        "disabledByStatus": false,
+        "benchOnly": false,
+        "printedPowerType": "body",
+        "text": "If Dark Sandslash is your Active Pokémon and is damaged by an opponent's attack (even if Dark Sandslash is Knocked Out), the Attacking Pokémon is now Poisoned.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:power:18"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "disruption",
+        "rocket",
+        "rocket-family"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "rocket",
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-19",
+    "setId": "ex7",
+    "number": "19",
+    "name": "Dark Tyranitar",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "stage": "Stage 2",
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "hp": 120,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Dark Pupitar",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Grind",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "Does 10 damage plus 10 more damage for each Energy attached to Dark Tyranitar.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:19:0"
+        }
+      },
+      {
+        "name": "Spinning Tail",
+        "cost": "DCC",
+        "damage": 0,
+        "damageText": null,
+        "text": "Does 20 damage to each of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:19:1"
+        }
+      },
+      {
+        "name": "Bite Off",
+        "cost": "DDCCC",
+        "damage": 70,
+        "damageText": "70+",
+        "text": "If the Defending Pokémon is Pokémon-ex, this attack does 70 damage plus 50 more damage.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:19:2"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "damage",
+        "rocket",
+        "rocket-family"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "stages": [
+        "Stage 2"
+      ],
+      "team": "rocket",
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-20",
+    "setId": "ex7",
+    "number": "20",
+    "name": "Dark Tyranitar",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "stage": "Stage 2",
+    "types": [
+      "Fighting",
+      "Darkness"
+    ],
+    "subtype": "Fighting",
+    "hp": 120,
+    "retreat": 3,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Dark Pupitar",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Second Strike",
+        "cost": "FCC",
+        "damage": 50,
+        "damageText": "50+",
+        "text": "If the Defending Pokémon already has at least 2 damage counters on it, this attack does 50 damage plus 20 more damage.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:20:0"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Sand Damage",
+        "type": "passive",
+        "oncePerTurn": false,
+        "disabledByStatus": false,
+        "benchOnly": false,
+        "printedPowerType": "body",
+        "text": "As long as Dark Tyranitar is your Active Pokémon, put 1 damage counter on each of your opponent's Benched Basic Pokémon between turns. You can't use more than 1 Sand Damage Poké-Body between turns.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:power:20"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "damage",
+        "rocket",
+        "rocket-family"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "stages": [
+        "Stage 2"
+      ],
+      "team": "rocket",
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-21",
+    "setId": "ex7",
+    "number": "21",
+    "name": "Delibird",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "stage": "Basic",
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Souvenir",
+        "cost": "CC",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip 3 coins. If 1 of them is heads, put 4 damage counters on the Defending Pokémon. If 2 of them are heads, remove 1 damage counter from the Defending Pokémon. If all of them are heads, put 10 damage counters on the Defending Pokémon. If all of them are tails, remove all damage counters from the Defending Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:21:0"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Gift Exchange",
+        "type": "activated",
+        "oncePerTurn": true,
+        "disabledByStatus": true,
+        "benchOnly": false,
+        "printedPowerType": "power",
+        "text": "Once during your turn (before your attack), if Delibird is your Active Pokémon, you may shuffle 1 card from your hand into your deck. Then, draw a card. This power can't be used if Delibird is affected by a Special Condition.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:power:21"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "healing",
+        "draw",
+        "damage"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-22",
+    "setId": "ex7",
+    "number": "22",
+    "name": "Furret",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "stage": "Stage 1",
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "hp": 80,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Sentret",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Quick Change",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Choose up to 3 cards in your hand and put them on top of your deck. Then, search your deck for that many cards and put them into your hand. Shuffle your deck afterward.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:22:0"
+        }
+      },
+      {
+        "name": "Quick Tail Smash",
+        "cost": "CC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "Before doing damage, you may flip a coin. If heads, this attack does 80 damage instead. If tails, this attack does nothing.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:22:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "search"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [
+        "Stage 1"
+      ],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-23",
+    "setId": "ex7",
+    "number": "23",
+    "name": "Ledian",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "stage": "Stage 1",
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Ledyba",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Split Spiral Punch",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Flip a coin. If heads, the Defending Pokémon is now Confused.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:23:0"
+        }
+      },
+      {
+        "name": "Tackle",
+        "cost": "GCC",
+        "damage": 50,
+        "damageText": "50",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Powder Protection",
+        "type": "passive",
+        "oncePerTurn": false,
+        "disabledByStatus": false,
+        "benchOnly": false,
+        "printedPowerType": "body",
+        "text": "Any damage done to Ledian by attacks from Pokémon that has an owner in its name is reduced by 40.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:power:23"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [
+        "confusion"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Grass"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-24",
+    "setId": "ex7",
+    "number": "24",
+    "name": "Magby",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "stage": "Basic",
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Detour",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "If you have a Supporter card in play, use the effect on that card as the effect of this attack.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:24:0"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Baby Evolution",
+        "type": "activated",
+        "oncePerTurn": true,
+        "disabledByStatus": true,
+        "benchOnly": false,
+        "printedPowerType": "power",
+        "text": "Once during your turn (before your attack), you may put Magmar from your hand onto Magby (this counts as evolving Magby), and remove all damage counters from Magby.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:power:24"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "healing",
+        "damage"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-25",
+    "setId": "ex7",
+    "number": "25",
+    "name": "Misdreavus",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "stage": "Basic",
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "hp": 60,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Hide in Shadows",
+        "cost": "PC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Switch Misdreavus with 1 of your Benched Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:25:0"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Dark Spell",
+        "type": "activated",
+        "oncePerTurn": true,
+        "disabledByStatus": true,
+        "benchOnly": false,
+        "printedPowerType": "power",
+        "text": "Once during your turn (before your attack), if Misdreavus is your Active Pokémon, you may flip a coin. If heads, put 1 damage counter on 1 of your opponent's Pokémon. This power can't be used if Misdreavus is affected by a Special Condition or if your other Active Pokémon is not Misdreavus.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:power:25"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "disruption",
+        "damage"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-26",
+    "setId": "ex7",
+    "number": "26",
+    "name": "Quagsire",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "stage": "Stage 1",
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "hp": 80,
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Wooper",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Hyper Pump",
+        "cost": "W",
+        "damage": 20,
+        "damageText": "20+",
+        "text": "Does 20 damage plus 20 more damage for each basic Energy card attached to Quagsire but not used to pay for this attack's Energy cost. You can't add more than 60 damage in this way.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:26:0"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Saturation",
+        "type": "passive",
+        "oncePerTurn": false,
+        "disabledByStatus": false,
+        "benchOnly": false,
+        "printedPowerType": "body",
+        "text": "When you attach a Water Energy card from your hand to Quagsire, remove all Special Conditions and 2 damage counters from Quagsire.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:power:26"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "healing",
+        "energy",
+        "damage"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-27",
+    "setId": "ex7",
+    "number": "27",
+    "name": "Qwilfish",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "stage": "Basic",
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "hp": 60,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Stun Poison",
+        "cost": "WC",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Flip a coin. If heads, the Defending Pokémon is now Paralyzed and Poisoned.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:27:0"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Spiny",
+        "type": "passive",
+        "oncePerTurn": false,
+        "disabledByStatus": false,
+        "benchOnly": false,
+        "printedPowerType": "body",
+        "text": "If Qwilfish is your Active Pokémon and is damaged by an opponent's attack (even if Qwilfish is Knocked Out), flip a coin until you get tails. For each heads, put 1 damage counter on the Attacking Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:power:27"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "disruption",
+        "damage"
+      ],
+      "inflicts": [
+        "paralysis"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-28",
+    "setId": "ex7",
+    "number": "28",
+    "name": "Yanma",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "stage": "Basic",
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Quick Charge",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Search your deck for up to 4 different types of basic Energy cards, show them to your opponent, and put them into your hand. Shuffle your deck afterward.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:28:0"
+        }
+      },
+      {
+        "name": "Swift",
+        "cost": "C",
+        "damage": 20,
+        "damageText": "20",
+        "text": "This attack's damage isn't affected by Weakness, Resistance, Poké-Powers, Poké-Bodies, or any other effects on the Defending Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:28:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "search",
+        "disruption"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-29",
+    "setId": "ex7",
+    "number": "29",
+    "name": "Dark Arbok",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Stage 1",
+    "types": [
+      "Grass",
+      "Darkness"
+    ],
+    "subtype": "Grass",
+    "hp": 90,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Ekans",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Swallow Up",
+        "cost": "G",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "Before doing damage, count the remaining HP of the Defending Pokémon and Dark Arbok. If the Defending Pokémon has fewer remaining HP than Dark Arbok's, this attack does 10 damage plus 30 more damage.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:29:0"
+        }
+      },
+      {
+        "name": "Extra Poison",
+        "cost": "CC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "If the Defending Pokémon is Pokémon-ex, the Defending Pokémon is now Asleep and Poisoned.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:29:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption",
+        "rocket",
+        "rocket-family"
+      ],
+      "inflicts": [
+        "sleep"
+      ],
+      "payoffs": [
+        "poison",
+        "sleep"
+      ],
+      "energyTypes": [
+        "Grass"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "rocket",
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-30",
+    "setId": "ex7",
+    "number": "30",
+    "name": "Dark Ariados",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Stage 1",
+    "types": [
+      "Grass",
+      "Darkness"
+    ],
+    "subtype": "Grass",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Spinarak",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Super Poison Breath",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Each Defending Pokémon is now Poisoned.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:30:0"
+        }
+      },
+      {
+        "name": "Breaking Impact",
+        "cost": "GCC",
+        "damage": 0,
+        "damageText": null,
+        "text": "Choose 1 of your opponent's Pokémon. This attack does 20 damage for each Colorless Energy in that Pokémon's Retreat Cost (after applying effects to the Retreat Cost). (Don't apply Weakness and Resistance for Benched Pokémon.)",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:30:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption",
+        "damage",
+        "rocket",
+        "rocket-family"
+      ],
+      "inflicts": [
+        "poison"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Grass"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "rocket",
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-31",
+    "setId": "ex7",
+    "number": "31",
+    "name": "Dark Dragonair",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Stage 1",
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Colorless",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Dratini",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Dragon Rage",
+        "cost": "WL",
+        "damage": 30,
+        "damageText": "30",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Evolutionary Light",
+        "type": "activated",
+        "oncePerTurn": true,
+        "disabledByStatus": true,
+        "benchOnly": false,
+        "printedPowerType": "power",
+        "text": "Once during your turn (before your attack), if Dark Dragonair is your Active Pokémon, you may search your deck for an Evolution card. Show it to your opponent and put it into your hand. Shuffle your deck afterward. This power can't be used if Dark Dragonair is affected by a Special Condition.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:power:31"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "search",
+        "disruption",
+        "rocket",
+        "rocket-family"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Water",
+        "Lightning"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "rocket",
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-32",
+    "setId": "ex7",
+    "number": "32",
+    "name": "Dark Dragonair",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Stage 1",
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "hp": 80,
+    "retreat": 1,
+    "weakness": "Colorless",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Dratini",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Double Tackle",
+        "cost": "WC",
+        "damage": 0,
+        "damageText": null,
+        "text": "Does 20 damage to each Defending Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:32:0"
+        }
+      },
+      {
+        "name": "Crushing Blow",
+        "cost": "LCC",
+        "damage": 40,
+        "damageText": "40",
+        "text": "Flip a coin. If heads, discard an Energy card attached to the Defending Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:32:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption",
+        "damage",
+        "rocket",
+        "rocket-family"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Water",
+        "Lightning"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "rocket",
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-33",
+    "setId": "ex7",
+    "number": "33",
+    "name": "Dark Flaaffy",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Stage 1",
+    "types": [
+      "Lightning",
+      "Darkness"
+    ],
+    "subtype": "Lightning",
+    "hp": 80,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Mareep",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Thunder Slash",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "If the Defending Pokémon is a Basic Pokémon, the Defending Pokémon is now Paralyzed. Dark Flaaffy can't use Thunder Slash during your next turn.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:33:0"
+        }
+      },
+      {
+        "name": "Headbutt",
+        "cost": "LC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption",
+        "rocket",
+        "rocket-family"
+      ],
+      "inflicts": [
+        "paralysis"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "rocket",
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-34",
+    "setId": "ex7",
+    "number": "34",
+    "name": "Dark Golbat",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Stage 1",
+    "types": [
+      "Grass",
+      "Darkness"
+    ],
+    "subtype": "Grass",
+    "hp": 70,
+    "retreat": 0,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Zubat",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Night Ambush",
+        "cost": "G",
+        "damage": 0,
+        "damageText": null,
+        "text": "Does 30 damage to 1 of your opponent's Pokémon. Dark Golbat can't attack during your next turn. (Don't apply Weakness and Resistance for Benched Pokémon.)",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:34:0"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "rocket",
+        "rocket-family"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Grass"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "rocket",
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-35",
+    "setId": "ex7",
+    "number": "35",
+    "name": "Dark Golduck",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Stage 1",
+    "types": [
+      "Water",
+      "Darkness"
+    ],
+    "subtype": "Water",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Psyduck",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Darkness Shield",
+        "cost": "WC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Flip a coin. If heads, prevent all effects of an attack, including damage, done to each of your Active Pokémon during your opponent's next turn.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:35:0"
+        }
+      },
+      {
+        "name": "Cold Crush",
+        "cost": "WCC",
+        "damage": 40,
+        "damageText": "40",
+        "text": "You may discard an Energy card attached to Dark Golduck. If you do, discard an Energy attached to the Defending Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:35:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "stall",
+        "disruption",
+        "damage",
+        "rocket",
+        "rocket-family"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "rocket",
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-36",
+    "setId": "ex7",
+    "number": "36",
+    "name": "Dark Gyarados",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Stage 1",
+    "types": [
+      "Water",
+      "Darkness"
+    ],
+    "subtype": "Water",
+    "hp": 80,
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Magikarp",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Sharp Fang",
+        "cost": "WC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Dark Streak",
+        "cost": "WCC",
+        "damage": 40,
+        "damageText": "40",
+        "text": "Flip a coin. If heads, each Defending Pokémon is now Paralyzed.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:36:1"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Dark Scale",
+        "type": "passive",
+        "oncePerTurn": false,
+        "disabledByStatus": false,
+        "benchOnly": false,
+        "printedPowerType": "body",
+        "text": "If Dark Gyarados is your Active Pokémon and is Knocked Out by an opponent's attack, put 3 damage counters on the Attacking Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:power:36"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "disruption",
+        "damage",
+        "rocket",
+        "rocket-family"
+      ],
+      "inflicts": [
+        "paralysis"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "rocket",
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-37",
+    "setId": "ex7",
+    "number": "37",
+    "name": "Dark Houndoom",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Stage 1",
+    "types": [
+      "Fire",
+      "Darkness"
+    ],
+    "subtype": "Fire",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Houndour",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Fire Payback",
+        "cost": "RCC",
+        "damage": 40,
+        "damageText": "40+",
+        "text": "If you have less Benched Pokémon than your opponent, this attack does 40 damage plus 20 more damage.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:37:0"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Fire Breath",
+        "type": "activated",
+        "oncePerTurn": true,
+        "disabledByStatus": true,
+        "benchOnly": false,
+        "printedPowerType": "power",
+        "text": "Once during your turn (before your attack), if Dark Houndoom is your Active Pokémon, you may flip a coin. If heads, the Defending Pokémon (choose 1 if there are 2) is now Burned. This power can't be used if Dark Houndoom is affected by a Special Condition.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:power:37"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "disruption",
+        "rocket",
+        "rocket-family"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "rocket",
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-38",
+    "setId": "ex7",
+    "number": "38",
+    "name": "Dark Magcargo",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Stage 1",
+    "types": [
+      "Fire",
+      "Darkness"
+    ],
+    "subtype": "Fire",
+    "hp": 80,
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Slugma",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Energy Press",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "Does 10 damage plus 10 more damage for each basic Energy card attached to all of your Active Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:38:0"
+        }
+      },
+      {
+        "name": "Linear Attack",
+        "cost": "FCC",
+        "damage": 0,
+        "damageText": null,
+        "text": "Choose 1 of your opponent's Pokémon. This attack does 40 damage to that Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:38:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "damage",
+        "rocket",
+        "rocket-family"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "rocket",
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-39",
+    "setId": "ex7",
+    "number": "39",
+    "name": "Dark Magneton",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Stage 1",
+    "types": [
+      "Lightning",
+      "Darkness"
+    ],
+    "subtype": "Lightning",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Magnemite",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Magnetic Lines",
+        "cost": "LC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "If your opponent has at least 2 Pokémon in play, move a basic Energy card from the Defending Pokémon to another of your opponent's Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:39:0"
+        }
+      },
+      {
+        "name": "Poison Pulse",
+        "cost": "LCC",
+        "damage": 40,
+        "damageText": "40",
+        "text": "The Defending Pokémon is now Poisoned.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:39:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "energy",
+        "disruption",
+        "rocket",
+        "rocket-family"
+      ],
+      "inflicts": [
+        "poison"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "rocket",
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-40",
+    "setId": "ex7",
+    "number": "40",
+    "name": "Dark Pupitar",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Stage 1",
+    "types": [
+      "Fighting",
+      "Darkness"
+    ],
+    "subtype": "Fighting",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Larvitar",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Explosive Evolution",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip a coin. If heads, this attack does 10 damage to each of your opponent's Pokémon. (Don't apply Weakness and Resistance.) Then, search your deck for a card that evolves from Dark Pupitar and put it on Dark Pupitar. (This counts as evolving Dark Pupitar.) Shuffle your deck afterward.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:40:0"
+        }
+      },
+      {
+        "name": "Double Tackle",
+        "cost": "FC",
+        "damage": 0,
+        "damageText": null,
+        "text": "Does 20 damage to each Defending Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:40:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "search",
+        "rocket",
+        "rocket-family"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "rocket",
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-41",
+    "setId": "ex7",
+    "number": "41",
+    "name": "Dark Pupitar",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Stage 1",
+    "types": [
+      "Fighting",
+      "Darkness"
+    ],
+    "subtype": "Fighting",
+    "hp": 80,
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Larvitar",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Dark Streak",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Flip a coin. If heads, each Defending Pokémon is now Paralyzed.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:41:0"
+        }
+      },
+      {
+        "name": "Rock Tumble",
+        "cost": "FCC",
+        "damage": 40,
+        "damageText": "40",
+        "text": "This attack's damage is not affected by Resistance.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:41:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption",
+        "rocket",
+        "rocket-family"
+      ],
+      "inflicts": [
+        "paralysis"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "rocket",
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-42",
+    "setId": "ex7",
+    "number": "42",
+    "name": "Dark Weezing",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Stage 1",
+    "types": [
+      "Grass",
+      "Darkness"
+    ],
+    "subtype": "Grass",
+    "hp": 80,
+    "retreat": 2,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Koffing",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Smog",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "The Defending Pokémon is now Poisoned.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:42:0"
+        }
+      },
+      {
+        "name": "Darkness Charge",
+        "cost": "GCC",
+        "damage": 50,
+        "damageText": "50",
+        "text": "Put 2 damage counters on Dark Weezing.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:42:1"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Methane Leak",
+        "type": "passive",
+        "oncePerTurn": false,
+        "disabledByStatus": false,
+        "benchOnly": false,
+        "printedPowerType": "body",
+        "text": "As long as Dark Weezing is your Active Pokémon, put 1 damage counter on each Pokémon that remains Poisoned between turns.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:power:42"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "disruption",
+        "damage",
+        "rocket",
+        "rocket-family"
+      ],
+      "inflicts": [
+        "poison"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Grass"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "rocket",
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-43",
+    "setId": "ex7",
+    "number": "43",
+    "name": "Heracross",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Basic",
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Get Even",
+        "cost": "FC",
+        "damage": 20,
+        "damageText": "20+",
+        "text": "If you have more Prize cards left than your opponent, this attack does 20 damage plus 10 more damage for each Prize card more than your opponent.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:43:0"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Crust",
+        "type": "passive",
+        "oncePerTurn": false,
+        "disabledByStatus": false,
+        "benchOnly": false,
+        "printedPowerType": "body",
+        "text": "Any damage done to Heracross by attacks from your opponent's Basic Pokémon is reduced by 20 (after applying Weakness and Resistance).",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:power:43"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-44",
+    "setId": "ex7",
+    "number": "44",
+    "name": "Magmar",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Basic",
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Dump and Draw",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Discard up to 2 Energy cards from your hand. Then, draw 2 cards for each Energy card you discarded.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:44:0"
+        }
+      },
+      {
+        "name": "Flame Tail",
+        "cost": "RCC",
+        "damage": 40,
+        "damageText": "40",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "energy",
+        "disruption"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-45",
+    "setId": "ex7",
+    "number": "45",
+    "name": "Mantine",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Basic",
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Aqua Slash",
+        "cost": "WC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "Mantine can't attack during your next turn.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:45:0"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Ripples",
+        "type": "activated",
+        "oncePerTurn": true,
+        "disabledByStatus": true,
+        "benchOnly": false,
+        "printedPowerType": "power",
+        "text": "Once during your turn (before your attack), you may remove 1 damage counter from 1 of your Pokémon (excluding Mantine). This power can't be used if Mantine is affected by a Special Condition.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:power:45"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "healing",
+        "damage"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-46",
+    "setId": "ex7",
+    "number": "46",
+    "name": "Rocket's Meowth",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Basic",
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "hp": 60,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Snatch and Run",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Search your deck for a Pokémon Tool card or Rocket's Secret Machine card, show it to your opponent, and put it into your hand. If you do, you may switch Rocket's Meowth with 1 of your Benched Pokémon. Shuffle your deck afterward.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:46:0"
+        }
+      },
+      {
+        "name": "Miraculous Comeback",
+        "cost": "CC",
+        "damage": 0,
+        "damageText": "10×",
+        "text": "Flip a coin for each Pokémon in play (both yours and your opponent's). This attack does 10 damage times the number of heads. Rocket's Meowth does 10 damage times the number of tails to itself.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:46:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "search",
+        "disruption",
+        "rocket",
+        "rocket-family"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "team": "rocket",
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-47",
+    "setId": "ex7",
+    "number": "47",
+    "name": "Rocket's Wobbuffet",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Basic",
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Dark Aid",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Search your discard pile for Pokémon Tool cards and Rocket's Secret Machine cards. You may show either 1 Pokémon Tool card or Rocket's Secret Machine card to your opponent and put it into your hand, or show a combination of 3 Pokémon Tool cards or Rocket's Secret Machine cards to your opponent and shuffle them into your deck.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:47:0"
+        }
+      },
+      {
+        "name": "Amnesia",
+        "cost": "PC",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Choose 1 of the Defending Pokémon's attacks. That Pokémon can't use that attack during your opponent's next turn.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:47:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "search",
+        "disruption",
+        "rocket",
+        "rocket-family"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "stages": [],
+      "team": "rocket",
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-48",
+    "setId": "ex7",
+    "number": "48",
+    "name": "Seadra",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Stage 1",
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Horsea",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Confuse Ray",
+        "cost": "WC",
+        "damage": 10,
+        "damageText": "10",
+        "text": "The Defending Pokémon is now Confused.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:48:0"
+        }
+      },
+      {
+        "name": "Aqua Trick",
+        "cost": "WCC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "Move 1 Energy card attached to the Defending Pokémon to 1 of your opponent's Benched Pokémon. If your opponent has no Benched Pokémon, this effect does nothing.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:48:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "energy",
+        "disruption"
+      ],
+      "inflicts": [
+        "confusion"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-49",
+    "setId": "ex7",
+    "number": "49",
+    "name": "Skiploom",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Stage 1",
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "hp": 60,
+    "retreat": 0,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Water",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Hoppip",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Miracle Powder",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Flip a coin. If heads, choose 1 Special Condition. The Defending Pokémon is now affected by that Special Condition.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:49:0"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Buffer",
+        "type": "passive",
+        "oncePerTurn": false,
+        "disabledByStatus": false,
+        "benchOnly": false,
+        "printedPowerType": "body",
+        "text": "If Skiploom would be Knocked Out by an opponent's attack, flip a coin. If heads, Skiploom is not Knocked Out and its remaining HP becomes 10 instead.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:power:49"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [
+        "Stage 1"
+      ],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-50",
+    "setId": "ex7",
+    "number": "50",
+    "name": "Togepi",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Basic",
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "hp": 40,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Yawn",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "The Defending Pokémon is now Asleep.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:50:0"
+        }
+      },
+      {
+        "name": "Mini-Metronome",
+        "cost": "CC",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip a coin. If heads, choose 1 of the Defending Pokémon's attacks. Mini-Metronome copies that attack except for its Energy cost. (You must still do anything else required for that attack.) (No matter what type that Pokémon is, Togepi's type is still Colorless.) Togepi performs that attack.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "copyAttack",
+            "source": "opponentActive"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [
+        "sleep"
+      ],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-51",
+    "setId": "ex7",
+    "number": "51",
+    "name": "Cubone",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Look for Friends",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Reveal cards from your deck until you reveal a Basic Pokémon. Show that card to your opponent and put it into your hand. Shuffle the other revealed cards into your deck. (If you don't reveal a Basic Pokémon, shuffle all the revealed cards back into your deck.)",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:51:0"
+        }
+      },
+      {
+        "name": "Bonemerang",
+        "cost": "F",
+        "damage": 0,
+        "damageText": "10×",
+        "text": "Flip 2 coins. This attack does 10 damage times the number of heads.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:51:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "disruption"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-52",
+    "setId": "ex7",
+    "number": "52",
+    "name": "Dratini",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "hp": 40,
+    "retreat": 1,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Pound",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-53",
+    "setId": "ex7",
+    "number": "53",
+    "name": "Dratini",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Colorless",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Dragon Song",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Each Defending Pokémon is now Asleep.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:53:0"
+        }
+      },
+      {
+        "name": "Tail Strike",
+        "cost": "WL",
+        "damage": 20,
+        "damageText": "20+",
+        "text": "Flip a coin. If heads, this attack does 20 damage plus 10 more damage.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:53:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [
+        "sleep"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Water",
+        "Lightning"
+      ],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-54",
+    "setId": "ex7",
+    "number": "54",
+    "name": "Drowzee",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Soothing Wave",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Flip a coin. If heads, each Defending Pokémon is now Asleep.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:54:0"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Insomnia",
+        "type": "passive",
+        "oncePerTurn": false,
+        "disabledByStatus": false,
+        "benchOnly": false,
+        "printedPowerType": "body",
+        "text": "Drowzee can't be Asleep.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:power:54"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [
+        "sleep"
+      ],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-55",
+    "setId": "ex7",
+    "number": "55",
+    "name": "Ekans",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "hp": 60,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Tail Wrap",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip a coin. If heads, the Defending Pokémon is now Paralyzed.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:55:0"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [
+        "paralysis"
+      ],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-56",
+    "setId": "ex7",
+    "number": "56",
+    "name": "Grimer",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Taunt",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Choose 1 of your opponent's Benched Pokémon and switch it with 1 of the Defending Pokémon. Your opponent chooses the Defending Pokémon to switch.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:56:0"
+        }
+      },
+      {
+        "name": "Spit Poison",
+        "cost": "CC",
+        "damage": 10,
+        "damageText": "10",
+        "text": "The Defending Pokémon is now Poisoned.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:56:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [
+        "poison"
+      ],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-57",
+    "setId": "ex7",
+    "number": "57",
+    "name": "Hoppip",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "hp": 30,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Water",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Miracle Powder",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip a coin. If heads, choose 1 Special Condition. The Defending Pokémon is now affected by that Special Condition.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:57:0"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Buffer",
+        "type": "passive",
+        "oncePerTurn": false,
+        "disabledByStatus": false,
+        "benchOnly": false,
+        "printedPowerType": "body",
+        "text": "If Hoppip would be Knocked Out by an opponent's attack, flip a coin. If heads, Hoppip is not Knocked Out and its remaining HP becomes 10 instead.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:power:57"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-58",
+    "setId": "ex7",
+    "number": "58",
+    "name": "Horsea",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Water Plant",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Search your discard pile for up to 2 Water Energy cards, show them to your opponent, and put them into your hand.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:58:0"
+        }
+      },
+      {
+        "name": "Swift",
+        "cost": "WW",
+        "damage": 30,
+        "damageText": "30",
+        "text": "This attack's damage isn't affected by Weakness, Resistance, Poké-Powers, Poké-Bodies, or any other effects on the Defending Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:58:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "disruption"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-59",
+    "setId": "ex7",
+    "number": "59",
+    "name": "Houndour",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Rear Kick",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Smokescreen",
+        "cost": "RC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "If the Defending Pokémon tries to attack during your opponent's next turn, your opponent flips a coin. If tails, that attack does nothing.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:59:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-60",
+    "setId": "ex7",
+    "number": "60",
+    "name": "Houndour",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Firebreathing",
+        "cost": "R",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "Flip a coin. If heads, this attack does 10 damage plus 10 more damage.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:60:0"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Dark Lift",
+        "type": "passive",
+        "oncePerTurn": false,
+        "disabledByStatus": false,
+        "benchOnly": false,
+        "printedPowerType": "body",
+        "text": "If Houndour has any Darkness Energy attached to it, the Retreat Cost for Houndour is 0.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:power:60"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "damage"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-61",
+    "setId": "ex7",
+    "number": "61",
+    "name": "Koffing",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Gnaw",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Knockout Gas",
+        "type": "passive",
+        "oncePerTurn": false,
+        "disabledByStatus": false,
+        "benchOnly": false,
+        "printedPowerType": "body",
+        "text": "If Koffing is your Active Pokémon and is Knocked Out by an opponent's attack, the Attacking Pokémon is now Confused and Poisoned.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:power:61"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-62",
+    "setId": "ex7",
+    "number": "62",
+    "name": "Larvitar",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Fury Attack",
+        "cost": "F",
+        "damage": 0,
+        "damageText": "10×",
+        "text": "Flip 3 coins. This attack does 10 damage times the number of heads.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:62:0"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-63",
+    "setId": "ex7",
+    "number": "63",
+    "name": "Larvitar",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Light Punch",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Dig Drain",
+        "cost": "FC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Remove 1 damage counter from Larvitar.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:63:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "healing",
+        "damage"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-64",
+    "setId": "ex7",
+    "number": "64",
+    "name": "Ledyba",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Call for Family",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Search your deck for a Grass Basic Pokémon and put it onto your Bench. Shuffle your deck afterward.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:64:0"
+        }
+      },
+      {
+        "name": "Beat",
+        "cost": "GC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "search"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Grass"
+      ],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-65",
+    "setId": "ex7",
+    "number": "65",
+    "name": "Magikarp",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "hp": 30,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Call for Friends",
+        "cost": "W",
+        "damage": 0,
+        "damageText": null,
+        "text": "Search your deck for up to 2 Basic Pokémon and put them onto your Bench. Shuffle your deck afterward.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:65:0"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "search"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-66",
+    "setId": "ex7",
+    "number": "66",
+    "name": "Magnemite",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Sonicboom",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "This attack's damage isn't affected by Weakness or Resistance.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:66:0"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-67",
+    "setId": "ex7",
+    "number": "67",
+    "name": "Mareep",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Minor Errand-Running",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Search your deck for a basic Energy card, show it to your opponent, and put it into your hand. Shuffle your deck afterward.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:67:0"
+        }
+      },
+      {
+        "name": "Quick Attack",
+        "cost": "LC",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "Flip a coin. If heads, this attack does 10 damage plus 10 more damage.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:67:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "search",
+        "disruption"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-68",
+    "setId": "ex7",
+    "number": "68",
+    "name": "Marill",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Minor Errand-Running",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Search your deck for up to 2 basic Energy cards, show them to your opponent, and put them into your hand. Shuffle your deck afterward.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:68:0"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "search",
+        "disruption"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-69",
+    "setId": "ex7",
+    "number": "69",
+    "name": "Onix",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "hp": 80,
+    "retreat": 3,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Horn Rush",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Flip a coin. If tails, this attack does nothing.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:69:0"
+        }
+      },
+      {
+        "name": "Granite Head",
+        "cost": "FC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "During your opponent's next turn, any damage done to Onix by attacks is reduced by 10 (after applying Weakness and Resistance).",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:69:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-70",
+    "setId": "ex7",
+    "number": "70",
+    "name": "Psyduck",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Gentle Slap",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Headache",
+        "cost": "W",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip a coin. If heads, your opponent can't play a Trainer card from his or her hand until the end of your opponent's next turn.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:70:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-71",
+    "setId": "ex7",
+    "number": "71",
+    "name": "Rattata",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "hp": 40,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Fury Swipes",
+        "cost": "C",
+        "damage": 0,
+        "damageText": "10×",
+        "text": "Flip 3 coins. This attack does 10 damage times the number of heads.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:71:0"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Scramble",
+        "type": "passive",
+        "oncePerTurn": false,
+        "disabledByStatus": false,
+        "benchOnly": false,
+        "printedPowerType": "body",
+        "text": "As long as your opponent has any Pokémon-ex as his or her Active Pokémon, the Retreat Cost for Rattata is 0.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:power:71"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-72",
+    "setId": "ex7",
+    "number": "72",
+    "name": "Rattata",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "hp": 40,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Call for Family",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Search your deck for a Basic Pokémon and put it onto your Bench. Shuffle your deck afterward.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:72:0"
+        }
+      },
+      {
+        "name": "Snarl",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip a coin. If heads, this attack does 10 damage to the Defending Pokémon. If tails, the Defending Pokémon is now Paralyzed.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:72:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "search",
+        "disruption"
+      ],
+      "inflicts": [
+        "paralysis"
+      ],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-73",
+    "setId": "ex7",
+    "number": "73",
+    "name": "Remoraid",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Energy Draw",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip a coin. If heads, search your deck for a basic Energy card and attach it to Remoraid. Shuffle your deck afterward.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:73:0"
+        }
+      },
+      {
+        "name": "Razor Fin",
+        "cost": "W",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "search"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-74",
+    "setId": "ex7",
+    "number": "74",
+    "name": "Sandshrew",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Rear Kick",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Swift",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "This attack's damage isn't affected by Weakness, Resistance, Poké-Powers, Poké-Bodies, or any other effects on the Defending Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:74:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-75",
+    "setId": "ex7",
+    "number": "75",
+    "name": "Sentret",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Friend Search",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Look at the top 5 cards of your deck. Choose a Basic Pokémon or Evolution card you find there, show it to your opponent, and put it into your hand. Put the other 4 cards back on top of your deck. Shuffle your deck afterward.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:75:0"
+        }
+      },
+      {
+        "name": "Surprise Attack",
+        "cost": "C",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Flip a coin. If tails, this attack does nothing.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:75:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "disruption"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-76",
+    "setId": "ex7",
+    "number": "76",
+    "name": "Slowpoke",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Bite",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Dense",
+        "type": "passive",
+        "oncePerTurn": false,
+        "disabledByStatus": false,
+        "benchOnly": false,
+        "printedPowerType": "body",
+        "text": "Any damage done to Slowpoke by attacks from your opponent's Evolved Pokémon is reduced by 10 (after applying Weakness and Resistance).",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:power:76"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-77",
+    "setId": "ex7",
+    "number": "77",
+    "name": "Slugma",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "hp": 50,
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Singe",
+        "cost": "R",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip a coin. If heads, the Defending Pokémon is now Burned.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:77:0"
+        }
+      },
+      {
+        "name": "Heat Tackle",
+        "cost": "CC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "Slugma does 10 damage to itself.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:77:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [
+        "burn"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-78",
+    "setId": "ex7",
+    "number": "78",
+    "name": "Spinarak",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Collect",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Draw a card.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:78:0"
+        }
+      },
+      {
+        "name": "Rising Lunge",
+        "cost": "GC",
+        "damage": 20,
+        "damageText": "20+",
+        "text": "Flip a coin. If heads, this attack does 20 damage plus 10 more damage.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:78:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "draw"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Grass"
+      ],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-79",
+    "setId": "ex7",
+    "number": "79",
+    "name": "Swinub",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Tackle",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Rest",
+        "cost": "CC",
+        "damage": 0,
+        "damageText": null,
+        "text": "Remove all Special Conditions and all damage counters from Swinub. Swinub is now Asleep.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:79:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "healing",
+        "disruption",
+        "damage"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-80",
+    "setId": "ex7",
+    "number": "80",
+    "name": "Voltorb",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "hp": 40,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Psycho Waves",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Discard an Energy card attached to Voltorb. The Defending Pokémon is now Confused.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:80:0"
+        }
+      },
+      {
+        "name": "Thunder Wave",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Flip a coin. If heads, the Defending Pokémon is now Paralyzed.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:80:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [
+        "confusion",
+        "paralysis"
+      ],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-81",
+    "setId": "ex7",
+    "number": "81",
+    "name": "Wooper",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Wave Splash",
+        "cost": "W",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Saturation",
+        "type": "passive",
+        "oncePerTurn": false,
+        "disabledByStatus": false,
+        "benchOnly": false,
+        "printedPowerType": "body",
+        "text": "When you attach a Water Energy card from your hand to Wooper, remove all Special Conditions and 1 damage counter from Wooper.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:power:81"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "healing",
+        "energy",
+        "damage"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-82",
+    "setId": "ex7",
+    "number": "82",
+    "name": "Zubat",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Dark Streak",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip a coin. If heads, each Defending Pokémon is now Paralyzed.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:82:0"
+        }
+      },
+      {
+        "name": "Ambush",
+        "cost": "GC",
+        "damage": 20,
+        "damageText": "20+",
+        "text": "Flip a coin. If heads, this attack does 20 damage plus 10 more damage.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:82:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [
+        "paralysis"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Grass"
+      ],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-83",
+    "setId": "ex7",
+    "number": "83",
+    "name": "Copycat",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "trainerType": "Supporter",
+    "technicalMachine": false,
+    "attacks": [],
+    "text": "You can play only one Supporter card each turn. When you play this card, put it next to your Active Pokémon. When your turn ends, discard this card. § Shuffle your hand into your deck. Then, count the number of cards in your opponent's hand and draw that many cards.",
+    "effect": {
+      "type": "neoRule",
+      "rule": "ex7:trainer:83"
+    },
+    "deckMeta": {
+      "roles": [
+        "draw"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-84",
+    "setId": "ex7",
+    "number": "84",
+    "name": "Pokémon Retriever",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "trainerType": "Item",
+    "technicalMachine": false,
+    "attacks": [],
+    "text": "Search your discard pile for Basic Pokémon and Evolution cards. You may either show 1 Basic Pokémon or Evolution card to your opponent and put it into your hand, or show a combination of 3 Basic Pokémon or Evolution cards to your opponent and shuffle them into your deck.",
+    "effect": {
+      "type": "neoRule",
+      "rule": "ex7:trainer:84"
+    },
+    "deckMeta": {
+      "roles": [
+        "search",
+        "support",
+        "recovery"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-85",
+    "setId": "ex7",
+    "number": "85",
+    "name": "Pow! Hand Extension",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "trainerType": "Item",
+    "technicalMachine": false,
+    "attacks": [],
+    "text": "You may use this card only if you have more Prize cards left than your opponent. § Move 1 Energy card attached to the Defending Pokémon to another of your opponent's Pokémon. Or, switch 1 of your opponent's Benched Pokémon with 1 of the Defending Pokémon. Your opponent chooses the Defending Pokémon to switch.",
+    "effect": {
+      "type": "neoRule",
+      "rule": "ex7:trainer:85"
+    },
+    "deckMeta": {
+      "roles": [
+        "energy",
+        "disruption",
+        "support"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-86",
+    "setId": "ex7",
+    "number": "86",
+    "name": "Rocket's Admin.",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "trainerType": "Supporter",
+    "technicalMachine": false,
+    "attacks": [],
+    "text": "You can play only one Supporter card each turn. When you play this card, put it next to your Active Pokémon. When your turn ends, discard this card. § Each player shuffles his or her hand into his or her deck. Then, each player counts his or her Prize cards left and draws up to that many cards. (You draw your cards first.)",
+    "effect": {
+      "type": "neoRule",
+      "rule": "ex7:trainer:86"
+    },
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "disruption",
+        "rocket",
+        "support"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-87",
+    "setId": "ex7",
+    "number": "87",
+    "name": "Rocket's Hideout",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "trainerType": "Stadium",
+    "technicalMachine": false,
+    "attacks": [],
+    "text": "This card stays in play when you play it. Discard this card if another Stadium card comes into play. § Each Pokémon with Dark or Rocket's in its name (both yours and your opponent's) gets +20 HP.",
+    "effect": {
+      "type": "neoRule",
+      "rule": "ex7:trainer:87"
+    },
+    "deckMeta": {
+      "roles": [
+        "rocket",
+        "dark-synergy",
+        "stadium",
+        "stall"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "requiredTeams": [
+        "rocket"
+      ],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-88",
+    "setId": "ex7",
+    "number": "88",
+    "name": "Rocket's Mission",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "trainerType": "Supporter",
+    "technicalMachine": false,
+    "attacks": [],
+    "text": "You can play only one Supporter card each turn. When you play this card, put it next to your Active Pokémon. When your turn ends, discard this card. § Discard a card from your hand. Then, draw 3 cards. If you discarded a Pokémon that has Dark or Rocket's in its name, draw 4 cards instead.",
+    "effect": {
+      "type": "neoRule",
+      "rule": "ex7:trainer:88"
+    },
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "rocket",
+        "support"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [
+        "rocket"
+      ],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-89",
+    "setId": "ex7",
+    "number": "89",
+    "name": "Rocket's Poké Ball",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "trainerType": "Item",
+    "technicalMachine": false,
+    "attacks": [],
+    "text": "Search your deck for a Pokémon with Dark in its name, show it to your opponent, and put it into your hand. Shuffle your deck afterward.",
+    "effect": {
+      "type": "neoRule",
+      "rule": "ex7:trainer:89"
+    },
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "search",
+        "disruption",
+        "rocket",
+        "support"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "requiredTeams": [
+        "rocket"
+      ],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-90",
+    "setId": "ex7",
+    "number": "90",
+    "name": "Rocket's Tricky Gym",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "trainerType": "Stadium",
+    "technicalMachine": false,
+    "attacks": [
+      {
+        "name": "Feint Attack",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Does 20 damage to 1 of your opponent's Pokémon. This attack's damage isn't affected by Weakness, Resistance, Poké-Powers, Poké-Bodies, or any other effects on that Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:90:0"
+        }
+      }
+    ],
+    "text": "This card stays in play when you play it. Discard this card if another Stadium card comes into play. § Each Pokémon with Dark or Rocket's in its name (both yours and your opponent's) can use attacks on this card instead of its own.",
+    "effect": {
+      "type": "neoRule",
+      "rule": "ex7:trainer:90"
+    },
+    "deckMeta": {
+      "roles": [
+        "rocket",
+        "dark-synergy",
+        "stadium",
+        "damage"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "requiredTeams": [
+        "rocket"
+      ],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-91",
+    "setId": "ex7",
+    "number": "91",
+    "name": "Surprise! Time Machine",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "trainerType": "Item",
+    "technicalMachine": false,
+    "attacks": [],
+    "text": "Choose 1 of your Evolved Pokémon, remove the highest Stage Evolution card from it, and shuffle it into your deck (this counts as devolving that Pokémon). If that Pokémon remains in play, search your deck for an Evolution card that evolves from that Pokémon and put it onto that Pokémon (this counts as evolving that Pokémon). Shuffle your deck afterward.",
+    "effect": {
+      "type": "neoRule",
+      "rule": "ex7:trainer:91"
+    },
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "search",
+        "support"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [
+        "rocket"
+      ],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-92",
+    "setId": "ex7",
+    "number": "92",
+    "name": "Swoop! Teleporter",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "trainerType": "Item",
+    "technicalMachine": false,
+    "attacks": [],
+    "text": "Search your deck for a Basic Pokémon (excluding Pokémon-ex) and switch it with 1 of your Basic Pokémon (excluding Pokémon-ex) in play. (Any cards attached to that Pokémon, damage counters, Special Conditions, and effects on it are now on the new Pokémon.) Place the first Basic Pokémon in the discard pile. Shuffle your deck afterward.",
+    "effect": {
+      "type": "neoRule",
+      "rule": "ex7:trainer:92"
+    },
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "search",
+        "disruption",
+        "damage",
+        "support"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [
+        "rocket"
+      ],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-93",
+    "setId": "ex7",
+    "number": "93",
+    "name": "Venture Bomb",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "trainerType": "Item",
+    "technicalMachine": false,
+    "attacks": [],
+    "text": "Flip a coin. If heads, put 1 damage counter on 1 of your opponent's Pokémon. If tails, put 1 damage counter on 1 of your Pokémon.",
+    "effect": {
+      "type": "neoRule",
+      "rule": "ex7:trainer:93"
+    },
+    "deckMeta": {
+      "roles": [
+        "damage"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-94",
+    "setId": "ex7",
+    "number": "94",
+    "name": "Dark Metal Energy",
+    "kind": "energy",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "subtype": "Colorless",
+    "types": [
+      "Colorless"
+    ],
+    "specialEnergy": true,
+    "basicEnergy": false,
+    "effect": {
+      "type": "specialEnergy",
+      "provides": {
+        "Darkness": 1,
+        "Metal": 1
+      }
+    },
+    "text": "Attach Dark Metal Energy to 1 of your Pokémon. While in play, Dark Metal Energy provides Darkness Energy and Metal Energy, but provides only 1 Energy at a time. (Doesn't count as a basic Energy card when not in play and has no effect other than providing Energy.)",
+    "deckMeta": {
+      "roles": [
+        "energy",
+        "rocket"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-95",
+    "setId": "ex7",
+    "number": "95",
+    "name": "R Energy",
+    "kind": "energy",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "subtype": "Colorless",
+    "types": [
+      "Colorless"
+    ],
+    "specialEnergy": true,
+    "basicEnergy": false,
+    "effect": {
+      "type": "specialEnergy",
+      "provides": {
+        "Darkness": 2
+      }
+    },
+    "text": "R Energy can be attached only to a Pokémon that has Dark or Rocket's in its name. While in play, R Energy provides 2 Darkness Energy. (Doesn't count as a basic Energy card.) If the Pokémon R Energy is attached to attacks, the attack does 10 more damage to the Active Pokémon (before applying Weakness and Resistance). When your turn ends, discard R Energy.",
+    "deckMeta": {
+      "roles": [
+        "disruption",
+        "damage",
+        "energy"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-96",
+    "setId": "ex7",
+    "number": "96",
+    "name": "Rocket's Articuno ex",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo EX",
+    "stage": "Basic",
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "hp": 100,
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": true,
+    "isEx": true,
+    "prizeCards": 2,
+    "attacks": [
+      {
+        "name": "Freeze Solid",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Search your discard pile for a Water Energy card and attach it to Rocket's Articuno ex.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:96:0"
+        }
+      },
+      {
+        "name": "Ice Wing",
+        "cost": "WWC",
+        "damage": 50,
+        "damageText": "50",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Darkness Veil",
+        "type": "passive",
+        "oncePerTurn": false,
+        "disabledByStatus": false,
+        "benchOnly": false,
+        "printedPowerType": "body",
+        "text": "As long as Rocket's Articuno ex has any Darkness Energy attached to it, prevent all effects, except damage, by an opponent's attack done to Rocket's Articuno ex.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:power:96"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "energy",
+        "stall",
+        "disruption",
+        "rocket",
+        "rocket-family"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "stages": [],
+      "team": "rocket",
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-97",
+    "setId": "ex7",
+    "number": "97",
+    "name": "Rocket's Entei ex",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo EX",
+    "stage": "Basic",
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "hp": 100,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": true,
+    "isEx": true,
+    "prizeCards": 2,
+    "attacks": [
+      {
+        "name": "Energy Link",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Search your discard pile for an Energy card and attach it to Rocket's Entei ex.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:97:0"
+        }
+      },
+      {
+        "name": "Volcanic Ash",
+        "cost": "RRC",
+        "damage": 0,
+        "damageText": null,
+        "text": "Discard 2 Energy attached to Rocket's Entei ex and then choose 1 of your opponent's Pokémon. This attack does 60 damage to that Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:97:1"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Dark Condition",
+        "type": "passive",
+        "oncePerTurn": false,
+        "disabledByStatus": false,
+        "benchOnly": false,
+        "printedPowerType": "body",
+        "text": "As long as Rocket's Entei ex has any Darkness Energy attached to it, Rocket's Entei ex has no Weakness.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:power:97"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "energy",
+        "disruption",
+        "damage",
+        "rocket",
+        "rocket-family"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "stages": [],
+      "team": "rocket",
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-98",
+    "setId": "ex7",
+    "number": "98",
+    "name": "Rocket's Hitmonchan ex",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo EX",
+    "stage": "Basic",
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "hp": 100,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": true,
+    "isEx": true,
+    "prizeCards": 2,
+    "attacks": [
+      {
+        "name": "Mach Punch",
+        "cost": "F",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Does 10 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:98:0"
+        }
+      },
+      {
+        "name": "Magnum Punch",
+        "cost": "FFC",
+        "damage": 60,
+        "damageText": "60",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Strikes Back",
+        "type": "passive",
+        "oncePerTurn": false,
+        "disabledByStatus": false,
+        "benchOnly": false,
+        "printedPowerType": "body",
+        "text": "If Rocket's Hitmonchan ex is your Active Pokémon and is damaged by an opponent's attack (even if Rocket's Hitmonchan ex is Knocked Out), put 2 damage counters on the Attacking Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:power:98"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "damage",
+        "rocket",
+        "rocket-family"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "stages": [],
+      "team": "rocket",
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-99",
+    "setId": "ex7",
+    "number": "99",
+    "name": "Rocket's Mewtwo ex",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo EX",
+    "stage": "Basic",
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "hp": 100,
+    "retreat": 2,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": true,
+    "isEx": true,
+    "prizeCards": 2,
+    "attacks": [
+      {
+        "name": "Darkness Switch",
+        "cost": "P",
+        "damage": 0,
+        "damageText": null,
+        "text": "Discard an Energy card attached to Rocket's Mewtwo ex, and then switch all damage counters on Rocket's Mewtwo ex with those on the Defending Pokémon. (If an effect of this attack is prevented, this attack does nothing.)",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:99:0"
+        }
+      },
+      {
+        "name": "Hypnoblast",
+        "cost": "PCC",
+        "damage": 40,
+        "damageText": "40",
+        "text": "Flip a coin. If heads, the Defending Pokémon is now Asleep.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:99:1"
+        }
+      },
+      {
+        "name": "Psyburn",
+        "cost": "PCCC",
+        "damage": 70,
+        "damageText": "70",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "stall",
+        "disruption",
+        "damage",
+        "rocket",
+        "rocket-family"
+      ],
+      "inflicts": [
+        "sleep"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "stages": [],
+      "team": "rocket",
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-100",
+    "setId": "ex7",
+    "number": "100",
+    "name": "Rocket's Moltres ex",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo EX",
+    "stage": "Basic",
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "hp": 100,
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": true,
+    "isEx": true,
+    "prizeCards": 2,
+    "attacks": [
+      {
+        "name": "Fire Dance",
+        "cost": "RC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "Search your discard pile for a Fire Energy card and attach it to 1 of your Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:100:0"
+        }
+      },
+      {
+        "name": "Combustion",
+        "cost": "RRC",
+        "damage": 50,
+        "damageText": "50",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Dark Lift",
+        "type": "passive",
+        "oncePerTurn": false,
+        "disabledByStatus": false,
+        "benchOnly": false,
+        "printedPowerType": "body",
+        "text": "If Rocket's Moltres ex has any Darkness Energy attached to it, the Retreat Cost for Rocket's Moltres ex is 0.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:power:100"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "energy",
+        "disruption",
+        "rocket",
+        "rocket-family"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "stages": [],
+      "team": "rocket",
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-101",
+    "setId": "ex7",
+    "number": "101",
+    "name": "Rocket's Scizor ex",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo EX",
+    "stage": "Stage 1",
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "hp": 120,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Rocket's Scyther ex",
+    "pokemonEx": true,
+    "isEx": true,
+    "prizeCards": 2,
+    "attacks": [
+      {
+        "name": "Rotating Claws",
+        "cost": "CCC",
+        "damage": 50,
+        "damageText": "50",
+        "text": "You may discard an Energy card attached to Rocket's Scizor ex. If you do, search your discard pile for an Energy card (excluding the one you discarded) and attach it to Rocket's Scizor ex.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:101:0"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Dual Armor",
+        "type": "passive",
+        "oncePerTurn": false,
+        "disabledByStatus": false,
+        "benchOnly": false,
+        "printedPowerType": "body",
+        "text": "As long as Rocket's Scizor ex has any Metal Energy attached to it, Rocket's Scizor ex is both Darkness and Metal type.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:power:101"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "energy",
+        "disruption",
+        "rocket",
+        "rocket-family"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "rocket",
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [
+        "Metal"
+      ],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-102",
+    "setId": "ex7",
+    "number": "102",
+    "name": "Rocket's Scyther ex",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo EX",
+    "stage": "Basic",
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "hp": 80,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "pokemonEx": true,
+    "isEx": true,
+    "prizeCards": 2,
+    "attacks": [
+      {
+        "name": "Bounce",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "After your attack, you may switch Rocket's Scyther ex with 1 of your Benched Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:102:0"
+        }
+      },
+      {
+        "name": "Slashing Strike",
+        "cost": "CCC",
+        "damage": 40,
+        "damageText": "40",
+        "text": "Rocket's Scyther ex can't use Slashing Strike during your next turn.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:102:1"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Dual Armor",
+        "type": "passive",
+        "oncePerTurn": false,
+        "disabledByStatus": false,
+        "benchOnly": false,
+        "printedPowerType": "body",
+        "text": "As long as Rocket's Scyther ex has any Grass Energy attached to it, Rocket's Scyther ex is both Grass and Darkness type.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:power:102"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "disruption",
+        "rocket",
+        "rocket-family"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "team": "rocket",
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-103",
+    "setId": "ex7",
+    "number": "103",
+    "name": "Rocket's Sneasel ex",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo EX",
+    "stage": "Basic",
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "hp": 90,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "pokemonEx": true,
+    "isEx": true,
+    "prizeCards": 2,
+    "attacks": [
+      {
+        "name": "Drag Off",
+        "cost": "D",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Before doing damage, you may switch 1 of your opponent's Benched Pokémon with the Defending Pokémon. If you do, this attack does 10 damage to the new Defending Pokémon. Your opponent chooses the Defending Pokémon to switch.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:103:0"
+        }
+      },
+      {
+        "name": "Dark Ring",
+        "cost": "DDC",
+        "damage": 30,
+        "damageText": "30+",
+        "text": "Does 30 damage plus 10 more damage for each of your Darkness Pokémon in play.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:103:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption",
+        "damage",
+        "rocket",
+        "rocket-family"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "stages": [],
+      "team": "rocket",
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-104",
+    "setId": "ex7",
+    "number": "104",
+    "name": "Rocket's Snorlax ex",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo EX",
+    "stage": "Basic",
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "hp": 100,
+    "retreat": 3,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": true,
+    "isEx": true,
+    "prizeCards": 2,
+    "attacks": [
+      {
+        "name": "Poison Claws",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Flip a coin. If heads, the Defending Pokémon is now Poisoned.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:104:0"
+        }
+      },
+      {
+        "name": "Collapse",
+        "cost": "CCCC",
+        "damage": 60,
+        "damageText": "60",
+        "text": "Rocket's Snorlax ex is now Asleep.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:104:1"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Dark Healer",
+        "type": "passive",
+        "oncePerTurn": false,
+        "disabledByStatus": false,
+        "benchOnly": false,
+        "printedPowerType": "body",
+        "text": "As long as Rocket's Snorlax ex has any Darkness Energy attached to it, remove 1 damage counter from Rocket's Snorlax ex between turns.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:power:104"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "healing",
+        "disruption",
+        "damage",
+        "rocket",
+        "rocket-family"
+      ],
+      "inflicts": [
+        "poison"
+      ],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "team": "rocket",
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-105",
+    "setId": "ex7",
+    "number": "105",
+    "name": "Rocket's Suicune ex",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo EX",
+    "stage": "Basic",
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "hp": 100,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": true,
+    "isEx": true,
+    "prizeCards": 2,
+    "attacks": [
+      {
+        "name": "Icy Wind",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "The Defending Pokémon is now Asleep.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:105:0"
+        }
+      },
+      {
+        "name": "Hyper Splash",
+        "cost": "WWC",
+        "damage": 50,
+        "damageText": "50+",
+        "text": "If the Defending Pokémon is a Stage 2 Evolved Pokémon, this attack does 50 damage plus 40 more damage.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:105:1"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Dark and Clear",
+        "type": "passive",
+        "oncePerTurn": false,
+        "disabledByStatus": false,
+        "benchOnly": false,
+        "printedPowerType": "body",
+        "text": "As long as Rocket's Suicune ex has any Darkness Energy attached to it, Rocket's Suicune ex can't be affected by any Special Conditions.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:power:105"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "disruption",
+        "damage",
+        "rocket",
+        "rocket-family"
+      ],
+      "inflicts": [
+        "sleep"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "stages": [],
+      "team": "rocket",
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-106",
+    "setId": "ex7",
+    "number": "106",
+    "name": "Rocket's Zapdos ex",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo EX",
+    "stage": "Basic",
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "hp": 100,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": true,
+    "isEx": true,
+    "prizeCards": 2,
+    "attacks": [
+      {
+        "name": "Plasma",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Search your discard pile for a Lightning Energy card and attach it to Rocket's Zapdos ex.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:106:0"
+        }
+      },
+      {
+        "name": "Raging Thunder",
+        "cost": "LLC",
+        "damage": 60,
+        "damageText": "60",
+        "text": "This attack does 30 damage to 1 of your Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:106:1"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Darkness Guard",
+        "type": "passive",
+        "oncePerTurn": false,
+        "disabledByStatus": false,
+        "benchOnly": false,
+        "printedPowerType": "body",
+        "text": "As long as Rocket's Zapdos ex has any Darkness Energy attached to it, damage done to Rocket's Zapdos ex by an opponent's attack is reduced by 10 (after applying Weakness and Resistance).",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:power:106"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "energy",
+        "disruption",
+        "damage",
+        "rocket",
+        "rocket-family"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "stages": [],
+      "team": "rocket",
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-107",
+    "setId": "ex7",
+    "number": "107",
+    "name": "Mudkip ★",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo Star",
+    "pokemonStar": true,
+    "stage": "Basic",
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Whirlpool",
+        "cost": "W",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip a coin. If heads, discard an Energy card attached to the Defending Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:107:0"
+        }
+      },
+      {
+        "name": "Spring Back",
+        "cost": "WW",
+        "damage": 20,
+        "damageText": "20+",
+        "text": "If your opponent has only 1 Prize card left, this attack does 20 damage plus 50 more damage and the Defending Pokémon is now Asleep.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:107:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption",
+        "pokemon-star"
+      ],
+      "inflicts": [
+        "sleep"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-108",
+    "setId": "ex7",
+    "number": "108",
+    "name": "Torchic ★",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo Star",
+    "pokemonStar": true,
+    "stage": "Basic",
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Fireworks",
+        "cost": "R",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Flip a coin. If tails, discard a Fire Energy card attached to Torchic Star.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:108:0"
+        }
+      },
+      {
+        "name": "Spring Back",
+        "cost": "RR",
+        "damage": 20,
+        "damageText": "20+",
+        "text": "If your opponent has only 1 Prize card left, this attack does 20 damage plus 50 more damage and the Defending Pokémon is now Confused.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:108:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption",
+        "pokemon-star"
+      ],
+      "inflicts": [
+        "confusion"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-109",
+    "setId": "ex7",
+    "number": "109",
+    "name": "Treecko ★",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo Star",
+    "pokemonStar": true,
+    "stage": "Basic",
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Water",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Tackle",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Spring Back",
+        "cost": "GG",
+        "damage": 20,
+        "damageText": "20+",
+        "text": "If your opponent has only 1 Prize card left, this attack does 20 damage plus 50 more damage and the Defending Pokémon is now Poisoned.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:109:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption",
+        "pokemon-star"
+      ],
+      "inflicts": [
+        "poison"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Grass"
+      ],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-110",
+    "setId": "ex7",
+    "number": "110",
+    "name": "Charmeleon",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Secret",
+    "stage": "Stage 1",
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Charmander",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Smokescreen",
+        "cost": "R",
+        "damage": 10,
+        "damageText": "10",
+        "text": "If the Defending Pokémon tries to attack during your opponent's next turn, your opponent flips a coin. If tails, that attack does nothing.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:110:0"
+        }
+      },
+      {
+        "name": "Fireworks",
+        "cost": "RC",
+        "damage": 40,
+        "damageText": "40",
+        "text": "Flip a coin. If tails, discard a Fire Energy card attached to Charmeleon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex7:110:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex7-111",
+    "setId": "ex7",
+    "number": "111",
+    "name": "Here Comes Team Rocket!",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Secret",
+    "trainerType": "Supporter",
+    "technicalMachine": false,
+    "attacks": [],
+    "text": "You can play only one Supporter card each turn. When you play this card, put it next to your Active Pokémon. When your turn ends, discard this card. § Each player plays with his or her Prize cards face up for the rest of the game.",
+    "effect": {
+      "type": "neoRule",
+      "rule": "ex7:trainer:111"
+    },
+    "deckMeta": {
+      "roles": [
+        "information"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  }
+]

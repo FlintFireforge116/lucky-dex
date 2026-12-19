@@ -1,0 +1,5802 @@
+[
+  {
+    "id": "neo4-1",
+    "setId": "neo4",
+    "number": "1",
+    "name": "Dark Ampharos",
+    "kind": "pokemon",
+    "rarity": "Rare Holo",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 2",
+    "hp": 70,
+    "retreat": 2,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Dark Flaaffy",
+    "attacks": [
+      {
+        "name": "Shock Bolt",
+        "cost": "LCC",
+        "damage": 50,
+        "damageText": null,
+        "text": "Discard all attached Lightning Energy or this attack fails.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:shockBolt"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Conductivity",
+        "type": "triggered",
+        "event": "opponentEnergyAttached",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:conductivity"
+        },
+        "disabledByStatus": true,
+        "text": "See original card Pokémon Power."
+      }
+    ],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-2",
+    "setId": "neo4",
+    "number": "2",
+    "name": "Dark Crobat",
+    "kind": "pokemon",
+    "rarity": "Rare Holo",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 2",
+    "hp": 70,
+    "retreat": 0,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Dark Golbat",
+    "attacks": [
+      {
+        "name": "Dark Drain",
+        "cost": "GG",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip for each opposing Pokémon; 10 damage per heads and heal that much damage.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:darkDrain"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Surprise Bite",
+        "type": "triggered",
+        "event": "evolved",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:surpriseBite"
+        },
+        "disabledByStatus": true,
+        "fromHandOnly": true,
+        "text": "See original card Pokémon Power."
+      }
+    ],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-3",
+    "setId": "neo4",
+    "number": "3",
+    "name": "Dark Donphan",
+    "kind": "pokemon",
+    "rarity": "Rare Holo",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 60,
+    "retreat": 3,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": "Lightning",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Phanpy",
+    "attacks": [
+      {
+        "name": "Tusk Toss",
+        "cost": "FF",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip: heads return the defender to hand with attachments; tails force a switch.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:tuskToss"
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Giant Tusk",
+        "cost": "FFC",
+        "damage": 50,
+        "damageText": null,
+        "text": "50 damage.",
+        "effect": {
+          "type": "noop"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-4",
+    "setId": "neo4",
+    "number": "4",
+    "name": "Dark Espeon",
+    "kind": "pokemon",
+    "rarity": "Rare Holo",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 60,
+    "retreat": 0,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Eevee",
+    "attacks": [
+      {
+        "name": "Gouge",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "Flip heads for 10 extra damage.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 10
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Psysplash",
+        "cost": "PCC",
+        "damage": 0,
+        "damageText": null,
+        "text": "Deal 10 damage per attached Energy to every opposing Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:psysplash"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-5",
+    "setId": "neo4",
+    "number": "5",
+    "name": "Dark Feraligatr",
+    "kind": "pokemon",
+    "rarity": "Rare Holo",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 2",
+    "hp": 80,
+    "retreat": 3,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Dark Croconaw",
+    "attacks": [
+      {
+        "name": "Crushing Blow",
+        "cost": "WWW",
+        "damage": 50,
+        "damageText": null,
+        "text": "Flip heads to discard one opposing Active Energy.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:crushingBlow"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Scare",
+        "type": "passive",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:scare"
+        },
+        "activeOnly": true,
+        "disabledByStatus": true,
+        "text": "See original card Pokémon Power."
+      }
+    ],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-6",
+    "setId": "neo4",
+    "number": "6",
+    "name": "Dark Gengar",
+    "kind": "pokemon",
+    "rarity": "Rare Holo",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 2",
+    "hp": 70,
+    "retreat": 2,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Dark Haunter",
+    "attacks": [
+      {
+        "name": "Pull In",
+        "cost": "PPP",
+        "damage": 30,
+        "damageText": null,
+        "text": "Choose an opposing Benched Pokémon to promote; the target becomes Asleep.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:pullIn"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Deep Sleep",
+        "type": "passive",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:deepSleep"
+        },
+        "disabledByStatus": true,
+        "text": "See original card Pokémon Power."
+      }
+    ],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-7",
+    "setId": "neo4",
+    "number": "7",
+    "name": "Dark Houndoom",
+    "kind": "pokemon",
+    "rarity": "Rare Holo",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Houndour",
+    "attacks": [
+      {
+        "name": "Eerie Howl",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Put an opposing Basic Pokémon from hand onto their Bench and switch it Active.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:eerieHowl"
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Dark Fire",
+        "cost": "RC",
+        "damage": 30,
+        "damageText": "30+",
+        "text": "Discard one Darkness Energy to boost damage by 20.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:darkFire"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-8",
+    "setId": "neo4",
+    "number": "8",
+    "name": "Dark Porygon2",
+    "kind": "pokemon",
+    "rarity": "Rare Holo",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Porygon",
+    "attacks": [
+      {
+        "name": "Curve Attack",
+        "cost": "CCC",
+        "damage": 20,
+        "damageText": null,
+        "text": "Flip heads to prevent attack damage during the next opposing turn.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "preventDamage",
+            "target": "self",
+            "duration": "opponentTurn",
+            "effects": false
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Spatial Distortion",
+        "type": "activated",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:spatialDistortion"
+        },
+        "oncePerTurn": true,
+        "disabledByStatus": true,
+        "text": "See original card Pokémon Power."
+      }
+    ],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-9",
+    "setId": "neo4",
+    "number": "9",
+    "name": "Dark Scizor",
+    "kind": "pokemon",
+    "rarity": "Rare Holo",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 2,
+    "types": [
+      "Metal"
+    ],
+    "subtype": "Metal",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Scyther",
+    "attacks": [
+      {
+        "name": "Threaten",
+        "cost": "CC",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip heads, inspect opponent hand and shuffle one Trainer into their deck.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:threaten"
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Slash",
+        "cost": "CCC",
+        "damage": 30,
+        "damageText": null,
+        "text": "30 damage.",
+        "effect": {
+          "type": "noop"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-10",
+    "setId": "neo4",
+    "number": "10",
+    "name": "Dark Typhlosion",
+    "kind": "pokemon",
+    "rarity": "Rare Holo",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 2",
+    "hp": 80,
+    "retreat": 1,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Dark Quilava",
+    "attacks": [
+      {
+        "name": "Claw Swipe",
+        "cost": "C",
+        "damage": 20,
+        "damageText": null,
+        "text": "20 damage.",
+        "effect": {
+          "type": "noop"
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Rushing Flames",
+        "cost": "R",
+        "damage": 40,
+        "damageText": "40×",
+        "text": "Discard Fire Energy from your Pokémon, then 40 damage for each heads.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:rushingFlames"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-11",
+    "setId": "neo4",
+    "number": "11",
+    "name": "Dark Tyranitar",
+    "kind": "pokemon",
+    "rarity": "Rare Holo",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 2",
+    "hp": 90,
+    "retreat": 3,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": "Lightning",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Dark Pupitar",
+    "attacks": [
+      {
+        "name": "Mountain Smasher",
+        "cost": "F",
+        "damage": 20,
+        "damageText": "20×",
+        "text": "Flip once per attached Fighting Energy, 20 damage and discard deck card per heads.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:mountainSmasher"
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Fling Away",
+        "cost": "FFFC",
+        "damage": 50,
+        "damageText": null,
+        "text": "If there is an opposing Bench, deal 30 to Active and 30 to chosen Bench.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:flingAway"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-12",
+    "setId": "neo4",
+    "number": "12",
+    "name": "Light Arcanine",
+    "kind": "pokemon",
+    "rarity": "Rare Holo",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 100,
+    "retreat": 2,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Growlithe",
+    "attacks": [
+      {
+        "name": "Gentle Flames",
+        "cost": "RRC",
+        "damage": 50,
+        "damageText": null,
+        "text": "Deal 10 to Babies, 30 to Basics, and 50 to Evolutions.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:gentleFlames"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Drive Off",
+        "type": "activated",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:driveOff"
+        },
+        "oncePerTurn": true,
+        "disabledByStatus": true,
+        "activeOnly": true,
+        "text": "See original card Pokémon Power."
+      }
+    ],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-13",
+    "setId": "neo4",
+    "number": "13",
+    "name": "Light Azumarill",
+    "kind": "pokemon",
+    "rarity": "Rare Holo",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 80,
+    "retreat": 1,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Marill",
+    "attacks": [
+      {
+        "name": "Bubble",
+        "cost": "W",
+        "damage": 10,
+        "damageText": null,
+        "text": "Flip heads to Paralyze the defender.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Bubble Jump",
+        "cost": "WCC",
+        "damage": 30,
+        "damageText": null,
+        "text": "Flip heads to move two attached Energy to your Bench and return this Pokémon to hand.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:bubbleJump"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-14",
+    "setId": "neo4",
+    "number": "14",
+    "name": "Light Dragonite",
+    "kind": "pokemon",
+    "rarity": "Rare Holo",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 2",
+    "hp": 100,
+    "retreat": 2,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Light Dragonair",
+    "attacks": [
+      {
+        "name": "Light Wave",
+        "cost": "CCC",
+        "damage": 40,
+        "damageText": null,
+        "text": "Prevent all attack effects other than damage during the next opposing turn.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:lightWave"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Miraculous Wind",
+        "type": "passive",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:miraculousWind"
+        },
+        "activeOnly": true,
+        "disabledByStatus": true,
+        "text": "See original card Pokémon Power."
+      }
+    ],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-15",
+    "setId": "neo4",
+    "number": "15",
+    "name": "Light Togetic",
+    "kind": "pokemon",
+    "rarity": "Rare Holo",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 60,
+    "retreat": 0,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Togepi",
+    "attacks": [
+      {
+        "name": "Sweet Kiss",
+        "cost": "CC",
+        "damage": 30,
+        "damageText": null,
+        "text": "Defender draws one card optionally.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:sweetKiss"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Gift",
+        "type": "triggered",
+        "event": "evolved",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:gift"
+        },
+        "disabledByStatus": true,
+        "fromHandOnly": true,
+        "text": "See original card Pokémon Power."
+      }
+    ],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-16",
+    "setId": "neo4",
+    "number": "16",
+    "name": "Miracle Energy",
+    "kind": "energy",
+    "rarity": "Rare Holo",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "specialEnergy": true,
+    "subtype": "Colorless",
+    "types": [
+      "Colorless"
+    ],
+    "text": "Attach only to a Light or Shining Pokémon. Counts as any two Energy symbols in total; discarded at the end of your turn.",
+    "effect": {
+      "type": "specialEnergy",
+      "provides": {
+        "Miracle": 2
+      }
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-17",
+    "setId": "neo4",
+    "number": "17",
+    "name": "Dark Ariados",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 60,
+    "retreat": 2,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Spinarak",
+    "attacks": [
+      {
+        "name": "Entangle",
+        "cost": "G",
+        "damage": 0,
+        "damageText": null,
+        "text": "Switch an opposing Benched Pokémon to Active; flip heads to Paralyze.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:entangle"
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Poison Bind",
+        "cost": "GGG",
+        "damage": 30,
+        "damageText": null,
+        "text": "Poison the defender; flip heads to prevent its retreat and switching.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:poisonBind"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-18",
+    "setId": "neo4",
+    "number": "18",
+    "name": "Dark Magcargo",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 60,
+    "retreat": 3,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Slugma",
+    "attacks": [
+      {
+        "name": "Ball of Flame",
+        "cost": "RR",
+        "damage": 20,
+        "damageText": null,
+        "text": "Optionally discard attached Fire Energy to deal 20 to an opposing Bench Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:ballOfFlame"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Hot Plate",
+        "type": "triggered",
+        "event": "opponentBenched",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:hotPlate"
+        },
+        "disabledByStatus": true,
+        "activeOnly": true,
+        "text": "See original card Pokémon Power."
+      }
+    ],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-19",
+    "setId": "neo4",
+    "number": "19",
+    "name": "Dark Omastar",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 2",
+    "hp": 70,
+    "retreat": 2,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Dark Omanyte",
+    "attacks": [
+      {
+        "name": "Prehistoric Water",
+        "cost": "W",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip heads to devolve an opposing evolved Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:prehistoricWater"
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Dark Tentacle",
+        "cost": "WC",
+        "damage": 30,
+        "damageText": null,
+        "text": "Defender may not evolve during the next turn except via attacks or Powers.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:darkTentacle"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-20",
+    "setId": "neo4",
+    "number": "20",
+    "name": "Dark Slowking",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 60,
+    "retreat": 2,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Slowpoke",
+    "attacks": [
+      {
+        "name": "Mind Shock",
+        "cost": "PP",
+        "damage": 30,
+        "damageText": null,
+        "text": "30 damage ignoring Weakness and Resistance.",
+        "effect": {
+          "type": "damageRule",
+          "ignoreWeakness": true,
+          "ignoreResistance": true
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Cunning",
+        "type": "activated",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:cunning"
+        },
+        "oncePerTurn": true,
+        "disabledByStatus": true,
+        "text": "See original card Pokémon Power."
+      }
+    ],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-21",
+    "setId": "neo4",
+    "number": "21",
+    "name": "Dark Ursaring",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 60,
+    "retreat": 2,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Teddiursa",
+    "attacks": [
+      {
+        "name": "Provoke",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Each player may put opposing Basics from hand onto the Bench.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:provoke"
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Battle Frenzy",
+        "cost": "CC",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip for each Pokémon in play and deal 20 to those with heads.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:battleFrenzy"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-22",
+    "setId": "neo4",
+    "number": "22",
+    "name": "Light Dragonair",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 80,
+    "retreat": 2,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Dratini",
+    "attacks": [
+      {
+        "name": "Healing Light",
+        "cost": "CC",
+        "damage": 0,
+        "damageText": null,
+        "text": "Remove one damage counter from each of your Pokémon.",
+        "effect": {
+          "type": "heal",
+          "target": "selfAll",
+          "amount": 10
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Protective Wave",
+        "cost": "CCC",
+        "damage": 20,
+        "damageText": null,
+        "text": "Flip a coin. On heads prevent all effects including damage against Light Dragonair next turn.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "preventDamage",
+            "target": "self",
+            "duration": "opponentTurn",
+            "effects": true
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-23",
+    "setId": "neo4",
+    "number": "23",
+    "name": "Light Lanturn",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 80,
+    "retreat": 2,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Chinchou",
+    "attacks": [
+      {
+        "name": "Searchlight",
+        "cost": "L",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip heads; each player may take a card from their discard pile into hand.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:searchlight"
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Spark",
+        "cost": "LL",
+        "damage": 30,
+        "damageText": null,
+        "text": "Deal 30 to Active and 10 damage to an opposing Benched Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:spark"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-24",
+    "setId": "neo4",
+    "number": "24",
+    "name": "Light Ledian",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 0,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Ledyba",
+    "attacks": [
+      {
+        "name": "Flash Touch",
+        "cost": "G",
+        "damage": 0,
+        "damageText": null,
+        "text": "Switch with a Benched Pokémon, protecting that new Active from Special Conditions.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:flashTouch"
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Comet Punch",
+        "cost": "GCC",
+        "damage": 20,
+        "damageText": "20×",
+        "text": "Flip four coins; 20 damage for each heads.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 4,
+          "amount": 20,
+          "mode": "replace"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-25",
+    "setId": "neo4",
+    "number": "25",
+    "name": "Light Machamp",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 2",
+    "hp": 100,
+    "retreat": 2,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Light Machoke",
+    "attacks": [
+      {
+        "name": "Beatdown",
+        "cost": "FFF",
+        "damage": 50,
+        "damageText": null,
+        "text": "Deal 100 on heads versus a Dark-name/Darkness Pokémon, otherwise 50.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:beatdown"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Tag Team",
+        "type": "triggered",
+        "event": "evolved",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:tagTeam"
+        },
+        "disabledByStatus": true,
+        "fromHandOnly": true,
+        "benchOnly": true,
+        "text": "See original card Pokémon Power."
+      }
+    ],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-26",
+    "setId": "neo4",
+    "number": "26",
+    "name": "Light Piloswine",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 90,
+    "retreat": 3,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": "Lightning",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Swinub",
+    "attacks": [
+      {
+        "name": "Knock Over",
+        "cost": "CCC",
+        "damage": 30,
+        "damageText": null,
+        "text": "Optionally discard the Stadium in play.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:knockOver"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Fluffy Wool",
+        "type": "triggered",
+        "event": "damagedByAttack",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:fluffyWool"
+        },
+        "disabledByStatus": true,
+        "activeOnly": true,
+        "opponentAttackOnly": true,
+        "text": "See original card Pokémon Power."
+      }
+    ],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-27",
+    "setId": "neo4",
+    "number": "27",
+    "name": "Unown [G]",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Hidden Power",
+        "cost": "P",
+        "damage": 10,
+        "damageText": null,
+        "text": "Hidden Power: 10 damage (20 for Unown [S] and [T]).",
+        "effect": {
+          "type": "noop"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "[Give]",
+        "type": "activated",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:unownGive"
+        },
+        "oncePerTurn": true,
+        "disabledByStatus": true,
+        "text": "See original card Pokémon Power."
+      }
+    ],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-28",
+    "setId": "neo4",
+    "number": "28",
+    "name": "Unown [H]",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Hidden Power",
+        "cost": "P",
+        "damage": 10,
+        "damageText": null,
+        "text": "Hidden Power: 10 damage (20 for Unown [S] and [T]).",
+        "effect": {
+          "type": "noop"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "[Help]",
+        "type": "activated",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:unownHelp"
+        },
+        "oncePerTurn": true,
+        "disabledByStatus": true,
+        "text": "See original card Pokémon Power."
+      }
+    ],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-29",
+    "setId": "neo4",
+    "number": "29",
+    "name": "Unown [W]",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Hidden Power",
+        "cost": "P",
+        "damage": 10,
+        "damageText": null,
+        "text": "Hidden Power: 10 damage (20 for Unown [S] and [T]).",
+        "effect": {
+          "type": "noop"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "[Want]",
+        "type": "activated",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:unownWant"
+        },
+        "oncePerTurn": true,
+        "disabledByStatus": true,
+        "text": "See original card Pokémon Power."
+      }
+    ],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-30",
+    "setId": "neo4",
+    "number": "30",
+    "name": "Unown [X]",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Hidden Power",
+        "cost": "P",
+        "damage": 10,
+        "damageText": null,
+        "text": "Hidden Power: 10 damage (20 for Unown [S] and [T]).",
+        "effect": {
+          "type": "noop"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "[XXXXX]",
+        "type": "passive",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:unownX"
+        },
+        "text": "See original card Pokémon Power."
+      }
+    ],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-31",
+    "setId": "neo4",
+    "number": "31",
+    "name": "Chansey",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 90,
+    "retreat": 2,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Doubleslap",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20×",
+        "text": "Flip two coins, 20 damage per heads.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 2,
+          "amount": 20,
+          "mode": "replace"
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Egg Toss",
+        "cost": "CCC",
+        "damage": 80,
+        "damageText": null,
+        "text": "Flip two coins. If either is tails, deal no damage.",
+        "effect": {
+          "type": "coinTierBonus",
+          "coins": 2,
+          "tiers": {
+            "0": 0,
+            "1": 0,
+            "2": 80
+          },
+          "mode": "replace"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-32",
+    "setId": "neo4",
+    "number": "32",
+    "name": "Dark Croconaw",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 60,
+    "retreat": 2,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Totodile",
+    "attacks": [
+      {
+        "name": "Clamping Jaw",
+        "cost": "WW",
+        "damage": 20,
+        "damageText": null,
+        "text": "The defending Pokémon cannot retreat and must flip heads to attack next turn.",
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "lock",
+              "target": "opponentActive",
+              "action": "retreat",
+              "duration": "opponentTurn"
+            },
+            {
+              "type": "attackCoinGate",
+              "target": "opponentActive",
+              "duration": "opponentTurn"
+            }
+          ]
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-33",
+    "setId": "neo4",
+    "number": "33",
+    "name": "Dark Exeggutor",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 60,
+    "retreat": 2,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Exeggcute",
+    "attacks": [
+      {
+        "name": "Triple Headbutt",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10×",
+        "text": "Flip three coins; 10 damage per heads.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 3,
+          "amount": 10,
+          "mode": "replace"
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "MAX Burst",
+        "cost": "PC",
+        "damage": 20,
+        "damageText": "20×",
+        "text": "Flip once per Energy on opposing Pokémon; 20 damage per heads.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:maxBurst"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-34",
+    "setId": "neo4",
+    "number": "34",
+    "name": "Dark Flaaffy",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Mareep",
+    "attacks": [
+      {
+        "name": "High Voltage",
+        "cost": "L",
+        "damage": 10,
+        "damageText": null,
+        "text": "Flip heads to prevent opponent from playing Trainers next turn.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:highVoltage"
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Stun Wave",
+        "cost": "LC",
+        "damage": 30,
+        "damageText": null,
+        "text": "Suppress the defender Pokémon Power until the end of your next turn.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:stunWave"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-35",
+    "setId": "neo4",
+    "number": "35",
+    "name": "Dark Forretress",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 60,
+    "retreat": 2,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Pineco",
+    "attacks": [
+      {
+        "name": "Armor Up",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip heads to survive a fatal attack with 10 HP remaining through next own turn.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:armorUp"
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Explosion",
+        "cost": "GG",
+        "damage": 60,
+        "damageText": null,
+        "text": "60 damage and 60 recoil.",
+        "effect": {
+          "type": "selfDamage",
+          "amount": 60
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-36",
+    "setId": "neo4",
+    "number": "36",
+    "name": "Dark Haunter",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 50,
+    "retreat": 0,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Gastly",
+    "attacks": [
+      {
+        "name": "Call Back",
+        "cost": "P",
+        "damage": 0,
+        "damageText": null,
+        "text": "Put a Basic Pokémon from opposing discard onto their Bench with 10 damage.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:callBack"
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Surround",
+        "cost": "PP",
+        "damage": 20,
+        "damageText": null,
+        "text": "Heads: Sleep; tails: opposing Active cannot retreat.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "sleep"
+          },
+          "tails": {
+            "type": "lock",
+            "target": "opponentActive",
+            "action": "retreat",
+            "duration": "opponentTurn"
+          }
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-37",
+    "setId": "neo4",
+    "number": "37",
+    "name": "Dark Omanyte",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Mysterious Fossil",
+    "attacks": [
+      {
+        "name": "Water Cannon",
+        "cost": "W",
+        "damage": 0,
+        "damageText": null,
+        "text": "10 damage per attached Water Energy, maximum 30.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:waterCannon"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-38",
+    "setId": "neo4",
+    "number": "38",
+    "name": "Dark Pupitar",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": "Lightning",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Larvitar",
+    "attacks": [
+      {
+        "name": "Rock Tackle",
+        "cost": "FF",
+        "damage": 40,
+        "damageText": null,
+        "text": "10 recoil. Cannot use Rock Tackle next turn.",
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "selfDamage",
+              "amount": 10
+            },
+            {
+              "type": "lock",
+              "target": "self",
+              "action": "attack",
+              "attackName": "Rock Tackle",
+              "duration": "nextOwnTurn"
+            }
+          ]
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Explosive Evolution",
+        "cost": "CCC",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip heads to deal 10 to all opposing Pokémon and evolve into Dark Tyranitar.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:explosiveEvolution"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-39",
+    "setId": "neo4",
+    "number": "39",
+    "name": "Dark Quilava",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Cyndaquil",
+    "attacks": [
+      {
+        "name": "Incinerate",
+        "cost": "R",
+        "damage": 0,
+        "damageText": null,
+        "text": "Reveal top opposing deck card; discard it if a Trainer.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:incinerate"
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Rushing Magma",
+        "cost": "RR",
+        "damage": 20,
+        "damageText": "20×",
+        "text": "Discard top five deck cards; 20 damage per Fire Energy discarded.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:rushingMagma"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-40",
+    "setId": "neo4",
+    "number": "40",
+    "name": "Dark Wigglytuff",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 60,
+    "retreat": 2,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Jigglypuff",
+    "attacks": [
+      {
+        "name": "Dark Song",
+        "cost": "CC",
+        "damage": 0,
+        "damageText": null,
+        "text": "Heads: Asleep; tails: Confused.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "sleep"
+          },
+          "tails": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "confusion"
+          }
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Slap Awake",
+        "cost": "CCC",
+        "damage": 20,
+        "damageText": "20+",
+        "text": "Deal 20 extra versus Asleep/Confused, then remove those conditions.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:slapAwake"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-41",
+    "setId": "neo4",
+    "number": "41",
+    "name": "Heracross",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 2,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Tackle",
+        "cost": "GC",
+        "damage": 20,
+        "damageText": null,
+        "text": "Deal 20 damage.",
+        "effect": {
+          "type": "noop"
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Charging Horn",
+        "cost": "GGG",
+        "damage": 30,
+        "damageText": "30+",
+        "text": "Flip heads for 30 more damage.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 30
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-42",
+    "setId": "neo4",
+    "number": "42",
+    "name": "Hitmonlee",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "One-Two Kick",
+        "cost": "FF",
+        "damage": 20,
+        "damageText": "20×",
+        "text": "Flip two coins; deal 20 damage per heads.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 2,
+          "amount": 20,
+          "mode": "replace"
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Heel Drop",
+        "cost": "FFF",
+        "damage": 60,
+        "damageText": null,
+        "text": "Flip a coin; on tails this attack misses.",
+        "effect": {
+          "type": "coinAttackGate",
+          "heads": {
+            "type": "noop"
+          }
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-43",
+    "setId": "neo4",
+    "number": "43",
+    "name": "Houndour",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Corner",
+        "cost": "D",
+        "damage": 0,
+        "damageText": null,
+        "text": "Defender cannot retreat during its next turn.",
+        "effect": {
+          "type": "lock",
+          "target": "opponentActive",
+          "action": "retreat",
+          "duration": "opponentTurn"
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Lunge",
+        "cost": "CC",
+        "damage": 30,
+        "damageText": null,
+        "text": "Flip a coin; on tails this attack misses.",
+        "effect": {
+          "type": "coinAttackGate",
+          "heads": {
+            "type": "noop"
+          }
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-44",
+    "setId": "neo4",
+    "number": "44",
+    "name": "Jigglypuff",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Expand",
+        "cost": "CC",
+        "damage": 10,
+        "damageText": null,
+        "text": "Reduce the next opposing attack damage to Jigglypuff by 10.",
+        "effect": {
+          "type": "modifier",
+          "stat": "damageReduction",
+          "amount": 10,
+          "duration": "opponentTurn",
+          "scope": "self"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-45",
+    "setId": "neo4",
+    "number": "45",
+    "name": "Light Dewgong",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 80,
+    "retreat": 2,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Seel",
+    "attacks": [
+      {
+        "name": "Freezing Breath",
+        "cost": "WW",
+        "damage": 10,
+        "damageText": null,
+        "text": "Heads Paralyzed; tails Asleep.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:freezingBreath"
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Ice Pillar",
+        "cost": "WWW",
+        "damage": 40,
+        "damageText": null,
+        "text": "Protect your Bench from attack damage during next opponent turn.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:icePillar"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-46",
+    "setId": "neo4",
+    "number": "46",
+    "name": "Light Flareon",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 80,
+    "retreat": 1,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Eevee",
+    "attacks": [
+      {
+        "name": "Warm Up",
+        "cost": "R",
+        "damage": 0,
+        "damageText": null,
+        "text": "Attach one Fire Energy from the ordered Energy supply to Benched Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:warmUp"
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Burning Flame",
+        "cost": "RRC",
+        "damage": 30,
+        "damageText": "30+",
+        "text": "Flip two coins, discard Fire Energy per heads, +20 damage per heads or attack fails.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:burningFlame"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-47",
+    "setId": "neo4",
+    "number": "47",
+    "name": "Light Golduck",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 80,
+    "retreat": 1,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Psyduck",
+    "attacks": [
+      {
+        "name": "Flipper Stroke",
+        "cost": "W",
+        "damage": 0,
+        "damageText": null,
+        "text": "Each player may take basic Energy from their top three cards, then shuffle.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:flipperStroke"
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Core Blast",
+        "cost": "PCC",
+        "damage": 30,
+        "damageText": "30+",
+        "text": "20 extra damage per Special Energy on defender.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:coreBlast"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-48",
+    "setId": "neo4",
+    "number": "48",
+    "name": "Light Jolteon",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 0,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Eevee",
+    "attacks": [
+      {
+        "name": "Pulse Guard",
+        "cost": "L",
+        "damage": 0,
+        "damageText": null,
+        "text": "Prevent 30+ attack damage during next opponent turn.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:pulseGuard"
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Thunder Needle",
+        "cost": "LLC",
+        "damage": 20,
+        "damageText": "20×",
+        "text": "Flip three coins: 20 damage per heads; Paralyze if 2 or more heads.",
+        "effect": {
+          "type": "coinDamageStatus",
+          "coins": 3,
+          "amount": 20,
+          "minHeads": 2,
+          "status": "paralysis",
+          "mode": "replace"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-49",
+    "setId": "neo4",
+    "number": "49",
+    "name": "Light Machoke",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 80,
+    "retreat": 2,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Machop",
+    "attacks": [
+      {
+        "name": "Return Home",
+        "cost": "F",
+        "damage": 0,
+        "damageText": null,
+        "text": "Choose your own Bench Pokémon to shuffle into your deck.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:returnHome"
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Gentle Kick",
+        "cost": "FF",
+        "damage": 40,
+        "damageText": null,
+        "text": "40 damage if defender undamaged; otherwise 20.",
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "bonusDamage",
+              "amount": -20,
+              "condition": {
+                "type": "opponentDamaged"
+              }
+            }
+          ]
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-50",
+    "setId": "neo4",
+    "number": "50",
+    "name": "Light Ninetales",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 90,
+    "retreat": 1,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Vulpix",
+    "attacks": [
+      {
+        "name": "Guiding Flame",
+        "cost": "R",
+        "damage": 0,
+        "damageText": null,
+        "text": "Bench a Basic Pokémon from your discard.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:guidingFlame"
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Fire Blast",
+        "cost": "RRR",
+        "damage": 50,
+        "damageText": null,
+        "text": "Discard one Fire Energy to attack.",
+        "effect": {
+          "type": "discardEnergyCard",
+          "target": "self",
+          "amount": 1,
+          "energyType": "Fire",
+          "useCost": true
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-51",
+    "setId": "neo4",
+    "number": "51",
+    "name": "Light Slowbro",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 80,
+    "retreat": 2,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Slowpoke",
+    "attacks": [
+      {
+        "name": "Fish Out",
+        "cost": "P",
+        "damage": 0,
+        "damageText": null,
+        "text": "Both players may shuffle up to three Pokémon from their discard back into the deck.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:fishOut"
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Splash About",
+        "cost": "WC",
+        "damage": 20,
+        "damageText": "20+",
+        "text": "20 extra damage if defender has more attached Energy.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:splashAbout"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-52",
+    "setId": "neo4",
+    "number": "52",
+    "name": "Light Vaporeon",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 80,
+    "retreat": 1,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Eevee",
+    "attacks": [
+      {
+        "name": "Wash Away",
+        "cost": "W",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip heads to fully heal one Benched Pokémon, discarding all Energy attached.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:washAway"
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Hypnoshower",
+        "cost": "WWC",
+        "damage": 30,
+        "damageText": null,
+        "text": "Put opposing Active to Sleep and heal 10 from each Benched Pokémon (both sides).",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:hypnoshower"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-53",
+    "setId": "neo4",
+    "number": "53",
+    "name": "Light Venomoth",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 80,
+    "retreat": 0,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Venonat",
+    "attacks": [
+      {
+        "name": "Mysterious Wing",
+        "cost": "G",
+        "damage": 0,
+        "damageText": null,
+        "text": "Each player may retrieve a Pokémon from their discard into hand.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:mysteriousWing"
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Synchronize",
+        "cost": "PC",
+        "damage": 40,
+        "damageText": null,
+        "text": "Deal no damage unless own and opposing Active have equal attached Energy counts.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:synchronize"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-54",
+    "setId": "neo4",
+    "number": "54",
+    "name": "Light Wigglytuff",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 80,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Jigglypuff",
+    "attacks": [
+      {
+        "name": "Evolution Song",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Each player may evolve one Pokémon from their deck.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:evolutionSong"
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Body Slam",
+        "cost": "CCC",
+        "damage": 20,
+        "damageText": null,
+        "text": "Flip heads to Paralyze.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-55",
+    "setId": "neo4",
+    "number": "55",
+    "name": "Scyther",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Agility",
+        "cost": "GC",
+        "damage": 10,
+        "damageText": null,
+        "text": "Flip heads to prevent all attack damage and effects to Scyther next turn.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "preventDamage",
+            "target": "self",
+            "duration": "opponentTurn",
+            "effects": true
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Sharp Sickle",
+        "cost": "GGG",
+        "damage": 40,
+        "damageText": null,
+        "text": "Deal 40 damage.",
+        "effect": {
+          "type": "noop"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-56",
+    "setId": "neo4",
+    "number": "56",
+    "name": "Togepi",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Charm",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Reduce opposing attacks by 10 on the next turn.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:charm"
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Spike Ball Tackle",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": null,
+        "text": "20 damage and 10 recoil.",
+        "effect": {
+          "type": "selfDamage",
+          "amount": 10
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-57",
+    "setId": "neo4",
+    "number": "57",
+    "name": "Unown [C]",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Hidden Power",
+        "cost": "P",
+        "damage": 10,
+        "damageText": null,
+        "text": "Hidden Power: 10 damage (20 for Unown [S] and [T]).",
+        "effect": {
+          "type": "noop"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "[Chase]",
+        "type": "passive",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:unownC"
+        },
+        "activeOnly": true,
+        "text": "See original card Pokémon Power."
+      }
+    ],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-58",
+    "setId": "neo4",
+    "number": "58",
+    "name": "Unown [P]",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Hidden Power",
+        "cost": "P",
+        "damage": 10,
+        "damageText": null,
+        "text": "Hidden Power: 10 damage (20 for Unown [S] and [T]).",
+        "effect": {
+          "type": "noop"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "[Perform]",
+        "type": "passive",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:unownP"
+        },
+        "activeOnly": true,
+        "text": "See original card Pokémon Power."
+      }
+    ],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-59",
+    "setId": "neo4",
+    "number": "59",
+    "name": "Unown [Q]",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Hidden Power",
+        "cost": "P",
+        "damage": 10,
+        "damageText": null,
+        "text": "Hidden Power: 10 damage (20 for Unown [S] and [T]).",
+        "effect": {
+          "type": "noop"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "[Quicken]",
+        "type": "activated",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:unownQ"
+        },
+        "oncePerTurn": true,
+        "disabledByStatus": false,
+        "text": "See original card Pokémon Power."
+      }
+    ],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-60",
+    "setId": "neo4",
+    "number": "60",
+    "name": "Unown [Z]",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Hidden Power",
+        "cost": "P",
+        "damage": 10,
+        "damageText": null,
+        "text": "Hidden Power: 10 damage (20 for Unown [S] and [T]).",
+        "effect": {
+          "type": "noop"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "[Zoom]",
+        "type": "passive",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:unownZ"
+        },
+        "benchOnly": true,
+        "text": "See original card Pokémon Power."
+      }
+    ],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-61",
+    "setId": "neo4",
+    "number": "61",
+    "name": "Cyndaquil",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Smokescreen",
+        "cost": "R",
+        "damage": 10,
+        "damageText": null,
+        "text": "Defender must flip heads to attack next turn.",
+        "effect": {
+          "type": "attackCoinGate",
+          "target": "opponentActive",
+          "duration": "opponentTurn"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-62",
+    "setId": "neo4",
+    "number": "62",
+    "name": "Dark Octillery",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 60,
+    "retreat": 2,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Remoraid",
+    "attacks": [
+      {
+        "name": "Ink Blast",
+        "cost": "W",
+        "damage": 20,
+        "damageText": "20+",
+        "text": "Add up to 20 damage for extra attached Energy beyond cost.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:inkBlast"
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Tentacle Wrap",
+        "cost": "WC",
+        "damage": 20,
+        "damageText": null,
+        "text": "Heads Paralyze; tails opposing Active retreat costs one extra Energy.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:tentacleWrap"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-63",
+    "setId": "neo4",
+    "number": "63",
+    "name": "Dratini",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Shed",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Remove 10 damage from Dratini.",
+        "effect": {
+          "type": "healSelf",
+          "amount": 10
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Fury Attack",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10×",
+        "text": "Flip two coins for 10 damage per heads.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 2,
+          "amount": 10,
+          "mode": "replace"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-64",
+    "setId": "neo4",
+    "number": "64",
+    "name": "Exeggcute",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Sleep Powder",
+        "cost": "G",
+        "damage": 10,
+        "damageText": null,
+        "text": "Put the defending Pokémon to Sleep.",
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "sleep"
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Psyshock",
+        "cost": "P",
+        "damage": 10,
+        "damageText": null,
+        "text": "Flip heads to Paralyze the defender.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-65",
+    "setId": "neo4",
+    "number": "65",
+    "name": "Gastly",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 0,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Nightmare",
+        "cost": "P",
+        "damage": 10,
+        "damageText": null,
+        "text": "Put the defending Pokémon to Sleep.",
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "sleep"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-66",
+    "setId": "neo4",
+    "number": "66",
+    "name": "Girafarig",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Tail Bite",
+        "cost": "CC",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "Flip heads for 20 extra damage.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 20
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Psychic",
+        "cost": "PP",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "Add 10 damage per Energy attached to defending Pokémon.",
+        "effect": {
+          "type": "energyDamage",
+          "source": "opponent",
+          "amount": 10,
+          "mode": "add"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-67",
+    "setId": "neo4",
+    "number": "67",
+    "name": "Gligar",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 0,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Stun Poison",
+        "cost": "FC",
+        "damage": 10,
+        "damageText": null,
+        "text": "Flip heads to both Paralyze and Poison the defender.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "sequence",
+            "effects": [
+              {
+                "type": "status",
+                "target": "opponentActive",
+                "status": "paralysis"
+              },
+              {
+                "type": "status",
+                "target": "opponentActive",
+                "status": "poison"
+              }
+            ]
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-68",
+    "setId": "neo4",
+    "number": "68",
+    "name": "Growlithe",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Bite",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": null,
+        "text": "Deal 20 damage.",
+        "effect": {
+          "type": "noop"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-69",
+    "setId": "neo4",
+    "number": "69",
+    "name": "Hitmonchan",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Dodge",
+        "cost": "F",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip heads to prevent attack damage next turn.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "preventDamage",
+            "target": "self",
+            "duration": "opponentTurn"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Supersonic Jab",
+        "cost": "FFF",
+        "damage": 40,
+        "damageText": null,
+        "text": "Deal 40 damage.",
+        "effect": {
+          "type": "noop"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-70",
+    "setId": "neo4",
+    "number": "70",
+    "name": "Larvitar",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": "Lightning",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Leer",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip heads; defender cannot attack next turn.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "lock",
+            "target": "opponentActive",
+            "action": "attack",
+            "duration": "opponentTurn"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Rock Throw",
+        "cost": "FC",
+        "damage": 20,
+        "damageText": null,
+        "text": "Deal 20 damage.",
+        "effect": {
+          "type": "noop"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-71",
+    "setId": "neo4",
+    "number": "71",
+    "name": "Ledyba",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 0,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Swift",
+        "cost": "GC",
+        "damage": 20,
+        "damageText": null,
+        "text": "Swift: damage ignores Weakness, Resistance and effects.",
+        "effect": {
+          "type": "damageRule",
+          "ignoreWeakness": true,
+          "ignoreResistance": true,
+          "ignoreEffects": true
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-72",
+    "setId": "neo4",
+    "number": "72",
+    "name": "Light Sunflora",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 80,
+    "retreat": 1,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Sunkern",
+    "attacks": [
+      {
+        "name": "Reflected Sunlight",
+        "cost": "CC",
+        "damage": 0,
+        "damageText": null,
+        "text": "Attach up to two Grass Energy from hand to a Grass Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:reflectedSunlight"
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Solarbeam",
+        "cost": "GGG",
+        "damage": 40,
+        "damageText": null,
+        "text": "Deal 40 damage.",
+        "effect": {
+          "type": "noop"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-73",
+    "setId": "neo4",
+    "number": "73",
+    "name": "Machop",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Chop",
+        "cost": "C",
+        "damage": 10,
+        "damageText": null,
+        "text": "Deal 10 damage.",
+        "effect": {
+          "type": "noop"
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Punch",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": null,
+        "text": "Deal 20 damage.",
+        "effect": {
+          "type": "noop"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-74",
+    "setId": "neo4",
+    "number": "74",
+    "name": "Mantine",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 2,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Giant Wave",
+        "cost": "WW",
+        "damage": 40,
+        "damageText": null,
+        "text": "Mantine cannot attack during your next turn.",
+        "effect": {
+          "type": "lock",
+          "target": "self",
+          "action": "attack",
+          "duration": "nextOwnTurn"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-75",
+    "setId": "neo4",
+    "number": "75",
+    "name": "Mareep",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Headbutt",
+        "cost": "C",
+        "damage": 10,
+        "damageText": null,
+        "text": "Deal 10 damage.",
+        "effect": {
+          "type": "noop"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-76",
+    "setId": "neo4",
+    "number": "76",
+    "name": "Phanpy",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": "Lightning",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Crushing Step",
+        "cost": "F",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "Flip heads to deal an extra 10 damage.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 10
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-77",
+    "setId": "neo4",
+    "number": "77",
+    "name": "Pineco",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 2,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Tackle",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": null,
+        "text": "Deal 20 damage.",
+        "effect": {
+          "type": "noop"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-78",
+    "setId": "neo4",
+    "number": "78",
+    "name": "Porygon",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Sharpen",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": null,
+        "text": "Deal 20 damage.",
+        "effect": {
+          "type": "noop"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-79",
+    "setId": "neo4",
+    "number": "79",
+    "name": "Psyduck",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Flipper Splash",
+        "cost": "W",
+        "damage": 10,
+        "damageText": null,
+        "text": "Deal 10 damage.",
+        "effect": {
+          "type": "noop"
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Migraine",
+        "cost": "PC",
+        "damage": 20,
+        "damageText": null,
+        "text": "Heads: Confuse the defender; tails: Confuse Psyduck.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "confusion"
+          },
+          "tails": {
+            "type": "status",
+            "target": "selfActive",
+            "status": "confusion"
+          }
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-80",
+    "setId": "neo4",
+    "number": "80",
+    "name": "Remoraid",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 0,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Fury Strikes",
+        "cost": "W",
+        "damage": 10,
+        "damageText": "10×",
+        "text": "Flip three coins for 10 damage per heads.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 3,
+          "amount": 10,
+          "mode": "replace"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-81",
+    "setId": "neo4",
+    "number": "81",
+    "name": "Seel",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Take Down",
+        "cost": "WC",
+        "damage": 30,
+        "damageText": null,
+        "text": "Deal 10 recoil to Seel.",
+        "effect": {
+          "type": "selfDamage",
+          "amount": 10
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-82",
+    "setId": "neo4",
+    "number": "82",
+    "name": "Slugma",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 2,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Combustion",
+        "cost": "RR",
+        "damage": 30,
+        "damageText": null,
+        "text": "Deal 30 damage.",
+        "effect": {
+          "type": "noop"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-83",
+    "setId": "neo4",
+    "number": "83",
+    "name": "Sunkern",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 2,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Rollout",
+        "cost": "C",
+        "damage": 10,
+        "damageText": null,
+        "text": "Deal 10 damage.",
+        "effect": {
+          "type": "noop"
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Sunbathe",
+        "cost": "GG",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip heads to heal self completely and evolve from deck.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:sunbathe"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-84",
+    "setId": "neo4",
+    "number": "84",
+    "name": "Swinub",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": "Lightning",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Generate Cold",
+        "cost": "WC",
+        "damage": 20,
+        "damageText": null,
+        "text": "Flip heads to Paralyze.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-85",
+    "setId": "neo4",
+    "number": "85",
+    "name": "Totodile",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Water Gun",
+        "cost": "W",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "10 extra damage for each Water Energy above cost, max 20.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:waterGun"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-86",
+    "setId": "neo4",
+    "number": "86",
+    "name": "Unown [L]",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Hidden Power",
+        "cost": "P",
+        "damage": 10,
+        "damageText": null,
+        "text": "Hidden Power: 10 damage (20 for Unown [S] and [T]).",
+        "effect": {
+          "type": "noop"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "[Laugh]",
+        "type": "activated",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:unownL"
+        },
+        "oncePerTurn": true,
+        "disabledByStatus": false,
+        "text": "See original card Pokémon Power."
+      }
+    ],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-87",
+    "setId": "neo4",
+    "number": "87",
+    "name": "Unown [S]",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Hidden Power",
+        "cost": "PC",
+        "damage": 20,
+        "damageText": null,
+        "text": "Hidden Power: 10 damage (20 for Unown [S] and [T]).",
+        "effect": {
+          "type": "noop"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "[Search]",
+        "type": "activated",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:unownS"
+        },
+        "oncePerTurn": true,
+        "disabledByStatus": false,
+        "text": "See original card Pokémon Power."
+      }
+    ],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-88",
+    "setId": "neo4",
+    "number": "88",
+    "name": "Unown [T]",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Hidden Power",
+        "cost": "PC",
+        "damage": 20,
+        "damageText": null,
+        "text": "Hidden Power: 10 damage (20 for Unown [S] and [T]).",
+        "effect": {
+          "type": "noop"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "[Tell]",
+        "type": "activated",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:unownT"
+        },
+        "oncePerTurn": true,
+        "disabledByStatus": false,
+        "text": "See original card Pokémon Power."
+      }
+    ],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-89",
+    "setId": "neo4",
+    "number": "89",
+    "name": "Unown [V]",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Hidden Power",
+        "cost": "P",
+        "damage": 10,
+        "damageText": null,
+        "text": "Hidden Power: 10 damage (20 for Unown [S] and [T]).",
+        "effect": {
+          "type": "noop"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "[Vanish]",
+        "type": "triggered",
+        "event": "benched",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:unownV"
+        },
+        "disabledByStatus": false,
+        "fromHandOnly": true,
+        "text": "See original card Pokémon Power."
+      }
+    ],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-90",
+    "setId": "neo4",
+    "number": "90",
+    "name": "Venonat",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Gnaw",
+        "cost": "C",
+        "damage": 10,
+        "damageText": null,
+        "text": "Deal 10 damage.",
+        "effect": {
+          "type": "noop"
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Poisonpowder",
+        "cost": "GC",
+        "damage": 10,
+        "damageText": null,
+        "text": "Poison the defender.",
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "poison"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-91",
+    "setId": "neo4",
+    "number": "91",
+    "name": "Vulpix",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Ember",
+        "cost": "RC",
+        "damage": 30,
+        "damageText": null,
+        "text": "Discard one attached Fire Energy or Ember fails.",
+        "effect": {
+          "type": "discardEnergyCard",
+          "target": "self",
+          "energyType": "Fire",
+          "amount": 1,
+          "useCost": true
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-92",
+    "setId": "neo4",
+    "number": "92",
+    "name": "Broken Ground Gym",
+    "kind": "trainer",
+    "rarity": "Rare",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "trainerType": "Stadium",
+    "text": "Each player pays one Colorless more to retreat a Baby or Basic Pokémon.",
+    "effect": {
+      "type": "noop"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-93",
+    "setId": "neo4",
+    "number": "93",
+    "name": "EXP.ALL",
+    "kind": "trainer",
+    "rarity": "Rare",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "trainerType": "Tool",
+    "text": "On an opponent attack KO, transfer a Basic Energy from your Active to the Pokémon with EXP.ALL; discard EXP.ALL.",
+    "effect": {
+      "type": "triggeredEffect",
+      "event": "knockedOut",
+      "effect": {
+        "type": "neoRule",
+        "rule": "destiny:expAll"
+      }
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-94",
+    "setId": "neo4",
+    "number": "94",
+    "name": "Impostor Professor Oak's Invention",
+    "kind": "trainer",
+    "rarity": "Rare",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "trainerType": "Item",
+    "text": "You may shuffle opponent Prize cards into their deck and replace them from the deck.",
+    "effect": {
+      "type": "neoRule",
+      "rule": "destiny:impostorOak"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-95",
+    "setId": "neo4",
+    "number": "95",
+    "name": "Radio Tower",
+    "kind": "trainer",
+    "rarity": "Rare",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "trainerType": "Stadium",
+    "text": "Once per turn look at the top two cards of your deck and return them in order.",
+    "effect": {
+      "type": "stadiumAction",
+      "effect": {
+        "type": "neoRule",
+        "rule": "destiny:radioTower"
+      }
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-96",
+    "setId": "neo4",
+    "number": "96",
+    "name": "Thought Wave Machine",
+    "kind": "trainer",
+    "rarity": "Rare",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "trainerType": "Item",
+    "text": "Flip until tails; return one opponent Active Energy to hand per heads. Your turn ends.",
+    "effect": {
+      "type": "neoRule",
+      "rule": "destiny:thoughtWave"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-97",
+    "setId": "neo4",
+    "number": "97",
+    "name": "Counterattack Claws",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "trainerType": "Tool",
+    "text": "If Active and damaged by an opponent attack, flip heads to return 20 damage to attacker; discard Counterattack Claws.",
+    "effect": {
+      "type": "triggeredEffect",
+      "event": "damagedByAttack",
+      "activeOnly": true,
+      "opponentAttackOnly": true,
+      "effect": {
+        "type": "neoRule",
+        "rule": "destiny:counterattackClaws"
+      }
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-98",
+    "setId": "neo4",
+    "number": "98",
+    "name": "Energy Amplifier",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "trainerType": "Item",
+    "text": "Shuffle an Energy from your hand into deck. Flip heads to take up to three Basic Energy from supply.",
+    "effect": {
+      "type": "neoRule",
+      "rule": "destiny:energyAmplifier"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-99",
+    "setId": "neo4",
+    "number": "99",
+    "name": "Energy Stadium",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "trainerType": "Stadium",
+    "text": "Once per turn flip a coin; on heads return Basic Energy from discard to hand.",
+    "effect": {
+      "type": "stadiumAction",
+      "effect": {
+        "type": "neoRule",
+        "rule": "destiny:energyStadium"
+      }
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-100",
+    "setId": "neo4",
+    "number": "100",
+    "name": "Lucky Stadium",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "trainerType": "Stadium",
+    "text": "Once per turn flip heads to draw one card.",
+    "effect": {
+      "type": "stadiumAction",
+      "effect": {
+        "type": "neoRule",
+        "rule": "destiny:luckyStadium"
+      }
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-101",
+    "setId": "neo4",
+    "number": "101",
+    "name": "Magnifier",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "trainerType": "Tool",
+    "text": "Until the end of this turn, attacks by this Pokémon ignore Resistance. Discard Magnifier at end of turn.",
+    "effect": {
+      "type": "modifier",
+      "stat": "attackDamage",
+      "amount": 0,
+      "duration": "whileInPlay"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-102",
+    "setId": "neo4",
+    "number": "102",
+    "name": "Pokémon Personality Test",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "trainerType": "Item",
+    "text": "Show an Evolution secretly; opposing player guesses Light, Dark or neither; correct guess gives opponent three cards, wrong gives you three.",
+    "effect": {
+      "type": "neoRule",
+      "rule": "destiny:personalityTest"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-103",
+    "setId": "neo4",
+    "number": "103",
+    "name": "Team Rocket's Evil Deeds",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "trainerType": "Item",
+    "text": "Choose an opponent hand card to shuffle into their deck; opponent may draw up to two cards.",
+    "effect": {
+      "type": "neoRule",
+      "rule": "destiny:evilDeeds"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-104",
+    "setId": "neo4",
+    "number": "104",
+    "name": "Heal Powder",
+    "kind": "trainer",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "trainerType": "Item",
+    "text": "Flip a coin. On heads, cure all Special Conditions and heal 20 damage from your Active Pokémon.",
+    "effect": {
+      "type": "coinFlip",
+      "heads": {
+        "type": "sequence",
+        "effects": [
+          {
+            "type": "removeStatuses",
+            "target": "selfActive",
+            "statuses": [
+              "sleep",
+              "confusion",
+              "paralysis",
+              "poison"
+            ]
+          },
+          {
+            "type": "heal",
+            "target": "selfActive",
+            "amount": 20
+          }
+        ]
+      },
+      "tails": {
+        "type": "noop"
+      }
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-105",
+    "setId": "neo4",
+    "number": "105",
+    "name": "Mail from Bill",
+    "kind": "trainer",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "trainerType": "Item",
+    "text": "Only with fewer than five hand cards including Mail from Bill; draw until four cards remain in hand.",
+    "effect": {
+      "type": "drawToHandSize",
+      "size": 4
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-106",
+    "setId": "neo4",
+    "number": "106",
+    "name": "Shining Celebi",
+    "kind": "pokemon",
+    "rarity": "Rare Shining",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Healing Water",
+        "cost": "W",
+        "damage": 0,
+        "damageText": null,
+        "text": "Heal a selected Bench Pokémon by 10 per Water Energy attached.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:healingWater"
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Miracle Leaf",
+        "cost": "GP",
+        "damage": 10,
+        "damageText": null,
+        "text": "Flip per opposing Active Energy; on any heads choose Sleep, Poison, or Confusion.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:miracleLeaf"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "You cannot have more than one Shining Celebi in your deck.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-107",
+    "setId": "neo4",
+    "number": "107",
+    "name": "Shining Charizard",
+    "kind": "pokemon",
+    "rarity": "Rare Shining",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 100,
+    "retreat": 3,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "White-hot Flame",
+        "cost": "RRRLL",
+        "damage": 100,
+        "damageText": null,
+        "text": "Discard 1 Fire Energy card and 1 Lightning Energy card or this attack does nothing. Flip a coin. On tails, Shining Charizard does 30 damage to itself.",
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "neoRule",
+              "rule": "classicMixedDiscard",
+              "energyTypes": [
+                "Fire",
+                "Lightning"
+              ],
+              "useCost": true
+            },
+            {
+              "type": "coinFlip",
+              "heads": {
+                "type": "noop"
+              },
+              "tails": {
+                "type": "selfDamage",
+                "amount": 30
+              }
+            }
+          ]
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "You cannot have more than one Shining Charizard in your deck.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-108",
+    "setId": "neo4",
+    "number": "108",
+    "name": "Shining Kabutops",
+    "kind": "pokemon",
+    "rarity": "Rare Shining",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 80,
+    "retreat": 2,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Lightning Cut",
+        "cost": "FFL",
+        "damage": 30,
+        "damageText": "30+",
+        "text": "Heads: +10 plus 10 to each opposing Bench; tails: 10 recoil.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:lightningCut"
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Water Slash",
+        "cost": "FFWW",
+        "damage": 50,
+        "damageText": "50+",
+        "text": "+10 damage per Water Energy beyond two Water cost; ignore Resistance.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:waterSlash"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "You cannot have more than one Shining Kabutops in your deck.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-109",
+    "setId": "neo4",
+    "number": "109",
+    "name": "Shining Mewtwo",
+    "kind": "pokemon",
+    "rarity": "Rare Shining",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 70,
+    "retreat": 2,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Reflect Shield",
+        "cost": "PL",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip on being hit next turn: heads prevent attack damage and deal 20 to attacker.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:reflectShield"
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Psyburst",
+        "cost": "PPR",
+        "damage": 40,
+        "damageText": "40+",
+        "text": "Discard attached Fire Energy; +10 damage per Energy on opponent Active.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:psyburst"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "You cannot have more than one Shining Mewtwo in your deck.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-110",
+    "setId": "neo4",
+    "number": "110",
+    "name": "Shining Noctowl",
+    "kind": "pokemon",
+    "rarity": "Rare Shining",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Flashing Eyes",
+        "cost": "PLC",
+        "damage": 30,
+        "damageText": null,
+        "text": "Three coins: one heads Sleep, two Confusion, three Paralysis.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:flashingEyes"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "You cannot have more than one Shining Noctowl in your deck.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-111",
+    "setId": "neo4",
+    "number": "111",
+    "name": "Shining Raichu",
+    "kind": "pokemon",
+    "rarity": "Rare Shining",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 70,
+    "retreat": 1,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Thundersquall",
+        "cost": "LLWW",
+        "damage": 40,
+        "damageText": null,
+        "text": "Deal 10 to chosen opposing Benched Pokémon per attached Water Energy.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:thundersquall"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "You cannot have more than one Shining Raichu in your deck.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-112",
+    "setId": "neo4",
+    "number": "112",
+    "name": "Shining Steelix",
+    "kind": "pokemon",
+    "rarity": "Rare Shining",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 90,
+    "retreat": 4,
+    "types": [
+      "Metal"
+    ],
+    "subtype": "Metal",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Crushing Earth",
+        "cost": "MMFF",
+        "damage": 80,
+        "damageText": null,
+        "text": "Heads: 10 to all Benched Pokémon; tails: no attack damage. Cannot attack next turn.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:crushingEarth"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "You cannot have more than one Shining Steelix in your deck.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo4-113",
+    "setId": "neo4",
+    "number": "113",
+    "name": "Shining Tyranitar",
+    "kind": "pokemon",
+    "rarity": "Rare Shining",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 80,
+    "retreat": 3,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Mountain Crush",
+        "cost": "DFF",
+        "damage": 30,
+        "damageText": null,
+        "text": "Flip until tails; discard top opponent card for each heads.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:mountainCrush"
+        },
+        "unimplemented": false
+      },
+      {
+        "name": "Destructive Fire",
+        "cost": "DRRR",
+        "damage": 50,
+        "damageText": null,
+        "text": "Flip for each attached Fire; discard that many Fire or fail; remove defender Energy per heads.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "destiny:destructiveFire"
+        },
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "printedRules": "You cannot have more than one Shining Tyranitar in your deck.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  }
+]

@@ -1,0 +1,2746 @@
+[
+  {
+    "id": "swsh11tg-TG01",
+    "setId": "swsh11tg",
+    "number": "TG01",
+    "name": "Parasect",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Trainer Gallery Rare Holo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "singleStrike": false,
+    "rapidStrike": false,
+    "fusionStrike": false,
+    "stage": "Stage 1",
+    "hp": 120,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": "Paras",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fire",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "X-Scissor",
+        "cost": "GC",
+        "damage": 50,
+        "damageText": "50+",
+        "text": "Flip a coin. If heads, this attack does 50 more damage.",
+        "gxAttack": false,
+        "vstarPower": false,
+        "effect": {
+          "type": "coinDamage",
+          "coins": 1,
+          "amount": 50,
+          "mode": "add"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Lethargy Spores",
+        "text": "When you play this Pokémon from your hand to evolve 1 of your Pokémon during your turn, you may make both Active Pokémon Asleep and Poisoned.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "triggered",
+        "event": "evolved",
+        "fromHandOnly": true,
+        "effect": {
+          "type": "chooseOption",
+          "options": [
+            {
+              "label": "Make both Active Pokémon Asleep and Poisoned",
+              "effect": {
+                "type": "sequence",
+                "effects": [
+                  {
+                    "type": "status",
+                    "target": "selfActive",
+                    "status": "sleep"
+                  },
+                  {
+                    "type": "status",
+                    "target": "selfActive",
+                    "status": "poison"
+                  },
+                  {
+                    "type": "status",
+                    "target": "opponentActive",
+                    "status": "sleep"
+                  },
+                  {
+                    "type": "status",
+                    "target": "opponentActive",
+                    "status": "poison"
+                  }
+                ]
+              }
+            },
+            {
+              "label": "Skip",
+              "effect": {
+                "type": "noop"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "ancientTrait": null,
+    "prizeCards": 1,
+    "tagTeam": false,
+    "pokemonGX": false,
+    "isPokemonGX": false,
+    "pokemonV": false,
+    "pokemonVMAX": false,
+    "pokemonVSTAR": false,
+    "ruleBox": false,
+    "pokemonEX": false,
+    "pokemonEx": false,
+    "megaEvolution": false,
+    "breakEvolution": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Paras"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "swsh11-5"
+  },
+  {
+    "id": "swsh11tg-TG02",
+    "setId": "swsh11tg",
+    "number": "TG02",
+    "name": "Roserade",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Trainer Gallery Rare Holo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "singleStrike": false,
+    "rapidStrike": false,
+    "fusionStrike": false,
+    "stage": "Stage 1",
+    "hp": 120,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": "Roselia",
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fire",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Poisonous Whip",
+        "cost": "G",
+        "damage": 30,
+        "damageText": "30",
+        "text": "Your opponent's Active Pokémon is now Poisoned.",
+        "gxAttack": false,
+        "vstarPower": false,
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "poison"
+        }
+      },
+      {
+        "name": "Assassin's Rose",
+        "cost": "GC",
+        "damage": 60,
+        "damageText": "60",
+        "text": "If your opponent's Active Pokémon is affected by a Special Condition, this attack also does 60 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)",
+        "gxAttack": false,
+        "vstarPower": false,
+        "effect": {
+          "type": "multiTargetDamage",
+          "target": "opponentBench",
+          "amount": 60,
+          "count": 1,
+          "condition": {
+            "type": "opponentStatus"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "ancientTrait": null,
+    "prizeCards": 1,
+    "tagTeam": false,
+    "pokemonGX": false,
+    "isPokemonGX": false,
+    "pokemonV": false,
+    "pokemonVMAX": false,
+    "pokemonVSTAR": false,
+    "ruleBox": false,
+    "pokemonEX": false,
+    "pokemonEx": false,
+    "megaEvolution": false,
+    "breakEvolution": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "status"
+      ],
+      "synergy": [
+        "status"
+      ],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Roselia"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "swsh11-15"
+  },
+  {
+    "id": "swsh11tg-TG03",
+    "setId": "swsh11tg",
+    "number": "TG03",
+    "name": "Charizard",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Trainer Gallery Rare Holo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "stage": "Stage 2",
+    "hp": 170,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "evolvesFrom": "Charmeleon",
+    "retreat": 3,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Water",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Royal Blaze",
+        "cost": "RR",
+        "damage": 100,
+        "damageText": "100+",
+        "text": "This attack does 50 more damage for each Leon card in your discard pile.",
+        "gxAttack": false,
+        "effect": {
+          "type": "discardCountDamage",
+          "side": "self",
+          "filter": {
+            "kind": "trainer",
+            "name": "Leon"
+          },
+          "amount": 50,
+          "mode": "add"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Battle Sense",
+        "text": "Once during your turn, you may look at the top 3 cards of your deck and put 1 of them into your hand. Discard the other cards.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "sm7Rule",
+          "rule": "sm9TopPick",
+          "count": 3,
+          "amount": 1,
+          "filter": {},
+          "destination": "hand",
+          "rest": "discard"
+        }
+      }
+    ],
+    "ancientTrait": null,
+    "prizeCards": 1,
+    "tagTeam": false,
+    "pokemonGX": false,
+    "isPokemonGX": false,
+    "pokemonV": false,
+    "pokemonVMAX": false,
+    "ruleBox": false,
+    "pokemonEX": false,
+    "pokemonEx": false,
+    "megaEvolution": false,
+    "breakEvolution": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Fire"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Charmeleon"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "swsh4-25"
+  },
+  {
+    "id": "swsh11tg-TG04",
+    "setId": "swsh11tg",
+    "number": "TG04",
+    "name": "Chandelure",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Trainer Gallery Rare Holo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "singleStrike": false,
+    "rapidStrike": false,
+    "fusionStrike": false,
+    "stage": "Stage 2",
+    "hp": 150,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "evolvesFrom": "Lampent",
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Water",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Heat Blast",
+        "cost": "RC",
+        "damage": 90,
+        "damageText": "90",
+        "text": "",
+        "gxAttack": false,
+        "vstarPower": false,
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Mountain Roasting",
+        "text": "When you play this Pokémon from your hand to evolve 1 of your Pokémon during your turn, you may discard the top 3 cards of your opponent's deck.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "triggered",
+        "event": "evolved",
+        "fromHandOnly": true,
+        "effect": {
+          "type": "chooseOption",
+          "options": [
+            {
+              "label": "Discard opponent’s top 3 cards",
+              "effect": {
+                "type": "discardTop",
+                "side": "opponent",
+                "amount": 3
+              }
+            },
+            {
+              "label": "Skip",
+              "effect": {
+                "type": "noop"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "ancientTrait": null,
+    "prizeCards": 1,
+    "tagTeam": false,
+    "pokemonGX": false,
+    "isPokemonGX": false,
+    "pokemonV": false,
+    "pokemonVMAX": false,
+    "pokemonVSTAR": false,
+    "ruleBox": false,
+    "pokemonEX": false,
+    "pokemonEx": false,
+    "megaEvolution": false,
+    "breakEvolution": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Fire"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Lampent"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "swsh11-26"
+  },
+  {
+    "id": "swsh11tg-TG05",
+    "setId": "swsh11tg",
+    "number": "TG05",
+    "name": "Pikachu",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Trainer Gallery Rare Holo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "singleStrike": false,
+    "rapidStrike": false,
+    "fusionStrike": false,
+    "stage": "Basic",
+    "hp": 60,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Whimsy Tackle",
+        "cost": "LCC",
+        "damage": 50,
+        "damageText": "50",
+        "text": "Flip a coin. If tails, this attack does nothing.",
+        "gxAttack": false,
+        "vstarPower": false,
+        "effect": {
+          "type": "coinDamage",
+          "coins": 1,
+          "amount": 50,
+          "mode": "replace"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Pika Dash",
+        "text": "If this Pokémon has any Energy attached, it has no Retreat Cost.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "passive",
+        "effect": {
+          "type": "modifier",
+          "stat": "retreatCost",
+          "amount": -999,
+          "scope": "self",
+          "duration": "whileInPlay",
+          "condition": {
+            "type": "selfMatches",
+            "filter": {
+              "hasAnyEnergy": true
+            }
+          }
+        }
+      }
+    ],
+    "ancientTrait": null,
+    "prizeCards": 1,
+    "tagTeam": false,
+    "pokemonGX": false,
+    "isPokemonGX": false,
+    "pokemonV": false,
+    "pokemonVMAX": false,
+    "pokemonVSTAR": false,
+    "ruleBox": false,
+    "pokemonEX": false,
+    "pokemonEx": false,
+    "megaEvolution": false,
+    "breakEvolution": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "swsh11-52"
+  },
+  {
+    "id": "swsh11tg-TG06",
+    "setId": "swsh11tg",
+    "number": "TG06",
+    "name": "Gengar",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Trainer Gallery Rare Holo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "singleStrike": false,
+    "rapidStrike": false,
+    "fusionStrike": false,
+    "stage": "Stage 2",
+    "hp": 120,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": "Haunter",
+    "retreat": 2,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Darkness",
+        "value": "×2"
+      }
+    ],
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "resistances": [
+      {
+        "type": "Fighting",
+        "value": "-30"
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Screaming Circle",
+        "cost": "P",
+        "damage": 0,
+        "damageText": null,
+        "text": "Put 2 damage counters on your opponent's Active Pokémon for each of your opponent's Benched Pokémon.",
+        "gxAttack": false,
+        "vstarPower": false,
+        "effect": {
+          "type": "sm7Rule",
+          "rule": "swsh11ScreamingCircle"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Netherworld Gate",
+        "text": "Once during your turn, if this Pokémon is in your discard pile, you may put it onto your Bench. If you do, put 3 damage counters on this Pokémon.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "activated",
+        "oncePerTurn": true,
+        "fromDiscard": true,
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "ancientTrait": null,
+    "prizeCards": 1,
+    "tagTeam": false,
+    "pokemonGX": false,
+    "isPokemonGX": false,
+    "pokemonV": false,
+    "pokemonVMAX": false,
+    "pokemonVSTAR": false,
+    "ruleBox": false,
+    "pokemonEX": false,
+    "pokemonEx": false,
+    "megaEvolution": false,
+    "breakEvolution": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Haunter"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "swsh11-66"
+  },
+  {
+    "id": "swsh11tg-TG07",
+    "setId": "swsh11tg",
+    "number": "TG07",
+    "name": "Banette",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Trainer Gallery Rare Holo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [
+      "single-strike"
+    ],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "singleStrike": true,
+    "rapidStrike": false,
+    "stage": "Stage 1",
+    "hp": 80,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": "Shuppet",
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Darkness",
+        "value": "×2"
+      }
+    ],
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "resistances": [
+      {
+        "type": "Fighting",
+        "value": "-30"
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Resolute Spite",
+        "cost": "P",
+        "damage": 0,
+        "damageText": "20×",
+        "text": "Put up to 7 damage counters on this Pokémon. This attack does 20 damage for each damage counter you placed in this way.",
+        "gxAttack": false,
+        "effect": {
+          "type": "sm7Rule",
+          "rule": "sm11SpitefulSigh"
+        }
+      },
+      {
+        "name": "Eerie Light",
+        "cost": "PC",
+        "damage": 50,
+        "damageText": "50",
+        "text": "Your opponent's Active Pokémon is now Confused.",
+        "gxAttack": false,
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "confusion"
+        }
+      }
+    ],
+    "abilities": [],
+    "ancientTrait": null,
+    "prizeCards": 1,
+    "tagTeam": false,
+    "pokemonGX": false,
+    "isPokemonGX": false,
+    "pokemonV": false,
+    "pokemonVMAX": false,
+    "ruleBox": false,
+    "pokemonEX": false,
+    "pokemonEx": false,
+    "megaEvolution": false,
+    "breakEvolution": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "status"
+      ],
+      "synergy": [
+        "status"
+      ],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Shuppet"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "swsh6-63"
+  },
+  {
+    "id": "swsh11tg-TG08",
+    "setId": "swsh11tg",
+    "number": "TG08",
+    "name": "Hisuian Arcanine",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Trainer Gallery Rare Holo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "singleStrike": false,
+    "rapidStrike": false,
+    "fusionStrike": false,
+    "stage": "Stage 1",
+    "hp": 130,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "evolvesFrom": "Hisuian Growlithe",
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Grass",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Very Vulnerable",
+        "cost": "",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "If you have no cards in your hand, this attack does 150 more damage.",
+        "gxAttack": false,
+        "vstarPower": false,
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 150,
+          "condition": {
+            "type": "handSizeOneOf",
+            "values": [
+              0
+            ]
+          }
+        }
+      },
+      {
+        "name": "Sharp Fang",
+        "cost": "FCC",
+        "damage": 100,
+        "damageText": "100",
+        "text": "",
+        "gxAttack": false,
+        "vstarPower": false,
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "ancientTrait": null,
+    "prizeCards": 1,
+    "tagTeam": false,
+    "pokemonGX": false,
+    "isPokemonGX": false,
+    "pokemonV": false,
+    "pokemonVMAX": false,
+    "pokemonVSTAR": false,
+    "ruleBox": false,
+    "pokemonEX": false,
+    "pokemonEx": false,
+    "megaEvolution": false,
+    "breakEvolution": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "preferredEnergyTypes": [
+        "Fighting"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Hisuian Growlithe"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "swsh11-84"
+  },
+  {
+    "id": "swsh11tg-TG09",
+    "setId": "swsh11tg",
+    "number": "TG09",
+    "name": "Spiritomb",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Trainer Gallery Rare Holo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "singleStrike": false,
+    "rapidStrike": false,
+    "fusionStrike": false,
+    "stage": "Basic",
+    "hp": 60,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Grass",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Chain of Spirits",
+        "cost": "DD",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "This attack does 60 more damage for each Spiritomb in your discard pile.",
+        "gxAttack": false,
+        "vstarPower": false,
+        "effect": {
+          "type": "discardCountDamage",
+          "side": "self",
+          "filter": {
+            "kind": "pokemon",
+            "name": "Spiritomb"
+          },
+          "amount": 60,
+          "mode": "add"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Cursed Message",
+        "text": "If this Pokémon is Knocked Out by damage from an attack from your opponent's Pokémon, search your deck for a card and put it into your hand. Then, shuffle your deck.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "passive",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "ancientTrait": null,
+    "prizeCards": 1,
+    "tagTeam": false,
+    "pokemonGX": false,
+    "isPokemonGX": false,
+    "pokemonV": false,
+    "pokemonVMAX": false,
+    "pokemonVSTAR": false,
+    "ruleBox": false,
+    "pokemonEX": false,
+    "pokemonEx": false,
+    "megaEvolution": false,
+    "breakEvolution": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "search"
+      ],
+      "synergy": [
+        "search"
+      ],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredEnergyTypes": [
+        "Darkness"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "swsh11-117"
+  },
+  {
+    "id": "swsh11tg-TG10",
+    "setId": "swsh11tg",
+    "number": "TG10",
+    "name": "Snorlax",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Trainer Gallery Rare Holo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "singleStrike": false,
+    "rapidStrike": false,
+    "fusionStrike": false,
+    "stage": "Basic",
+    "hp": 150,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "evolvesFrom": null,
+    "retreat": 4,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Thumping Snore",
+        "cost": "CCC",
+        "damage": 180,
+        "damageText": "180",
+        "text": "This Pokémon is now Asleep. During Pokémon Checkup, flip 2 coins instead of 1. If either of them is tails, this Pokémon is still Asleep.",
+        "gxAttack": false,
+        "vstarPower": false,
+        "effect": {
+          "type": "status",
+          "target": "self",
+          "status": "sleep",
+          "recoveryCoins": 2
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Unfazed Fat",
+        "text": "Prevent all effects of attacks from your opponent's Pokémon done to this Pokémon. (Damage is not an effect.)",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "passive",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "ancientTrait": null,
+    "prizeCards": 1,
+    "tagTeam": false,
+    "pokemonGX": false,
+    "isPokemonGX": false,
+    "pokemonV": false,
+    "pokemonVMAX": false,
+    "pokemonVSTAR": false,
+    "ruleBox": false,
+    "pokemonEX": false,
+    "pokemonEx": false,
+    "megaEvolution": false,
+    "breakEvolution": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "swsh11-143"
+  },
+  {
+    "id": "swsh11tg-TG11",
+    "setId": "swsh11tg",
+    "number": "TG11",
+    "name": "Castform",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Trainer Gallery Rare Holo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "singleStrike": false,
+    "rapidStrike": false,
+    "stage": "Basic",
+    "hp": 70,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "evolvesFrom": null,
+    "retreat": 0,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Weather Force",
+        "cost": "CCC",
+        "damage": 80,
+        "damageText": "80",
+        "text": "Draw cards until you have 6 cards in your hand.",
+        "gxAttack": false,
+        "effect": {
+          "type": "drawToHandSize",
+          "size": 6
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Weather Reading",
+        "text": "If you have 8 or more Stadium cards in your discard pile, ignore all Energy in this Pokémon's attack costs.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "passive",
+        "effect": {
+          "type": "sm7Rule",
+          "rule": "swsh6Weather"
+        }
+      }
+    ],
+    "ancientTrait": null,
+    "prizeCards": 1,
+    "tagTeam": false,
+    "pokemonGX": false,
+    "isPokemonGX": false,
+    "pokemonV": false,
+    "pokemonVMAX": false,
+    "ruleBox": false,
+    "pokemonEX": false,
+    "pokemonEx": false,
+    "megaEvolution": false,
+    "breakEvolution": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "draw"
+      ],
+      "synergy": [
+        "draw"
+      ],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "swsh6-121"
+  },
+  {
+    "id": "swsh11tg-TG12",
+    "setId": "swsh11tg",
+    "number": "TG12",
+    "name": "Orbeetle V",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Rare Holo V",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [
+      "pokemon-v"
+    ],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "stage": "Basic",
+    "hp": 180,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fire",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Strafe",
+        "cost": "G",
+        "damage": 20,
+        "damageText": "20",
+        "text": "You may switch this Pokémon with 1 of your Benched Pokémon.",
+        "gxAttack": false,
+        "effect": {
+          "type": "sm3Rule",
+          "rule": "aquaRing"
+        }
+      },
+      {
+        "name": "Mysterious Wave",
+        "cost": "GC",
+        "damage": 50,
+        "damageText": "50+",
+        "text": "This attack does 30 more damage for each Energy attached to your opponent's Active Pokémon.",
+        "gxAttack": false,
+        "effect": {
+          "type": "energyDamage",
+          "source": "opponent",
+          "amount": 30,
+          "mode": "add"
+        }
+      }
+    ],
+    "abilities": [],
+    "ancientTrait": null,
+    "prizeCards": 2,
+    "tagTeam": false,
+    "pokemonGX": false,
+    "isPokemonGX": false,
+    "pokemonV": true,
+    "pokemonVMAX": false,
+    "ruleBox": true,
+    "pokemonEX": false,
+    "pokemonEx": false,
+    "megaEvolution": false,
+    "breakEvolution": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "swsh4-20"
+  },
+  {
+    "id": "swsh11tg-TG13",
+    "setId": "swsh11tg",
+    "number": "TG13",
+    "name": "Orbeetle VMAX",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Rare Holo VMAX",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [
+      "pokemon-v",
+      "pokemon-vmax"
+    ],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "stage": "VMAX",
+    "hp": 310,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": "Orbeetle V",
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fire",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "G-Max Wave",
+        "cost": "GC",
+        "damage": 50,
+        "damageText": "50+",
+        "text": "This attack does 50 more damage for each Energy attached to your opponent's Active Pokémon.",
+        "gxAttack": false,
+        "effect": {
+          "type": "energyDamage",
+          "source": "opponent",
+          "amount": 50,
+          "mode": "add"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Eerie Beam",
+        "text": "Once during your turn, if this Pokémon is in the Active Spot, you may put 1 damage counter on each of your opponent's Pokémon.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "placeDamageCounters",
+          "target": "opponentAll",
+          "amount": 10
+        },
+        "activeOnly": true
+      }
+    ],
+    "ancientTrait": null,
+    "prizeCards": 3,
+    "tagTeam": false,
+    "pokemonGX": false,
+    "isPokemonGX": false,
+    "pokemonV": true,
+    "pokemonVMAX": true,
+    "ruleBox": true,
+    "pokemonEX": false,
+    "pokemonEx": false,
+    "megaEvolution": false,
+    "breakEvolution": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Orbeetle V"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "swsh4-21"
+  },
+  {
+    "id": "swsh11tg-TG14",
+    "setId": "swsh11tg",
+    "number": "TG14",
+    "name": "Centiskorch V",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Rare Holo V",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [
+      "pokemon-v"
+    ],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "stage": "Basic",
+    "hp": 210,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Water",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Radiating Heat",
+        "cost": "R",
+        "damage": 20,
+        "damageText": "20",
+        "text": "You may discard an Energy from this Pokémon. If you do, discard an Energy from your opponent's Active Pokémon.",
+        "gxAttack": false,
+        "effect": {
+          "type": "sm7Rule",
+          "rule": "swsh3RadiatingHeat"
+        }
+      },
+      {
+        "name": "Burning Train",
+        "cost": "RRRR",
+        "damage": 180,
+        "damageText": "180",
+        "text": "",
+        "gxAttack": false,
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "ancientTrait": null,
+    "prizeCards": 2,
+    "tagTeam": false,
+    "pokemonGX": false,
+    "isPokemonGX": false,
+    "pokemonV": true,
+    "pokemonVMAX": false,
+    "ruleBox": true,
+    "pokemonEX": false,
+    "pokemonEx": false,
+    "megaEvolution": false,
+    "breakEvolution": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "control"
+      ],
+      "synergy": [
+        "control"
+      ],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Fire"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "swsh3-33"
+  },
+  {
+    "id": "swsh11tg-TG15",
+    "setId": "swsh11tg",
+    "number": "TG15",
+    "name": "Centiskorch VMAX",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Rare Holo VMAX",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [
+      "pokemon-v",
+      "pokemon-vmax"
+    ],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "stage": "VMAX",
+    "hp": 320,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "evolvesFrom": "Centiskorch V",
+    "retreat": 3,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Water",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "G-Max Centiferno",
+        "cost": "CC",
+        "damage": 40,
+        "damageText": "40+",
+        "text": "This attack does 40 more damage for each Fire Energy attached to this Pokémon. If you did any damage with this attack, you may attach a Fire Energy card from your discard pile to this Pokémon.",
+        "gxAttack": false,
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "energyDamage",
+              "source": "self",
+              "energyType": "Fire",
+              "countProvidedType": true,
+              "amount": 40,
+              "mode": "add"
+            },
+            {
+              "type": "sm7Rule",
+              "rule": "swsh3Centiferno"
+            }
+          ]
+        }
+      }
+    ],
+    "abilities": [],
+    "ancientTrait": null,
+    "prizeCards": 3,
+    "tagTeam": false,
+    "pokemonGX": false,
+    "isPokemonGX": false,
+    "pokemonV": true,
+    "pokemonVMAX": true,
+    "ruleBox": true,
+    "pokemonEX": false,
+    "pokemonEx": false,
+    "megaEvolution": false,
+    "breakEvolution": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Centiskorch V"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "swsh3-34"
+  },
+  {
+    "id": "swsh11tg-TG16",
+    "setId": "swsh11tg",
+    "number": "TG16",
+    "name": "Pikachu V",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Rare Holo V",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [
+      "pokemon-v"
+    ],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "stage": "Basic",
+    "hp": 190,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Charge",
+        "cost": "L",
+        "damage": 0,
+        "damageText": null,
+        "text": "Search your deck for up to 2 Lightning Energy cards and attach them to this Pokémon. Then, shuffle your deck.",
+        "gxAttack": false,
+        "effect": {
+          "type": "sm7Rule",
+          "rule": "sm9SearchAttach",
+          "amount": 2,
+          "energyTypes": [
+            "Lightning"
+          ],
+          "sourceSelf": true
+        }
+      },
+      {
+        "name": "Thunderbolt",
+        "cost": "LLC",
+        "damage": 200,
+        "damageText": "200",
+        "text": "Discard all Energy from this Pokémon.",
+        "gxAttack": false,
+        "effect": {
+          "type": "discardEnergyCard",
+          "target": "self",
+          "amount": "all"
+        }
+      }
+    ],
+    "abilities": [],
+    "ancientTrait": null,
+    "prizeCards": 2,
+    "tagTeam": false,
+    "pokemonGX": false,
+    "isPokemonGX": false,
+    "pokemonV": true,
+    "pokemonVMAX": false,
+    "ruleBox": true,
+    "pokemonEX": false,
+    "pokemonEx": false,
+    "megaEvolution": false,
+    "breakEvolution": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "search"
+      ],
+      "synergy": [
+        "search"
+      ],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "swsh4-43"
+  },
+  {
+    "id": "swsh11tg-TG17",
+    "setId": "swsh11tg",
+    "number": "TG17",
+    "name": "Pikachu VMAX",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Rare Holo VMAX",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [
+      "pokemon-v",
+      "pokemon-vmax"
+    ],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "stage": "VMAX",
+    "hp": 310,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "evolvesFrom": "Pikachu V",
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "G-Max Volt Tackle",
+        "cost": "LLL",
+        "damage": 120,
+        "damageText": "120+",
+        "text": "You may discard all Energy from this Pokémon. If you do, this attack does 150 more damage.",
+        "gxAttack": false,
+        "effect": {
+          "type": "sm7Rule",
+          "rule": "swsh4VoltTackle"
+        }
+      }
+    ],
+    "abilities": [],
+    "ancientTrait": null,
+    "prizeCards": 3,
+    "tagTeam": false,
+    "pokemonGX": false,
+    "isPokemonGX": false,
+    "pokemonV": true,
+    "pokemonVMAX": true,
+    "ruleBox": true,
+    "pokemonEX": false,
+    "pokemonEx": false,
+    "megaEvolution": false,
+    "breakEvolution": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Pikachu V"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "swsh4-44"
+  },
+  {
+    "id": "swsh11tg-TG18",
+    "setId": "swsh11tg",
+    "number": "TG18",
+    "name": "Enamorus V",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Rare Holo V",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [
+      "pokemon-v"
+    ],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "singleStrike": false,
+    "rapidStrike": false,
+    "fusionStrike": false,
+    "stage": "Basic",
+    "hp": 210,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Metal",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Blossom Tail",
+        "cost": "PCC",
+        "damage": 100,
+        "damageText": "100",
+        "text": "Attach up to 2 basic Energy cards from your discard pile to your Benched Pokémon in any way you like.",
+        "gxAttack": false,
+        "vstarPower": false,
+        "effect": {
+          "type": "sm7Rule",
+          "rule": "sm12DiscardAttach",
+          "left": 2,
+          "benchOnly": true,
+          "optional": true
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Guardian of Love",
+        "text": "Prevent all effects of your opponent's Pokémon's Abilities done to each of your Pokémon that has any Psychic Energy attached, except any Enamorus V.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "passive",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "ancientTrait": null,
+    "prizeCards": 2,
+    "tagTeam": false,
+    "pokemonGX": false,
+    "isPokemonGX": false,
+    "pokemonV": true,
+    "pokemonVMAX": false,
+    "pokemonVSTAR": false,
+    "ruleBox": true,
+    "pokemonEX": false,
+    "pokemonEx": false,
+    "megaEvolution": false,
+    "breakEvolution": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "swsh11-82"
+  },
+  {
+    "id": "swsh11tg-TG19",
+    "setId": "swsh11tg",
+    "number": "TG19",
+    "name": "Gallade V",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Rare Holo V",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [
+      "pokemon-v"
+    ],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "singleStrike": false,
+    "rapidStrike": false,
+    "fusionStrike": false,
+    "stage": "Basic",
+    "hp": 220,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Psychic",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Rising Sword",
+        "cost": "FC",
+        "damage": 20,
+        "damageText": "20+",
+        "text": "This attack does 50 more damage for each Prize card you have taken.",
+        "gxAttack": false,
+        "vstarPower": false,
+        "effect": {
+          "type": "pointDamage",
+          "side": "self",
+          "prizesTaken": true,
+          "amount": 50,
+          "mode": "add"
+        }
+      },
+      {
+        "name": "Buster Swing",
+        "cost": "FFC",
+        "damage": 130,
+        "damageText": "130",
+        "text": "This attack's damage isn't affected by Resistance.",
+        "gxAttack": false,
+        "vstarPower": false,
+        "effect": {
+          "type": "damageRule",
+          "ignoreResistance": true
+        }
+      }
+    ],
+    "abilities": [],
+    "ancientTrait": null,
+    "prizeCards": 2,
+    "tagTeam": false,
+    "pokemonGX": false,
+    "isPokemonGX": false,
+    "pokemonV": true,
+    "pokemonVMAX": false,
+    "pokemonVSTAR": false,
+    "ruleBox": true,
+    "pokemonEX": false,
+    "pokemonEx": false,
+    "megaEvolution": false,
+    "breakEvolution": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "preferredEnergyTypes": [
+        "Fighting"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "swsh11-181"
+  },
+  {
+    "id": "swsh11tg-TG20",
+    "setId": "swsh11tg",
+    "number": "TG20",
+    "name": "Crobat V",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Rare Holo V",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [
+      "pokemon-v"
+    ],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "stage": "Basic",
+    "hp": 180,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Venomous Fang",
+        "cost": "DC",
+        "damage": 70,
+        "damageText": "70",
+        "text": "Your opponent's Active Pokémon is now Poisoned.",
+        "gxAttack": false,
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "poison"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Dark Asset",
+        "text": "When you play this Pokémon from your hand onto your Bench during your turn, you may draw cards until you have 6 cards in your hand. You can't use more than 1 Dark Asset Ability each turn.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "triggered",
+        "event": "benched",
+        "effect": {
+          "type": "sm7Rule",
+          "rule": "swsh3DarkAsset"
+        },
+        "fromHandOnly": true
+      }
+    ],
+    "ancientTrait": null,
+    "prizeCards": 2,
+    "tagTeam": false,
+    "pokemonGX": false,
+    "isPokemonGX": false,
+    "pokemonV": true,
+    "pokemonVMAX": false,
+    "ruleBox": true,
+    "pokemonEX": false,
+    "pokemonEx": false,
+    "megaEvolution": false,
+    "breakEvolution": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "status"
+      ],
+      "synergy": [
+        "draw",
+        "status"
+      ],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredEnergyTypes": [
+        "Darkness"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "swsh3-104"
+  },
+  {
+    "id": "swsh11tg-TG21",
+    "setId": "swsh11tg",
+    "number": "TG21",
+    "name": "Eternatus V",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Rare Holo V",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [
+      "pokemon-v"
+    ],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "stage": "Basic",
+    "hp": 220,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Power Accelerator",
+        "cost": "C",
+        "damage": 30,
+        "damageText": "30",
+        "text": "You may attach a Darkness Energy card from your hand to 1 of your Benched Pokémon.",
+        "gxAttack": false,
+        "effect": {
+          "type": "sm7Rule",
+          "rule": "sm12HandAttach",
+          "left": 1,
+          "energyType": "Darkness",
+          "benchOnly": true,
+          "optional": true,
+          "basicOnly": true
+        }
+      },
+      {
+        "name": "Dynamax Cannon",
+        "cost": "DCCC",
+        "damage": 120,
+        "damageText": "120+",
+        "text": "If your opponent's Active Pokémon is a Pokémon VMAX, this attack does 120 more damage.",
+        "gxAttack": false,
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 120,
+          "condition": {
+            "type": "opponentMatches",
+            "filter": {
+              "stage": "VMAX"
+            }
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "ancientTrait": null,
+    "prizeCards": 2,
+    "tagTeam": false,
+    "pokemonGX": false,
+    "isPokemonGX": false,
+    "pokemonV": true,
+    "pokemonVMAX": false,
+    "ruleBox": true,
+    "pokemonEX": false,
+    "pokemonEx": false,
+    "megaEvolution": false,
+    "breakEvolution": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredEnergyTypes": [
+        "Darkness"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "swsh3-116"
+  },
+  {
+    "id": "swsh11tg-TG22",
+    "setId": "swsh11tg",
+    "number": "TG22",
+    "name": "Eternatus VMAX",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Rare Holo VMAX",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [
+      "pokemon-v",
+      "pokemon-vmax"
+    ],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "stage": "VMAX",
+    "hp": 340,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "evolvesFrom": "Eternatus V",
+    "retreat": 3,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Dread End",
+        "cost": "DC",
+        "damage": 0,
+        "damageText": "30×",
+        "text": "This attack does 30 damage for each of your Darkness Pokémon in play.",
+        "gxAttack": false,
+        "effect": {
+          "type": "fieldCountDamage",
+          "side": "self",
+          "amount": 30,
+          "mode": "replace",
+          "filter": {
+            "subtype": "Darkness"
+          },
+          "effectiveType": "Darkness"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Eternal Zone",
+        "text": "If all of your Pokémon in play are Darkness type, you can have up to 8 Pokémon on your Bench, and you can't put non-Darkness Pokémon into play. (If this Ability stops working, discard Pokémon from your Bench until you have 5.)",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "passive",
+        "effect": {
+          "type": "sm7Rule",
+          "rule": "swsh3EternalZone"
+        }
+      }
+    ],
+    "ancientTrait": null,
+    "prizeCards": 3,
+    "tagTeam": false,
+    "pokemonGX": false,
+    "isPokemonGX": false,
+    "pokemonV": true,
+    "pokemonVMAX": true,
+    "ruleBox": true,
+    "pokemonEX": false,
+    "pokemonEx": false,
+    "megaEvolution": false,
+    "breakEvolution": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredEnergyTypes": [
+        "Darkness"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Eternatus V"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "swsh3-117"
+  },
+  {
+    "id": "swsh11tg-TG23",
+    "setId": "swsh11tg",
+    "number": "TG23",
+    "name": "Adventurer's Discovery",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "rarity": "Rare Ultra",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "singleStrike": false,
+    "rapidStrike": false,
+    "fusionStrike": false,
+    "trainerType": "Supporter",
+    "attacks": [],
+    "text": "Search your deck for up to 3 Pokémon V, reveal them, and put them into your hand. Then, shuffle your deck.\nYou may play only 1 Supporter card during your turn.",
+    "effect": {
+      "type": "searchChosen",
+      "amount": 3,
+      "filter": {
+        "kind": "pokemon",
+        "tag": "pokemon-v"
+      },
+      "optional": true
+    },
+    "aceSpec": false,
+    "reprintOf": "swsh8-224"
+  },
+  {
+    "id": "swsh11tg-TG24",
+    "setId": "swsh11tg",
+    "number": "TG24",
+    "name": "Boss's Orders",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "rarity": "Rare Ultra",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "trainerType": "Supporter",
+    "attacks": [],
+    "text": "Switch 1 of your opponent's Benched Pokémon with their Active Pokémon.\nYou may play only 1 Supporter card during your turn.",
+    "effect": {
+      "type": "forceOpponentSwitch",
+      "chooseBy": "attacker"
+    },
+    "aceSpec": false,
+    "reprintOf": "swsh2-154"
+  },
+  {
+    "id": "swsh11tg-TG25",
+    "setId": "swsh11tg",
+    "number": "TG25",
+    "name": "Cook",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "rarity": "Rare Ultra",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "singleStrike": false,
+    "rapidStrike": false,
+    "fusionStrike": false,
+    "trainerType": "Supporter",
+    "attacks": [],
+    "text": "Heal 70 damage from your Active Pokémon.\nYou may play only 1 Supporter card during your turn.",
+    "effect": {
+      "type": "heal",
+      "target": "selfActive",
+      "amount": 70
+    },
+    "aceSpec": false,
+    "reprintOf": "swsh8-228"
+  },
+  {
+    "id": "swsh11tg-TG26",
+    "setId": "swsh11tg",
+    "number": "TG26",
+    "name": "Kabu",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "rarity": "Rare Ultra",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "trainerType": "Supporter",
+    "attacks": [],
+    "text": "Shuffle your hand into your deck. Then, draw 4 cards. If your Active Pokémon is your only Pokémon in play, draw 8 cards instead.\nYou may play only 1 Supporter card during your turn.",
+    "effect": {
+      "type": "sm7Rule",
+      "rule": "swsh3Kabu"
+    },
+    "aceSpec": false,
+    "reprintOf": "swsh3-163"
+  },
+  {
+    "id": "swsh11tg-TG27",
+    "setId": "swsh11tg",
+    "number": "TG27",
+    "name": "Nessa",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "rarity": "Rare Ultra",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "trainerType": "Supporter",
+    "attacks": [],
+    "text": "Put up to 4 in any combination of Water Pokémon and Water Energy cards from your discard pile into your hand.\nYou may play only 1 Supporter card during your turn.",
+    "effect": {
+      "type": "sm7Rule",
+      "rule": "swsh4Nessa",
+      "left": 4
+    },
+    "aceSpec": false,
+    "reprintOf": "swsh4-157"
+  },
+  {
+    "id": "swsh11tg-TG28",
+    "setId": "swsh11tg",
+    "number": "TG28",
+    "name": "Opal",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "rarity": "Rare Ultra",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "trainerType": "Supporter",
+    "attacks": [],
+    "text": "Flip 2 coins. Search your deck for a number of cards up to the number of heads, put them into your hand, and shuffle your deck.\nYou may play only 1 Supporter card during your turn.",
+    "effect": {
+      "type": "sm7Rule",
+      "rule": "swsh4Opal"
+    },
+    "aceSpec": false,
+    "reprintOf": "swsh4-158"
+  },
+  {
+    "id": "swsh11tg-TG29",
+    "setId": "swsh11tg",
+    "number": "TG29",
+    "name": "Pikachu VMAX",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Rare Secret",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [
+      "pokemon-v",
+      "pokemon-vmax"
+    ],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "stage": "VMAX",
+    "hp": 310,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "evolvesFrom": "Pikachu V",
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "G-Max Volt Tackle",
+        "cost": "LLL",
+        "damage": 120,
+        "damageText": "120+",
+        "text": "You may discard all Energy from this Pokémon. If you do, this attack does 150 more damage.",
+        "gxAttack": false,
+        "effect": {
+          "type": "sm7Rule",
+          "rule": "swsh4VoltTackle"
+        }
+      }
+    ],
+    "abilities": [],
+    "ancientTrait": null,
+    "prizeCards": 3,
+    "tagTeam": false,
+    "pokemonGX": false,
+    "isPokemonGX": false,
+    "pokemonV": true,
+    "pokemonVMAX": true,
+    "ruleBox": true,
+    "pokemonEX": false,
+    "pokemonEx": false,
+    "megaEvolution": false,
+    "breakEvolution": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Pikachu V"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "swsh4-44"
+  },
+  {
+    "id": "swsh11tg-TG30",
+    "setId": "swsh11tg",
+    "number": "TG30",
+    "name": "Mew VMAX",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Rare Secret",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [
+      "pokemon-v",
+      "pokemon-vmax",
+      "fusion-strike"
+    ],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "singleStrike": false,
+    "rapidStrike": false,
+    "fusionStrike": true,
+    "stage": "VMAX",
+    "hp": 310,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": "Mew V",
+    "retreat": 0,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Darkness",
+        "value": "×2"
+      }
+    ],
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "resistances": [
+      {
+        "type": "Fighting",
+        "value": "-30"
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Cross Fusion Strike",
+        "cost": "CC",
+        "damage": 0,
+        "damageText": null,
+        "text": "Choose 1 of your Benched Fusion Strike Pokémon's attacks and use it as this attack.",
+        "gxAttack": false,
+        "effect": {
+          "type": "copyAttack",
+          "source": "selfBench",
+          "filter": {
+            "tag": "fusion-strike"
+          },
+          "swsh2Copy": true,
+          "sm12Copy": true,
+          "nonGxOnly": true
+        }
+      },
+      {
+        "name": "Max Miracle",
+        "cost": "PP",
+        "damage": 130,
+        "damageText": "130",
+        "text": "This attack's damage isn't affected by any effects on your opponent's Active Pokémon.",
+        "gxAttack": false,
+        "effect": {
+          "type": "damageRule",
+          "ignoreEffects": true
+        }
+      }
+    ],
+    "abilities": [],
+    "ancientTrait": null,
+    "prizeCards": 3,
+    "tagTeam": false,
+    "pokemonGX": false,
+    "isPokemonGX": false,
+    "pokemonV": true,
+    "pokemonVMAX": true,
+    "ruleBox": true,
+    "pokemonEX": false,
+    "pokemonEx": false,
+    "megaEvolution": false,
+    "breakEvolution": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Mew V"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "swsh8-114"
+  }
+]

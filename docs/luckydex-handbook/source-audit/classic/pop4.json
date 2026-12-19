@@ -1,0 +1,1210 @@
+[
+  {
+    "id": "pop4-1",
+    "setId": "pop4",
+    "number": "1",
+    "name": "Chimecho δ",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "stage": "Basic",
+    "hp": 60,
+    "types": [
+      "Metal"
+    ],
+    "subtype": "Metal",
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknesses": [
+      {
+        "type": "Psychic",
+        "value": "×2"
+      }
+    ],
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistances": [],
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "pokemonStar": false,
+    "isPokemonStar": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Wrap",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Heads: Paralyze.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          }
+        }
+      },
+      {
+        "name": "Sonicboom",
+        "cost": "MC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "Ignore Weakness and Resistance.",
+        "effect": {
+          "type": "damageRule",
+          "ignoreWeakness": true,
+          "ignoreResistance": true
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "attacker",
+        "delta-species"
+      ],
+      "synergy": [],
+      "energyTypes": [
+        "Metal"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deltaSpecies": true
+  },
+  {
+    "id": "pop4-2",
+    "setId": "pop4",
+    "number": "2",
+    "name": "Deoxys δ",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "stage": "Basic",
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "deltaSpecies": true,
+    "holonEnergyPokemon": false,
+    "pokemonEx": false,
+    "isEx": false,
+    "pokemonStar": false,
+    "isPokemonStar": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Crystal Laser",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "During your next turn, Deoxys's attacks do 40 more damage to the Defending Pokémon (before applying Weakness and Resistance).",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex13:5:0"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Form Change",
+        "type": "activated",
+        "printedPowerType": "power",
+        "oncePerTurn": true,
+        "disabledByStatus": false,
+        "text": "Once during your turn (before your attack), you may search your deck for another Deoxys and switch it with Deoxys. (Any cards attached to Deoxys, damage counters, Special Conditions, and effects on it are now on the new Pokémon.) If you do, put Deoxys on top of your deck. Shuffle your deck afterward. You can't use more than 1 Form Change Poké-Power each turn.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex13:5:power"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "delta-species",
+        "search",
+        "disruption",
+        "form-change"
+      ],
+      "synergy": [
+        "delta-species",
+        "search",
+        "alternate-form"
+      ],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "inflicts": [],
+      "payoffs": [],
+      "specialEnergyPayoffs": [],
+      "requiresEnergyCards": [],
+      "requiredEnergyTypes": [],
+      "holonStadiumPayoff": false,
+      "preferredPartners": [],
+      "alternateFormCardIds": [
+        "ex8-16",
+        "ex8-17",
+        "ex8-18",
+        "ex9-2",
+        "ex13-3",
+        "ex13-4",
+        "ex13-6",
+        "pop4-2"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "conditionalAttackPayoffs": [],
+      "stages": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop4-3",
+    "setId": "pop4",
+    "number": "3",
+    "name": "Flygon",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "stage": "Stage 2",
+    "hp": 120,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknesses": [
+      {
+        "type": "Water",
+        "value": "×2"
+      }
+    ],
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistances": [],
+    "resistanceValue": null,
+    "evolvesFrom": "Vibrava",
+    "pokemonEx": false,
+    "isEx": false,
+    "pokemonStar": false,
+    "isPokemonStar": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Bite",
+        "cost": "FC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Sand Pit",
+        "cost": "FCCC",
+        "damage": 70,
+        "damageText": "70",
+        "text": "Opponent cannot retreat next turn.",
+        "effect": {
+          "type": "lock",
+          "action": "retreat",
+          "duration": "opponentTurn",
+          "target": "opponentActive"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Levitate",
+        "type": "passive",
+        "printedPowerType": "body",
+        "text": "Free retreat while any Energy is attached.",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop4-4",
+    "setId": "pop4",
+    "number": "4",
+    "name": "Mew",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "stage": "Basic",
+    "hp": 70,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknesses": [
+      {
+        "type": "Psychic",
+        "value": "×2"
+      }
+    ],
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistances": [],
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "pokemonStar": false,
+    "isPokemonStar": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Psyshock",
+        "cost": "PC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Heads: Paralyze.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          }
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Reactive Barrier",
+        "type": "passive",
+        "printedPowerType": "body",
+        "text": "React Energy prevents opposing attack effects, except damage.",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": [],
+      "requiresEnergyCards": [
+        "ex12-82"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop4-5",
+    "setId": "pop4",
+    "number": "5",
+    "name": "Sceptile",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "deckMeta": {
+      "roles": [
+        "energy"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Grass"
+      ],
+      "stages": []
+    },
+    "kind": "pokemon",
+    "stage": "Stage 2",
+    "evolvesFrom": "Grovyle",
+    "hp": 100,
+    "retreat": 3,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Water",
+    "resistanceValue": "-30",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Tail Rap",
+        "cost": "GCC",
+        "damage": 0,
+        "damageText": "50×",
+        "text": "Tail Rap: 50 times the heads on two flips.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 2,
+          "amount": 50,
+          "mode": "replace"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Energy Trans",
+        "type": "activated",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex1:energyTrans"
+        },
+        "printedPowerType": "power",
+        "disabledByStatus": true,
+        "expeditionSpecialCondition": true,
+        "oncePerTurn": false
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop4-6",
+    "setId": "pop4",
+    "number": "6",
+    "name": "Combusken",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Stage 1",
+    "hp": 70,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknesses": [
+      {
+        "type": "Water",
+        "value": "×2"
+      }
+    ],
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistances": [],
+    "resistanceValue": null,
+    "evolvesFrom": "Torchic",
+    "pokemonEx": false,
+    "isEx": false,
+    "pokemonStar": false,
+    "isPokemonStar": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Smokescreen",
+        "cost": "R",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Opponent must flip heads to attack next turn.",
+        "effect": {
+          "type": "attackCoinGate",
+          "target": "opponentActive",
+          "duration": "opponentTurn"
+        }
+      },
+      {
+        "name": "Sky Uppercut",
+        "cost": "RCC",
+        "damage": 40,
+        "damageText": "40",
+        "text": "Ignore Resistance.",
+        "effect": {
+          "type": "damageRule",
+          "ignoreResistance": true
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop4-7",
+    "setId": "pop4",
+    "number": "7",
+    "name": "Grovyle",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Stage 1",
+    "hp": 70,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknesses": [
+      {
+        "type": "Fire",
+        "value": "×2"
+      }
+    ],
+    "weaknessValue": "×2",
+    "resistance": "Water",
+    "resistances": [
+      {
+        "type": "Water",
+        "value": "-30"
+      }
+    ],
+    "resistanceValue": "-30",
+    "evolvesFrom": "Treecko",
+    "pokemonEx": false,
+    "isEx": false,
+    "pokemonStar": false,
+    "isPokemonStar": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Quick Attack",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "Heads: +10.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 10
+          }
+        }
+      },
+      {
+        "name": "Blot",
+        "cost": "GC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Heal 20 from Grovyle.",
+        "effect": {
+          "type": "healSelf",
+          "amount": 20
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [],
+      "energyTypes": [
+        "Grass"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop4-8",
+    "setId": "pop4",
+    "number": "8",
+    "name": "Heal Energy",
+    "kind": "energy",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "subtype": "Colorless",
+    "types": [
+      "Colorless"
+    ],
+    "specialEnergy": true,
+    "basicEnergy": false,
+    "effect": {
+      "type": "specialEnergy",
+      "provides": {
+        "Colorless": 1
+      }
+    },
+    "text": "Heal Energy provides Colorless Energy. When you attach this card from your hand to 1 of your Pokémon, remove 1 damage counter and all Special Conditions from that Pokémon. If Heal Energy is attached to Pokémon-ex, Heal Energy has no effect other than providing Energy.",
+    "deckMeta": {
+      "roles": [
+        "healing",
+        "energy"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "requiredStages": [],
+      "preferredEnergyTypes": [],
+      "synergy": [
+        "healing"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop4-9",
+    "setId": "pop4",
+    "number": "9",
+    "name": "Pokémon Fan Club",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "trainerType": "Supporter",
+    "technicalMachine": false,
+    "attacks": [],
+    "onAttach": null,
+    "effect": {
+      "type": "neoRule",
+      "rule": "aquapolis:fanClub",
+      "pop4BasicOnly": true
+    },
+    "text": "Search your deck for up to two Basic Pokémon and put them onto your Bench, then shuffle.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop4-10",
+    "setId": "pop4",
+    "number": "10",
+    "name": "Scramble Energy",
+    "kind": "energy",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "subtype": "Colorless",
+    "types": [
+      "Colorless"
+    ],
+    "specialEnergy": true,
+    "basicEnergy": false,
+    "effect": {
+      "type": "specialEnergy",
+      "provides": {
+        "Colorless": 1
+      }
+    },
+    "text": "Scramble Energy can be attached only to an Evolved Pokémon (excluding Pokémon-ex). Scramble Energy provides Colorless Energy. While in play, if you have more Prize cards left than your opponent, Scramble Energy provides every type of Energy but provides only 3 in any combination at a time. If the Pokémon Scramble Energy is attached to isn't an Evolved Pokémon (or evolves into Pokémon-ex), discard Scramble Energy.",
+    "deckMeta": {
+      "roles": [
+        "energy"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "requiredStages": [
+        "Stage 1",
+        "Stage 2"
+      ],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop4-11",
+    "setId": "pop4",
+    "number": "11",
+    "name": "Mudkip",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "hp": 50,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknesses": [
+      {
+        "type": "Grass",
+        "value": "×2"
+      }
+    ],
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistances": [],
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "pokemonStar": false,
+    "isPokemonStar": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Super Hypno Wave",
+        "cost": "WC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Put the Defending Pokémon to sleep.",
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "sleep"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop4-12",
+    "setId": "pop4",
+    "number": "12",
+    "name": "Pidgey",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "hp": 40,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknesses": [
+      {
+        "type": "Lightning",
+        "value": "×2"
+      }
+    ],
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistances": [
+      {
+        "type": "Fighting",
+        "value": "-30"
+      }
+    ],
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "pokemonStar": false,
+    "isPokemonStar": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Quick Attack",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20+",
+        "text": "Heads: +10.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 10
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [],
+      "energyTypes": [],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop4-13",
+    "setId": "pop4",
+    "number": "13",
+    "name": "Pikachu",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "hp": 50,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistances": [],
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "pokemonStar": false,
+    "isPokemonStar": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Spark",
+        "cost": "LC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Deal 10 damage to one opposing Benched Pokémon.",
+        "effect": {
+          "type": "benchDamage",
+          "side": "opponent",
+          "amount": 10
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop4-14",
+    "setId": "pop4",
+    "number": "14",
+    "name": "Squirtle",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Tackle",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Shell Retreat",
+        "type": "passive",
+        "printedPowerType": "body",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:power:46"
+        },
+        "text": "As long as Squirtle has any Energy cards attached to it, damage done to Squirtle by an opponent's attack is reduced by 10 (after applying Weakness and Resistance)."
+      }
+    ],
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop4-15",
+    "setId": "pop4",
+    "number": "15",
+    "name": "Treecko δ",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "hp": 40,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Water",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "deltaSpecies": true,
+    "pokemonEx": false,
+    "isEx": false,
+    "pokemonStar": false,
+    "isPokemonStar": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Pound",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Deals 10 damage.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex14:68:0"
+        }
+      },
+      {
+        "name": "Shining Claws",
+        "cost": "P",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Flip a coin. If heads, the Defending Pokémon is now Confused.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex14:68:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "delta-species"
+      ],
+      "synergy": [
+        "delta-species"
+      ],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [],
+      "inflicts": [
+        "confusion"
+      ],
+      "payoffs": [],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "conditionalTypes": [],
+      "requiresEnergyCards": [],
+      "requiresTools": [],
+      "physicalDeckEnergyPayoffs": [],
+      "triggerDependencies": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop4-16",
+    "setId": "pop4",
+    "number": "16",
+    "name": "Wobbuffet",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "hp": 80,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "retreat": 2,
+    "weakness": "Psychic",
+    "weaknesses": [
+      {
+        "type": "Psychic",
+        "value": "×2"
+      }
+    ],
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistances": [],
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "pokemonStar": false,
+    "isPokemonStar": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Nap",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Heal 20 from Wobbuffet.",
+        "effect": {
+          "type": "healSelf",
+          "amount": 20
+        }
+      },
+      {
+        "name": "Expand",
+        "cost": "PC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Take 20 less damage next turn.",
+        "effect": {
+          "type": "modifier",
+          "stat": "damageReduction",
+          "amount": 20,
+          "duration": "opponentTurn",
+          "scope": "self"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop4-17",
+    "setId": "pop4",
+    "number": "17",
+    "name": "Deoxys ex",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "stage": "Basic",
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "hp": 110,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": true,
+    "isEx": true,
+    "prizeCards": 2,
+    "attacks": [
+      {
+        "name": "Fastwave",
+        "cost": "CCC",
+        "damage": 50,
+        "damageText": "50",
+        "text": "This attack's damage isn't affected by Resistance, Poké-Powers, Poké-Bodies, or any other effects on the Defending Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex9:93:0"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Form Change",
+        "type": "activated",
+        "printedPowerType": "power",
+        "oncePerTurn": true,
+        "disabledByStatus": false,
+        "activeOnly": false,
+        "benchOnly": false,
+        "text": "Once during your turn (before your attack), you may search your deck for another Deoxys ex and switch it with Deoxys ex. (Any cards attached to Deoxys ex, damage counters, Special Conditions, and effects on it are now on the new Pokémon.) If you do, put Deoxys ex on top of your deck. Shuffle your deck afterward. You can't use more than 1 Form Change Poké-Power each turn.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex9:power:93"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "search",
+        "form-change",
+        "pokemon-ex"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "requiredStages": [],
+      "preferredEnergyTypes": [],
+      "synergy": [
+        "form-change"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  }
+]

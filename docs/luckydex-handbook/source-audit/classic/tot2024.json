@@ -1,0 +1,2412 @@
+[
+  {
+    "id": "tot2024-sv2-12",
+    "setId": "tot2024",
+    "number": "012/193",
+    "name": "Sprigatito",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "hp": 60,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Gather Sunlight",
+        "cost": "G",
+        "damage": 0,
+        "damageText": null,
+        "text": "Search your deck for up to 2 Basic Energy cards, reveal them, and put them into your hand. Then, shuffle your deck.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "sv1:energyFromZoneToHand",
+          "amount": 2
+        }
+      },
+      {
+        "name": "Seed Bomb",
+        "cost": "G",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "maxDeckCopies": 4,
+    "deckMeta": {
+      "roles": [
+        "search"
+      ],
+      "synergy": [
+        "search"
+      ],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "sv2-12"
+  },
+  {
+    "id": "tot2024-sv2-50",
+    "setId": "tot2024",
+    "number": "050/193",
+    "name": "Quaxly",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "hp": 70,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Reckless Charge",
+        "cost": "W",
+        "damage": 30,
+        "damageText": "30",
+        "text": "This Pokémon also does 10 damage to itself.",
+        "effect": {
+          "type": "selfDamage",
+          "amount": 10
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "maxDeckCopies": 4,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "sv2-50"
+  },
+  {
+    "id": "tot2024-sv3-130",
+    "setId": "tot2024",
+    "number": "130/197",
+    "name": "Umbreon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Stage 1",
+    "hp": 110,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "evolvesFrom": "Eevee",
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Feint Attack",
+        "cost": "D",
+        "damage": 0,
+        "damageText": null,
+        "text": "This attack does 50 damage to 1 of your opponent's Pokémon. This attack's damage isn't affected by Weakness or Resistance, or by any effects on that Pokémon.",
+        "effect": {
+          "type": "selectedDamage",
+          "target": "opponentPokemon",
+          "amount": 50,
+          "ignoreWeakness": true,
+          "ignoreResistance": true,
+          "ignoreEffects": true
+        }
+      },
+      {
+        "name": "Pitch-Black Blade",
+        "cost": "DCC",
+        "damage": 140,
+        "damageText": "140",
+        "text": "During your next turn, this Pokémon can't attack.",
+        "effect": {
+          "type": "lock",
+          "target": "self",
+          "action": "attack",
+          "duration": "nextOwnTurn"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "maxDeckCopies": 4,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredEnergyTypes": [
+        "Darkness"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Eevee"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "sv3-130"
+  },
+  {
+    "id": "tot2024-sv3-131",
+    "setId": "tot2024",
+    "number": "131/197",
+    "name": "Houndour",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "hp": 50,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Coordinated Pack",
+        "cost": "D",
+        "damage": 0,
+        "damageText": null,
+        "text": "For each of your Benched Houndour, search your deck for a Basic Darkness Energy card and attach it to that Houndour. Then, shuffle your deck.",
+        "effect": {
+          "type": "sm7Rule",
+          "rule": "sm9SearchAttach",
+          "amount": 8,
+          "energyTypes": [
+            "Darkness"
+          ],
+          "benchOnly": true,
+          "distinctTargets": true,
+          "targetFilter": {
+            "name": "Houndour"
+          },
+          "mandatory": true
+        }
+      },
+      {
+        "name": "Focus Fangs",
+        "cost": "DC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "Flip a coin. If tails, this attack does nothing.",
+        "effect": {
+          "type": "coinAttackGate",
+          "heads": {
+            "type": "noop"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "maxDeckCopies": 4,
+    "deckMeta": {
+      "roles": [
+        "search"
+      ],
+      "synergy": [
+        "search"
+      ],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredEnergyTypes": [
+        "Darkness"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "sv3-131"
+  },
+  {
+    "id": "tot2024-sv3-133",
+    "setId": "tot2024",
+    "number": "133/197",
+    "name": "Houndoom",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Stage 1",
+    "hp": 130,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "evolvesFrom": "Houndour",
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Daring Strike",
+        "cost": "DC",
+        "damage": 50,
+        "damageText": "50+",
+        "text": "If your opponent's Active Pokémon is an Evolution Pokémon, this attack does 70 more damage.",
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 70,
+          "condition": {
+            "type": "opponentMatches",
+            "filter": {
+              "evolved": true
+            }
+          }
+        }
+      },
+      {
+        "name": "Shadow Slash",
+        "cost": "DCC",
+        "damage": 130,
+        "damageText": "130",
+        "text": "Discard an Energy from this Pokémon.",
+        "effect": {
+          "type": "discardEnergyCard",
+          "target": "self",
+          "amount": 1
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "maxDeckCopies": 4,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredEnergyTypes": [
+        "Darkness"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Houndour"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "sv3-133"
+  },
+  {
+    "id": "tot2024-sv3-136",
+    "setId": "tot2024",
+    "number": "136/197",
+    "name": "Darkrai",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Rare Holo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "hp": 130,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Dark Slumber",
+        "cost": "D",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Your opponent's Active Pokémon is now Asleep.",
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "sleep"
+        }
+      },
+      {
+        "name": "Night Cyclone",
+        "cost": "DDC",
+        "damage": 120,
+        "damageText": "120",
+        "text": "Move all Energy from this Pokémon to your Benched Pokémon in any way you like.",
+        "effect": {
+          "type": "distributeEnergy",
+          "source": "self",
+          "target": "selfBench",
+          "amount": "all",
+          "includeSpecialEnergy": true
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "maxDeckCopies": 4,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredEnergyTypes": [
+        "Darkness"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "sv3-136"
+  },
+  {
+    "id": "tot2024-sv4-23",
+    "setId": "tot2024",
+    "number": "023/182",
+    "name": "Fuecoco",
+    "rarity": "Common",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 80,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Live Coal",
+        "cost": "R",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Ram",
+        "cost": "RR",
+        "damage": 30,
+        "damageText": "30",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Fire"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "sv4-23"
+  },
+  {
+    "id": "tot2024-sv4-77",
+    "setId": "tot2024",
+    "number": "077/182",
+    "name": "Pumpkaboo",
+    "rarity": "Common",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 60,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Seed Bomb",
+        "cost": "P",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Reckless Charge",
+        "cost": "CC",
+        "damage": 40,
+        "damageText": "40",
+        "text": "This Pokémon also does 20 damage to itself.",
+        "effect": {
+          "type": "selfDamage",
+          "amount": 20
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "sv4-77"
+  },
+  {
+    "id": "tot2024-sv4-78",
+    "setId": "tot2024",
+    "number": "078/182",
+    "name": "Gourgeist",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 110,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": "Pumpkaboo",
+    "retreat": 2,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Shadow Bind",
+        "cost": "PCC",
+        "damage": 100,
+        "damageText": "100",
+        "text": "During your opponent's next turn, the Defending Pokémon can't retreat.",
+        "effect": {
+          "type": "lock",
+          "target": "opponentActive",
+          "action": "retreat",
+          "duration": "opponentTurn"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Startling Pumpkin",
+        "text": "If this Pokémon is Knocked Out by damage from an attack from your opponent's Pokémon, discard 2 random cards from your opponent's hand.",
+        "type": "triggered",
+        "event": "knockedOutByAttack",
+        "opponentAttackOnly": true,
+        "effect": {
+          "type": "discardHand",
+          "side": "opponent",
+          "amount": 2
+        }
+      }
+    ],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Pumpkaboo"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "sv4-78"
+  },
+  {
+    "id": "tot2024-sv4pt5-18",
+    "setId": "tot2024",
+    "number": "018/091",
+    "name": "Pikachu",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Rare Holo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "hp": 70,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Growl",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "During your opponent's next turn, the Defending Pokémon's attacks do 20 less damage (before applying Weakness and Resistance).",
+        "effect": {
+          "type": "modifier",
+          "stat": "attackDamage",
+          "amount": -20,
+          "scope": "opponentActive",
+          "duration": "opponentTurn"
+        }
+      },
+      {
+        "name": "Pika Bolt",
+        "cost": "LC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "maxDeckCopies": 4,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "sv4pt5-18"
+  },
+  {
+    "id": "tot2024-sv4pt5-37",
+    "setId": "tot2024",
+    "number": "037/091",
+    "name": "Mimikyu",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Rare Holo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "hp": 70,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Ghost Eye",
+        "cost": "PC",
+        "damage": 0,
+        "damageText": null,
+        "text": "Put 7 damage counters on your opponent's Active Pokémon.",
+        "effect": {
+          "type": "placeDamageCounters",
+          "target": "opponentActive",
+          "amount": 70
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Safeguard",
+        "text": "Prevent all damage done to this Pokémon by attacks from your opponent's Pokémon ex and Pokémon V.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "passive",
+        "effect": {
+          "type": "preventDamage",
+          "target": "self",
+          "duration": "whileInPlay",
+          "attackerFilter": {
+            "anyOf": [
+              {
+                "nameContains": " ex"
+              },
+              {
+                "tag": "pokemon-v"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "maxDeckCopies": 4,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "sv4pt5-37"
+  },
+  {
+    "id": "tot2024-sv4pt5-42",
+    "name": "Greavard",
+    "number": "042/091",
+    "setId": "tot2024",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "stage": "Basic",
+    "hp": 70,
+    "retreat": 2,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Graveyard Gamboling",
+        "cost": "P",
+        "damage": 10,
+        "damageText": "10×",
+        "description": "10 damage for every Psychic Pokémon in your discard.",
+        "effect": {
+          "type": "discardCountDamage",
+          "amount": 10,
+          "mode": "replace",
+          "filter": {
+            "kind": "pokemon",
+            "subtype": "Psychic"
+          }
+        },
+        "text": "This attack does 10 damage for each Psychic Pokémon in your discard pile."
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "prizeCards": 1,
+    "isEx": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": [],
+      "requiresTools": []
+    },
+    "maxDeckCopies": 4,
+    "reprintOf": "sv4pt5-42"
+  },
+  {
+    "id": "tot2024-sv4pt5-43",
+    "name": "Houndstone",
+    "number": "043/091",
+    "setId": "tot2024",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "stage": "Stage 1",
+    "hp": 140,
+    "retreat": 3,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Greavard",
+    "attacks": [
+      {
+        "name": "Last Respects",
+        "cost": "PP",
+        "damage": 80,
+        "damageText": "80+",
+        "description": "80 damage plus 10 per Psychic Pokémon in your discard.",
+        "effect": {
+          "type": "discardCountDamage",
+          "amount": 10,
+          "filter": {
+            "kind": "pokemon",
+            "subtype": "Psychic"
+          }
+        },
+        "text": "This attack does 10 more damage for each Psychic Pokémon in your discard pile."
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "prizeCards": 1,
+    "isEx": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Greavard"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "requiresTools": []
+    },
+    "maxDeckCopies": 4,
+    "reprintOf": "sv4pt5-43"
+  },
+  {
+    "id": "tot2024-sv4pt5-57",
+    "setId": "tot2024",
+    "number": "057/091",
+    "name": "Gengar",
+    "rarity": "Rare Holo",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 2",
+    "hp": 130,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "evolvesFrom": "Haunter",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Nightmare",
+        "cost": "DC",
+        "damage": 100,
+        "damageText": "100",
+        "text": "Your opponent's Active Pokémon is now Asleep.",
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "sleep"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Night Gate",
+        "text": "Once during your turn, you may switch your Active Pokémon with 1 of your Benched Pokémon.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "switch",
+          "side": "self"
+        }
+      }
+    ],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredEnergyTypes": [
+        "Darkness"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Haunter"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "sv4pt5-57"
+  },
+  {
+    "id": "tot2024-sv5-77",
+    "setId": "tot2024",
+    "number": "077/162",
+    "name": "Scream Tail",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "ancient": true,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 90,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Supportive Singing",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Heal 100 damage from 1 of your Benched Ancient Pokémon.",
+        "effect": {
+          "type": "chooseTarget",
+          "target": "selfBench",
+          "filter": {
+            "ancient": true
+          },
+          "effect": {
+            "type": "heal",
+            "target": "selfBench",
+            "amount": 100
+          }
+        }
+      },
+      {
+        "name": "Hyper Voice",
+        "cost": "CC",
+        "damage": 40,
+        "damageText": "40",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [
+        "healing"
+      ],
+      "synergy": [
+        "healing"
+      ],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "sv5-77"
+  },
+  {
+    "id": "tot2024-sv5-78",
+    "setId": "tot2024",
+    "number": "078/162",
+    "name": "Flutter Mane",
+    "rarity": "Rare Holo",
+    "source": "tcg",
+    "ancient": true,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 90,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Hex Hurl",
+        "cost": "CCC",
+        "damage": 90,
+        "damageText": "90",
+        "text": "Put 2 damage counters on your opponent's Benched Pokémon in any way you like.",
+        "effect": {
+          "type": "sm7Rule",
+          "rule": "sv5HexHurl"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Midnight Fluttering",
+        "text": "As long as this Pokémon is in the Active Spot, your opponent's Active Pokémon has no Abilities, except for Midnight Fluttering.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "passive",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "sv5-78"
+  },
+  {
+    "id": "tot2024-sv5-102",
+    "setId": "tot2024",
+    "number": "102/162",
+    "name": "Gastly",
+    "rarity": "Common",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 60,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Mysterious Beam",
+        "cost": "D",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip a coin. If heads, discard an Energy from your opponent's Active Pokémon.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "discardEnergyCard",
+            "target": "opponentActive",
+            "amount": 1
+          },
+          "tails": {
+            "type": "noop"
+          }
+        }
+      },
+      {
+        "name": "Suffocating Gas",
+        "cost": "DD",
+        "damage": 30,
+        "damageText": "30",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredEnergyTypes": [
+        "Darkness"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "sv5-102"
+  },
+  {
+    "id": "tot2024-sv5-103",
+    "setId": "tot2024",
+    "number": "103/162",
+    "name": "Haunter",
+    "rarity": "Common",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 90,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "evolvesFrom": "Gastly",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Super Poison Breath",
+        "cost": "DD",
+        "damage": 30,
+        "damageText": "30",
+        "text": "Your opponent's Active Pokémon is now Poisoned.",
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "poison"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredEnergyTypes": [
+        "Darkness"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Gastly"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "sv5-103"
+  },
+  {
+    "id": "tot2024-sv5-139",
+    "setId": "tot2024",
+    "number": "139/162",
+    "name": "Iron Jugulis",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "ancient": false,
+    "future": true,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 130,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Blasting Wind",
+        "cost": "CCC",
+        "damage": 110,
+        "damageText": "110",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Automated Combat",
+        "text": "If this Pokémon is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), put 3 damage counters on the Attacking Pokémon.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "triggered",
+        "event": "damagedByAttack",
+        "activeOnly": true,
+        "opponentAttackOnly": true,
+        "effect": {
+          "type": "placeDamageCounters",
+          "target": "opponentActive",
+          "amount": 30
+        }
+      }
+    ],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "sv5-139"
+  },
+  {
+    "id": "tot2024-sv6-12",
+    "setId": "tot2024",
+    "number": "012/167",
+    "name": "Phantump",
+    "rarity": "Common",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 70,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Leech Seed",
+        "cost": "GC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Heal 20 damage from this Pokémon.",
+        "effect": {
+          "type": "healSelf",
+          "amount": 20
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [
+        "healing"
+      ],
+      "synergy": [
+        "healing"
+      ],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "sv6-12"
+  },
+  {
+    "id": "tot2024-sv6-13",
+    "setId": "tot2024",
+    "number": "013/167",
+    "name": "Trevenant",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 120,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": "Phantump",
+    "retreat": 3,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Giga Drain",
+        "cost": "GC",
+        "damage": 50,
+        "damageText": "50",
+        "text": "Heal from this Pokémon the same amount of damage you did to your opponent's Active Pokémon.",
+        "effect": {
+          "type": "drain"
+        }
+      },
+      {
+        "name": "Forest Dump",
+        "cost": "GGC",
+        "damage": 130,
+        "damageText": "130",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [
+        "healing"
+      ],
+      "synergy": [
+        "healing"
+      ],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Phantump"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "sv6-13"
+  },
+  {
+    "id": "tot2024-sv6-21",
+    "setId": "tot2024",
+    "number": "021/167",
+    "name": "Poltchageist",
+    "rarity": "Common",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 40,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Tea Server",
+        "cost": "G",
+        "damage": 0,
+        "damageText": null,
+        "text": "Put a Basic Grass Energy card from your discard pile into your hand.",
+        "effect": {
+          "type": "searchChosen",
+          "source": "discard",
+          "amount": 1,
+          "filter": {
+            "kind": "energy",
+            "basicEnergy": true,
+            "subtype": "Grass"
+          }
+        }
+      },
+      {
+        "name": "Surprise Attack",
+        "cost": "G",
+        "damage": 30,
+        "damageText": "30",
+        "text": "Flip a coin. If tails, this attack does nothing.",
+        "effect": {
+          "type": "coinAttackGate",
+          "heads": {
+            "type": "noop"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "sv6-21"
+  },
+  {
+    "id": "tot2024-sv6-22",
+    "setId": "tot2024",
+    "number": "022/167",
+    "name": "Sinistcha",
+    "rarity": "Rare Holo",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 70,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": "Poltchageist",
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Cursed Drop",
+        "cost": "G",
+        "damage": 0,
+        "damageText": null,
+        "text": "Put 4 damage counters on your opponent's Pokémon in any way you like.",
+        "effect": {
+          "type": "sm7Rule",
+          "rule": "sv6CursedDrop",
+          "left": 4
+        }
+      },
+      {
+        "name": "Spill the Tea",
+        "cost": "G",
+        "damage": 0,
+        "damageText": "70×",
+        "text": "Discard up to 3 Grass Energy cards from your Pokémon. This attack does 70 damage for each card you discarded in this way.",
+        "effect": {
+          "type": "sm7Rule",
+          "rule": "sv6SpillTea"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Poltchageist"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "sv6-22"
+  },
+  {
+    "id": "tot2024-sv6-24",
+    "setId": "tot2024",
+    "number": "024/167",
+    "name": "Teal Mask Ogerpon",
+    "rarity": "Rare Holo",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 110,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Mountain Stroll",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Search your deck for up to 2 Basic Energy cards, reveal them, and put them into your hand. Then, shuffle your deck.",
+        "effect": {
+          "type": "searchChosen",
+          "source": "deck",
+          "amount": 2,
+          "filter": {
+            "kind": "energy",
+            "basicEnergy": true
+          },
+          "optional": true
+        }
+      },
+      {
+        "name": "Ogre Comeback",
+        "cost": "GC",
+        "damage": 20,
+        "damageText": "20+",
+        "text": "This attack does 20 more damage for each of your opponent's Benched Pokémon.",
+        "effect": {
+          "type": "benchCountDamage",
+          "side": "opponent",
+          "amount": 20,
+          "mode": "add"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [
+        "search"
+      ],
+      "synergy": [
+        "search"
+      ],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "sv6-24"
+  },
+  {
+    "id": "tot2024-sv6-36",
+    "setId": "tot2024",
+    "number": "036/167",
+    "name": "Litwick",
+    "rarity": "Common",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 60,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Call for Family",
+        "cost": "R",
+        "damage": 0,
+        "damageText": null,
+        "text": "Search your deck for a Basic Pokémon and put it onto your Bench. Then, shuffle your deck.",
+        "effect": {
+          "type": "benchFromDeck",
+          "amount": 1,
+          "filter": {
+            "kind": "pokemon",
+            "stage": "Basic"
+          },
+          "choose": true
+        }
+      },
+      {
+        "name": "Live Coal",
+        "cost": "RC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [
+        "search"
+      ],
+      "synergy": [
+        "search"
+      ],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Fire"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "sv6-36"
+  },
+  {
+    "id": "tot2024-sv6-37",
+    "setId": "tot2024",
+    "number": "037/167",
+    "name": "Lampent",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 80,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "evolvesFrom": "Litwick",
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Live Coal",
+        "cost": "R",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Burn It All Up",
+        "cost": "RC",
+        "damage": 60,
+        "damageText": "60",
+        "text": "Discard all Energy from this Pokémon.",
+        "effect": {
+          "type": "discardEnergyCard",
+          "target": "self",
+          "amount": "all"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Fire"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Litwick"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "sv6-37"
+  },
+  {
+    "id": "tot2024-sv6-38",
+    "setId": "tot2024",
+    "number": "038/167",
+    "name": "Chandelure",
+    "rarity": "Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 2",
+    "hp": 130,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "evolvesFrom": "Lampent",
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Mind Ruler",
+        "cost": "R",
+        "damage": 0,
+        "damageText": "30×",
+        "text": "This attack does 30 damage for each card in your opponent's hand.",
+        "effect": {
+          "type": "handCountDamage",
+          "source": "opponent",
+          "amount": 30,
+          "mode": "replace"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Alluring Light",
+        "text": "Once during your turn, you may have each player draw a card.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "draw",
+              "amount": 1
+            },
+            {
+              "type": "draw",
+              "side": "opponent",
+              "amount": 1
+            }
+          ]
+        }
+      }
+    ],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Fire"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Lampent"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "sv6-38"
+  },
+  {
+    "id": "tot2024-sv6-95",
+    "setId": "tot2024",
+    "number": "095/167",
+    "name": "Munkidori",
+    "rarity": "Rare Holo",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 110,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Mind Bend",
+        "cost": "PC",
+        "damage": 60,
+        "damageText": "60",
+        "text": "Your opponent's Active Pokémon is now Confused.",
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "confusion"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Adrena-Brain",
+        "text": "Once during your turn, if this Pokémon has any Darkness Energy attached, you may move up to 3 damage counters from 1 of your Pokémon to 1 of your opponent's Pokémon.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "sm7Rule",
+          "rule": "sv6AdrenaBrain",
+          "condition": {
+            "type": "sv6DarknessAttached"
+          }
+        }
+      }
+    ],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "sv6-95"
+  },
+  {
+    "id": "tot2024-sv6-96",
+    "setId": "tot2024",
+    "number": "096/167",
+    "name": "Fezandipiti",
+    "rarity": "Rare Holo",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 120,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Energy Feather",
+        "cost": "P",
+        "damage": 0,
+        "damageText": "30×",
+        "text": "This attack does 30 damage for each Energy attached to this Pokémon.",
+        "effect": {
+          "type": "energyDamage",
+          "source": "self",
+          "amount": 30,
+          "mode": "replace"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Adrena-Pheromone",
+        "text": "If this Pokémon has any Darkness Energy attached and is damaged by an attack, flip a coin. If heads, prevent that damage.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "passive",
+        "effect": {
+          "type": "coinDamageGuard",
+          "preventAll": true,
+          "condition": {
+            "type": "sv6DarknessAttached"
+          }
+        }
+      }
+    ],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "sv6-96"
+  },
+  {
+    "id": "tot2024-sv6-111",
+    "setId": "tot2024",
+    "number": "111/167",
+    "name": "Okidogi",
+    "rarity": "Rare Holo",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 130,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Good Punch",
+        "cost": "FF",
+        "damage": 70,
+        "damageText": "70",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Adrena-Power",
+        "text": "If this Pokémon has any Darkness Energy attached, it gets +100 HP, and the attacks it uses do 100 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance).",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "passive",
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "modifier",
+              "stat": "maxHp",
+              "amount": 100,
+              "scope": "self",
+              "duration": "whileInPlay",
+              "condition": {
+                "type": "sv6DarknessAttached"
+              }
+            },
+            {
+              "type": "modifier",
+              "stat": "attackDamageActiveOnly",
+              "amount": 100,
+              "scope": "self",
+              "duration": "whileInPlay",
+              "condition": {
+                "type": "sv6DarknessAttached"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "preferredEnergyTypes": [
+        "Fighting"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "sv6-111"
+  }
+]

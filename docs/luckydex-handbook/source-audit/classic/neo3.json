@@ -1,0 +1,3776 @@
+[
+  {
+    "id": "neo3-1",
+    "setId": "neo3",
+    "number": "1",
+    "name": "Ampharos",
+    "kind": "pokemon",
+    "rarity": "Rare Holo",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 2",
+    "hp": 90,
+    "retreat": 3,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Flaaffy",
+    "attacks": [
+      {
+        "name": "Attract Current",
+        "cost": "L",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:attractCurrent"
+        },
+        "text": "Flip three coins. For each heads, find a Lightning Energy in the ordered Basic Energy supply and attach it to one of your Lightning Pokémon.",
+        "unimplemented": false
+      },
+      {
+        "name": "Gigavolt",
+        "cost": "LLLC",
+        "damage": 40,
+        "damageText": "40+",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 20
+          },
+          "tails": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          }
+        },
+        "text": "Heads: 60 damage. Tails: 40 damage and Paralyze the defender.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-2",
+    "setId": "neo3",
+    "number": "2",
+    "name": "Blissey",
+    "kind": "pokemon",
+    "rarity": "Rare Holo",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 120,
+    "retreat": 2,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Chansey",
+    "attacks": [
+      {
+        "name": "Body Slam",
+        "cost": "CCCC",
+        "damage": 30,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Flip a coin. On heads, Paralyze the defending Pokémon.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Softboiled",
+        "type": "triggered",
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:softboiled"
+        },
+        "text": "When you evolve Chansey into Blissey, flip a coin. Heal 80 damage on heads or 40 on tails.",
+        "event": "evolved",
+        "fromHandOnly": true,
+        "printedPowerType": "power",
+        "disabledByStatus": false
+      }
+    ],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-3",
+    "setId": "neo3",
+    "number": "3",
+    "name": "Celebi",
+    "kind": "pokemon",
+    "rarity": "Rare Holo",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Psychic Damage",
+        "cost": "P",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "coins": 3,
+          "scaleAmountByHeads": true,
+          "heads": {
+            "type": "placeDamageCounters",
+            "target": "opponentActive",
+            "amount": 10
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Flip three coins. Put one damage counter on the defender for every heads.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Time Travel",
+        "type": "passive",
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:timetravel"
+        },
+        "text": "If an opposing attack would knock out Celebi, flip a coin. On heads, shuffle Celebi and its attached cards into your deck instead. Disabled by status conditions.",
+        "printedPowerType": "power",
+        "disabledByStatus": true
+      }
+    ],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-4",
+    "setId": "neo3",
+    "number": "4",
+    "name": "Crobat",
+    "kind": "pokemon",
+    "rarity": "Rare Holo",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 2",
+    "hp": 90,
+    "retreat": 0,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Golbat",
+    "attacks": [
+      {
+        "name": "Triggered Poison",
+        "cost": "G",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:triggeredPoison"
+        },
+        "text": "If your opponent attaches Energy to the defender next turn, Poison that Pokémon.",
+        "unimplemented": false
+      },
+      {
+        "name": "Cross Attack",
+        "cost": "GGC",
+        "damage": 0,
+        "damageText": "20×",
+        "effect": {
+          "type": "coinDamageStatus",
+          "coins": 4,
+          "amount": 20,
+          "minHeads": 2,
+          "status": "confusion",
+          "mode": "replace"
+        },
+        "text": "Flip four coins; deal 20 per heads. With at least two heads, also Confuse the defender.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-5",
+    "setId": "neo3",
+    "number": "5",
+    "name": "Delibird",
+    "kind": "pokemon",
+    "rarity": "Rare Holo",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Present",
+        "cost": "CC",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:present"
+        },
+        "text": "Flip three coins: one heads deals 40 damage; two heads heal 30 from the defender; three heads deal 60; three tails heal all the defender's damage.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-6",
+    "setId": "neo3",
+    "number": "6",
+    "name": "Entei",
+    "kind": "pokemon",
+    "rarity": "Rare Holo",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 80,
+    "retreat": 1,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Searing Flames",
+        "cost": "RRR",
+        "damage": 60,
+        "damageText": null,
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:searingFlames"
+        },
+        "text": "Discard two Fire Energy attached to Entei or this attack does nothing.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Howl",
+        "type": "triggered",
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:howl"
+        },
+        "text": "When played from hand, optionally resolve up to five top-deck cards: attach revealed Fire Energy to your Fire Pokémon. Energy Zone substitution: heads attach Fire and keep the top card; tails discard it. Using this Power ends your turn.",
+        "event": "benched",
+        "fromHandOnly": true,
+        "printedPowerType": "power",
+        "disabledByStatus": false
+      }
+    ],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-7",
+    "setId": "neo3",
+    "number": "7",
+    "name": "Ho-oh",
+    "kind": "pokemon",
+    "rarity": "Rare Holo",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 90,
+    "retreat": 2,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Stoke",
+        "cost": "R",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:stoke"
+        },
+        "text": "Attach one Fire Energy from the Basic Energy supply to Ho-oh.",
+        "unimplemented": false
+      },
+      {
+        "name": "Sacred Fire",
+        "cost": "RRR",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "selectedDamage",
+            "target": "opponentPokemon",
+            "amount": 40,
+            "ignoreWeakness": true,
+            "ignoreResistance": true
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Heads: choose any opposing Pokémon and deal 40 damage, ignoring Weakness and Resistance. Tails: no damage.",
+        "unimplemented": false
+      },
+      {
+        "name": "Dive Bomb",
+        "cost": "RRRRR",
+        "damage": 90,
+        "damageText": null,
+        "effect": {
+          "type": "coinAttackGate",
+          "heads": {
+            "type": "noop"
+          }
+        },
+        "text": "Flip a coin. On tails, this attack misses completely.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-8",
+    "setId": "neo3",
+    "number": "8",
+    "name": "Houndoom",
+    "kind": "pokemon",
+    "rarity": "Rare Holo",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 1,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Houndour",
+    "attacks": [
+      {
+        "name": "Dark Flame",
+        "cost": "R",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:darkFlame"
+        },
+        "text": "Discard one attached Fire Energy or this attack fails. Attach a discarded Darkness Energy to Houndoom if available.",
+        "unimplemented": false
+      },
+      {
+        "name": "Black Fang",
+        "cost": "DCC",
+        "damage": 30,
+        "damageText": "30+",
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:blackFang"
+        },
+        "text": "Flip once for each Darkness Energy attached to Houndoom; deal 10 extra damage per heads.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-9",
+    "setId": "neo3",
+    "number": "9",
+    "name": "Jumpluff",
+    "kind": "pokemon",
+    "rarity": "Rare Holo",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 2",
+    "hp": 70,
+    "retreat": 0,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Skiploom",
+    "attacks": [
+      {
+        "name": "Evolutionary Spore",
+        "cost": "G",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:evolutionarySpore"
+        },
+        "text": "Evolve any number of your Hoppip and Skiploom by finding their matching evolution cards in your deck.",
+        "unimplemented": false
+      },
+      {
+        "name": "Solarbeam",
+        "cost": "G",
+        "damage": 30,
+        "damageText": null,
+        "effect": {
+          "type": "noop"
+        },
+        "text": "Deal 30 damage.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-10",
+    "setId": "neo3",
+    "number": "10",
+    "name": "Magneton",
+    "kind": "pokemon",
+    "rarity": "Rare Holo",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 80,
+    "retreat": 2,
+    "types": [
+      "Metal"
+    ],
+    "subtype": "Metal",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Magnemite",
+    "attacks": [
+      {
+        "name": "Plasma",
+        "cost": "LLC",
+        "damage": 30,
+        "damageText": null,
+        "effect": {
+          "type": "attachEnergyFromDiscard",
+          "target": "self",
+          "energyType": "Lightning",
+          "amount": 1
+        },
+        "text": "Attach one discarded Lightning Energy to Magneton, if available.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Electromagnetic Power",
+        "type": "activated",
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:electromagneticpower"
+        },
+        "text": "Move an attached Energy between your Magnemite, Magneton or Dark Magneton as often as you like before attacking. Disabled by status conditions.",
+        "oncePerTurn": false,
+        "printedPowerType": "power",
+        "disabledByStatus": true
+      }
+    ],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-11",
+    "setId": "neo3",
+    "number": "11",
+    "name": "Misdreavus",
+    "kind": "pokemon",
+    "rarity": "Rare Holo",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Night Eyes",
+        "cost": "P",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "status",
+              "target": "opponentActive",
+              "status": "sleep"
+            },
+            {
+              "type": "neoRule",
+              "rule": "revelation:nightEyes"
+            }
+          ]
+        },
+        "text": "Put the defender to Sleep and mark it as hit by Night Eyes.",
+        "unimplemented": false
+      },
+      {
+        "name": "Perish Song",
+        "cost": "PPP",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:perishSong"
+        },
+        "text": "Knock out the defender if it is still Asleep and was hit by Night Eyes last turn.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-12",
+    "setId": "neo3",
+    "number": "12",
+    "name": "Porygon2",
+    "kind": "pokemon",
+    "rarity": "Rare Holo",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Porygon",
+    "attacks": [
+      {
+        "name": "Delta Beam",
+        "cost": "CCC",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "neoRule",
+            "rule": "revelation:deltaBeam"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Flip a coin. On heads, choose Sleep, Confusion or Paralysis for the defender.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Energy Converter",
+        "type": "activated",
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:energyconverter"
+        },
+        "text": "Once per turn, change one attached Basic Energy to a chosen type until your turn ends. If Porygon2 becomes Asleep, Confused or Paralyzed, it reverts immediately; the Power cannot be used under those conditions.",
+        "oncePerTurn": true,
+        "printedPowerType": "power",
+        "disabledByStatus": true
+      }
+    ],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-13",
+    "setId": "neo3",
+    "number": "13",
+    "name": "Raikou",
+    "kind": "pokemon",
+    "rarity": "Rare Holo",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 80,
+    "retreat": 1,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Lightning Tackle",
+        "cost": "LLL",
+        "damage": 50,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "noop"
+          },
+          "tails": {
+            "type": "selfDamage",
+            "amount": 20
+          }
+        },
+        "text": "Flip a coin. On tails, Raikou damages itself for 20.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Lightning Burst",
+        "type": "triggered",
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:lightningburst"
+        },
+        "text": "When Lightning Energy is attached from hand to Raikou, the opponent must switch their Active Pokémon with a Benched Pokémon if possible. Disabled by Sleep, Confusion or Paralysis.",
+        "event": "energyAttached",
+        "printedPowerType": "power",
+        "disabledByStatus": true
+      }
+    ],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-14",
+    "setId": "neo3",
+    "number": "14",
+    "name": "Suicune",
+    "kind": "pokemon",
+    "rarity": "Rare Holo",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 70,
+    "retreat": 1,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Aurora Wave",
+        "cost": "WWW",
+        "damage": 30,
+        "damageText": null,
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:auroraWave"
+        },
+        "text": "Flip two coins: two heads Paralyze; exactly one heads puts the defender to Sleep.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Crystal Body",
+        "type": "passive",
+        "effect": {
+          "type": "preventEffects",
+          "duration": "whileInPlay",
+          "scope": "self"
+        },
+        "text": "Suicune ignores effects of opposing attacks other than damage. This protection stops during Sleep, Confusion or Paralysis.",
+        "printedPowerType": "power",
+        "disabledByStatus": true
+      }
+    ],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-15",
+    "setId": "neo3",
+    "number": "15",
+    "name": "Aerodactyl",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 60,
+    "retreat": 2,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Mysterious Fossil",
+    "attacks": [
+      {
+        "name": "Fly",
+        "cost": "CCC",
+        "damage": 30,
+        "damageText": null,
+        "effect": {
+          "type": "coinAttackGate",
+          "heads": {
+            "type": "preventDamage",
+            "target": "self",
+            "duration": "opponentTurn",
+            "effects": true
+          }
+        },
+        "text": "Heads: prevent all attacks and effects against Aerodactyl next turn. Tails: no damage or effect.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Prehistoric Memory",
+        "type": "passive",
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:prehistoricmemory"
+        },
+        "text": "Evolved Pokémon may use attacks from their previous Evolution stages, paying the printed Energy costs. Applies to both players. Disabled during Sleep, Confusion or Paralysis.",
+        "printedPowerType": "power",
+        "disabledByStatus": true
+      }
+    ],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-16",
+    "setId": "neo3",
+    "number": "16",
+    "name": "Celebi",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Psychic Leaf",
+        "cost": "GG",
+        "damage": 10,
+        "damageText": "10+",
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:psychicLeaf"
+        },
+        "text": "Flip a coin for each Energy attached to the defender. Add 10 damage per heads; heal Celebi by the actual damage dealt.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-17",
+    "setId": "neo3",
+    "number": "17",
+    "name": "Entei",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 0,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Mega Flame",
+        "cost": "RRR",
+        "damage": 50,
+        "damageText": null,
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:megaFlame"
+        },
+        "text": "Flip two coins. For each tails, discard an attached Energy card if possible.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Legendary Body",
+        "type": "passive",
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:legendarybody"
+        },
+        "text": "While Entei is Active, Trainer effects other than Stadiums cannot affect it or its attached Energy. Attached Trainers are discarded.",
+        "printedPowerType": "power",
+        "disabledByStatus": false,
+        "activeOnly": true
+      }
+    ],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-18",
+    "setId": "neo3",
+    "number": "18",
+    "name": "Ho-oh",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 90,
+    "retreat": 2,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Rainbow Burn",
+        "cost": "CCCC",
+        "damage": 30,
+        "damageText": "30+",
+        "effect": {
+          "type": "energyTypeCountDamage",
+          "amount": 10
+        },
+        "text": "Add 10 damage for each different Basic Energy type attached to Ho-oh.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-19",
+    "setId": "neo3",
+    "number": "19",
+    "name": "Kingdra",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 2",
+    "hp": 90,
+    "retreat": 2,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Seadra",
+    "attacks": [
+      {
+        "name": "Genetic Memory",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "copyAttack",
+          "source": "previousEvolution"
+        },
+        "text": "Use an attack on Kingdra's underlying Basic or Evolution cards without paying its Energy cost.",
+        "unimplemented": false
+      },
+      {
+        "name": "Twister",
+        "cost": "WWCC",
+        "damage": 50,
+        "damageText": null,
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:twister"
+        },
+        "text": "Flip twice. Discard an Energy from the defender for each heads; two tails means no damage.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-20",
+    "setId": "neo3",
+    "number": "20",
+    "name": "Lugia",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 90,
+    "retreat": 2,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Aerowing",
+        "cost": "CCCC",
+        "damage": 40,
+        "damageText": null,
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:aerowing"
+        },
+        "text": "You may flip a coin: heads doubles this attack's damage to 80; tails makes it miss.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-21",
+    "setId": "neo3",
+    "number": "21",
+    "name": "Raichu",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 80,
+    "retreat": 1,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Pikachu",
+    "attacks": [
+      {
+        "name": "Thundershock",
+        "cost": "LC",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Flip a coin. Heads: Paralyze the defender.",
+        "unimplemented": false
+      },
+      {
+        "name": "Lightning Strike",
+        "cost": "LLL",
+        "damage": 40,
+        "damageText": null,
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:lightningStrike"
+        },
+        "text": "You may discard all attached Lightning Energy. If you do, this attack deals 80 instead of 40 damage.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-22",
+    "setId": "neo3",
+    "number": "22",
+    "name": "Raikou",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 0,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Lightning Spark",
+        "cost": "LLL",
+        "damage": 30,
+        "damageText": null,
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:lightningSpark"
+        },
+        "text": "If the opponent has a Bench, flip a coin. On heads, deal 20 damage to one opposing Benched Pokémon, ignoring Weakness and Resistance.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Legendary Body",
+        "type": "passive",
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:legendarybody"
+        },
+        "text": "While Raikou is Active, Trainer effects other than Stadiums cannot affect it or its attached Energy. Attached Trainers are discarded.",
+        "printedPowerType": "power",
+        "disabledByStatus": false,
+        "activeOnly": true
+      }
+    ],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-23",
+    "setId": "neo3",
+    "number": "23",
+    "name": "Skarmory",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 2,
+    "types": [
+      "Metal"
+    ],
+    "subtype": "Metal",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Fury Attack",
+        "cost": "C",
+        "damage": 0,
+        "damageText": "10×",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 2,
+          "amount": 10,
+          "mode": "replace"
+        },
+        "text": "Flip two coins; deal 10 damage per heads.",
+        "unimplemented": false
+      },
+      {
+        "name": "Agility",
+        "cost": "MCC",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "preventDamage",
+            "target": "self",
+            "duration": "opponentTurn",
+            "effects": true
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Flip a coin. On heads, prevent all damage and other attack effects against Skarmory next turn.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-24",
+    "setId": "neo3",
+    "number": "24",
+    "name": "Sneasel",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 0,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Swipe",
+        "cost": "D",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "neoRule",
+            "rule": "revelation:swipe"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Heads: discard all Trainer cards attached to your opponent's Pokémon.",
+        "unimplemented": false
+      },
+      {
+        "name": "Quick Attack",
+        "cost": "CC",
+        "damage": 10,
+        "damageText": "10+",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 20
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Flip a coin. On heads, deal 20 additional damage.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-25",
+    "setId": "neo3",
+    "number": "25",
+    "name": "Starmie",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 1,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Staryu",
+    "attacks": [
+      {
+        "name": "Confuse Ray",
+        "cost": "W",
+        "damage": 10,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "confusion"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Flip a coin. On heads, Confuse the defender.",
+        "unimplemented": false
+      },
+      {
+        "name": "Core Stream",
+        "cost": "PPC",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:coreStream"
+        },
+        "text": "Choose a non-Colorless Energy type. Deal 20 damage to every opposing Pokémon carrying that Energy type, ignoring Weakness and Resistance.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-26",
+    "setId": "neo3",
+    "number": "26",
+    "name": "Sudowoodo",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 3,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Slam",
+        "cost": "CC",
+        "damage": 0,
+        "damageText": "20×",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 2,
+          "amount": 20,
+          "mode": "replace"
+        },
+        "text": "Flip two coins; deal 20 damage per heads.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Mimic",
+        "type": "passive",
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:mimic"
+        },
+        "text": "While Sudowoodo is Active, it can copy the opponent Active Pokémon's attacks and costs. Disabled during Sleep, Confusion or Paralysis.",
+        "printedPowerType": "power",
+        "disabledByStatus": true,
+        "activeOnly": true
+      }
+    ],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-27",
+    "setId": "neo3",
+    "number": "27",
+    "name": "Suicune",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 0,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Crystal Wave",
+        "cost": "WWW",
+        "damage": 30,
+        "damageText": "30+",
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:crystalWave"
+        },
+        "text": "Heads: deal 10 extra damage. Tails: after dealing damage, the opponent switches their Active Pokémon with a Benched Pokémon.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Legendary Body",
+        "type": "passive",
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:legendarybody"
+        },
+        "text": "While Suicune is Active, Trainer effects other than Stadiums cannot affect it or its attached Energy. Attached Trainers are discarded.",
+        "printedPowerType": "power",
+        "disabledByStatus": false,
+        "activeOnly": true
+      }
+    ],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-28",
+    "setId": "neo3",
+    "number": "28",
+    "name": "Flaaffy",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 1,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Mareep",
+    "attacks": [
+      {
+        "name": "Electric Punch",
+        "cost": "L",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "noop"
+        },
+        "text": "Deal 20 damage.",
+        "unimplemented": false
+      },
+      {
+        "name": "Tail Shock",
+        "cost": "LCC",
+        "damage": 30,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "benchDamage",
+            "side": "opponent",
+            "all": true,
+            "amount": 10
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Heads: deal 10 to each opposing Benched Pokémon as well.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-29",
+    "setId": "neo3",
+    "number": "29",
+    "name": "Golbat",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 60,
+    "retreat": 0,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Zubat",
+    "attacks": [
+      {
+        "name": "Screech",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "neoRule",
+          "rule": "screech"
+        },
+        "text": "Until the end of your next turn, attacks against this defender deal 20 extra damage.",
+        "unimplemented": false
+      },
+      {
+        "name": "Poison Bite",
+        "cost": "GC",
+        "damage": 10,
+        "damageText": null,
+        "effect": {
+          "type": "neoRule",
+          "rule": "poisonBite"
+        },
+        "text": "Poison the defender and heal Golbat by half the damage actually dealt, rounded up to a damage counter.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-30",
+    "setId": "neo3",
+    "number": "30",
+    "name": "Graveler",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 2,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Geodude",
+    "attacks": [
+      {
+        "name": "Earthquake",
+        "cost": "FC",
+        "damage": 40,
+        "damageText": null,
+        "effect": {
+          "type": "benchDamage",
+          "side": "self",
+          "all": true,
+          "amount": 10
+        },
+        "text": "Deal 10 damage to each of your own Benched Pokémon.",
+        "unimplemented": false
+      },
+      {
+        "name": "Rock Tumble",
+        "cost": "FFF",
+        "damage": 50,
+        "damageText": null,
+        "effect": {
+          "type": "damageRule",
+          "ignoreResistance": true
+        },
+        "text": "Deal 50 damage, ignoring the defender's Resistance.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-31",
+    "setId": "neo3",
+    "number": "31",
+    "name": "Jynx",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Freezing Kiss Goodnight",
+        "cost": "W",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "sleep"
+        },
+        "text": "Put the defending Pokémon to Sleep.",
+        "unimplemented": false
+      },
+      {
+        "name": "Strange Dance",
+        "cost": "PPC",
+        "damage": 20,
+        "damageText": "20+",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "sequence",
+            "effects": [
+              {
+                "type": "bonusDamage",
+                "amount": 20
+              },
+              {
+                "type": "status",
+                "target": "opponentActive",
+                "status": "confusion"
+              }
+            ]
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Heads: deal 20 extra damage and Confuse the defender.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-32",
+    "setId": "neo3",
+    "number": "32",
+    "name": "Lanturn",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 80,
+    "retreat": 2,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Chinchou",
+    "attacks": [
+      {
+        "name": "Blinding Light",
+        "cost": "LCC",
+        "damage": 30,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "confusion"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Flip a coin. On heads, Confuse the defending Pokémon.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Submerge",
+        "type": "activated",
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:submerge"
+        },
+        "text": "Once a turn, Lanturn can become Water type until your turn ends. Disabled by status conditions.",
+        "oncePerTurn": true,
+        "printedPowerType": "power",
+        "disabledByStatus": true
+      }
+    ],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-33",
+    "setId": "neo3",
+    "number": "33",
+    "name": "Magcargo",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 80,
+    "retreat": 3,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Slugma",
+    "attacks": [
+      {
+        "name": "Lava Flow",
+        "cost": "RRR",
+        "damage": 40,
+        "damageText": "40+",
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:lavaFlow"
+        },
+        "text": "You may discard any number of attached Fire Energy. Add 20 damage for each card discarded.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Magma Pool",
+        "type": "passive",
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:magmapool"
+        },
+        "text": "When Active Magcargo moves to the Bench, transfer one attached Fire Energy to your new Active Pokémon.",
+        "printedPowerType": "power",
+        "disabledByStatus": false
+      }
+    ],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-34",
+    "setId": "neo3",
+    "number": "34",
+    "name": "Octillery",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 80,
+    "retreat": 2,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Remoraid",
+    "attacks": [
+      {
+        "name": "Constrict",
+        "cost": "W",
+        "damage": 10,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Flip a coin. On heads, Paralyze the defender.",
+        "unimplemented": false
+      },
+      {
+        "name": "Octazooka",
+        "cost": "WWW",
+        "damage": 40,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "attackCoinGate",
+            "target": "opponentActive",
+            "duration": "opponentTurn"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Heads: the defender must flip a coin whenever it attacks next turn; on tails, that attack fails.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-35",
+    "setId": "neo3",
+    "number": "35",
+    "name": "Parasect",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 60,
+    "retreat": 2,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Paras",
+    "attacks": [
+      {
+        "name": "Sleep Pinchers",
+        "cost": "GG",
+        "damage": 30,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "sleep"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Flip a coin. On heads, put the defending Pokémon to Sleep.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Allergic Pollen",
+        "type": "passive",
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:allergicpollen"
+        },
+        "text": "While Parasect is in play, attacks and Pokémon Powers cannot affect cards in either player's discard pile. Disabled by status conditions.",
+        "printedPowerType": "power",
+        "disabledByStatus": true
+      }
+    ],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-36",
+    "setId": "neo3",
+    "number": "36",
+    "name": "Piloswine",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 90,
+    "retreat": 3,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": "Lightning",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Swinub",
+    "attacks": [
+      {
+        "name": "Nap",
+        "cost": "CC",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "healSelf",
+          "amount": 30
+        },
+        "text": "Remove up to 30 damage from Piloswine.",
+        "unimplemented": false
+      },
+      {
+        "name": "High-Speed Charge",
+        "cost": "FFCC",
+        "damage": 80,
+        "damageText": null,
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "selfDamage",
+              "amount": 30
+            },
+            {
+              "type": "lock",
+              "target": "self",
+              "action": "attack",
+              "attackName": "High-Speed Charge",
+              "duration": "nextOwnTurn"
+            }
+          ]
+        },
+        "text": "Piloswine damages itself for 30 and cannot use High-Speed Charge next turn.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-37",
+    "setId": "neo3",
+    "number": "37",
+    "name": "Seaking",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 1,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Goldeen",
+    "attacks": [
+      {
+        "name": "Rising Lunge",
+        "cost": "W",
+        "damage": 10,
+        "damageText": "10+",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 10
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Flip a coin. On heads, add 10 damage.",
+        "unimplemented": false
+      },
+      {
+        "name": "Horn Swipe",
+        "cost": "WW",
+        "damage": 20,
+        "damageText": "20+",
+        "effect": {
+          "type": "allHeadsBonus",
+          "coins": 2,
+          "amount": 40
+        },
+        "text": "Flip two coins. If both are heads, add 40 damage.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-38",
+    "setId": "neo3",
+    "number": "38",
+    "name": "Stantler",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Terrorize",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:terrorize"
+        },
+        "text": "Choose one attack on a Basic defender. It cannot use that attack next turn.",
+        "unimplemented": false
+      },
+      {
+        "name": "Overhead Toss",
+        "cost": "CCC",
+        "damage": 30,
+        "damageText": null,
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:overheadToss"
+        },
+        "text": "If you have a Bench, flip a coin. On tails, deal 10 damage to one of your own Benched Pokémon.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-39",
+    "setId": "neo3",
+    "number": "39",
+    "name": "Unown [B]",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Hidden Power",
+        "cost": "P",
+        "damage": 10,
+        "damageText": null,
+        "effect": {
+          "type": "noop"
+        },
+        "text": "Deal 10 damage.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "[Bear]",
+        "type": "activated",
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:bear"
+        },
+        "text": "Once per turn, move one damage counter from another Unown you own onto Unown [B], provided Unown [B] has more than 10 HP remaining. Works even during Sleep, Confusion or Paralysis.",
+        "oncePerTurn": true,
+        "printedPowerType": "power",
+        "disabledByStatus": false
+      }
+    ],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-40",
+    "setId": "neo3",
+    "number": "40",
+    "name": "Unown [Y]",
+    "kind": "pokemon",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Hidden Power",
+        "cost": "P",
+        "damage": 10,
+        "damageText": null,
+        "effect": {
+          "type": "noop"
+        },
+        "text": "Deal 10 damage.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "[Yield]",
+        "type": "activated",
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:yield"
+        },
+        "text": "Once per turn, flip a coin. On heads, fetch one Psychic Energy from the supply and attach it to one of your Unown. Works even during Sleep, Confusion or Paralysis.",
+        "oncePerTurn": true,
+        "printedPowerType": "power",
+        "disabledByStatus": false
+      }
+    ],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-41",
+    "setId": "neo3",
+    "number": "41",
+    "name": "Aipom",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 0,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Grab",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:grab"
+        },
+        "text": "Choose an attached Trainer card on an opposing Pokémon and shuffle it into your opponent's deck.",
+        "unimplemented": false
+      },
+      {
+        "name": "Tail Punch",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "noop"
+        },
+        "text": "Deal 20 damage.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-42",
+    "setId": "neo3",
+    "number": "42",
+    "name": "Chinchou",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Positive Ion",
+        "cost": "L",
+        "damage": 10,
+        "damageText": "10+",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 10
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Flip a coin. On heads, add 10 damage.",
+        "unimplemented": false
+      },
+      {
+        "name": "Negative Ion",
+        "cost": "W",
+        "damage": 10,
+        "damageText": null,
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:negativeIon"
+        },
+        "text": "If the defender attacks Chinchou next turn, its damage is reduced by 10 before Weakness and Resistance.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-43",
+    "setId": "neo3",
+    "number": "43",
+    "name": "Farfetch'd",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Gust",
+        "cost": "C",
+        "damage": 10,
+        "damageText": null,
+        "effect": {
+          "type": "noop"
+        },
+        "text": "Deal 10 damage.",
+        "unimplemented": false
+      },
+      {
+        "name": "Leek Jab",
+        "cost": "CCC",
+        "damage": 40,
+        "damageText": null,
+        "effect": {
+          "type": "lock",
+          "target": "self",
+          "action": "attack",
+          "attackName": "Leek Jab",
+          "duration": "nextOwnTurn"
+        },
+        "text": "Deal 40 damage. Farfetch'd cannot use Leek Jab next turn unless it leaves the Active spot.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-44",
+    "setId": "neo3",
+    "number": "44",
+    "name": "Geodude",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Knuckle Punch",
+        "cost": "F",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "noop"
+        },
+        "text": "Deal 20 damage.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-45",
+    "setId": "neo3",
+    "number": "45",
+    "name": "Goldeen",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 0,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Fin Smack",
+        "cost": "C",
+        "damage": 0,
+        "damageText": "10×",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 2,
+          "amount": 10,
+          "mode": "replace"
+        },
+        "text": "Flip two coins; deal 10 damage per heads.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-46",
+    "setId": "neo3",
+    "number": "46",
+    "name": "Murkrow",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 0,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Call for Family",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:callMurkrow"
+        },
+        "text": "Find another Murkrow in your deck and put it on your Bench if there is space.",
+        "unimplemented": false
+      },
+      {
+        "name": "Flock Attack",
+        "cost": "CC",
+        "damage": 10,
+        "damageText": "10+",
+        "effect": {
+          "type": "coinDamageByPokemon",
+          "filter": {
+            "name": "Murkrow"
+          },
+          "benchOnly": true,
+          "amount": 10,
+          "mode": "add"
+        },
+        "text": "Flip once for each Murkrow on your Bench; add 10 damage per heads.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-47",
+    "setId": "neo3",
+    "number": "47",
+    "name": "Paras",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Sleep Spore",
+        "cost": "G",
+        "damage": 10,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "sleep"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Flip a coin. On heads, put the defender to Sleep.",
+        "unimplemented": false
+      },
+      {
+        "name": "Scratch",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "noop"
+        },
+        "text": "Deal 20 damage.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-48",
+    "setId": "neo3",
+    "number": "48",
+    "name": "Quagsire",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 2,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": "Lightning",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Wooper",
+    "attacks": [
+      {
+        "name": "Mud Slap",
+        "cost": "FF",
+        "damage": 30,
+        "damageText": null,
+        "effect": {
+          "type": "noop"
+        },
+        "text": "Deal 30 damage.",
+        "unimplemented": false
+      },
+      {
+        "name": "Whirlpool",
+        "cost": "WWCC",
+        "damage": 40,
+        "damageText": null,
+        "effect": {
+          "type": "discardEnergyCard",
+          "target": "opponentActive",
+          "amount": 1
+        },
+        "text": "Discard one Energy attached to the defending Pokémon, if it has any.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-49",
+    "setId": "neo3",
+    "number": "49",
+    "name": "Qwilfish",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Poison Sting",
+        "cost": "W",
+        "damage": 10,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "poison"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Flip a coin. On heads, Poison the defender.",
+        "unimplemented": false
+      },
+      {
+        "name": "Needle Storm",
+        "cost": "CC",
+        "damage": 0,
+        "damageText": "20×",
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:needleStorm"
+        },
+        "text": "Keep flipping until tails; deal 20 damage for each heads in the streak.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-50",
+    "setId": "neo3",
+    "number": "50",
+    "name": "Remoraid",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 0,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Sharpshooting",
+        "cost": "W",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "selectedDamage",
+            "target": "opponentPokemon",
+            "amount": 20,
+            "ignoreWeakness": true,
+            "ignoreResistance": true
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Heads: choose any opposing Pokémon and deal 20 damage to it, ignoring Weakness and Resistance.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-51",
+    "setId": "neo3",
+    "number": "51",
+    "name": "Shuckle",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Toxic Saliva",
+        "cost": "GG",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "poison",
+            "amount": 20
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Flip a coin. On heads, Poison the defender for 20 between-turn damage instead of the usual 10.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Hard Shell",
+        "type": "passive",
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:hardshell"
+        },
+        "text": "Whenever Shuckle takes 40 or less attack damage after Weakness/Resistance, reduce that damage to 10. Disabled by status conditions."
+      }
+    ],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-52",
+    "setId": "neo3",
+    "number": "52",
+    "name": "Skiploom",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 60,
+    "retreat": 0,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Hoppip",
+    "attacks": [
+      {
+        "name": "Hop",
+        "cost": "C",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "noop"
+        },
+        "text": "Deal 20 damage.",
+        "unimplemented": false
+      },
+      {
+        "name": "Mysterious Powder",
+        "cost": "G",
+        "damage": 10,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "confusion"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Flip a coin. On heads, Confuse the defender.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-53",
+    "setId": "neo3",
+    "number": "53",
+    "name": "Slugma",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 2,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Flare",
+        "cost": "R",
+        "damage": 10,
+        "damageText": null,
+        "effect": {
+          "type": "noop"
+        },
+        "text": "Deal 10 damage.",
+        "unimplemented": false
+      },
+      {
+        "name": "Magma Ring",
+        "cost": "RR",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "lock",
+          "target": "opponentActive",
+          "action": "retreat",
+          "duration": "opponentTurn"
+        },
+        "text": "The defender cannot retreat during its next turn.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-54",
+    "setId": "neo3",
+    "number": "54",
+    "name": "Smoochum",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 30,
+    "retreat": 0,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Psykiss",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "neoRule",
+            "rule": "revelation:psykiss"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Heads: shuffle one Special Energy attached to any opposing Pokémon into your opponent's deck.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "baby": true,
+    "babyEvolvesTo": "Jynx",
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-55",
+    "setId": "neo3",
+    "number": "55",
+    "name": "Snubbull",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Bite",
+        "cost": "C",
+        "damage": 10,
+        "damageText": null,
+        "effect": {
+          "type": "noop"
+        },
+        "text": "Deal 10 damage.",
+        "unimplemented": false
+      },
+      {
+        "name": "Raging Headbutt",
+        "cost": "CC",
+        "damage": 10,
+        "damageText": "10+",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "damageFromDamage",
+            "source": "self",
+            "amount": 1
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Heads: add 10 damage for every damage counter currently on Snubbull.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-56",
+    "setId": "neo3",
+    "number": "56",
+    "name": "Staryu",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Tackle",
+        "cost": "C",
+        "damage": 10,
+        "damageText": null,
+        "effect": {
+          "type": "noop"
+        },
+        "text": "Deal 10 damage.",
+        "unimplemented": false
+      },
+      {
+        "name": "Bubblebeam",
+        "cost": "W",
+        "damage": 10,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Flip a coin. On heads, Paralyze the defender.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-57",
+    "setId": "neo3",
+    "number": "57",
+    "name": "Swinub",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": "Lightning",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Tackle",
+        "cost": "C",
+        "damage": 10,
+        "damageText": null,
+        "effect": {
+          "type": "noop"
+        },
+        "text": "Deal 10 damage.",
+        "unimplemented": false
+      },
+      {
+        "name": "Take Down",
+        "cost": "FC",
+        "damage": 30,
+        "damageText": null,
+        "effect": {
+          "type": "selfDamage",
+          "amount": 10
+        },
+        "text": "Swinub deals 10 damage to itself.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-58",
+    "setId": "neo3",
+    "number": "58",
+    "name": "Unown [K]",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Hidden Power",
+        "cost": "P",
+        "damage": 10,
+        "damageText": null,
+        "effect": {
+          "type": "noop"
+        },
+        "text": "Deal 10 damage.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [
+      {
+        "name": "[Keep]",
+        "type": "passive",
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:keep"
+        },
+        "text": "Opposing attacks, Pokémon Powers and Trainers cannot discard Energy from your Pokémon with Unown in their names. Other effects still happen. No Special Condition restriction.",
+        "printedPowerType": "power",
+        "disabledByStatus": false
+      }
+    ],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-59",
+    "setId": "neo3",
+    "number": "59",
+    "name": "Zubat",
+    "kind": "pokemon",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 0,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Bite",
+        "cost": "C",
+        "damage": 10,
+        "damageText": null,
+        "effect": {
+          "type": "noop"
+        },
+        "text": "Deal 10 damage.",
+        "unimplemented": false
+      },
+      {
+        "name": "Poison Spray",
+        "cost": "G",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "poison"
+        },
+        "text": "Poison the defending Pokémon.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-60",
+    "setId": "neo3",
+    "number": "60",
+    "name": "Balloon Berry",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "trainerType": "Tool",
+    "text": "Attach Balloon Berry to one Pokémon without a Tool. When it retreats, discard this Tool instead of Energy.",
+    "effect": {
+      "type": "neoRule",
+      "rule": "ex3:balloonBerry"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-61",
+    "setId": "neo3",
+    "number": "61",
+    "name": "Healing Field",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "trainerType": "Stadium",
+    "text": "Stadium: once during each player’s turn, flip a coin. On heads, heal 20 damage from that player’s Active Pokémon.",
+    "effect": {
+      "type": "stadiumAction",
+      "effect": {
+        "type": "coinFlip",
+        "heads": {
+          "type": "healSelf",
+          "amount": 20
+        },
+        "tails": {
+          "type": "noop"
+        }
+      }
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-62",
+    "setId": "neo3",
+    "number": "62",
+    "name": "Pokémon Breeder Fields",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "trainerType": "Item",
+    "text": "Flip for one or two non-Baby Pokémon that can evolve. On heads, search for a matching Evolution and put it in your hand.",
+    "effect": {
+      "type": "neoRule",
+      "rule": "revelation:breederFields"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-63",
+    "setId": "neo3",
+    "number": "63",
+    "name": "Rocket's Hideout",
+    "kind": "trainer",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "trainerType": "Stadium",
+    "text": "Stadium: Pokémon with Dark in their names have 20 extra HP.",
+    "effect": {
+      "type": "modifier",
+      "stat": "maxHp",
+      "amount": 20,
+      "scope": "both",
+      "duration": "whileInPlay",
+      "filter": {
+        "nameContains": "Dark"
+      }
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-64",
+    "setId": "neo3",
+    "number": "64",
+    "name": "Old Rod",
+    "kind": "trainer",
+    "rarity": "Common",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "trainerType": "Item",
+    "text": "Flip twice. Both heads retrieve a Pokémon from discard; both tails retrieve a Trainer.",
+    "effect": {
+      "type": "neoRule",
+      "rule": "revelation:oldRod"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-65",
+    "setId": "neo3",
+    "number": "65",
+    "name": "Shining Gyarados",
+    "kind": "pokemon",
+    "rarity": "Rare Shining",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 100,
+    "retreat": 3,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Outrage",
+        "cost": "WFF",
+        "damage": 30,
+        "damageText": "30+",
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:outrage"
+        },
+        "text": "Flip a coin. On heads, add 10 damage for each damage counter on Shining Gyarados; on tails, this attack misses.",
+        "unimplemented": false
+      },
+      {
+        "name": "Devastate",
+        "cost": "WWRR",
+        "damage": 50,
+        "damageText": null,
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:devastate"
+        },
+        "text": "Discard two attached Fire Energy or this attack fails. Deal 10 to each opposing Benched Pokémon. On heads, also discard one Energy from each opposing Pokémon.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "printedRules": "You cannot have more than one Shining Gyarados in your deck.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "neo3-66",
+    "setId": "neo3",
+    "number": "66",
+    "name": "Shining Magikarp",
+    "kind": "pokemon",
+    "rarity": "Rare Shining",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 30,
+    "retreat": 1,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Gold Scale",
+        "cost": "W",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:goldScale"
+        },
+        "text": "The opponent may draw two cards. Whether or not they do, you may draw two cards.",
+        "unimplemented": false
+      },
+      {
+        "name": "Dragon Bond",
+        "cost": "P",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "neoRule",
+          "rule": "revelation:dragonBond"
+        },
+        "text": "Search your deck for Gyarados, Dark Gyarados or Shining Gyarados, reveal it and add it to your hand.",
+        "unimplemented": false
+      }
+    ],
+    "abilities": [],
+    "baby": false,
+    "printedRules": "You cannot have more than one Shining Magikarp in your deck.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  }
+]

@@ -1,0 +1,6575 @@
+[
+  {
+    "id": "ex4-1",
+    "setId": "ex4",
+    "number": "1",
+    "name": "Team Aqua's Cacturne",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "stage": "Stage 1",
+    "types": [
+      "Grass",
+      "Darkness"
+    ],
+    "subtype": "Grass",
+    "hp": 80,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Team Aqua's Cacnea",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Dark Bind",
+        "cost": "D",
+        "damage": 10,
+        "damageText": "10",
+        "text": "You may discard a Darkness Energy card attached to Team Aqua's Cacturne. If you do, the Defending Pokémon is now Paralyzed.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:1:0"
+        }
+      },
+      {
+        "name": "Poison Barb",
+        "cost": "GCC",
+        "damage": 40,
+        "damageText": "40",
+        "text": "The Defending Pokémon is now Poisoned.",
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "poison"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [
+        "poison",
+        "paralysis"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Darkness",
+        "Grass"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "aqua",
+      "synergy": [
+        "aqua"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-2",
+    "setId": "ex4",
+    "number": "2",
+    "name": "Team Aqua's Crawdaunt",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "stage": "Stage 1",
+    "types": [
+      "Water",
+      "Darkness"
+    ],
+    "subtype": "Water",
+    "hp": 80,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Team Aqua's Corphish",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Aqua Reverse",
+        "cost": "DC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Before doing damage, you may choose 1 of your opponent's Benched Pokémon that has Team Magma in its name and switch it with 1 of the Defending Pokémon. Your opponent chooses the Defending Pokémon to switch.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:2:0"
+        }
+      },
+      {
+        "name": "Deep Impact",
+        "cost": "WWC",
+        "damage": 40,
+        "damageText": "40",
+        "text": "If the Defending Pokémon already has any damage counters on it, the Defending Pokémon is now Confused.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:2:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption",
+        "damage"
+      ],
+      "inflicts": [
+        "confusion"
+      ],
+      "payoffs": [
+        "confusion"
+      ],
+      "energyTypes": [
+        "Darkness",
+        "Water"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "aqua",
+      "synergy": [
+        "aqua"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-3",
+    "setId": "ex4",
+    "number": "3",
+    "name": "Team Aqua's Kyogre",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "stage": "Basic",
+    "types": [
+      "Water",
+      "Darkness"
+    ],
+    "subtype": "Water",
+    "hp": 100,
+    "retreat": 3,
+    "weakness": "Grass",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Aqua Trip",
+        "cost": "WC",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Flip a coin. If heads, the Defending Pokémon is now Confused. If tails, the Defending Pokémon is now Asleep.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:3:0"
+        }
+      },
+      {
+        "name": "Aqua Smash",
+        "cost": "WWC",
+        "damage": 50,
+        "damageText": "50+",
+        "text": "If the Defending Pokémon is affected by a Special Condition, this attack does 50 damage plus 20 more damage.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:3:1"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Power Saver",
+        "type": "passive",
+        "printedPowerType": "body",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:power:3"
+        },
+        "text": "As long as the number of Pokémon in play (both yours and your opponent's) that has Team Aqua in its name is 3 or less, Team Aqua's Kyogre can't attack."
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [
+        "sleep",
+        "confusion"
+      ],
+      "payoffs": [
+        "poison",
+        "sleep",
+        "burn",
+        "confusion",
+        "paralysis"
+      ],
+      "energyTypes": [
+        "Water"
+      ],
+      "stages": [],
+      "team": "aqua",
+      "synergy": [
+        "aqua"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-4",
+    "setId": "ex4",
+    "number": "4",
+    "name": "Team Aqua's Manectric",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "stage": "Stage 1",
+    "types": [
+      "Lightning",
+      "Darkness"
+    ],
+    "subtype": "Lightning",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": "Metal",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Team Aqua's Electrike",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Thunderspark",
+        "cost": "LCC",
+        "damage": 50,
+        "damageText": "50",
+        "text": "Does 10 damage to each Benched Pokémon (both yours and your opponent's) that has Energy cards attached to it. (Don't apply Weakness and Resistance for Benched Pokémon.)",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:4:0"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Power Shift",
+        "type": "activated",
+        "oncePerTurn": true,
+        "disabledByStatus": true,
+        "printedPowerType": "power",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:power:4"
+        },
+        "text": "Once during your turn (before your attack), you may move any number of basic Energy cards attached to 1 of your Pokémon with Team Aqua in its name to another of your Pokémon. This power can't be used if Team Aqua's Manectric is affected by a Special Condition."
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "energy",
+        "damage"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "aqua",
+      "synergy": [
+        "aqua"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-5",
+    "setId": "ex4",
+    "number": "5",
+    "name": "Team Aqua's Sharpedo",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "stage": "Stage 1",
+    "types": [
+      "Water",
+      "Darkness"
+    ],
+    "subtype": "Water",
+    "hp": 70,
+    "retreat": 0,
+    "weakness": "Lightning",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Team Aqua's Carvanha",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Rage",
+        "cost": "CC",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "Does 10 damage plus 10 more damage for each damage counter on Team Aqua's Sharpedo.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:5:0"
+        }
+      },
+      {
+        "name": "Aqua Slash",
+        "cost": "WWC",
+        "damage": 60,
+        "damageText": "60",
+        "text": "Team Aqua's Sharpedo can't attack during your next turn.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:5:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "damage"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "aqua",
+      "synergy": [
+        "aqua"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-6",
+    "setId": "ex4",
+    "number": "6",
+    "name": "Team Aqua's Walrein",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "stage": "Stage 2",
+    "types": [
+      "Water",
+      "Darkness"
+    ],
+    "subtype": "Water",
+    "hp": 120,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknesses": [
+      "Fighting",
+      "Metal"
+    ],
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Team Aqua's Sealeo",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Power Blow",
+        "cost": "W",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "Does 10 damage plus 10 more damage for each Energy attached to Team Aqua's Walrein.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:6:0"
+        }
+      },
+      {
+        "name": "Hydro Reverse",
+        "cost": "WWCC",
+        "damage": 50,
+        "damageText": "50+",
+        "text": "You may return any number of basic Water Energy cards attached to all of your Pokémon to your hand. If you do, this attack does 50 damage plus 10 more damage for each Energy you returned.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:6:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "damage"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "stages": [
+        "Stage 2"
+      ],
+      "team": "aqua",
+      "synergy": [
+        "aqua"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-7",
+    "setId": "ex4",
+    "number": "7",
+    "name": "Team Magma's Aggron",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "stage": "Stage 2",
+    "types": [
+      "Fighting",
+      "Darkness"
+    ],
+    "subtype": "Fighting",
+    "hp": 120,
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknesses": [
+      "Grass",
+      "Water"
+    ],
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Team Magma's Lairon",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Crush",
+        "cost": "F",
+        "damage": 0,
+        "damageText": "30×",
+        "text": "Flip a coin for each Energy attached to Team Magma's Aggron. This attack does 30 damage times the number of heads.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:7:0"
+        }
+      },
+      {
+        "name": "Land Stream",
+        "cost": "FFCC",
+        "damage": 50,
+        "damageText": "50+",
+        "text": "You may discard any number of basic Energy cards attached to Team Magma's Aggron. If you do, this attack does 50 damage plus 20 more damage for each basic Energy card you discarded.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:7:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption",
+        "damage"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "stages": [
+        "Stage 2"
+      ],
+      "team": "magma",
+      "synergy": [
+        "magma"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-8",
+    "setId": "ex4",
+    "number": "8",
+    "name": "Team Magma's Claydol",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "stage": "Stage 1",
+    "types": [
+      "Psychic",
+      "Darkness"
+    ],
+    "subtype": "Psychic",
+    "hp": 80,
+    "retreat": 2,
+    "weakness": "Psychic",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Team Magma's Baltoy",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Dark Hand",
+        "cost": "PCC",
+        "damage": 40,
+        "damageText": "40+",
+        "text": "If you have more cards in your hand than your opponent, this attack does 40 damage plus 20 more damage.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:8:0"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Magma Switch",
+        "type": "activated",
+        "oncePerTurn": true,
+        "disabledByStatus": true,
+        "printedPowerType": "power",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:power:8"
+        },
+        "text": "Once during your turn (before your attack), you may move an Energy card attached to your Pokémon with Team Magma in its name to another of your Pokémon. This power can't be used if Team Magma's Claydol is affected by a Special Condition."
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "energy",
+        "damage"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "magma",
+      "synergy": [
+        "magma"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-9",
+    "setId": "ex4",
+    "number": "9",
+    "name": "Team Magma's Groudon",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "stage": "Basic",
+    "types": [
+      "Fighting",
+      "Darkness"
+    ],
+    "subtype": "Fighting",
+    "hp": 100,
+    "retreat": 3,
+    "weakness": "Grass",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Linear Attack",
+        "cost": "FC",
+        "damage": 0,
+        "damageText": null,
+        "text": "Choose 1 of your opponent's Pokémon. This attack does 20 damage to that Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:9:0"
+        }
+      },
+      {
+        "name": "Pulverize",
+        "cost": "FFC",
+        "damage": 50,
+        "damageText": "50+",
+        "text": "If the Defending Pokémon already has at least 2 damage counters on it, this attack does 50 damage plus 20 more damage.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:9:1"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Power Saver",
+        "type": "passive",
+        "printedPowerType": "body",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:power:9"
+        },
+        "text": "As long as the number of Pokémon in play (both yours and your opponent's) that has Team Magma in its name is 3 or less, Team Magma's Groudon can't attack."
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "damage"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "stages": [],
+      "team": "magma",
+      "synergy": [
+        "magma"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-10",
+    "setId": "ex4",
+    "number": "10",
+    "name": "Team Magma's Houndoom",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "stage": "Stage 1",
+    "types": [
+      "Fire",
+      "Darkness"
+    ],
+    "subtype": "Fire",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Team Magma's Houndour",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Roasting Heat",
+        "cost": "RC",
+        "damage": 30,
+        "damageText": "30+",
+        "text": "If the Defending Pokémon is Burned, this attack does 30 damage plus 20 more damage.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:10:0"
+        }
+      },
+      {
+        "name": "Magma Spurt",
+        "cost": "RCC",
+        "damage": 0,
+        "damageText": "30×",
+        "text": "Discard the top 5 cards from your deck. This attack does 30 damage times the number of Fire and Fighting basic Energy cards discarded in this way.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:10:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption",
+        "damage"
+      ],
+      "inflicts": [],
+      "payoffs": [
+        "burn"
+      ],
+      "energyTypes": [
+        "Fire"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "magma",
+      "synergy": [
+        "magma"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-11",
+    "setId": "ex4",
+    "number": "11",
+    "name": "Team Magma's Rhydon",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "stage": "Stage 1",
+    "types": [
+      "Fighting",
+      "Darkness"
+    ],
+    "subtype": "Fighting",
+    "hp": 90,
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Team Magma's Rhyhorn",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Magma Jab",
+        "cost": "DC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "This attack's damage is not affected by Resistance.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:11:0"
+        }
+      },
+      {
+        "name": "Shoot Down",
+        "cost": "FFC",
+        "damage": 50,
+        "damageText": "50",
+        "text": "If the Defending Pokémon has Team Aqua in its name, the Defending Pokémon is now Confused.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:11:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [
+        "confusion"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Darkness",
+        "Fighting"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "magma",
+      "synergy": [
+        "magma"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-12",
+    "setId": "ex4",
+    "number": "12",
+    "name": "Team Magma's Torkoal",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "stage": "Basic",
+    "types": [
+      "Fire",
+      "Darkness"
+    ],
+    "subtype": "Fire",
+    "hp": 80,
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Magma Burn",
+        "cost": "R",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Discard the top card from your opponent's deck, and flip a coin. If tails, discard a Fire Energy attached to Team Magma's Torkoal.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:12:0"
+        }
+      },
+      {
+        "name": "Hot Air",
+        "cost": "RC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "Discard a Fire Energy attached to Team Magma's Torkoal and your opponent switches the Defending Pokémon with 1 of his or her Benched Pokémon, if any.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:12:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "stages": [],
+      "team": "magma",
+      "synergy": [
+        "magma"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-13",
+    "setId": "ex4",
+    "number": "13",
+    "name": "Raichu",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "stage": "Stage 1",
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "hp": 80,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Pikachu",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Spark",
+        "cost": "LC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Does 10 damage to 2 of your opponent's Benched Pokémon (1 if there is only 1). (Don't apply Weakness and Resistance for Benched Pokémon.)",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:13:0"
+        }
+      },
+      {
+        "name": "Kerzap",
+        "cost": "LLC",
+        "damage": 40,
+        "damageText": "40+",
+        "text": "Flip a coin. If heads, this attack does 40 damage plus 40 more damage to the Defending Pokémon and discard all Lightning Energy cards attached to Raichu.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:13:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption",
+        "damage"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-14",
+    "setId": "ex4",
+    "number": "14",
+    "name": "Team Aqua's Crawdaunt",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "stage": "Stage 1",
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "hp": 80,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Team Aqua's Corphish",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Poison Reaction",
+        "cost": "WC",
+        "damage": 20,
+        "damageText": "20+",
+        "text": "If the Defending Pokémon is Poisoned, this attack does 20 damage plus 20 more damage.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:14:0"
+        }
+      },
+      {
+        "name": "Double Claw",
+        "cost": "WCC",
+        "damage": 30,
+        "damageText": "30+",
+        "text": "Flip 2 coins. This attack does 30 damage plus 20 more damage for each heads.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:14:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [],
+      "payoffs": [
+        "poison"
+      ],
+      "energyTypes": [
+        "Water"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "aqua",
+      "synergy": [
+        "aqua"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-15",
+    "setId": "ex4",
+    "number": "15",
+    "name": "Team Aqua's Mightyena",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "stage": "Stage 1",
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Team Aqua's Poochyena",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Bite",
+        "cost": "DC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Mystic Fang",
+        "cost": "WCC",
+        "damage": 50,
+        "damageText": "50",
+        "text": "If the Defending Pokémon is Pokémon-ex, the Defending Pokémon is now Confused.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:15:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [
+        "confusion"
+      ],
+      "payoffs": [
+        "confusion"
+      ],
+      "energyTypes": [
+        "Darkness",
+        "Water"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "aqua",
+      "synergy": [
+        "aqua"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-16",
+    "setId": "ex4",
+    "number": "16",
+    "name": "Team Aqua's Sealeo",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "stage": "Stage 1",
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Team Aqua's Spheal",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Aqua Trance",
+        "cost": "W",
+        "damage": 20,
+        "damageText": "20",
+        "text": "At the end of your opponent's next turn, the Defending Pokémon is now Asleep.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:16:0"
+        }
+      },
+      {
+        "name": "Super Hypnoblast",
+        "cost": "WC",
+        "damage": 30,
+        "damageText": "30+",
+        "text": "If the Defending Pokémon is Asleep, this attack does 30 damage plus 20 more damage.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:16:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [
+        "sleep"
+      ],
+      "payoffs": [
+        "sleep"
+      ],
+      "energyTypes": [
+        "Water"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "aqua",
+      "synergy": [
+        "aqua"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-17",
+    "setId": "ex4",
+    "number": "17",
+    "name": "Team Aqua's Seviper",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "stage": "Basic",
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "hp": 80,
+    "retreat": 2,
+    "weakness": "Psychic",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Call for Family",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Search your deck for a Grass Basic Pokémon or Basic Pokémon with Team Aqua in its name and put it onto your Bench. Shuffle your deck afterward.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:17:0"
+        }
+      },
+      {
+        "name": "Thick Poison",
+        "cost": "GCC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Flip a coin. If heads, the Defending Pokémon is now Confused and Poisoned. If tails, the Defending Pokémon is now Poisoned.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:17:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "search",
+        "disruption"
+      ],
+      "inflicts": [
+        "poison",
+        "confusion"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Grass"
+      ],
+      "stages": [],
+      "team": "aqua",
+      "synergy": [
+        "aqua"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-18",
+    "setId": "ex4",
+    "number": "18",
+    "name": "Team Aqua's Sharpedo",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "stage": "Stage 1",
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "hp": 70,
+    "retreat": 0,
+    "weakness": "Lightning",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Team Aqua's Carvanha",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Slow-Acting Poison",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "At the end of your opponent's next turn, the Defending Pokémon is now Poisoned.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:18:0"
+        }
+      },
+      {
+        "name": "Aqua Smash",
+        "cost": "WWC",
+        "damage": 50,
+        "damageText": "50+",
+        "text": "If the Defending Pokémon is affected by a Special Condition, this attack does 50 damage plus 20 more damage.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:18:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [
+        "poison"
+      ],
+      "payoffs": [
+        "poison",
+        "sleep",
+        "burn",
+        "confusion",
+        "paralysis"
+      ],
+      "energyTypes": [
+        "Water"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "aqua",
+      "synergy": [
+        "aqua"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-19",
+    "setId": "ex4",
+    "number": "19",
+    "name": "Team Magma's Camerupt",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "stage": "Stage 1",
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "hp": 80,
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Team Magma's Numel",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Flame Ball",
+        "cost": "RCC",
+        "damage": 50,
+        "damageText": "50",
+        "text": "You may move a Fire Energy card attached to Team Magma's Camerupt to 1 of your Benched Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:19:0"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Overheat",
+        "type": "activated",
+        "oncePerTurn": true,
+        "disabledByStatus": true,
+        "printedPowerType": "power",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:power:19"
+        },
+        "text": "Once during your turn (before your attack), you may search your discard pile for a basic Energy card and attach it to Team Magma's Camerupt. Put 2 damage counters on Team Mamga's Camerupt. This power can't be used if Team Magma's Camerupt is affected by a Special Condition."
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "energy",
+        "disruption",
+        "damage"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "magma",
+      "synergy": [
+        "magma"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-20",
+    "setId": "ex4",
+    "number": "20",
+    "name": "Team Magma's Lairon",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "stage": "Stage 1",
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "hp": 80,
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Team Magma's Aron",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Body Slam",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Flip a coin. If heads, the Defending Pokémon is now Paralyzed.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        }
+      },
+      {
+        "name": "Tackle",
+        "cost": "FFC",
+        "damage": 50,
+        "damageText": "50",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [
+        "paralysis"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "magma",
+      "synergy": [
+        "magma"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-21",
+    "setId": "ex4",
+    "number": "21",
+    "name": "Team Magma's Mightyena",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "stage": "Stage 1",
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Team Magma's Poochyena",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Overrun",
+        "cost": "F",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Choose 1 of your opponent's Benched Pokémon. This attack does 10 damage to that Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:21:0"
+        }
+      },
+      {
+        "name": "Bite Off",
+        "cost": "DCC",
+        "damage": 40,
+        "damageText": "40+",
+        "text": "If the Defending Pokémon is Pokémon-ex, this attack does 40 damage plus 40 more damage.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:21:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Fighting",
+        "Darkness"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "magma",
+      "synergy": [
+        "magma"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-22",
+    "setId": "ex4",
+    "number": "22",
+    "name": "Team Magma's Rhydon",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "stage": "Stage 1",
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "hp": 80,
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Team Magma's Rhyhorn",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Second Strike",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20+",
+        "text": "If the Defending Pokémon already has at least 2 damage counters on it, this attack does 20 damage plus 20 more damage.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:22:0"
+        }
+      },
+      {
+        "name": "Land Crush",
+        "cost": "FFC",
+        "damage": 60,
+        "damageText": "60",
+        "text": "Flip a coin. If tails, discard an Energy card attached to Team Magma's Rhydon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:22:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption",
+        "damage"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "magma",
+      "synergy": [
+        "magma"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-23",
+    "setId": "ex4",
+    "number": "23",
+    "name": "Team Magma's Zangoose",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "stage": "Basic",
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Call for Family",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Search your deck for a Colorless Basic Pokémon or Basic Pokémon with Team Magma in its name and put it onto your Bench. Shuffle your deck afterward.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:23:0"
+        }
+      },
+      {
+        "name": "Team Play",
+        "cost": "CCC",
+        "damage": 0,
+        "damageText": "10×",
+        "text": "Does 10 damage times the number of Pokémon in play with Team Magma in its name.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:23:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "search"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "team": "magma",
+      "synergy": [
+        "magma"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-24",
+    "setId": "ex4",
+    "number": "24",
+    "name": "Team Aqua's Cacnea",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Basic",
+    "types": [
+      "Grass",
+      "Darkness"
+    ],
+    "subtype": "Grass",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Paralyzing Gaze",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip a coin. If heads, the Defending Pokémon is now Paralyzed.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        }
+      },
+      {
+        "name": "Pin Missile",
+        "cost": "CC",
+        "damage": 0,
+        "damageText": "10×",
+        "text": "Flip 4 coins. This attack does 10 damage times the number of heads.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:24:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [
+        "paralysis"
+      ],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "team": "aqua",
+      "synergy": [
+        "aqua"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-25",
+    "setId": "ex4",
+    "number": "25",
+    "name": "Team Aqua's Carvanha",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Basic",
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Slow-Acting Poison",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "At the end of your opponent's next turn, the Defending Pokémon is now Poisoned.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:25:0"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Dark Lift",
+        "type": "passive",
+        "printedPowerType": "body",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:power:25"
+        },
+        "text": "If Team Aqua's Carvanha has any Darkness Energy attached to it, the Retreat Cost for Team Aqua's Carvanha is 0."
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [
+        "poison"
+      ],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "team": "aqua",
+      "synergy": [
+        "aqua"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-26",
+    "setId": "ex4",
+    "number": "26",
+    "name": "Team Aqua's Corphish",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Basic",
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Double Pinchers",
+        "cost": "C",
+        "damage": 0,
+        "damageText": "10×",
+        "text": "Flip 2 coins. This attack does 10 damage times the number of heads.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:26:0"
+        }
+      },
+      {
+        "name": "Dark Poison",
+        "cost": "DC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Discard a basic Energy card attached to Team Aqua's Corphish or this attack does nothing. The Defending Pokémon is now Poisoned.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:26:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption",
+        "damage"
+      ],
+      "inflicts": [
+        "poison"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "stages": [],
+      "team": "aqua",
+      "synergy": [
+        "aqua"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-27",
+    "setId": "ex4",
+    "number": "27",
+    "name": "Team Aqua's Electrike",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Basic",
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": "Metal",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Random Spark",
+        "cost": "L",
+        "damage": 0,
+        "damageText": null,
+        "text": "Choose 1 of your opponent's Pokémon. This attack does 10 damage to that Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:27:0"
+        }
+      },
+      {
+        "name": "Plasma",
+        "cost": "CC",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Flip a coin. If heads, search your discard pile for a Lightning Energy card and attach it to Team Aqua's Electrike.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:27:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption",
+        "damage"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "stages": [],
+      "team": "aqua",
+      "synergy": [
+        "aqua"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-28",
+    "setId": "ex4",
+    "number": "28",
+    "name": "Team Aqua's Lanturn",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Stage 1",
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "hp": 80,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": "Metal",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Team Aqua's Chinchou",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Lightning Ball",
+        "cost": "LCC",
+        "damage": 50,
+        "damageText": "50",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Auxiliary Light",
+        "type": "activated",
+        "oncePerTurn": true,
+        "disabledByStatus": true,
+        "printedPowerType": "power",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:power:28"
+        },
+        "text": "Once during your turn (before your attack), you may attach a basic Energy card from your hand to Team Aqua's Lanturn. Put 2 damage counters on Team Aqua's Lanturn. This power can't be used if Team Aqua's Lanturn is affected by a Special Condition."
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "energy",
+        "damage"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "aqua",
+      "synergy": [
+        "aqua"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-29",
+    "setId": "ex4",
+    "number": "29",
+    "name": "Team Aqua's Manectric",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Stage 1",
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "hp": 80,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": "Metal",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Team Aqua's Electrike",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Aqua Beam",
+        "cost": "LC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "If the Defending Pokémon has Team Magma in its name, the Defending Pokémon is now Confused.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:29:0"
+        }
+      },
+      {
+        "name": "Chaos Crush",
+        "cost": "LCC",
+        "damage": 50,
+        "damageText": "50",
+        "text": "If the Defending Pokémon is Confused, discard an Energy card attached to the Defending Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:29:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [
+        "confusion"
+      ],
+      "payoffs": [
+        "confusion"
+      ],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "aqua",
+      "synergy": [
+        "aqua"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-30",
+    "setId": "ex4",
+    "number": "30",
+    "name": "Team Aqua's Mightyena",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Stage 1",
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "hp": 80,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Team Aqua's Poochyena",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Aqua Call",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Search your deck for Pokémon that has Team Aqua in its name, show up to 3 of them to your opponent, and put them into your hand. Shuffle your deck afterward.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:30:0"
+        }
+      },
+      {
+        "name": "Wave Splash",
+        "cost": "WC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "search",
+        "disruption"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "aqua",
+      "synergy": [
+        "aqua"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-31",
+    "setId": "ex4",
+    "number": "31",
+    "name": "Team Aqua's Sealeo",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Stage 1",
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "hp": 80,
+    "retreat": 2,
+    "weakness": "Metal",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Team Aqua's Spheal",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Aurora Beam",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Knock Over",
+        "cost": "WWC",
+        "damage": 40,
+        "damageText": "40",
+        "text": "You may discard any Stadium card in play.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:31:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "aqua",
+      "synergy": [
+        "aqua"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-32",
+    "setId": "ex4",
+    "number": "32",
+    "name": "Team Magma's Baltoy",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Basic",
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Psymist",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip 2 coins. For each heads, choose 1 of you opponent's Pokémon and put 1 damage counter on that Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:32:0"
+        }
+      },
+      {
+        "name": "Pain Amplifier",
+        "cost": "PC",
+        "damage": 0,
+        "damageText": null,
+        "text": "Put 1 damage counter on each of your opponent's Pokémon that already has damage counters on it.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:32:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "damage"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "stages": [],
+      "team": "magma",
+      "synergy": [
+        "magma"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-33",
+    "setId": "ex4",
+    "number": "33",
+    "name": "Team Magma's Claydol",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Stage 1",
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "hp": 80,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Team Magma's Baltoy",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Clay Curse",
+        "cost": "CC",
+        "damage": 0,
+        "damageText": null,
+        "text": "Put 2 damage counters on your opponent's Pokémon in any way you like.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:33:0"
+        }
+      },
+      {
+        "name": "Clay Pulse",
+        "cost": "FFC",
+        "damage": 50,
+        "damageText": "50",
+        "text": "Does 10 damage to each of your opponent's Benched Pokémon that has any damage counters on it. (Don't apply Weakness and Resistance for Benched Pokémon.)",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:33:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "damage"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "magma",
+      "synergy": [
+        "magma"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-34",
+    "setId": "ex4",
+    "number": "34",
+    "name": "Team Magma's Houndoom",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Stage 1",
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Team Magma's Houndour",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Target Scorch",
+        "cost": "RC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "If the Defending Pokémon has Team Aqua in its name, the Defending Pokémon is now Burned.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:34:0"
+        }
+      },
+      {
+        "name": "Damage Burn",
+        "cost": "RCC",
+        "damage": 40,
+        "damageText": "40+",
+        "text": "If the Defending Pokémon already has any damage counters on it, this attack does 40 damage plus 20 more damage.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:34:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption",
+        "damage"
+      ],
+      "inflicts": [
+        "burn"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "magma",
+      "synergy": [
+        "magma"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-35",
+    "setId": "ex4",
+    "number": "35",
+    "name": "Team Magma's Houndour",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Basic",
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Singe",
+        "cost": "R",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip a coin. If heads, the Defending Pokémon is now Burned.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "burn"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        }
+      },
+      {
+        "name": "Dark Shock",
+        "cost": "DC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Flip a coin. If heads, the Defending Pokémon is now Paralyzed.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:35:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [
+        "burn",
+        "paralysis"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Fire",
+        "Darkness"
+      ],
+      "stages": [],
+      "team": "magma",
+      "synergy": [
+        "magma"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-36",
+    "setId": "ex4",
+    "number": "36",
+    "name": "Team Magma's Lairon",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Stage 1",
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Team Magma's Aron",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Gnaw",
+        "cost": "C",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Land Sonic",
+        "cost": "FFC",
+        "damage": 40,
+        "damageText": "40",
+        "text": "If the Defending Pokémon already has any damage counters on it, the Defending Pokémon is now Confused.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:36:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption",
+        "damage"
+      ],
+      "inflicts": [
+        "confusion"
+      ],
+      "payoffs": [
+        "confusion"
+      ],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "magma",
+      "synergy": [
+        "magma"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-37",
+    "setId": "ex4",
+    "number": "37",
+    "name": "Team Magma's Mightyena",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Stage 1",
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "hp": 80,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Team Magma's Poochyena",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Lunge",
+        "cost": "FC",
+        "damage": 50,
+        "damageText": "50",
+        "text": "Flip a coin. If tails, this attack does nothing.",
+        "effect": {
+          "type": "coinAttackGate",
+          "heads": {
+            "type": "noop"
+          }
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Call for Help",
+        "type": "activated",
+        "oncePerTurn": true,
+        "disabledByStatus": true,
+        "activeOnly": true,
+        "printedPowerType": "power",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:power:37"
+        },
+        "text": "Once during your turn (before your attack), if Team Magma's Mightyena is your Active Pokémon, you may search your deck for a Pokémon with Team Magma in its name, show it to your opponent, and put it into your hand. Shuffle your deck afterward. This power can't be used if Team Magma's Mightyena is affected by a Special Condition."
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "search",
+        "disruption"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "team": "magma",
+      "synergy": [
+        "magma"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-38",
+    "setId": "ex4",
+    "number": "38",
+    "name": "Team Magma's Rhyhorn",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Basic",
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Double Damage",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Does 10 damage to each Defending Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:38:0"
+        }
+      },
+      {
+        "name": "Horn Rush",
+        "cost": "FCC",
+        "damage": 60,
+        "damageText": "60",
+        "text": "Flip a coin. If tails, this attack does nothing.",
+        "effect": {
+          "type": "coinAttackGate",
+          "heads": {
+            "type": "noop"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "stages": [],
+      "team": "magma",
+      "synergy": [
+        "magma"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-39",
+    "setId": "ex4",
+    "number": "39",
+    "name": "Bulbasaur",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Growth",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Attach a Grass Energy card from your hand to Bulbasaur.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:39:0"
+        }
+      },
+      {
+        "name": "Razor Leaf",
+        "cost": "G",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "energy"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Grass"
+      ],
+      "stages": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-40",
+    "setId": "ex4",
+    "number": "40",
+    "name": "Cubone",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Bone Attack",
+        "cost": "F",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Flip a coin. If tails, this attack does nothing.",
+        "effect": {
+          "type": "coinAttackGate",
+          "heads": {
+            "type": "noop"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "stages": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-41",
+    "setId": "ex4",
+    "number": "41",
+    "name": "Jigglypuff",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Doubleslap",
+        "cost": "C",
+        "damage": 0,
+        "damageText": "10×",
+        "text": "Flip 2 coins. This attack does 10 damage times the number of heads.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:41:0"
+        }
+      },
+      {
+        "name": "Rest",
+        "cost": "CC",
+        "damage": 0,
+        "damageText": null,
+        "text": "Remove all Special Conditions and 3 damage counters from Jigglypuff (all if there are less than 3). Jigglypuff is now Asleep.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:41:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "healing",
+        "disruption",
+        "damage"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-42",
+    "setId": "ex4",
+    "number": "42",
+    "name": "Meowth",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Plunder",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Before doing damage, discard all Trainer cards attached to the Defending Pokémon (before they affect the damage).",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:42:0"
+        }
+      },
+      {
+        "name": "Scratch",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-43",
+    "setId": "ex4",
+    "number": "43",
+    "name": "Pikachu",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Agility",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip a coin. If heads, prevent all effects of an attack, including damage, done to Pikachu during your opponent's next turn.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:43:0"
+        }
+      },
+      {
+        "name": "Thundershock",
+        "cost": "LC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Flip a coin. If heads, the Defending Pokémon is now Paralyzed.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "stall",
+        "disruption"
+      ],
+      "inflicts": [
+        "paralysis"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "stages": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-44",
+    "setId": "ex4",
+    "number": "44",
+    "name": "Psyduck",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "hp": 40,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Bubble",
+        "cost": "W",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Flip a coin. If heads, the Defending Pokémon is now Paralyzed.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        }
+      },
+      {
+        "name": "Confuse Ray",
+        "cost": "P",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Flip a coin. If heads, the Defending Pokémon is now Confused.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "confusion"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [
+        "confusion",
+        "paralysis"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Water",
+        "Psychic"
+      ],
+      "stages": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-45",
+    "setId": "ex4",
+    "number": "45",
+    "name": "Slowpoke",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Amnesia",
+        "cost": "P",
+        "damage": 0,
+        "damageText": null,
+        "text": "Choose 1 of the Defending Pokémon's attacks. That Pokémon can't use that attack during your opponent's next turn.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:45:0"
+        }
+      },
+      {
+        "name": "Tail Strike",
+        "cost": "CC",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "Flip a coin. If heads, this attack does 10 damage plus 10 more damage.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:45:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "stages": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-46",
+    "setId": "ex4",
+    "number": "46",
+    "name": "Squirtle",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Tackle",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Shell Retreat",
+        "type": "passive",
+        "printedPowerType": "body",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:power:46"
+        },
+        "text": "As long as Squirtle has any Energy cards attached to it, damage done to Squirtle by an opponent's attack is reduced by 10 (after applying Weakness and Resistance)."
+      }
+    ],
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-47",
+    "setId": "ex4",
+    "number": "47",
+    "name": "Team Aqua's Carvanha",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "hp": 40,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Confuse Ray",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Flip a coin. If heads, the Defending Pokémon is now Confused.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "confusion"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        }
+      },
+      {
+        "name": "Poison Fang",
+        "cost": "WC",
+        "damage": 10,
+        "damageText": "10",
+        "text": "The Defending Pokémon is now Poisoned.",
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "poison"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [
+        "poison",
+        "confusion"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "stages": [],
+      "team": "aqua",
+      "synergy": [
+        "aqua"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-48",
+    "setId": "ex4",
+    "number": "48",
+    "name": "Team Aqua's Carvanha",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Wave Splash",
+        "cost": "W",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Razor Fin",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "stages": [],
+      "team": "aqua",
+      "synergy": [
+        "aqua"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-49",
+    "setId": "ex4",
+    "number": "49",
+    "name": "Team Aqua's Chinchou",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": "Metal",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Confuse Ray",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip a coin. If heads, the Defending Pokémon is now Confused.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "confusion"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        }
+      },
+      {
+        "name": "Wave Splash",
+        "cost": "LC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [
+        "confusion"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "stages": [],
+      "team": "aqua",
+      "synergy": [
+        "aqua"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-50",
+    "setId": "ex4",
+    "number": "50",
+    "name": "Team Aqua's Corphish",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "hp": 40,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Toxic Grip",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "The Defending Pokémon is now Poisoned.",
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "poison"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [
+        "poison"
+      ],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "team": "aqua",
+      "synergy": [
+        "aqua"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-51",
+    "setId": "ex4",
+    "number": "51",
+    "name": "Team Aqua's Corphish",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Slash",
+        "cost": "W",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Slow-Acting Poison",
+        "cost": "CC",
+        "damage": 10,
+        "damageText": "10",
+        "text": "At the end of your opponent's next turn, the Defending Pokémon is now Poisoned.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:51:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [
+        "poison"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "stages": [],
+      "team": "aqua",
+      "synergy": [
+        "aqua"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-52",
+    "setId": "ex4",
+    "number": "52",
+    "name": "Team Aqua's Electrike",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": "Metal",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Scratch",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Thundershock",
+        "cost": "LC",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Flip a coin. If heads, the Defending Pokémon is now Paralyzed.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [
+        "paralysis"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "stages": [],
+      "team": "aqua",
+      "synergy": [
+        "aqua"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-53",
+    "setId": "ex4",
+    "number": "53",
+    "name": "Team Aqua's Electrike",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": "Metal",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Self Charge",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Attach an Energy card from your hand to Team Aqua's Electrike.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:53:0"
+        }
+      },
+      {
+        "name": "Tackle",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "energy"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "team": "aqua",
+      "synergy": [
+        "aqua"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-54",
+    "setId": "ex4",
+    "number": "54",
+    "name": "Team Aqua's Poochyena",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "hp": 40,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Double Scratch",
+        "cost": "C",
+        "damage": 0,
+        "damageText": "10×",
+        "text": "Flip 2 coins. This attack does 10 damage times the number of heads.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:54:0"
+        }
+      },
+      {
+        "name": "Tail Slap",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "team": "aqua",
+      "synergy": [
+        "aqua"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-55",
+    "setId": "ex4",
+    "number": "55",
+    "name": "Team Aqua's Poochyena",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Roar",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Your opponent switches the Defending Pokémon with 1 of his or her Benched Pokémon, if any.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:55:0"
+        }
+      },
+      {
+        "name": "Aqua Crush",
+        "cost": "WC",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Flip a coin. If heads, discard an Energy card attached to the Defending Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:55:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "stages": [],
+      "team": "aqua",
+      "synergy": [
+        "aqua"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-56",
+    "setId": "ex4",
+    "number": "56",
+    "name": "Team Aqua's Spheal",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "hp": 40,
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Powder Snow",
+        "cost": "W",
+        "damage": 10,
+        "damageText": "10",
+        "text": "The Defending Pokémon is now Asleep.",
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "sleep"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [
+        "sleep"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "stages": [],
+      "team": "aqua",
+      "synergy": [
+        "aqua"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-57",
+    "setId": "ex4",
+    "number": "57",
+    "name": "Team Aqua's Spheal",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Rollout",
+        "cost": "W",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Aqua Trance",
+        "cost": "WC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "At the end of your opponent's next turn, the Defending Pokémon is now Asleep.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:57:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [
+        "sleep"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "stages": [],
+      "team": "aqua",
+      "synergy": [
+        "aqua"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-58",
+    "setId": "ex4",
+    "number": "58",
+    "name": "Team Magma's Aron",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Mud Slap",
+        "cost": "F",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Tackle",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "stages": [],
+      "team": "magma",
+      "synergy": [
+        "magma"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-59",
+    "setId": "ex4",
+    "number": "59",
+    "name": "Team Magma's Aron",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Dig Under",
+        "cost": "F",
+        "damage": 0,
+        "damageText": null,
+        "text": "Choose 1 of your opponent's Pokémon. This attack does 10 damage to that Pokémon. This attack's damage isn't affected by Weakness or Resistance.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:59:0"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "stages": [],
+      "team": "magma",
+      "synergy": [
+        "magma"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-60",
+    "setId": "ex4",
+    "number": "60",
+    "name": "Team Magma's Baltoy",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Peck",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Double Spin",
+        "cost": "FC",
+        "damage": 0,
+        "damageText": "20×",
+        "text": "Flip 2 coins. This attack does 20 damage times the number of heads.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:60:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "stages": [],
+      "team": "magma",
+      "synergy": [
+        "magma"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-61",
+    "setId": "ex4",
+    "number": "61",
+    "name": "Team Magma's Baltoy",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Night Attack",
+        "cost": "F",
+        "damage": 0,
+        "damageText": null,
+        "text": "Put 1 damage counter on 1 of your opponent's Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:61:0"
+        }
+      },
+      {
+        "name": "Spinning Attack",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "damage"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "stages": [],
+      "team": "magma",
+      "synergy": [
+        "magma"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-62",
+    "setId": "ex4",
+    "number": "62",
+    "name": "Team Magma's Houndour",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Combustion",
+        "cost": "R",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Super Singe",
+        "cost": "RC",
+        "damage": 10,
+        "damageText": "10",
+        "text": "The Defending Pokémon is now Burned.",
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "burn"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [
+        "burn"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "stages": [],
+      "team": "magma",
+      "synergy": [
+        "magma"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-63",
+    "setId": "ex4",
+    "number": "63",
+    "name": "Team Magma's Houndour",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Kick Away",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Your opponent switches the Defending Pokémon with 1 of his or her Benched Pokémon, if any.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:63:0"
+        }
+      },
+      {
+        "name": "Steady Firebreathing",
+        "cost": "RC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "stages": [],
+      "team": "magma",
+      "synergy": [
+        "magma"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-64",
+    "setId": "ex4",
+    "number": "64",
+    "name": "Team Magma's Numel",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Collect",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Draw a card.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:64:0"
+        }
+      },
+      {
+        "name": "Combustion",
+        "cost": "RC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "draw"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "stages": [],
+      "team": "magma",
+      "synergy": [
+        "magma"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-65",
+    "setId": "ex4",
+    "number": "65",
+    "name": "Team Magma's Poochyena",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "hp": 40,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Snarl",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip a coin. If heads, this attack does 10 damage to the Defending Pokémon. If tails, the Defending Pokémon is now Paralyzed.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:65:0"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [
+        "paralysis"
+      ],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "team": "magma",
+      "synergy": [
+        "magma"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-66",
+    "setId": "ex4",
+    "number": "66",
+    "name": "Team Magma's Poochyena",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Darkness Call",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Your opponent switches the Defending Pokémon with 1 of his or her Benched Pokémon, if any.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:66:0"
+        }
+      },
+      {
+        "name": "Sharp Fang",
+        "cost": "FC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "stages": [],
+      "team": "magma",
+      "synergy": [
+        "magma"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-67",
+    "setId": "ex4",
+    "number": "67",
+    "name": "Team Magma's Rhyhorn",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Double Stab",
+        "cost": "F",
+        "damage": 0,
+        "damageText": "10×",
+        "text": "Flip 2 coins. This attack does 10 damage times the number of heads.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:67:0"
+        }
+      },
+      {
+        "name": "Second Strike",
+        "cost": "CC",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "If the Defending Pokémon already has at least 2 damage counters on it, this attack does 10 damage plus 20 more damage.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:67:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "damage"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "stages": [],
+      "team": "magma",
+      "synergy": [
+        "magma"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-68",
+    "setId": "ex4",
+    "number": "68",
+    "name": "Team Magma's Rhyhorn",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "hp": 60,
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Ram",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Knock Over",
+        "cost": "FC",
+        "damage": 10,
+        "damageText": "10",
+        "text": "You may discard any Stadium card in play.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:68:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "stages": [],
+      "team": "magma",
+      "synergy": [
+        "magma"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-69",
+    "setId": "ex4",
+    "number": "69",
+    "name": "Team Aqua Schemer",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "trainerType": "Supporter",
+    "technicalMachine": false,
+    "attacks": [],
+    "text": "You can play only one Supporter card each turn. When you play this card, put it next to your Active Pokémon. When your turn ends, discard this card. § Discard any 1 Pokémon from your hand. Then draw 3 cards. If you discarded a Pokémon with Team Aqua in its name, draw 4 cards instead.",
+    "effect": {
+      "type": "neoRule",
+      "rule": "ex4:trainer:69"
+    },
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "disruption"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "team": "aqua",
+      "preferredTeams": [
+        "aqua"
+      ],
+      "synergy": [
+        "aqua"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-70",
+    "setId": "ex4",
+    "number": "70",
+    "name": "Team Magma Schemer",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "trainerType": "Supporter",
+    "technicalMachine": false,
+    "attacks": [],
+    "text": "You can play only one Supporter card each turn. When you play this card, put it next to your Active Pokémon. When your turn ends, discard this card. § Discard any 1 Pokémon from your hand. Then draw 3 cards. If you discarded a Pokémon with Team Magma in its name, draw 4 cards instead.",
+    "effect": {
+      "type": "neoRule",
+      "rule": "ex4:trainer:70"
+    },
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "disruption"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "team": "magma",
+      "preferredTeams": [
+        "magma"
+      ],
+      "synergy": [
+        "magma"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-71",
+    "setId": "ex4",
+    "number": "71",
+    "name": "Archie",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "trainerType": "Supporter",
+    "technicalMachine": false,
+    "attacks": [],
+    "text": "You can play only one Supporter card each turn. When you play this card, put it next to your Active Pokémon. When your turn ends, discard this card. § Search your deck for a Pokémon with Team Aqua in its name and put it onto your Bench. Shuffle your deck afterward. Treat the new Benched Pokémon as a Basic Pokémon. If it is a Stage 2 Pokémon, put 2 damage counters on that Pokémon.",
+    "effect": {
+      "type": "neoRule",
+      "rule": "ex4:trainer:71"
+    },
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "search",
+        "disruption",
+        "damage"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "requiredTeams": [
+        "aqua"
+      ],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-72",
+    "setId": "ex4",
+    "number": "72",
+    "name": "Dual Ball",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "trainerType": "Item",
+    "technicalMachine": false,
+    "attacks": [],
+    "text": "Flip 2 coins. For each heads, search your deck for a Basic Pokémon card, show it to your opponent, and put it into your hand. Shuffle your deck afterward.",
+    "effect": {
+      "type": "neoRule",
+      "rule": "ex4:trainer:72"
+    },
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "search",
+        "disruption"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-73",
+    "setId": "ex4",
+    "number": "73",
+    "name": "Maxie",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "trainerType": "Supporter",
+    "technicalMachine": false,
+    "attacks": [],
+    "text": "You can play only one Supporter card each turn. When you play this card, put it next to your Active Pokémon. When your turn ends, discard this card. § Search your hand or discard pile for a Pokémon with Team Magma in its name and put it onto your Bench. Treat the new Benched Pokémon as a Basic Pokémon. If it is a Stage 2 Pokémon, put 2 damage counters on that Pokémon.",
+    "effect": {
+      "type": "neoRule",
+      "rule": "ex4:trainer:73"
+    },
+    "deckMeta": {
+      "roles": [
+        "disruption",
+        "damage",
+        "search"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "requiredTeams": [
+        "magma"
+      ],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-74",
+    "setId": "ex4",
+    "number": "74",
+    "name": "Strength Charm",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "trainerType": "Tool",
+    "technicalMachine": false,
+    "attacks": [],
+    "text": "Attach Strength Charm to 1 of your Pokémon that doesn't already have a Pokémon Tool attached to it. If that Pokémon is Knocked Out, discard this card. § Whenever an attack from the Pokémon that Strength Charm is attached to does damage to the Active Pokémon (after applying Weakness and Resistance), the attack does 10 more damage. At the end of the turn in which this happens, discard Strength Charm.",
+    "effect": {
+      "type": "neoRule",
+      "rule": "ex4:trainer:74"
+    },
+    "deckMeta": {
+      "roles": [
+        "disruption",
+        "support"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-75",
+    "setId": "ex4",
+    "number": "75",
+    "name": "Team Aqua Ball",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "trainerType": "Item",
+    "technicalMachine": false,
+    "attacks": [],
+    "text": "Flip a coin. If heads, search your deck for a Pokémon that has Team Aqua in its name, show it to your opponent, and put it into your hand. If tails, search your deck for a Basic Pokémon that has Team Aqua in its name, show it to your opponent and put it into your hand. Shuffle your deck afterward.",
+    "effect": {
+      "type": "neoRule",
+      "rule": "ex4:trainer:75"
+    },
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "search",
+        "disruption"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "team": "aqua",
+      "requiredTeams": [
+        "aqua"
+      ],
+      "synergy": [
+        "aqua"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-76",
+    "setId": "ex4",
+    "number": "76",
+    "name": "Team Aqua Belt",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "trainerType": "Tool",
+    "technicalMachine": false,
+    "attacks": [],
+    "text": "Attach Team Aqua Belt to 1 of your Pokémon with Team Aqua in its name that doesn't already have a Pokémon Tool attached to it. If that Pokémon is Knocked Out, discard this card. § At any time between turns, if the Pokémon Team Aqua Belt is attached to is your Active Pokémon, search your deck for a card that evolves from that Pokémon and put it on that Pokémon. (This counts as evolving that Pokémon.) Shuffle your deck afterward, then discard Team Aqua Belt.",
+    "effect": {
+      "type": "neoRule",
+      "rule": "ex4:trainer:76"
+    },
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "search",
+        "disruption",
+        "support"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "team": "aqua",
+      "requiredTeams": [
+        "aqua"
+      ],
+      "synergy": [
+        "aqua"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-77",
+    "setId": "ex4",
+    "number": "77",
+    "name": "Team Aqua Conspirator",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "trainerType": "Supporter",
+    "technicalMachine": false,
+    "attacks": [],
+    "text": "You can play only one Supporter card each turn. When you play this card, put it next to your Active Pokémon. When your turn ends, discard this card. § Search your deck for up to 2 in any combination of Basic Pokémon with Team Aqua in its name and basic Energy cards, show them to your opponent, and put them into your hand. Shuffle your deck afterward.",
+    "effect": {
+      "type": "neoRule",
+      "rule": "ex4:trainer:77"
+    },
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "search",
+        "disruption"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "team": "aqua",
+      "requiredTeams": [
+        "aqua"
+      ],
+      "synergy": [
+        "aqua"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-78",
+    "setId": "ex4",
+    "number": "78",
+    "name": "Team Aqua Hideout",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "trainerType": "Stadium",
+    "technicalMachine": false,
+    "attacks": [],
+    "text": "This card stays in play when you play it. Discard this card if another Stadium card comes into play. § Each Pokémon that does not have Team Aqua in its name pays Colorless more to retreat.",
+    "effect": {
+      "type": "neoRule",
+      "rule": "ex4:trainer:78"
+    },
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "team": "aqua",
+      "requiredTeams": [
+        "aqua"
+      ],
+      "synergy": [
+        "aqua"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-79",
+    "setId": "ex4",
+    "number": "79",
+    "name": "Team Aqua Technical Machine 01",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "trainerType": "Tool",
+    "technicalMachine": true,
+    "attacks": [
+      {
+        "name": "Miracle",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Choose 1 Special Condition. The Defending Pokémon is now affected by that Special Condition.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:79:0"
+        }
+      }
+    ],
+    "text": "Attach this card to 1 of your Pokémon that has Team Aqua in its name. That Pokémon may use this card's attack instead of its own. At the end of your turn, discard Team Aqua Technical Machine 01.",
+    "effect": {
+      "type": "neoRule",
+      "rule": "ex4:trainer:79"
+    },
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [
+        "sleep",
+        "poison",
+        "burn",
+        "paralysis",
+        "confusion"
+      ],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "team": "aqua",
+      "requiredTeams": [
+        "aqua"
+      ],
+      "synergy": [
+        "aqua"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-80",
+    "setId": "ex4",
+    "number": "80",
+    "name": "Team Magma Ball",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "trainerType": "Item",
+    "technicalMachine": false,
+    "attacks": [],
+    "text": "Flip a coin. If heads, search your deck for a Pokémon that has Team Magma in its name, show it to your opponent, and put it into your hand. If tails, search your deck for a Basic Pokémon that has Team Magma in its name, show it to your opponent, and put it into your hand. Shuffle your deck afterward.",
+    "effect": {
+      "type": "neoRule",
+      "rule": "ex4:trainer:80"
+    },
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "search",
+        "disruption"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "team": "magma",
+      "requiredTeams": [
+        "magma"
+      ],
+      "synergy": [
+        "magma"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-81",
+    "setId": "ex4",
+    "number": "81",
+    "name": "Team Magma Belt",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "trainerType": "Tool",
+    "technicalMachine": false,
+    "attacks": [],
+    "text": "Attach Team Magma Belt to 1 of your Pokémon with Team Magma in its name that doesn't already have a Pokémon Tool attached to it. If that Pokémon is Knocked Out, discard this card. § At any time between turns, if the Pokémon Team Magma Belt is attached to is your Active Pokémon, search your deck for a card that evolves from that Pokémon and put it on that Pokémon. (This counts as evolving that Pokémon.) Shuffle your deck afterward, then discard Team Magma Belt.",
+    "effect": {
+      "type": "neoRule",
+      "rule": "ex4:trainer:81"
+    },
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "search",
+        "disruption",
+        "support"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "team": "magma",
+      "requiredTeams": [
+        "magma"
+      ],
+      "synergy": [
+        "magma"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-82",
+    "setId": "ex4",
+    "number": "82",
+    "name": "Team Magma Conspirator",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "trainerType": "Supporter",
+    "technicalMachine": false,
+    "attacks": [],
+    "text": "You can play only one Supporter card each turn. When you play this card, put it next to your Active Pokémon. When your turn ends, discard this card. § Search your deck for up to 2 in any combination of Basic Pokémon with Team Magma in its name and basic Energy cards, show them to your opponent, and put them into your hand. Shuffle your deck afterward.",
+    "effect": {
+      "type": "neoRule",
+      "rule": "ex4:trainer:82"
+    },
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "search",
+        "disruption"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "team": "magma",
+      "requiredTeams": [
+        "magma"
+      ],
+      "synergy": [
+        "magma"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-83",
+    "setId": "ex4",
+    "number": "83",
+    "name": "Team Magma Hideout",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "trainerType": "Stadium",
+    "technicalMachine": false,
+    "attacks": [],
+    "text": "This card stays in play when you play it. Discard this card if another Stadium card comes into play. § Whenever any player plays a Basic Pokémon that doesn't have Team Magma in its name from his or her hand, that player puts 1 damage counter on that Pokémon.",
+    "effect": {
+      "type": "neoRule",
+      "rule": "ex4:trainer:83"
+    },
+    "deckMeta": {
+      "roles": [
+        "disruption",
+        "damage"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "team": "magma",
+      "requiredTeams": [
+        "magma"
+      ],
+      "synergy": [
+        "magma"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-84",
+    "setId": "ex4",
+    "number": "84",
+    "name": "Team Magma Technical Machine 01",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "trainerType": "Tool",
+    "technicalMachine": true,
+    "attacks": [
+      {
+        "name": "Crushing Magma",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Choose an Energy card attached to the Defending Pokémon and put that card at the bottom of your opponent's deck.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:84:0"
+        }
+      }
+    ],
+    "text": "Attach this card to 1 of your Pokémon that has Team Magma in its name. That Pokémon may use this card's attack instead of its own. At the end of your turn, discard Team Magma Technical Machine 01.",
+    "effect": {
+      "type": "neoRule",
+      "rule": "ex4:trainer:84"
+    },
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "team": "magma",
+      "requiredTeams": [
+        "magma"
+      ],
+      "synergy": [
+        "magma"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-85",
+    "setId": "ex4",
+    "number": "85",
+    "name": "Warp Point",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "trainerType": "Item",
+    "technicalMachine": false,
+    "attacks": [],
+    "text": "Your opponent switches 1 of his or her Defending Pokémon with 1 of his or her Benched Pokémon, if any. You switch 1 of your Active Pokémon with 1 of your Benched Pokémon, if any.",
+    "effect": {
+      "type": "neoRule",
+      "rule": "ex4:trainer:85"
+    },
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-86",
+    "setId": "ex4",
+    "number": "86",
+    "name": "Aqua Energy",
+    "kind": "energy",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "specialEnergy": true,
+    "basicEnergy": false,
+    "subtype": "Colorless",
+    "types": [
+      "Colorless"
+    ],
+    "effect": {
+      "type": "specialEnergy",
+      "provides": {
+        "Water": 1,
+        "Darkness": 1
+      },
+      "name": "Aqua Energy"
+    },
+    "text": "Aqua Energy can be attached only to a Pokémon with Team Aqua in its name. Aqua Energy provides Water and Darkness Energy but provides 2 Energy at a time. (Doesn't count as a basic Energy card when not in play and has no other effect than providing Energy.) At the end of your turn, discard Aqua Energy.",
+    "deckMeta": {
+      "roles": [
+        "energy",
+        "disruption"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-87",
+    "setId": "ex4",
+    "number": "87",
+    "name": "Magma Energy",
+    "kind": "energy",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "specialEnergy": true,
+    "basicEnergy": false,
+    "subtype": "Colorless",
+    "types": [
+      "Colorless"
+    ],
+    "effect": {
+      "type": "specialEnergy",
+      "provides": {
+        "Fighting": 1,
+        "Darkness": 1
+      },
+      "name": "Magma Energy"
+    },
+    "text": "Magma Energy can be attached only to a Pokémon with Team Magma in its name. Magma Energy provides Fighting and /or Darkness Energy but provides 2 Energy at a time. (Doesn't count as a basic Energy card when not in play and has no other effect than providing Energy.) At the end of your turn, discard Magma Energy.",
+    "deckMeta": {
+      "roles": [
+        "energy",
+        "disruption"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-88",
+    "setId": "ex4",
+    "number": "88",
+    "name": "Double Rainbow Energy",
+    "kind": "energy",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "specialEnergy": true,
+    "basicEnergy": false,
+    "subtype": "Colorless",
+    "types": [
+      "Colorless"
+    ],
+    "effect": {
+      "type": "specialEnergy",
+      "provides": {
+        "Miracle": 2
+      },
+      "name": "Double Rainbow Energy"
+    },
+    "text": "Double Rainbow Energy can be attached only to an Evolved Pokémon (excluding Pokémon-ex). While in play, Double Rainbow Energy provides every type of Energy but provides 2 Energy at a time. (Doesn't count as a basic Energy when not in play and has no effect other than providing Energy.) Damage done to your opponent's Pokémon by the Pokémon Double Rainbow Energy is attached to is reduced by 10 (after applying Weakness and Resistance). When the Pokémon Double Rainbow Energy is attached to is no longer an Evolved Pokémon, discard Double Rainbow Energy.",
+    "deckMeta": {
+      "roles": [
+        "energy",
+        "disruption",
+        "damage"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-89",
+    "setId": "ex4",
+    "number": "89",
+    "name": "Blaziken ex",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo EX",
+    "stage": "Stage 2",
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "hp": 150,
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknesses": [
+      "Water",
+      "Psychic"
+    ],
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Combusken",
+    "pokemonEx": true,
+    "isEx": true,
+    "prizeCards": 2,
+    "attacks": [
+      {
+        "name": "Blaze Kick",
+        "cost": "RC",
+        "damage": 30,
+        "damageText": "30+",
+        "text": "Flip a coin. If heads, this attack does 30 damage plus 20 more damage. If tails, this attack does 30 damage and the Defending Pokémon is now Burned.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:89:0"
+        }
+      },
+      {
+        "name": "Volcanic Ash",
+        "cost": "RRCC",
+        "damage": 0,
+        "damageText": null,
+        "text": "Discard 2 Fire Energy attached to Blaziken ex and then choose 1 of your opponent's Pokémon. This attack does 100 damage to that Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:89:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption",
+        "damage"
+      ],
+      "inflicts": [
+        "burn"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "stages": [
+        "Stage 2"
+      ],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-90",
+    "setId": "ex4",
+    "number": "90",
+    "name": "Cradily ex",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo EX",
+    "stage": "Stage 2",
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "hp": 150,
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknesses": [
+      "Water",
+      "Fire"
+    ],
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Lileep",
+    "pokemonEx": true,
+    "isEx": true,
+    "prizeCards": 2,
+    "attacks": [
+      {
+        "name": "Eerie Light",
+        "cost": "CC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "The Defending Pokémon is now Confused.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:90:0"
+        }
+      },
+      {
+        "name": "Acidic Poison",
+        "cost": "GGCC",
+        "damage": 60,
+        "damageText": "60",
+        "text": "The Defending Pokémon is now Poisoned and Burned.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:90:1"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Primal Vibes",
+        "type": "passive",
+        "printedPowerType": "body",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:power:90"
+        },
+        "text": "As long as Cradily ex is your Active Pokémon, your opponent can't play a Pokémon from his or her hand to evolve his or her Active Pokémon."
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [
+        "poison",
+        "confusion"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Grass"
+      ],
+      "stages": [
+        "Stage 2"
+      ],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-91",
+    "setId": "ex4",
+    "number": "91",
+    "name": "Entei ex",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo EX",
+    "stage": "Basic",
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "hp": 100,
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": true,
+    "isEx": true,
+    "prizeCards": 2,
+    "attacks": [
+      {
+        "name": "Searing Flame",
+        "cost": "R",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Flip a coin. If heads, the Defending Pokémon is now Burned.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "burn"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        }
+      },
+      {
+        "name": "Bright Flame",
+        "cost": "RRC",
+        "damage": 90,
+        "damageText": "90",
+        "text": "Discard 2 Energy attached to Entei ex.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:91:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [
+        "burn"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "stages": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-92",
+    "setId": "ex4",
+    "number": "92",
+    "name": "Raikou ex",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo EX",
+    "stage": "Basic",
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "hp": 100,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": true,
+    "isEx": true,
+    "prizeCards": 2,
+    "attacks": [
+      {
+        "name": "Dazzle Blast",
+        "cost": "L",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Flip a coin. If heads, the Defending Pokémon is now Confused.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "confusion"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        }
+      },
+      {
+        "name": "Lightning Tackle",
+        "cost": "LLC",
+        "damage": 70,
+        "damageText": "70",
+        "text": "Flip a coin. If tails, Raikou ex does 20 damage to itself.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:92:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [
+        "confusion"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "stages": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-93",
+    "setId": "ex4",
+    "number": "93",
+    "name": "Sceptile ex",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo EX",
+    "stage": "Stage 2",
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "hp": 150,
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknesses": [
+      "Grass",
+      "Fire"
+    ],
+    "weaknessValue": "×2",
+    "resistance": "Water",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Grovyle",
+    "pokemonEx": true,
+    "isEx": true,
+    "prizeCards": 2,
+    "attacks": [
+      {
+        "name": "Green Heal",
+        "cost": "G",
+        "damage": 0,
+        "damageText": null,
+        "text": "Remove 4 damage counters from each of your Pokémon that has Grass Energy attached. If that Pokémon has less than 4 damage counters, remove all of them.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:93:0"
+        }
+      },
+      {
+        "name": "Poison Ring",
+        "cost": "GCC",
+        "damage": 40,
+        "damageText": "40",
+        "text": "The Defending Pokémon is now Poisoned. The Defending Pokémon can't retreat until the end of your opponent's next turn.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:93:1"
+        }
+      },
+      {
+        "name": "Slashing Strike",
+        "cost": "GGCCC",
+        "damage": 100,
+        "damageText": "100",
+        "text": "Sceptile ex can't use Slashing Strike during your next turn.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:93:2"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "healing",
+        "energy",
+        "stall",
+        "disruption",
+        "damage"
+      ],
+      "inflicts": [
+        "poison"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Grass"
+      ],
+      "stages": [
+        "Stage 2"
+      ],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-94",
+    "setId": "ex4",
+    "number": "94",
+    "name": "Suicune ex",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo EX",
+    "stage": "Basic",
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "hp": 100,
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": true,
+    "isEx": true,
+    "prizeCards": 2,
+    "attacks": [
+      {
+        "name": "Energy Flip",
+        "cost": "W",
+        "damage": 0,
+        "damageText": null,
+        "text": "Choose 1 of your opponent's Benched Pokémon. This attack does 10 damage to that Pokémon. You may move an Energy card attached to that Pokémon to another of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:94:0"
+        }
+      },
+      {
+        "name": "Reverse Stream",
+        "cost": "WWC",
+        "damage": 50,
+        "damageText": "50+",
+        "text": "You may return all basic Energy cards attached to Suicune ex to your hand. If you do, this attack does 50 damage plus 10 more damage for each basic Energy card you returned.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:94:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "energy",
+        "disruption",
+        "damage"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "stages": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-95",
+    "setId": "ex4",
+    "number": "95",
+    "name": "Swampert ex",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo EX",
+    "stage": "Stage 2",
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "hp": 150,
+    "retreat": 3,
+    "weakness": "Grass",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Marshtomp",
+    "pokemonEx": true,
+    "isEx": true,
+    "prizeCards": 2,
+    "attacks": [
+      {
+        "name": "Hyper Pump",
+        "cost": "C",
+        "damage": 20,
+        "damageText": "20+",
+        "text": "Does 20 damage plus 20 more damage for each basic Energy attached to Swampert ex but not used to pay for this attack's Energy cost. You can't add more than 80 damage in this way.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:95:0"
+        }
+      },
+      {
+        "name": "Crushing Wave",
+        "cost": "WCC",
+        "damage": 0,
+        "damageText": null,
+        "text": "Choose 1 of your opponent's Pokémon. This attack does 40 damage to that Pokémon. After doing damage, flip a coin. If heads, your opponent discards an Energy card, if any, attached to that Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:95:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption",
+        "damage"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "stages": [
+        "Stage 2"
+      ],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-96",
+    "setId": "ex4",
+    "number": "96",
+    "name": "Absol",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Secret",
+    "stage": "Basic",
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Quick Attack",
+        "cost": "CC",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "Flip a coin. If heads, this attack does 10 damage plus 10 more damage.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:96:0"
+        }
+      },
+      {
+        "name": "Feint Attack",
+        "cost": "DDC",
+        "damage": 0,
+        "damageText": null,
+        "text": "Choose 1 of your opponent's Pokémon. This attack does 30 damage to that Pokémon. This attack's damage isn't affected by Weakness, Resistance, Poké-Powers, Poké-Bodies or any other effects on that Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:96:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "stages": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "ex4-97",
+    "setId": "ex4",
+    "number": "97",
+    "name": "Jirachi",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Secret",
+    "stage": "Basic",
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknesses": null,
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Hypnoblast",
+        "cost": "P",
+        "damage": 10,
+        "damageText": "10",
+        "text": "The Defending Pokémon is now Asleep.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:97:0"
+        }
+      },
+      {
+        "name": "Swift",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "This attack's damage isn't affected by Weakness, Resistance, Poké-Powers, Poké-Bodies or any other effects on the Defending Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex4:97:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "inflicts": [
+        "sleep"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "stages": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  }
+]

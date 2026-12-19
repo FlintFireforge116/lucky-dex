@@ -1,0 +1,2083 @@
+[
+  {
+    "id": "hgssp-HGSS07",
+    "setId": "hgssp",
+    "number": "HGSS07",
+    "name": "Feraligatr",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Stage 2",
+    "hp": 140,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "evolvesFrom": "Croconaw",
+    "retreat": 3,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Grass",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Hydro Crunch",
+        "cost": "WWWW",
+        "damage": 60,
+        "damageText": "60+",
+        "text": "Does 60 damage plus 10 more damage for each damage counter on the Defending Pokémon.",
+        "effect": {
+          "type": "damageFromDamage",
+          "source": "opponent",
+          "amount": 1
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Rain Dance",
+        "text": "As often as you like during your turn (before your attack), you may attach a Water Energy card from your hand to 1 of your Water Pokémon. This power can't be used if Feraligatr is affected by a Special Condition.",
+        "type": "activated",
+        "printedPowerType": "power",
+        "disabledByStatus": true,
+        "oncePerTurn": false,
+        "effect": {
+          "type": "neoRule",
+          "rule": "hgss1:108:rainDance"
+        }
+      }
+    ],
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "tags": [
+      "pokemon-prime"
+    ],
+    "legendHalf": false,
+    "prizeCards": 1,
+    "legendPair": null,
+    "deckMeta": {
+      "roles": [
+        "ramp"
+      ],
+      "synergy": [
+        "ramp"
+      ],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "preferredPartners": [
+        "Croconaw"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "hgss1-108"
+  },
+  {
+    "id": "hgssp-HGSS08",
+    "setId": "hgssp",
+    "number": "HGSS08",
+    "name": "Meganium",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Stage 2",
+    "hp": 150,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": "Bayleef",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fire",
+        "value": "×2"
+      }
+    ],
+    "resistance": "Water",
+    "resistanceValue": "-20",
+    "resistances": [
+      {
+        "type": "Water",
+        "value": "-20"
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Solarbeam",
+        "cost": "GGCC",
+        "damage": 80,
+        "damageText": "80",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Leaf Trans",
+        "text": "As often as you like during your turn (before your attack), you may move a Grass Energy attached to 1 of your Pokémon to another of your Pokémon. This power can't be used if Meganium is affected by a Special Condition.",
+        "type": "activated",
+        "printedPowerType": "power",
+        "disabledByStatus": true,
+        "oncePerTurn": false,
+        "effect": {
+          "type": "neoRule",
+          "rule": "hgss1:109:leafTrans"
+        }
+      }
+    ],
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "tags": [
+      "pokemon-prime"
+    ],
+    "legendHalf": false,
+    "prizeCards": 1,
+    "legendPair": null,
+    "deckMeta": {
+      "roles": [
+        "control"
+      ],
+      "synergy": [
+        "control"
+      ],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "preferredPartners": [
+        "Bayleef"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "hgss1-109"
+  },
+  {
+    "id": "hgssp-HGSS09",
+    "setId": "hgssp",
+    "number": "HGSS09",
+    "name": "Typhlosion",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Stage 2",
+    "hp": 140,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "evolvesFrom": "Quilava",
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Water",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Flare Destroy",
+        "cost": "RRC",
+        "damage": 70,
+        "damageText": "70",
+        "text": "Discard an Energy card attached to Typhlosion and discard an Energy card attached to the Defending Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "hgss1:110:flareDestroy"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Afterburner",
+        "text": "Once during your turn (before your attack), you may search your discard pile for a Fire Energy card and attach it to 1 of your Pokémon. If you do, put 1 damage counter on that Pokémon. This power can't be used if Typhlosion is affected by a Special Condition.",
+        "type": "activated",
+        "printedPowerType": "power",
+        "disabledByStatus": true,
+        "oncePerTurn": true,
+        "effect": {
+          "type": "neoRule",
+          "rule": "hgss1:110:afterburner"
+        }
+      }
+    ],
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "tags": [
+      "pokemon-prime"
+    ],
+    "legendHalf": false,
+    "prizeCards": 1,
+    "legendPair": null,
+    "deckMeta": {
+      "roles": [
+        "ramp"
+      ],
+      "synergy": [
+        "ramp"
+      ],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Fire"
+      ],
+      "preferredPartners": [
+        "Quilava"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "hgss1-110"
+  },
+  {
+    "id": "hgssp-HGSS12",
+    "setId": "hgssp",
+    "number": "HGSS12",
+    "name": "Cleffa",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "hp": 30,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "evolvesFrom": null,
+    "retreat": 0,
+    "weakness": null,
+    "weaknessValue": null,
+    "weaknesses": [],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Eeeeeeek",
+        "cost": "",
+        "damage": 0,
+        "damageText": null,
+        "text": "Shuffle your hand into your deck, then draw 6 cards. Cleffa is now Asleep.",
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "handShuffle",
+              "draw": 6
+            },
+            {
+              "type": "status",
+              "target": "self",
+              "status": "sleep"
+            }
+          ]
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Sweet Sleeping Face",
+        "text": "As long as Cleffa is Asleep, prevent all damage done to Cleffa by attacks.",
+        "type": "passive",
+        "printedPowerType": "body",
+        "disabledByStatus": false,
+        "effect": {
+          "type": "preventDamage",
+          "target": "self",
+          "duration": "whileInPlay",
+          "condition": {
+            "type": "selfStatus",
+            "status": "sleep"
+          }
+        }
+      }
+    ],
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "tags": [],
+    "legendHalf": false,
+    "prizeCards": 1,
+    "legendPair": null,
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "status"
+      ],
+      "synergy": [
+        "draw",
+        "status"
+      ],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "hgss1-17"
+  },
+  {
+    "id": "hgssp-HGSS13",
+    "setId": "hgssp",
+    "number": "HGSS13",
+    "name": "Smoochum",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "hp": 30,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": null,
+    "retreat": 0,
+    "weakness": null,
+    "weaknessValue": null,
+    "weaknesses": [],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Energy Antics",
+        "cost": "",
+        "damage": 0,
+        "damageText": null,
+        "text": "Move an Energy card attached to 1 of your opponent's Pokémon to another of your opponent's Pokémon. Smoochum is now Asleep.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "hgss1:30:energyAntics"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Sweet Sleeping Face",
+        "text": "As long as Smoochum is Asleep, prevent all damage done to Smoochum by attacks.",
+        "type": "passive",
+        "printedPowerType": "body",
+        "disabledByStatus": false,
+        "effect": {
+          "type": "preventDamage",
+          "target": "self",
+          "duration": "whileInPlay",
+          "condition": {
+            "type": "selfStatus",
+            "status": "sleep"
+          }
+        }
+      }
+    ],
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "tags": [],
+    "legendHalf": false,
+    "prizeCards": 1,
+    "legendPair": null,
+    "deckMeta": {
+      "roles": [
+        "control"
+      ],
+      "synergy": [
+        "control"
+      ],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "hgss1-30"
+  },
+  {
+    "id": "hgssp-HGSS16",
+    "setId": "hgssp",
+    "number": "HGSS16",
+    "name": "Plusle",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "hp": 60,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistance": "Metal",
+    "resistanceValue": "-20",
+    "resistances": [
+      {
+        "type": "Metal",
+        "value": "-20"
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Collect",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Draw 2 cards.",
+        "effect": {
+          "type": "draw",
+          "amount": 2
+        }
+      },
+      {
+        "name": "Thunder Jolt",
+        "cost": "L",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Flip a coin. If tails, Plusle does 10 damage to itself.",
+        "effect": {
+          "type": "coinFlip",
+          "tails": {
+            "type": "selfDamage",
+            "amount": 10
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "tags": [],
+    "legendHalf": false,
+    "legendPair": null,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [
+        "draw"
+      ],
+      "synergy": [
+        "draw"
+      ],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning"
+      ],
+      "preferredPartners": [
+        "Minun"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "hgss2-36"
+  },
+  {
+    "id": "hgssp-HGSS17",
+    "setId": "hgssp",
+    "number": "HGSS17",
+    "name": "Minun",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "hp": 60,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistance": "Metal",
+    "resistanceValue": "-20",
+    "resistances": [
+      {
+        "type": "Metal",
+        "value": "-20"
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Call for Family",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Search your deck for up to 2 Basic Pokémon and put them onto your Bench. Shuffle your deck afterward.",
+        "effect": {
+          "type": "benchFromDeck",
+          "amount": 2,
+          "filter": {
+            "kind": "pokemon",
+            "stage": "Basic"
+          },
+          "choose": true
+        }
+      },
+      {
+        "name": "Tag Team Boost",
+        "cost": "L",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "If Plusle is on your Bench, this attack does 10 damage plus 20 more damage.",
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 20,
+          "condition": {
+            "type": "pokemonPresent",
+            "zone": "bench",
+            "filter": {
+              "name": "Plusle"
+            }
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "tags": [],
+    "legendHalf": false,
+    "legendPair": null,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [
+        "search"
+      ],
+      "synergy": [
+        "search"
+      ],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning"
+      ],
+      "preferredPartners": [
+        "Plusle"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "hgss2-34"
+  },
+  {
+    "id": "hgssp-HGSS24",
+    "setId": "hgssp",
+    "number": "HGSS24",
+    "name": "Hitmonchan",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "hp": 70,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Psychic",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Detect",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip a coin. If heads, prevent all effects of attack, including damage, done to Hitmonchan during your opponent's next turn.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "preventDamage",
+            "target": "self",
+            "duration": "opponentTurn",
+            "effects": true
+          }
+        }
+      },
+      {
+        "name": "Sky Uppercut",
+        "cost": "FC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "This attack's damage isn't affected by Resistance.",
+        "effect": {
+          "type": "damageRule",
+          "ignoreResistance": true
+        }
+      }
+    ],
+    "abilities": [],
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "tags": [],
+    "legendHalf": false,
+    "legendPair": null,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "preferredEnergyTypes": [
+        "Fighting"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "hgss3-51"
+  },
+  {
+    "id": "hgssp-HGSS25",
+    "setId": "hgssp",
+    "number": "HGSS25",
+    "name": "Hitmonlee",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "hp": 80,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Psychic",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Kick",
+        "cost": "F",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "High Jump Kick",
+        "cost": "FFC",
+        "damage": 60,
+        "damageText": "60",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "tags": [],
+    "legendHalf": false,
+    "legendPair": null,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "preferredEnergyTypes": [
+        "Fighting"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "hgss3-52"
+  },
+  {
+    "name": "Ho-Oh",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 100,
+    "retreat": 3,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-20",
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Combustion",
+        "cost": "R",
+        "damage": 20,
+        "effect": {
+          "type": "noop"
+        },
+        "text": "",
+        "damageText": "20"
+      },
+      {
+        "name": "Sacred Fire",
+        "cost": "RRCC",
+        "damage": 0,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "selectedDamage",
+            "target": "opponentPokemon",
+            "amount": 80,
+            "ignoreWeakness": true,
+            "ignoreResistance": true
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Heads: choose any opposing Pokémon for 80 damage ignoring Weakness and Resistance.",
+        "damageText": ""
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Water",
+        "value": "×2"
+      }
+    ],
+    "resistances": [
+      {
+        "type": "Fighting",
+        "value": "-20"
+      }
+    ],
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Fire"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "hgssp-HGSS01",
+    "setId": "hgssp",
+    "number": "HGSS01",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Lugia",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 90,
+    "retreat": 2,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-20",
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Wave Splash",
+        "cost": "W",
+        "damage": 20,
+        "effect": {
+          "type": "noop"
+        },
+        "text": "",
+        "damageText": "20"
+      },
+      {
+        "name": "Aeroblast",
+        "cost": "WWCC",
+        "damage": 50,
+        "effect": {
+          "type": "coinDamage",
+          "coins": 2,
+          "amount": 20,
+          "mode": "add"
+        },
+        "text": "Two coins: 20 additional damage per heads.",
+        "damageText": "50+"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Lightning",
+        "value": "×2"
+      }
+    ],
+    "resistances": [
+      {
+        "type": "Fighting",
+        "value": "-20"
+      }
+    ],
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "hgssp-HGSS02",
+    "setId": "hgssp",
+    "number": "HGSS02",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Pikachu",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 70,
+    "retreat": 1,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Metal",
+    "resistanceValue": "-20",
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Recharge",
+        "cost": "C",
+        "damage": 0,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "attachEnergy",
+            "target": "self",
+            "energyType": "Lightning",
+            "amount": 1
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Heads: attach one Lightning Energy from the Energy Zone.",
+        "damageText": ""
+      },
+      {
+        "name": "Thunderbolt",
+        "cost": "LLCC",
+        "damage": 100,
+        "effect": {
+          "type": "discardEnergyCard",
+          "target": "self",
+          "amount": "all"
+        },
+        "text": "Discard all attached Energy.",
+        "damageText": "100"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistances": [
+      {
+        "type": "Metal",
+        "value": "-20"
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "ramp"
+      ],
+      "synergy": [
+        "ramp"
+      ],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "hgssp-HGSS03",
+    "setId": "hgssp",
+    "number": "HGSS03",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Wobbuffet",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 90,
+    "retreat": 3,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [
+      {
+        "name": "Tenacious Bind",
+        "text": "While Active, the opposing Active pays two additional Energy to retreat.",
+        "type": "passive",
+        "printedPowerType": "body",
+        "effect": {
+          "type": "modifier",
+          "stat": "retreatCost",
+          "amount": 2,
+          "scope": "opponentActive",
+          "duration": "whileInPlay"
+        },
+        "activeOnly": true
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Trip Over",
+        "cost": "PC",
+        "damage": 20,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 30
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Heads: 30 extra damage.",
+        "damageText": "20+"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Psychic",
+        "value": "×2"
+      }
+    ],
+    "resistances": [],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "synergy": [
+        "disruption"
+      ],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "hgssp-HGSS04",
+    "setId": "hgssp",
+    "number": "HGSS04",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Hoothoot",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-20",
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [
+      {
+        "name": "Insomnia",
+        "text": "Cannot be Asleep.",
+        "type": "passive",
+        "printedPowerType": "body",
+        "effect": {
+          "type": "preventStatus",
+          "scope": "self",
+          "duration": "whileInPlay",
+          "status": "sleep",
+          "clearExisting": true
+        }
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Peck",
+        "cost": "C",
+        "damage": 10,
+        "effect": {
+          "type": "noop"
+        },
+        "text": "",
+        "damageText": "10"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Lightning",
+        "value": "×2"
+      }
+    ],
+    "resistances": [
+      {
+        "type": "Fighting",
+        "value": "-20"
+      }
+    ],
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "hgssp-HGSS05",
+    "setId": "hgssp",
+    "number": "HGSS05",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Noctowl",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 90,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-20",
+    "evolvesFrom": "Hoothoot",
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [
+      {
+        "name": "Night Scope",
+        "text": "Once per turn, view the opponent’s hand.",
+        "type": "activated",
+        "printedPowerType": "power",
+        "oncePerTurn": true,
+        "disabledByStatus": true,
+        "allSpecialConditions": true,
+        "effect": {
+          "type": "revealHand",
+          "side": "opponent"
+        }
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Hypnoblast",
+        "cost": "CCC",
+        "damage": 30,
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "sleep"
+        },
+        "text": "Put the opposing Active to sleep.",
+        "damageText": "30"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Lightning",
+        "value": "×2"
+      }
+    ],
+    "resistances": [
+      {
+        "type": "Fighting",
+        "value": "-20"
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "control",
+        "status"
+      ],
+      "synergy": [
+        "control",
+        "status"
+      ],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [
+        "Hoothoot"
+      ],
+      "inflicts": [
+        "sleep"
+      ],
+      "payoffs": []
+    },
+    "id": "hgssp-HGSS06",
+    "setId": "hgssp",
+    "number": "HGSS06",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Latias",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 80,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": "Colorless",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Energy Assist",
+        "cost": "C",
+        "damage": 10,
+        "effect": {
+          "type": "neoRule",
+          "rule": "dp6:23:energyAssist"
+        },
+        "text": "Attach one Basic Energy from discard to a friendly Benched Pokémon.",
+        "damageText": "10"
+      },
+      {
+        "name": "Infinite Wind",
+        "cost": "CCC",
+        "damage": 40,
+        "effect": {
+          "type": "neoRule",
+          "rule": "hsp:infiniteWind"
+        },
+        "text": "If Latios is on your Bench, heal 20 from each friendly Benched Pokémon.",
+        "damageText": "40"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Colorless",
+        "value": "×2"
+      }
+    ],
+    "resistances": [],
+    "deckMeta": {
+      "roles": [
+        "ramp",
+        "healing"
+      ],
+      "synergy": [
+        "ramp",
+        "healing"
+      ],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [
+        "Latios"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "hgssp-HGSS10",
+    "setId": "hgssp",
+    "number": "HGSS10",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Latios",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 90,
+    "retreat": 2,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": "Colorless",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [
+      {
+        "name": "Luster Float",
+        "text": "If Latias is in play, retreat for free.",
+        "type": "passive",
+        "printedPowerType": "body",
+        "effect": {
+          "type": "modifier",
+          "stat": "retreatCost",
+          "amount": -999,
+          "scope": "self",
+          "duration": "whileInPlay",
+          "condition": {
+            "type": "pokemonPresent",
+            "side": "self",
+            "zone": "inPlay",
+            "filter": {
+              "name": "Latias"
+            }
+          }
+        }
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Infinite Wing",
+        "cost": "CCCC",
+        "damage": 80,
+        "effect": {
+          "type": "discardEnergyCard",
+          "target": "self",
+          "amount": 2
+        },
+        "text": "Discard two attached Energy cards.",
+        "damageText": "80"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Colorless",
+        "value": "×2"
+      }
+    ],
+    "resistances": [],
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [
+        "Latias"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "hgssp-HGSS11",
+    "setId": "hgssp",
+    "number": "HGSS11",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Lapras",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 90,
+    "retreat": 2,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Ferry",
+        "cost": "W",
+        "damage": 0,
+        "effect": {
+          "type": "searchChosen",
+          "source": "discard",
+          "amount": 1,
+          "filter": {
+            "kind": "trainer",
+            "trainerType": "Supporter"
+          }
+        },
+        "text": "Recover one Supporter from discard.",
+        "damageText": ""
+      },
+      {
+        "name": "Surf",
+        "cost": "WWC",
+        "damage": 40,
+        "effect": {
+          "type": "noop"
+        },
+        "text": "",
+        "damageText": "40"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Metal",
+        "value": "×2"
+      }
+    ],
+    "resistances": [],
+    "deckMeta": {
+      "roles": [
+        "recovery"
+      ],
+      "synergy": [
+        "recovery"
+      ],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "hgssp-HGSS14",
+    "setId": "hgssp",
+    "number": "HGSS14",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Shuckle",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [
+      {
+        "name": "Fermenting Liquid",
+        "text": "Draw a card when an Energy card is attached from hand.",
+        "type": "passive",
+        "printedPowerType": "body",
+        "effect": {
+          "type": "neoRule",
+          "rule": "hsp:fermentingLiquid"
+        }
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Shell Stunner",
+        "cost": "GC",
+        "damage": 20,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "preventDamage",
+            "target": "self",
+            "duration": "opponentTurn"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Heads: prevent attack damage next opposing turn.",
+        "damageText": "20"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Water",
+        "value": "×2"
+      }
+    ],
+    "resistances": [],
+    "deckMeta": {
+      "roles": [
+        "draw"
+      ],
+      "synergy": [
+        "draw"
+      ],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "hgssp-HGSS15",
+    "setId": "hgssp",
+    "number": "HGSS15",
+    "rarity": "Promo"
+  },
+  {
+    "id": "hgssp-HGSS18",
+    "name": "Tropical Tidal Wave",
+    "setId": "hgssp",
+    "number": "HGSS18",
+    "kind": "trainer",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "battleEnabled": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "trainerType": "Item",
+    "effect": {
+      "type": "coinFlip",
+      "heads": {
+        "type": "neoRule",
+        "rule": "np:tidalWave",
+        "side": "opponent",
+        "includeSupporters": true
+      },
+      "tails": {
+        "type": "neoRule",
+        "rule": "np:tidalWave",
+        "side": "self",
+        "includeSupporters": true
+      }
+    },
+    "onAttach": null,
+    "expires": null,
+    "deckEligible": true,
+    "text": "Heads: discard all opposing Trainers and Stadiums in play. Tails: discard your own.",
+    "rarity": "Promo",
+    "reprintOf": "np-27"
+  },
+  {
+    "name": "Raikou",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 80,
+    "retreat": 1,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Metal",
+    "resistanceValue": "-20",
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Zap Cannon",
+        "cost": "LLC",
+        "damage": 70,
+        "effect": {
+          "type": "lock",
+          "target": "self",
+          "action": "attack",
+          "attackName": "Zap Cannon",
+          "duration": "nextOwnTurn"
+        },
+        "text": "Cannot use Zap Cannon next turn.",
+        "damageText": "70"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistances": [
+      {
+        "type": "Metal",
+        "value": "-20"
+      }
+    ],
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "hgssp-HGSS19",
+    "setId": "hgssp",
+    "number": "HGSS19",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Entei",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 80,
+    "retreat": 1,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Flare Blitz",
+        "cost": "RRC",
+        "damage": 80,
+        "effect": {
+          "type": "discardEnergyCard",
+          "target": "self",
+          "energyType": "Fire",
+          "strictEnergyType": true,
+          "amount": "all"
+        },
+        "text": "Discard all attached Fire Energy.",
+        "damageText": "80"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Water",
+        "value": "×2"
+      }
+    ],
+    "resistances": [],
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Fire"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "hgssp-HGSS20",
+    "setId": "hgssp",
+    "number": "HGSS20",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Suicune",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 80,
+    "retreat": 1,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Sheer Cold",
+        "cost": "WWC",
+        "damage": 50,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "lock",
+            "target": "opponentActive",
+            "action": "attack",
+            "duration": "opponentTurn"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Heads: the opposing Active cannot attack next turn.",
+        "damageText": "50"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Lightning",
+        "value": "×2"
+      }
+    ],
+    "resistances": [],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "synergy": [
+        "disruption"
+      ],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "hgssp-HGSS21",
+    "setId": "hgssp",
+    "number": "HGSS21",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Porygon",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Stiffen",
+        "cost": "C",
+        "damage": 0,
+        "effect": {
+          "type": "modifier",
+          "stat": "damageReduction",
+          "amount": 20,
+          "duration": "opponentTurn",
+          "scope": "self"
+        },
+        "text": "Reduce incoming attack damage by 20 next turn.",
+        "damageText": ""
+      },
+      {
+        "name": "Version Update",
+        "cost": "CC",
+        "damage": 0,
+        "effect": {
+          "type": "searchChosen",
+          "source": "deck",
+          "amount": 1,
+          "filter": {
+            "kind": "pokemon",
+            "name": "Porygon2"
+          }
+        },
+        "text": "Search your deck for Porygon2.",
+        "damageText": ""
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistances": [],
+    "deckMeta": {
+      "roles": [
+        "search"
+      ],
+      "synergy": [
+        "search"
+      ],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [
+        "Porygon2"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "hgssp-HGSS22",
+    "setId": "hgssp",
+    "number": "HGSS22",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Porygon2",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 80,
+    "retreat": 2,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Porygon",
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [
+      {
+        "name": "Shortcut",
+        "text": "Each friendly Porygon, Porygon2 and Porygon-Z retreats for one less Energy.",
+        "type": "passive",
+        "printedPowerType": "body",
+        "effect": {
+          "type": "modifier",
+          "stat": "retreatCost",
+          "amount": -1,
+          "scope": "team",
+          "duration": "whileInPlay",
+          "filter": {
+            "name": [
+              "Porygon",
+              "Porygon2",
+              "Porygon-Z"
+            ]
+          }
+        }
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Reckless Charge",
+        "cost": "CCC",
+        "damage": 50,
+        "effect": {
+          "type": "selfDamage",
+          "amount": 10
+        },
+        "text": "Deal 10 damage to self.",
+        "damageText": "50"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistances": [],
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [
+        "Porygon",
+        "Porygon-Z"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "hgssp-HGSS23",
+    "setId": "hgssp",
+    "number": "HGSS23",
+    "rarity": "Promo"
+  }
+]

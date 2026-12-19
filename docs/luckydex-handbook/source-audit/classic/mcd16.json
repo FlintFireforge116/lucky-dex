@@ -1,0 +1,859 @@
+[
+  {
+    "id": "mcd16-1",
+    "name": "Vulpix",
+    "hp": 60,
+    "types": [
+      "Fire"
+    ],
+    "retreat": 1,
+    "weakness": "Water",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Roar",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Your opponent switches his or her Active Pokémon with 1 of his or her Benched Pokémon.",
+        "effect": {
+          "type": "forceOpponentSwitch",
+          "chooseBy": "defender"
+        }
+      },
+      {
+        "name": "Gnaw",
+        "cost": "R",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "setId": "mcd16",
+    "number": "1",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "subtype": "Fire",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Water",
+        "value": "×2"
+      }
+    ],
+    "resistanceValue": null,
+    "resistances": [],
+    "abilities": [],
+    "tags": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Fire"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "mcd16-2",
+    "name": "Torchic",
+    "hp": 60,
+    "types": [
+      "Fire"
+    ],
+    "retreat": 1,
+    "weakness": "Water",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Ember",
+        "cost": "R",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Flip a coin. If tails, discard a Fire Energy attached to this Pokémon.",
+        "effect": {
+          "type": "coinFlip",
+          "tails": {
+            "type": "discardEnergyCard",
+            "amount": 1,
+            "target": "self",
+            "energyType": "Fire",
+            "strictEnergyType": true
+          }
+        }
+      }
+    ],
+    "setId": "mcd16",
+    "number": "2",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "subtype": "Fire",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Water",
+        "value": "×2"
+      }
+    ],
+    "resistanceValue": null,
+    "resistances": [],
+    "abilities": [],
+    "tags": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Fire"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "mcd16-3",
+    "name": "Fennekin",
+    "hp": 50,
+    "types": [
+      "Fire"
+    ],
+    "retreat": 1,
+    "weakness": "Water",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Will-O-Wisp",
+        "cost": "R",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "setId": "mcd16",
+    "number": "3",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "subtype": "Fire",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Water",
+        "value": "×2"
+      }
+    ],
+    "resistanceValue": null,
+    "resistances": [],
+    "abilities": [],
+    "tags": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Fire"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "mcd16-4",
+    "name": "Magikarp",
+    "hp": 30,
+    "types": [
+      "Water"
+    ],
+    "retreat": 1,
+    "weakness": "Lightning",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Epic Splash",
+        "cost": "W",
+        "damage": 30,
+        "damageText": "30",
+        "text": "Flip 2 coins. If either of them is tails, this attack does nothing.",
+        "effect": {
+          "type": "coinTierBonus",
+          "coins": 2,
+          "tiers": {
+            "0": 0,
+            "1": 0,
+            "2": 30
+          },
+          "mode": "replace"
+        }
+      }
+    ],
+    "setId": "mcd16",
+    "number": "4",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "subtype": "Water",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Lightning",
+        "value": "×2"
+      }
+    ],
+    "resistanceValue": null,
+    "resistances": [],
+    "abilities": [],
+    "tags": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "mcd16-5",
+    "name": "Totodile",
+    "hp": 60,
+    "types": [
+      "Water"
+    ],
+    "retreat": 1,
+    "weakness": "Grass",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Fury Strikes",
+        "cost": "W",
+        "damage": 0,
+        "damageText": "10×",
+        "text": "Flip 3 coins. This attack does 10 damage times the number of heads.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 3,
+          "amount": 10,
+          "mode": "replace"
+        }
+      }
+    ],
+    "setId": "mcd16",
+    "number": "5",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "subtype": "Water",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Grass",
+        "value": "×2"
+      }
+    ],
+    "resistanceValue": null,
+    "resistances": [],
+    "abilities": [],
+    "tags": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "mcd16-6",
+    "name": "Pikachu",
+    "hp": 60,
+    "types": [
+      "Lightning"
+    ],
+    "retreat": 1,
+    "weakness": "Fighting",
+    "resistance": "Metal",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Tail Whip",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip a coin. If heads, the Defending Pokémon can't attack during your opponent's next turn.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "lock",
+            "action": "attack",
+            "target": "opponentActive",
+            "duration": "opponentTurn"
+          }
+        }
+      },
+      {
+        "name": "Electro Ball",
+        "cost": "LC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "setId": "mcd16",
+    "number": "6",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "subtype": "Lightning",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistanceValue": "-20",
+    "resistances": [
+      {
+        "type": "Metal",
+        "value": "-20"
+      }
+    ],
+    "abilities": [],
+    "tags": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "control"
+      ],
+      "synergy": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "mcd16-7",
+    "name": "Scraggy",
+    "hp": 60,
+    "types": [
+      "Darkness"
+    ],
+    "retreat": 2,
+    "weakness": "Fighting",
+    "resistance": "Psychic",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Corkscrew Punch",
+        "cost": "DD",
+        "damage": 30,
+        "damageText": "30",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "setId": "mcd16",
+    "number": "7",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "subtype": "Darkness",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistanceValue": "-20",
+    "resistances": [
+      {
+        "type": "Psychic",
+        "value": "-20"
+      }
+    ],
+    "abilities": [],
+    "tags": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredEnergyTypes": [
+        "Darkness"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "mcd16-8",
+    "name": "Jigglypuff",
+    "hp": 60,
+    "types": [
+      "Fairy"
+    ],
+    "retreat": 1,
+    "weakness": "Metal",
+    "resistance": "Darkness",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Rollout",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Heartfelt Song",
+        "cost": "Y",
+        "damage": 0,
+        "damageText": null,
+        "text": "Discard a Darkness Energy attached to your opponent's Active Pokémon.",
+        "effect": {
+          "type": "discardEnergyCard",
+          "amount": 1,
+          "target": "opponentActive",
+          "energyType": "Darkness",
+          "strictEnergyType": true
+        }
+      }
+    ],
+    "setId": "mcd16",
+    "number": "8",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "subtype": "Fairy",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Metal",
+        "value": "×2"
+      }
+    ],
+    "resistanceValue": "-20",
+    "resistances": [
+      {
+        "type": "Darkness",
+        "value": "-20"
+      }
+    ],
+    "abilities": [],
+    "tags": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fairy"
+      ],
+      "preferredEnergyTypes": [
+        "Fairy"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "mcd16-9",
+    "name": "Togepi",
+    "hp": 40,
+    "types": [
+      "Fairy"
+    ],
+    "retreat": 1,
+    "weakness": "Metal",
+    "resistance": "Darkness",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Sweet Kiss",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Your opponent draws a card.",
+        "effect": {
+          "type": "draw",
+          "side": "opponent",
+          "amount": 1
+        }
+      }
+    ],
+    "setId": "mcd16",
+    "number": "9",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "subtype": "Fairy",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Metal",
+        "value": "×2"
+      }
+    ],
+    "resistanceValue": "-20",
+    "resistances": [
+      {
+        "type": "Darkness",
+        "value": "-20"
+      }
+    ],
+    "abilities": [],
+    "tags": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "mcd16-10",
+    "name": "Dedenne",
+    "hp": 70,
+    "types": [
+      "Fairy"
+    ],
+    "retreat": 1,
+    "weakness": "Metal",
+    "resistance": "Darkness",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Nuzzle",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          }
+        }
+      },
+      {
+        "name": "Spiral Drain",
+        "cost": "YCC",
+        "damage": 60,
+        "damageText": "60",
+        "text": "Heal 20 damage from this Pokémon.",
+        "effect": {
+          "type": "heal",
+          "amount": 20,
+          "target": "self"
+        }
+      }
+    ],
+    "setId": "mcd16",
+    "number": "10",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "subtype": "Fairy",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Metal",
+        "value": "×2"
+      }
+    ],
+    "resistanceValue": "-20",
+    "resistances": [
+      {
+        "type": "Darkness",
+        "value": "-20"
+      }
+    ],
+    "abilities": [],
+    "tags": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "heal",
+        "status"
+      ],
+      "synergy": [],
+      "energyTypes": [
+        "Fairy"
+      ],
+      "preferredEnergyTypes": [
+        "Fairy"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "mcd16-11",
+    "name": "Meowth",
+    "hp": 60,
+    "types": [
+      "Colorless"
+    ],
+    "retreat": 1,
+    "weakness": "Fighting",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Act Tough",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "If this Pokémon has any Darkness Energy attached to it, this attack does 20 more damage.",
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 20,
+          "condition": {
+            "type": "selfHasEnergyType",
+            "energyType": "Darkness"
+          }
+        }
+      }
+    ],
+    "setId": "mcd16",
+    "number": "11",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "subtype": "Colorless",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistanceValue": null,
+    "resistances": [],
+    "abilities": [],
+    "tags": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "mcd16-12",
+    "name": "Eevee",
+    "hp": 60,
+    "types": [
+      "Colorless"
+    ],
+    "retreat": 1,
+    "weakness": "Fighting",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Tackle",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Lunge",
+        "cost": "CC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "Flip a coin. If tails, this attack does nothing.",
+        "effect": {
+          "type": "coinAttackGate",
+          "heads": {
+            "type": "noop"
+          }
+        }
+      }
+    ],
+    "setId": "mcd16",
+    "number": "12",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "subtype": "Colorless",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistanceValue": null,
+    "resistances": [],
+    "abilities": [],
+    "tags": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    }
+  }
+]

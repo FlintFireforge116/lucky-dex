@@ -1,0 +1,1487 @@
+[
+  {
+    "id": "pop7-1",
+    "setId": "pop7",
+    "number": "1",
+    "name": "Ampharos",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "kind": "pokemon",
+    "stage": "Stage 2",
+    "hp": 130,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "retreat": 3,
+    "evolvesFrom": "Flaaffy",
+    "weakness": "Fighting",
+    "weaknessValue": "+30",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "+30"
+      }
+    ],
+    "resistance": "Metal",
+    "resistanceValue": "-20",
+    "resistances": [
+      {
+        "type": "Metal",
+        "value": "-20"
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Cluster Bolt",
+        "cost": "LCC",
+        "damage": 70,
+        "damageText": "70",
+        "text": "You may discard all Lightning Energy attached to Ampharos to deal 20 damage to each opposing Benched Pokémon with Energy.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "dp3:1:clusterBolt"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Jamming",
+        "type": "triggered",
+        "printedPowerType": "body",
+        "activeOnly": false,
+        "disabledByStatus": false,
+        "text": "After the opponent plays a Supporter from hand, place one damage counter on each of their Pokémon. This cannot stack.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "dp3:1:jamming"
+        },
+        "event": "opponentSupporterPlayed"
+      }
+    ],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "deckMeta": {
+      "roles": [
+        "draw"
+      ],
+      "synergy": [
+        "draw"
+      ],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop7-2",
+    "setId": "pop7",
+    "number": "2",
+    "name": "Gallade",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "kind": "pokemon",
+    "stage": "Stage 2",
+    "hp": 130,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "retreat": 2,
+    "evolvesFrom": "Kirlia",
+    "weakness": "Psychic",
+    "weaknessValue": "+30",
+    "weaknesses": [
+      {
+        "type": "Psychic",
+        "value": "+30"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Sonic Blade",
+        "cost": "FC",
+        "damage": 0,
+        "damageText": null,
+        "text": "Place damage counters until the Defending Pokémon has only 50 HP remaining, then the opponent switches it.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "dp3:6:sonicBlade"
+        }
+      },
+      {
+        "name": "Psychic Cut",
+        "cost": "PCC",
+        "damage": 60,
+        "damageText": "60+",
+        "text": "Turn any number of your face-down Prizes face up; 20 more damage for each.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "dp3:6:psychicCut"
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fighting",
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop7-3",
+    "setId": "pop7",
+    "number": "3",
+    "name": "Latias",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 80,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "retreat": 1,
+    "evolvesFrom": null,
+    "weakness": "Colorless",
+    "weaknessValue": "+20",
+    "weaknesses": [
+      {
+        "type": "Colorless",
+        "value": "+20"
+      }
+    ],
+    "resistance": "Fighting",
+    "resistanceValue": "-20",
+    "resistances": [
+      {
+        "type": "Fighting",
+        "value": "-20"
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Miraculous Light",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Remove two damage counters and all Special Conditions from Latias.",
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "healSelf",
+              "amount": 20
+            },
+            {
+              "type": "removeStatus",
+              "target": "self"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Mist Ball",
+        "cost": "RWC",
+        "damage": 80,
+        "damageText": "80",
+        "text": "Discard one Fire Energy and one Water Energy attached to Latias.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "classicMixedDiscard",
+          "energyTypes": [
+            "Fire",
+            "Water"
+          ]
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "deckMeta": {
+      "roles": [
+        "heal"
+      ],
+      "synergy": [
+        "heal"
+      ],
+      "energyTypes": [
+        "Fire",
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Fire",
+        "Water"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop7-4",
+    "setId": "pop7",
+    "number": "4",
+    "name": "Latios",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 90,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "retreat": 2,
+    "evolvesFrom": null,
+    "weakness": "Colorless",
+    "weaknessValue": "+20",
+    "weaknesses": [
+      {
+        "type": "Colorless",
+        "value": "+20"
+      }
+    ],
+    "resistance": "Fighting",
+    "resistanceValue": "-20",
+    "resistances": [
+      {
+        "type": "Fighting",
+        "value": "-20"
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Energy Draw",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Flip: on heads search your deck for Basic Energy and attach it to Latios.",
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "coinFlip",
+              "heads": {
+                "type": "neoRule",
+                "rule": "dp4:23:energyDraw"
+              },
+              "tails": {
+                "type": "noop"
+              }
+            },
+            {
+              "type": "noop"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Luster Purge",
+        "cost": "GLCC",
+        "damage": 120,
+        "damageText": "120",
+        "text": "Discard three Energy attached to Latios.",
+        "effect": {
+          "type": "discardEnergyCard",
+          "target": "self",
+          "amount": 3
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "deckMeta": {
+      "roles": [
+        "search",
+        "ramp"
+      ],
+      "synergy": [
+        "search",
+        "ramp"
+      ],
+      "energyTypes": [
+        "Grass",
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Grass",
+        "Lightning"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop7-5",
+    "setId": "pop7",
+    "number": "5",
+    "name": "Mothim",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 80,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "retreat": 0,
+    "evolvesFrom": "Burmy",
+    "weakness": "Fire",
+    "weaknessValue": "+20",
+    "weaknesses": [
+      {
+        "type": "Fire",
+        "value": "+20"
+      }
+    ],
+    "resistance": "Fighting",
+    "resistanceValue": "-20",
+    "resistances": [
+      {
+        "type": "Fighting",
+        "value": "-20"
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Silver Wind",
+        "cost": "",
+        "damage": 0,
+        "damageText": null,
+        "text": "Next turn, attacks that damage the same Defending Pokémon do 40 more damage after Weakness and Resistance.",
+        "effect": {
+          "type": "modifier",
+          "target": "opponentActive",
+          "stat": "postWeaknessDamageTaken",
+          "amount": 40,
+          "scope": "self",
+          "duration": "nextOwnTurn"
+        }
+      },
+      {
+        "name": "Raging Scales",
+        "cost": "GC",
+        "damage": 30,
+        "damageText": "30+",
+        "text": "If Mothim has any damage counters, this attack does 40 more damage.",
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 40,
+          "condition": {
+            "type": "selfDamaged"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop7-6",
+    "setId": "pop7",
+    "number": "6",
+    "name": "Delibird",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 70,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "retreat": 1,
+    "evolvesFrom": null,
+    "weakness": "Metal",
+    "weaknessValue": "+20",
+    "weaknesses": [
+      {
+        "type": "Metal",
+        "value": "+20"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Present",
+        "cost": "",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip: heads search deck for a card.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "searchChosen",
+            "source": "deck",
+            "amount": 1,
+            "filter": {}
+          },
+          "tails": {
+            "type": "noop"
+          }
+        }
+      },
+      {
+        "name": "Ice Ball",
+        "cost": "W",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "deckMeta": {
+      "roles": [
+        "search"
+      ],
+      "synergy": [
+        "search"
+      ],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop7-7",
+    "setId": "pop7",
+    "number": "7",
+    "name": "Flaaffy",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 80,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "retreat": 1,
+    "evolvesFrom": "Mareep",
+    "weakness": "Fighting",
+    "weaknessValue": "+20",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "+20"
+      }
+    ],
+    "resistance": "Metal",
+    "resistanceValue": "-20",
+    "resistances": [
+      {
+        "type": "Metal",
+        "value": "-20"
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Attract Current",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Search your deck for a Lightning Energy card and attach it to one of your Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "dp3:50:attractCurrent"
+        }
+      },
+      {
+        "name": "Electromagnetic Kick",
+        "cost": "LLC",
+        "damage": 60,
+        "damageText": "60",
+        "text": "Tails: Flaaffy does 10 damage to itself.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "noop"
+          },
+          "tails": {
+            "type": "selfDamage",
+            "amount": 10
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "deckMeta": {
+      "roles": [
+        "search"
+      ],
+      "synergy": [
+        "search"
+      ],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop7-8",
+    "setId": "pop7",
+    "number": "8",
+    "name": "Kirlia",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 80,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "retreat": 1,
+    "evolvesFrom": "Ralts",
+    "weakness": "Psychic",
+    "weaknessValue": "+20",
+    "weaknesses": [
+      {
+        "type": "Psychic",
+        "value": "+20"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Psychic Research",
+        "cost": "P",
+        "damage": 0,
+        "damageText": null,
+        "text": "Choose a Supporter in your discard and apply its effect, keeping it in discard.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "dp3:53:psychicResearch"
+        }
+      },
+      {
+        "name": "Telekinesis",
+        "cost": "PCC",
+        "damage": 0,
+        "damageText": null,
+        "text": "Choose one opposing Pokémon to deal 40 damage ignoring Weakness and Resistance.",
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "damageRule",
+              "ignoreWeakness": true,
+              "ignoreResistance": true
+            },
+            {
+              "type": "selectedDamage",
+              "target": "opponentPokemon",
+              "amount": 40,
+              "ignoreWeakness": true,
+              "ignoreResistance": true
+            }
+          ]
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop7-9",
+    "setId": "pop7",
+    "number": "9",
+    "name": "Stantler",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 70,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "retreat": 1,
+    "evolvesFrom": null,
+    "weakness": "Fighting",
+    "weaknessValue": "+20",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "+20"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Lead",
+        "cost": "",
+        "damage": 0,
+        "damageText": null,
+        "text": "Search your deck for a Supporter, reveal it and put it into your hand; shuffle your deck.",
+        "effect": {
+          "type": "searchChosen",
+          "source": "deck",
+          "filter": {
+            "kind": "trainer",
+            "trainerType": "Supporter"
+          },
+          "amount": 1
+        }
+      },
+      {
+        "name": "Frighten Horn",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "If the Defending Pokémon is not Evolved, it is now Confused.",
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "confusion",
+          "condition": {
+            "type": "opponentMatches",
+            "filter": {
+              "stage": "Basic"
+            }
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "search",
+        "status"
+      ],
+      "synergy": [
+        "draw",
+        "search",
+        "status"
+      ],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop7-10",
+    "setId": "pop7",
+    "number": "10",
+    "name": "Wormadam Sandy Cloak",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 80,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "retreat": 1,
+    "evolvesFrom": "Burmy Sandy Cloak",
+    "weakness": "Fire",
+    "weaknessValue": "+20",
+    "weaknesses": [
+      {
+        "type": "Fire",
+        "value": "+20"
+      }
+    ],
+    "resistance": "Lightning",
+    "resistanceValue": "-20",
+    "resistances": [
+      {
+        "type": "Lightning",
+        "value": "-20"
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Push Over",
+        "cost": "FCC",
+        "damage": 40,
+        "damageText": "40+",
+        "text": "Does 10 more damage for each Fighting Energy attached to Wormadam Sandy Cloak.",
+        "effect": {
+          "type": "energyDamage",
+          "source": "self",
+          "energyType": "Fighting",
+          "amount": 10
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Sandy Cloak",
+        "type": "passive",
+        "printedPowerType": "body",
+        "activeOnly": false,
+        "disabledByStatus": false,
+        "text": "Sandy Cloak: Prevent all effects of attacks, excluding damage, done to Wormadam Sandy Cloak.",
+        "effect": {
+          "type": "preventEffects",
+          "duration": "whileInPlay"
+        }
+      }
+    ],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "preferredEnergyTypes": [
+        "Fighting"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [
+        "Fighting"
+      ],
+      "babyEvolutionSupport": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop7-11",
+    "setId": "pop7",
+    "number": "11",
+    "name": "Burmy Plant Cloak",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 40,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "retreat": 1,
+    "evolvesFrom": null,
+    "weakness": "Fire",
+    "weaknessValue": "+10",
+    "weaknesses": [
+      {
+        "type": "Fire",
+        "value": "+10"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Plant Cloak Tackle",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "If Burmy Plant Cloak has Grass Energy, 10 more damage.",
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 10,
+          "condition": {
+            "type": "selfHasEnergyType",
+            "energyType": "Grass"
+          }
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Wear Cloak",
+        "type": "activated",
+        "printedPowerType": "power",
+        "activeOnly": true,
+        "disabledByStatus": false,
+        "text": "Wear Cloak: Once on your turn, if Active, attach one Basic Grass Energy from your discard pile to Burmy.",
+        "effect": {
+          "type": "attachEnergyFromDiscard",
+          "target": "self",
+          "energyType": "Grass",
+          "amount": 1
+        }
+      }
+    ],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [
+        "Grass"
+      ],
+      "babyEvolutionSupport": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop7-12",
+    "setId": "pop7",
+    "number": "12",
+    "name": "Burmy Sandy Cloak",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 40,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "retreat": 1,
+    "evolvesFrom": null,
+    "weakness": "Fire",
+    "weaknessValue": "+10",
+    "weaknesses": [
+      {
+        "type": "Fire",
+        "value": "+10"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Sandy Cloak Tackle",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "If Burmy Sandy Cloak has Fighting Energy, 10 more damage.",
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 10,
+          "condition": {
+            "type": "selfHasEnergyType",
+            "energyType": "Fighting"
+          }
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Wear Cloak",
+        "type": "activated",
+        "printedPowerType": "power",
+        "activeOnly": true,
+        "disabledByStatus": false,
+        "text": "Wear Cloak: Once on your turn, if Active, attach one Basic Fighting Energy from your discard pile to Burmy.",
+        "effect": {
+          "type": "attachEnergyFromDiscard",
+          "target": "self",
+          "energyType": "Fighting",
+          "amount": 1
+        }
+      }
+    ],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [
+        "Fighting"
+      ],
+      "babyEvolutionSupport": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop7-13",
+    "setId": "pop7",
+    "number": "13",
+    "name": "Corsola",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 70,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "retreat": 1,
+    "evolvesFrom": null,
+    "weakness": "Grass",
+    "weaknessValue": "+20",
+    "weaknesses": [
+      {
+        "type": "Grass",
+        "value": "+20"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Rally",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Search deck for up to 3 Basic Pokémon of different types and Bench them, then shuffle.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "dp3:84:rally"
+        }
+      },
+      {
+        "name": "Hook",
+        "cost": "WC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "deckMeta": {
+      "roles": [
+        "search"
+      ],
+      "synergy": [
+        "search"
+      ],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop7-14",
+    "setId": "pop7",
+    "number": "14",
+    "name": "Mareep",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 50,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "retreat": 1,
+    "evolvesFrom": null,
+    "weakness": "Fighting",
+    "weaknessValue": "+10",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "+10"
+      }
+    ],
+    "resistance": "Metal",
+    "resistanceValue": "-20",
+    "resistances": [
+      {
+        "type": "Metal",
+        "value": "-20"
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Thundershock",
+        "cost": "L",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Flip a coin. On heads, Paralyze the Defending Pokémon.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        }
+      },
+      {
+        "name": "Static Shock",
+        "cost": "LC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "deckMeta": {
+      "roles": [
+        "status"
+      ],
+      "synergy": [
+        "status"
+      ],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop7-15",
+    "setId": "pop7",
+    "number": "15",
+    "name": "Ralts",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 60,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "retreat": 1,
+    "evolvesFrom": null,
+    "weakness": "Psychic",
+    "weaknessValue": "+10",
+    "weaknesses": [
+      {
+        "type": "Psychic",
+        "value": "+10"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Smack",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Confuse Ray",
+        "cost": "P",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip a coin. On heads, Confuse the Defending Pokémon.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "confusion"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "deckMeta": {
+      "roles": [
+        "status"
+      ],
+      "synergy": [
+        "status"
+      ],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop7-16",
+    "setId": "pop7",
+    "number": "16",
+    "name": "Sentret",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 60,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "retreat": 1,
+    "evolvesFrom": null,
+    "weakness": "Fighting",
+    "weaknessValue": "+10",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "+10"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Grope",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Look at your top 2 deck cards; choose 1 for your hand and place the other at the bottom of your deck.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "dp3:104:grope"
+        }
+      },
+      {
+        "name": "Scratch",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "deckMeta": {
+      "roles": [
+        "draw"
+      ],
+      "synergy": [
+        "draw"
+      ],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop7-17",
+    "setId": "pop7",
+    "number": "17",
+    "name": "Spinda",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 70,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "retreat": 1,
+    "evolvesFrom": null,
+    "weakness": "Fighting",
+    "weaknessValue": "+20",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "+20"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Dish Out",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Draw one card from the top and one card from the bottom of your deck.",
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "draw",
+              "amount": 1
+            },
+            {
+              "type": "draw",
+              "amount": 1,
+              "fromBottom": true
+            }
+          ]
+        }
+      },
+      {
+        "name": "Synchro Punch",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "If attached Basic Energy matches any Energy type on the Defending Pokémon, 30 more damage.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "dp3:111:synchroPunch"
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "deckMeta": {
+      "roles": [
+        "draw"
+      ],
+      "synergy": [
+        "draw"
+      ],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  }
+]

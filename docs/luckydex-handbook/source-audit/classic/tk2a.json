@@ -1,0 +1,642 @@
+[
+  {
+    "id": "tk2a-1",
+    "setId": "tk2a",
+    "number": "1",
+    "name": "Beldum",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Call for Family",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Search your deck for a Basic Pokémon and put it onto your Bench. Shuffle your deck afterward.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex5:54:0"
+        }
+      },
+      {
+        "name": "Metal Ball",
+        "cost": "P",
+        "damage": 0,
+        "damageText": null,
+        "text": "Put 1 damage counter on the Defending Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex5:54:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "search",
+        "damage"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "stages": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "ex5-54"
+  },
+  {
+    "id": "tk2a-2",
+    "setId": "tk2a",
+    "number": "2",
+    "name": "Electrike",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Recharge",
+        "cost": "L",
+        "damage": 0,
+        "damageText": null,
+        "text": "Search your deck for a Lightning Energy card and attach it to Electrike. Shuffle your deck afterward.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex8:60:0"
+        }
+      },
+      {
+        "name": "Quick Attack",
+        "cost": "CC",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "Flip a coin. If heads, this attack does 10 damage plus 20 more damage.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex8:60:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "search"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "stages": [],
+      "requiredStages": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "ex8-60"
+  },
+  {
+    "id": "tk2a-3",
+    "setId": "tk2a",
+    "number": "3",
+    "name": "Grumpig",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Stage 1",
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Spoink",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Snap Tail",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Choose 1 of your opponent's Pokémon. This attack does 10 damage to that Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex9:30:0"
+        }
+      },
+      {
+        "name": "Psypunch",
+        "cost": "PC",
+        "damage": 40,
+        "damageText": "40",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "snipe"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "requiredStages": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "ex9-30"
+  },
+  {
+    "id": "tk2a-4",
+    "setId": "tk2a",
+    "number": "4",
+    "name": "Meowth",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Collect",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Draw a card.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex6:69:0"
+        }
+      },
+      {
+        "name": "Cat Kick",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "draw"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "ex6-69"
+  },
+  {
+    "id": "tk2a-5",
+    "setId": "tk2a",
+    "number": "5",
+    "name": "Metang",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Stage 1",
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "hp": 80,
+    "retreat": 2,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Beldum",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Psychic Boom",
+        "cost": "PC",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "Does 10 damage plus 10 more damage for each Energy attached to the Defending Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex8:40:0"
+        }
+      },
+      {
+        "name": "Quick Blow",
+        "cost": "PCC",
+        "damage": 40,
+        "damageText": "40+",
+        "text": "Flip a coin. If heads, this attack does 40 damage plus 20 more damage.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex8:40:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "stages": [
+        "Stage 1"
+      ],
+      "requiredStages": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "ex8-40"
+  },
+  {
+    "name": "Plusle",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Metal",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Pickup Power",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Recover one Energy card from your discard pile into your hand.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex11:77:0"
+        }
+      },
+      {
+        "name": "Rear Spark",
+        "cost": "LC",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Also deal 20 damage to one opposing Benched Pokémon.",
+        "effect": {
+          "type": "benchDamage",
+          "side": "opponent",
+          "amount": 20
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "search",
+        "spread"
+      ],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "tk2a-6",
+    "setId": "tk2a",
+    "number": "6",
+    "rarity": "Rare Holo"
+  },
+  {
+    "id": "tk2a-7",
+    "setId": "tk2a",
+    "number": "7",
+    "name": "Spoink",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Knock Away",
+        "cost": "P",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "Flip a coin. If heads, this attack does 10 damage plus 10 more damage.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex9:65:0"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "stages": [],
+      "requiredStages": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "ex9-65"
+  },
+  {
+    "id": "tk2a-8",
+    "setId": "tk2a",
+    "number": "8",
+    "name": "Energy Search",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "deckMeta": {
+      "roles": [
+        "search",
+        "energy"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": []
+    },
+    "kind": "trainer",
+    "trainerType": "Item",
+    "effect": {
+      "type": "neoRule",
+      "rule": "ex1:basicSearch1"
+    },
+    "text": "Uses the verified legacy Classic battle action.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "ex1-90"
+  },
+  {
+    "id": "tk2a-9",
+    "setId": "tk2a",
+    "number": "9",
+    "name": "Potion",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": []
+    },
+    "kind": "trainer",
+    "trainerType": "Item",
+    "effect": {
+      "type": "heal",
+      "target": "selfPokemon",
+      "amount": 20
+    },
+    "text": "Uses the verified legacy Classic battle action.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "ex1-91"
+  },
+  {
+    "id": "tk2a-10",
+    "setId": "tk2a",
+    "number": "10",
+    "name": "Professor Cozmo's Discovery",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "trainerType": "Supporter",
+    "attacks": [],
+    "text": "You can play only one Supporter card each turn. When you play this card, put it next to your Active Pokémon. When your turn ends, discard this card. § Flip a coin. If heads, draw the bottom 3 cards of your deck. If tails, draw the top 2 cards of your deck.",
+    "effect": {
+      "type": "neoRule",
+      "rule": "ex8:trainer:90"
+    },
+    "deckMeta": {
+      "roles": [
+        "draw"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "requiredStages": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "ex8-90"
+  },
+  {
+    "id": "tk2a-11",
+    "setId": "tk2a",
+    "number": "11",
+    "name": "Lightning Energy",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": []
+    },
+    "kind": "energy",
+    "basicEnergy": true,
+    "specialEnergy": false,
+    "subtype": "Lightning",
+    "types": [
+      "Lightning"
+    ],
+    "deckEligible": false,
+    "text": "Basic Energy is generated by the separate Classic Energy Zone rather than drawn from the 30-card deck.",
+    "battleEnabled": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "ex1-109"
+  },
+  {
+    "id": "tk2a-12",
+    "setId": "tk2a",
+    "number": "12",
+    "name": "Psychic Energy",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": []
+    },
+    "kind": "energy",
+    "basicEnergy": true,
+    "specialEnergy": false,
+    "subtype": "Psychic",
+    "types": [
+      "Psychic"
+    ],
+    "deckEligible": false,
+    "text": "Basic Energy is generated by the separate Classic Energy Zone rather than drawn from the 30-card deck.",
+    "battleEnabled": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "ex1-107"
+  }
+]

@@ -1,0 +1,540 @@
+[
+  {
+    "id": "tk1b-1",
+    "setId": "tk1b",
+    "number": "1",
+    "name": "Electrike",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": []
+    },
+    "kind": "pokemon",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Metal",
+    "resistanceValue": "-30",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Headbutt",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Deal 10 damage.",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "ex1-52"
+  },
+  {
+    "name": "Latios",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 80,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": "Colorless",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Gather Energy",
+        "cost": "LC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Flip a coin. If heads, search for a basic Energy and attach it to one of your Pokémon.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "sm7Rule",
+            "rule": "sm9SearchAttach",
+            "amount": 1
+          },
+          "tails": {
+            "type": "noop"
+          }
+        }
+      },
+      {
+        "name": "Dragon Claw",
+        "cost": "LLC",
+        "damage": 40,
+        "damageText": "40",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "energy",
+        "acceleration"
+      ],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "tk1b-2",
+    "setId": "tk1b",
+    "number": "2",
+    "rarity": "Rare Holo"
+  },
+  {
+    "id": "tk1b-3",
+    "setId": "tk1b",
+    "number": "3",
+    "name": "Linoone",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": []
+    },
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "evolvesFrom": "Zigzagoon",
+    "hp": 70,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Seek Out",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Seek Out: choose up to two cards from your deck and put them in your hand; shuffle.",
+        "effect": {
+          "type": "searchChosen",
+          "source": "deck",
+          "amount": 2
+        }
+      },
+      {
+        "name": "Continuous Headbutt",
+        "cost": "CC",
+        "damage": 0,
+        "damageText": "40×",
+        "text": "Continuous Headbutt: flip until tails, 40 per heads.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": "untilTails",
+          "amount": 40,
+          "mode": "replace"
+        }
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "ex1-38"
+  },
+  {
+    "id": "tk1b-4",
+    "setId": "tk1b",
+    "number": "4",
+    "name": "Magnemite",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "hp": 40,
+    "stage": "Basic",
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "retreat": 1,
+    "evolvesFrom": null,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Metal",
+    "resistanceValue": "-30",
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Rollout",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Hook",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "statusImmune": false,
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "ex3-61"
+  },
+  {
+    "id": "tk1b-5",
+    "setId": "tk1b",
+    "number": "5",
+    "name": "Magneton",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "hp": 80,
+    "stage": "Stage 1",
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "retreat": 1,
+    "evolvesFrom": "Magnemite",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Ram",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Triple Smash",
+        "cost": "LCC",
+        "damage": 20,
+        "damageText": "20+",
+        "text": "Flip 3 coins. This attack does 20 damage plus 20 more damage for each heads.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex3:tripleSmash"
+        }
+      }
+    ],
+    "abilities": [],
+    "statusImmune": false,
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "stages": [
+        "Stage 1"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "ex3-35"
+  },
+  {
+    "id": "tk1b-6",
+    "setId": "tk1b",
+    "number": "6",
+    "name": "Pikachu",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "stages": []
+    },
+    "kind": "pokemon",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Scratch",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Deal 10 damage.",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Pika Bolt",
+        "cost": "LCC",
+        "damage": 40,
+        "damageText": "40",
+        "text": "Deal 40 damage.",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "ex2-72"
+  },
+  {
+    "id": "tk1b-7",
+    "setId": "tk1b",
+    "number": "7",
+    "name": "Zigzagoon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": []
+    },
+    "kind": "pokemon",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Fury Swipes",
+        "cost": "C",
+        "damage": 0,
+        "damageText": "10×",
+        "text": "Fury Swipes: 10 times the heads on three flips.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 3,
+          "amount": 10,
+          "mode": "replace"
+        }
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "ex1-79"
+  },
+  {
+    "id": "tk1b-8",
+    "setId": "tk1b",
+    "number": "8",
+    "name": "Potion",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": []
+    },
+    "kind": "trainer",
+    "trainerType": "Item",
+    "effect": {
+      "type": "heal",
+      "target": "selfPokemon",
+      "amount": 20
+    },
+    "text": "Uses the verified legacy Classic battle action.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "ex1-91"
+  },
+  {
+    "id": "tk1b-9",
+    "setId": "tk1b",
+    "number": "9",
+    "name": "Energy Search",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "deckMeta": {
+      "roles": [
+        "search",
+        "energy"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": []
+    },
+    "kind": "trainer",
+    "trainerType": "Item",
+    "effect": {
+      "type": "neoRule",
+      "rule": "ex1:basicSearch1"
+    },
+    "text": "Uses the verified legacy Classic battle action.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "ex1-90"
+  },
+  {
+    "id": "tk1b-10",
+    "setId": "tk1b",
+    "number": "10",
+    "name": "Lightning Energy",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "deckMeta": {
+      "roles": [],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": []
+    },
+    "kind": "energy",
+    "basicEnergy": true,
+    "specialEnergy": false,
+    "subtype": "Lightning",
+    "types": [
+      "Lightning"
+    ],
+    "deckEligible": false,
+    "text": "Basic Energy is generated by the separate Classic Energy Zone rather than drawn from the 30-card deck.",
+    "battleEnabled": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "ex1-109"
+  }
+]

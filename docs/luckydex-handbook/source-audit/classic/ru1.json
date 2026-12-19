@@ -1,0 +1,1102 @@
+[
+  {
+    "id": "ru1-1",
+    "setId": "ru1",
+    "number": "1",
+    "name": "Venusaur",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "kind": "pokemon",
+    "stage": "Stage 2",
+    "hp": 140,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "retreat": 4,
+    "evolvesFrom": "Ivysaur",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fire",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Giga Drain",
+        "cost": "GGCC",
+        "damage": 50,
+        "damageText": "50",
+        "text": "Heal damage equal to damage dealt.",
+        "effect": {
+          "type": "drain"
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "healing"
+      ],
+      "synergy": [
+        "healing"
+      ],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    }
+  },
+  {
+    "id": "ru1-2",
+    "setId": "ru1",
+    "number": "2",
+    "name": "Cherrim",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "stage": "Stage 1",
+    "hp": 80,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "retreat": 1,
+    "evolvesFrom": "Cherubi",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fire",
+        "value": "×2"
+      }
+    ],
+    "resistance": "Water",
+    "resistanceValue": "-20",
+    "resistances": [
+      {
+        "type": "Water",
+        "value": "-20"
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Solarbeam",
+        "cost": "GCC",
+        "damage": 60,
+        "damageText": "60",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    }
+  },
+  {
+    "id": "ru1-3",
+    "setId": "ru1",
+    "number": "3",
+    "name": "Ninetales",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 90,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "retreat": 1,
+    "evolvesFrom": "Vulpix",
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Water",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Flame Tail",
+        "cost": "RCC",
+        "damage": 60,
+        "damageText": "60",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Fire"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    }
+  },
+  {
+    "id": "ru1-4",
+    "setId": "ru1",
+    "number": "4",
+    "name": "Heatran",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "hp": 110,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "retreat": 4,
+    "evolvesFrom": null,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Water",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Heat Boiler",
+        "cost": "RCCC",
+        "damage": 60,
+        "damageText": "60+",
+        "text": "40 more damage against a Water Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "rumble:heatBoiler"
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Fire"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    }
+  },
+  {
+    "id": "ru1-5",
+    "setId": "ru1",
+    "number": "5",
+    "name": "Starmie",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Stage 1",
+    "hp": 80,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "retreat": 1,
+    "evolvesFrom": "Staryu",
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Lightning",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Spiral Drain",
+        "cost": "WCC",
+        "damage": 50,
+        "damageText": "50",
+        "text": "Heal 10 damage.",
+        "effect": {
+          "type": "heal",
+          "target": "self",
+          "amount": 10
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "deckMeta": {
+      "roles": [
+        "healing"
+      ],
+      "synergy": [
+        "healing"
+      ],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    }
+  },
+  {
+    "id": "ru1-6",
+    "setId": "ru1",
+    "number": "6",
+    "name": "Gyarados",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 130,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "retreat": 3,
+    "evolvesFrom": "Magikarp",
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Lightning",
+        "value": "×2"
+      }
+    ],
+    "resistance": "Fighting",
+    "resistanceValue": "-20",
+    "resistances": [
+      {
+        "type": "Fighting",
+        "value": "-20"
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Thrash Tackle",
+        "cost": "WCCC",
+        "damage": 80,
+        "damageText": "80",
+        "text": "Does 20 damage to itself.",
+        "effect": {
+          "type": "selfDamage",
+          "amount": 20
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    }
+  },
+  {
+    "id": "ru1-7",
+    "setId": "ru1",
+    "number": "7",
+    "name": "Pikachu",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 60,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "retreat": 1,
+    "evolvesFrom": null,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistance": "Metal",
+    "resistanceValue": "-20",
+    "resistances": [
+      {
+        "type": "Metal",
+        "value": "-20"
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Volt Tackle",
+        "cost": "LCC",
+        "damage": 60,
+        "damageText": "60",
+        "text": "Does 10 damage to itself.",
+        "effect": {
+          "type": "selfDamage",
+          "amount": 10
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    }
+  },
+  {
+    "id": "ru1-8",
+    "setId": "ru1",
+    "number": "8",
+    "name": "Zapdos",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 100,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "retreat": 2,
+    "evolvesFrom": null,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Lightning",
+        "value": "×2"
+      }
+    ],
+    "resistance": "Fighting",
+    "resistanceValue": "-20",
+    "resistances": [
+      {
+        "type": "Fighting",
+        "value": "-20"
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Drill Peck",
+        "cost": "LCCC",
+        "damage": 70,
+        "damageText": "70",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    }
+  },
+  {
+    "id": "ru1-9",
+    "setId": "ru1",
+    "number": "9",
+    "name": "Mewtwo",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 100,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "retreat": 2,
+    "evolvesFrom": null,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Psychic",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Super Psy Bolt",
+        "cost": "PPC",
+        "damage": 70,
+        "damageText": "70",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    }
+  },
+  {
+    "id": "ru1-10",
+    "setId": "ru1",
+    "number": "10",
+    "name": "Mew",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 60,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "retreat": 0,
+    "evolvesFrom": null,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Psychic",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Cut",
+        "cost": "CC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Will-o'-the-Wisp",
+        "cost": "PCC",
+        "damage": 60,
+        "damageText": "60",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    }
+  },
+  {
+    "id": "ru1-11",
+    "setId": "ru1",
+    "number": "11",
+    "name": "Diglett",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 30,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "retreat": 1,
+    "evolvesFrom": null,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Grass",
+        "value": "×2"
+      }
+    ],
+    "resistance": "Lightning",
+    "resistanceValue": "-20",
+    "resistances": [
+      {
+        "type": "Lightning",
+        "value": "-20"
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Dig",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    }
+  },
+  {
+    "id": "ru1-12",
+    "setId": "ru1",
+    "number": "12",
+    "name": "Lucario",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "stage": "Stage 1",
+    "hp": 90,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "retreat": 1,
+    "evolvesFrom": "Riolu",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Psychic",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Metal Claw",
+        "cost": "FCC",
+        "damage": 40,
+        "damageText": "40",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Pulse Blast",
+        "cost": "FMCC",
+        "damage": 80,
+        "damageText": "80",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fighting",
+        "Metal"
+      ],
+      "preferredEnergyTypes": [
+        "Fighting",
+        "Metal"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    }
+  },
+  {
+    "id": "ru1-13",
+    "setId": "ru1",
+    "number": "13",
+    "name": "Skuntank",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "stage": "Stage 1",
+    "hp": 90,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "retreat": 2,
+    "evolvesFrom": "Stunky",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistance": "Psychic",
+    "resistanceValue": "-20",
+    "resistances": [
+      {
+        "type": "Psychic",
+        "value": "-20"
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Rage",
+        "cost": "DCC",
+        "damage": 20,
+        "damageText": "20+",
+        "text": "10 more damage per damage counter on this Pokémon.",
+        "effect": {
+          "type": "damageFromDamage",
+          "source": "self",
+          "amount": 1
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredEnergyTypes": [
+        "Darkness"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    }
+  },
+  {
+    "id": "ru1-14",
+    "setId": "ru1",
+    "number": "14",
+    "name": "Bastiodon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "kind": "pokemon",
+    "stage": "Stage 2",
+    "hp": 120,
+    "types": [
+      "Metal"
+    ],
+    "subtype": "Metal",
+    "retreat": 4,
+    "evolvesFrom": "Shieldon",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fire",
+        "value": "×2"
+      }
+    ],
+    "resistance": "Psychic",
+    "resistanceValue": "-20",
+    "resistances": [
+      {
+        "type": "Psychic",
+        "value": "-20"
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Strength",
+        "cost": "MCC",
+        "damage": 40,
+        "damageText": "40",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Metal"
+      ],
+      "preferredEnergyTypes": [
+        "Metal"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    }
+  },
+  {
+    "id": "ru1-15",
+    "setId": "ru1",
+    "number": "15",
+    "name": "Rattata",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 30,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "retreat": 1,
+    "evolvesFrom": null,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Bite",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    }
+  },
+  {
+    "id": "ru1-16",
+    "setId": "ru1",
+    "number": "16",
+    "name": "Bibarel",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "stage": "Stage 1",
+    "hp": 90,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "retreat": 3,
+    "evolvesFrom": "Bidoof",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Rollout",
+        "cost": "CCCC",
+        "damage": 50,
+        "damageText": "50",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    }
+  }
+]

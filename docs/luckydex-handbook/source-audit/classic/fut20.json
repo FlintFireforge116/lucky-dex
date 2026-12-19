@@ -1,0 +1,464 @@
+[
+  {
+    "id": "fut20-1",
+    "setId": "fut20",
+    "number": "1",
+    "name": "Pikachu on the Ball",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "stage": "Basic",
+    "hp": 60,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Tail Whap",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Lightning Shot",
+        "cost": "LLC",
+        "damage": 120,
+        "damageText": "120",
+        "text": "Flip a coin. If tails, this attack does nothing.",
+        "effect": {
+          "type": "coinAttackGate",
+          "heads": {
+            "type": "noop"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "ancientTrait": null,
+    "prizeCards": 1,
+    "tagTeam": false,
+    "pokemonGX": false,
+    "isPokemonGX": false,
+    "pokemonV": false,
+    "pokemonVMAX": false,
+    "ruleBox": false,
+    "pokemonEX": false,
+    "pokemonEx": false,
+    "megaEvolution": false,
+    "breakEvolution": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": []
+    }
+  },
+  {
+    "id": "fut20-2",
+    "setId": "fut20",
+    "number": "2",
+    "name": "Eevee on the Ball",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "stage": "Basic",
+    "hp": 60,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Make the Assist",
+        "cost": "C",
+        "damage": 0,
+        "damageText": "0",
+        "text": "Attach a basic Energy card from your hand to 1 of your Benched Pokémon.",
+        "effect": {
+          "type": "sm7Rule",
+          "rule": "sm12HandAttach",
+          "left": 1,
+          "benchOnly": true,
+          "basicOnly": true,
+          "optional": false
+        }
+      },
+      {
+        "name": "Tackle",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "ancientTrait": null,
+    "prizeCards": 1,
+    "tagTeam": false,
+    "pokemonGX": false,
+    "isPokemonGX": false,
+    "pokemonV": false,
+    "pokemonVMAX": false,
+    "ruleBox": false,
+    "pokemonEX": false,
+    "pokemonEx": false,
+    "megaEvolution": false,
+    "breakEvolution": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "energy-ramp"
+      ],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": []
+    }
+  },
+  {
+    "id": "fut20-3",
+    "setId": "fut20",
+    "number": "3",
+    "name": "Grookey on the Ball",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "stage": "Basic",
+    "hp": 60,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fire",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Tenacious Defense",
+        "cost": "G",
+        "damage": 0,
+        "damageText": "0",
+        "text": "During your opponent's next turn, the Defending Pokémon can't retreat.",
+        "effect": {
+          "type": "lock",
+          "target": "opponentActive",
+          "action": "retreat",
+          "duration": "opponentTurn"
+        }
+      },
+      {
+        "name": "Razor Leaf",
+        "cost": "GGC",
+        "damage": 50,
+        "damageText": "50",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "ancientTrait": null,
+    "prizeCards": 1,
+    "tagTeam": false,
+    "pokemonGX": false,
+    "isPokemonGX": false,
+    "pokemonV": false,
+    "pokemonVMAX": false,
+    "ruleBox": false,
+    "pokemonEX": false,
+    "pokemonEx": false,
+    "megaEvolution": false,
+    "breakEvolution": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": []
+    }
+  },
+  {
+    "id": "fut20-4",
+    "setId": "fut20",
+    "number": "4",
+    "name": "Scorbunny on the Ball",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "stage": "Basic",
+    "hp": 60,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Water",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Fiery Dribbling",
+        "cost": "R",
+        "damage": 0,
+        "damageText": "20×",
+        "text": "Flip a coin until you get tails. This attack does 20 damage for each heads.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": "untilTails",
+          "amount": 20,
+          "mode": "replace"
+        }
+      },
+      {
+        "name": "Reckless Charge",
+        "cost": "RC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "This Pokémon also does 10 damage to itself.",
+        "effect": {
+          "type": "selfDamage",
+          "amount": 10
+        }
+      }
+    ],
+    "abilities": [],
+    "ancientTrait": null,
+    "prizeCards": 1,
+    "tagTeam": false,
+    "pokemonGX": false,
+    "isPokemonGX": false,
+    "pokemonV": false,
+    "pokemonVMAX": false,
+    "ruleBox": false,
+    "pokemonEX": false,
+    "pokemonEx": false,
+    "megaEvolution": false,
+    "breakEvolution": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Fire"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": []
+    }
+  },
+  {
+    "id": "fut20-5",
+    "setId": "fut20",
+    "number": "5",
+    "name": "Sobble on the Ball",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "stage": "Basic",
+    "hp": 60,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Lightning",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Spectacular Save",
+        "cost": "W",
+        "damage": 0,
+        "damageText": "0",
+        "text": "Flip a coin. If heads, during your opponent's next turn, prevent all effects of attacks, including damage, done to this Pokémon.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "preventDamage",
+            "target": "self",
+            "duration": "opponentTurn",
+            "preventEffects": true
+          },
+          "tails": {
+            "type": "noop"
+          }
+        }
+      },
+      {
+        "name": "Rain Splash",
+        "cost": "WC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "ancientTrait": null,
+    "prizeCards": 1,
+    "tagTeam": false,
+    "pokemonGX": false,
+    "isPokemonGX": false,
+    "pokemonV": false,
+    "pokemonVMAX": false,
+    "ruleBox": false,
+    "pokemonEX": false,
+    "pokemonEx": false,
+    "megaEvolution": false,
+    "breakEvolution": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": []
+    }
+  }
+]

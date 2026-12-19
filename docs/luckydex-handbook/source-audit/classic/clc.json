@@ -1,0 +1,1822 @@
+[
+  {
+    "id": "clc-1",
+    "name": "Charmander",
+    "setId": "clc",
+    "number": "1",
+    "kind": "pokemon",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "battleEnabled": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "subtype": "Fire",
+    "types": [
+      "Fire"
+    ],
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Scratch",
+        "cost": "C",
+        "damage": 10,
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Ember",
+        "cost": "RC",
+        "damage": 30,
+        "effect": {
+          "type": "discardEnergy",
+          "target": "self",
+          "energyType": "Fire",
+          "amount": 1,
+          "useCost": true
+        },
+        "text": "Discard 1 Fire Energy attached to Charmander to use this attack."
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "deckEligible": true,
+    "rarity": "Promo",
+    "reprintOf": "base1-46",
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredPartners": []
+    }
+  },
+  {
+    "id": "clc-2",
+    "name": "Charmeleon",
+    "setId": "clc",
+    "number": "2",
+    "kind": "pokemon",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "battleEnabled": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Stage 1",
+    "subtype": "Fire",
+    "types": [
+      "Fire"
+    ],
+    "hp": 80,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Charmander",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Slash",
+        "cost": "CCC",
+        "damage": 30,
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Flamethrower",
+        "cost": "RRC",
+        "damage": 50,
+        "effect": {
+          "type": "discardEnergy",
+          "target": "self",
+          "energyType": "Fire",
+          "amount": 1,
+          "useCost": true
+        },
+        "text": "Discard 1 Fire Energy attached to Charmeleon to use this attack."
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "deckEligible": true,
+    "rarity": "Promo",
+    "reprintOf": "base1-24",
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredPartners": []
+    }
+  },
+  {
+    "id": "clc-3",
+    "name": "Charizard",
+    "setId": "clc",
+    "number": "3",
+    "kind": "pokemon",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "battleEnabled": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Stage 2",
+    "subtype": "Fire",
+    "types": [
+      "Fire"
+    ],
+    "hp": 120,
+    "retreat": 3,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Charmeleon",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Fire Spin",
+        "cost": "RRRR",
+        "damage": 100,
+        "effect": {
+          "type": "discardEnergyCard",
+          "target": "self",
+          "amount": 2,
+          "useCost": true
+        },
+        "text": "Discard 2 Energy cards attached to Charizard to use this attack."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Energy Burn",
+        "type": "passive",
+        "printedPowerType": "power",
+        "disabledByStatus": true,
+        "text": "All Energy attached to this Pokémon are Fire Energy instead of their usual type. This power stops working if this Pokémon is Asleep, Confused, or Paralyzed.",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "ability": null,
+    "deckEligible": true,
+    "rarity": "Promo",
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredPartners": []
+    }
+  },
+  {
+    "id": "clc-4",
+    "setId": "clc",
+    "number": "4",
+    "name": "Ponyta",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "singleStrike": false,
+    "rapidStrike": false,
+    "fusionStrike": false,
+    "stage": "Basic",
+    "hp": 60,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Water",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Flame Tail",
+        "cost": "R",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "gxAttack": false,
+        "vstarPower": false,
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "ancientTrait": null,
+    "prizeCards": 1,
+    "tagTeam": false,
+    "pokemonGX": false,
+    "isPokemonGX": false,
+    "pokemonV": false,
+    "pokemonVMAX": false,
+    "pokemonVSTAR": false,
+    "ruleBox": false,
+    "pokemonEX": false,
+    "pokemonEx": false,
+    "megaEvolution": false,
+    "breakEvolution": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Fire"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "swsh10-21"
+  },
+  {
+    "id": "clc-5",
+    "setId": "clc",
+    "number": "5",
+    "name": "Rapidash",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "singleStrike": false,
+    "rapidStrike": false,
+    "fusionStrike": false,
+    "stage": "Stage 1",
+    "hp": 100,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "evolvesFrom": "Ponyta",
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Water",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Combustion",
+        "cost": "R",
+        "damage": 30,
+        "damageText": "30",
+        "text": "",
+        "gxAttack": false,
+        "vstarPower": false,
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Ring of Fire",
+        "cost": "RC",
+        "damage": 50,
+        "damageText": "50",
+        "text": "Your opponent's Active Pokémon is now Burned. During your opponent's next turn, that Pokémon can't retreat.",
+        "gxAttack": false,
+        "vstarPower": false,
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "status",
+              "target": "opponentActive",
+              "status": "burn"
+            },
+            {
+              "type": "lock",
+              "target": "opponentActive",
+              "action": "retreat",
+              "duration": "opponentTurn"
+            }
+          ]
+        }
+      }
+    ],
+    "abilities": [],
+    "ancientTrait": null,
+    "prizeCards": 1,
+    "tagTeam": false,
+    "pokemonGX": false,
+    "isPokemonGX": false,
+    "pokemonV": false,
+    "pokemonVMAX": false,
+    "pokemonVSTAR": false,
+    "ruleBox": false,
+    "pokemonEX": false,
+    "pokemonEx": false,
+    "megaEvolution": false,
+    "breakEvolution": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Fire"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Ponyta"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "swsh10-22"
+  },
+  {
+    "name": "Magmar",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 70,
+    "retreat": 1,
+    "subtype": "Fire",
+    "types": [
+      "Fire"
+    ],
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Smokescreen",
+        "cost": "R",
+        "damage": 10,
+        "damageText": null,
+        "effect": {
+          "type": "attackCoinGate",
+          "target": "opponentActive",
+          "duration": "opponentTurn"
+        },
+        "text": "The opponent flips a coin to attack next turn; tails makes the attack fail."
+      },
+      {
+        "name": "Smog",
+        "cost": "RR",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "poison"
+          }
+        },
+        "text": "Flip a coin; on heads, Poison the Defending Pokémon."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "clc-6",
+    "setId": "clc",
+    "number": "6",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "reprintOf": "base3-39",
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredPartners": []
+    }
+  },
+  {
+    "id": "clc-7",
+    "setId": "clc",
+    "number": "7",
+    "name": "Ho-Oh ex",
+    "rarity": "Promo",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 220,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Phoenix Breath",
+        "cost": "R",
+        "damage": 0,
+        "damageText": null,
+        "text": "Attach up to 2 Basic Energy cards from your discard pile to your Pokémon in any way you like.",
+        "effect": {
+          "type": "sm7Rule",
+          "rule": "sv6PickAndStick"
+        }
+      },
+      {
+        "name": "Eternal Blaze",
+        "cost": "RRCC",
+        "damage": 180,
+        "damageText": "180",
+        "text": "During your next turn, this Pokémon can't attack.",
+        "effect": {
+          "type": "lock",
+          "target": "self",
+          "action": "attack",
+          "duration": "nextOwnTurn"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": true,
+    "pokemonEx": true,
+    "ruleBox": true,
+    "tera": false,
+    "points": 2,
+    "prizeCards": 2,
+    "deckMeta": {
+      "roles": [
+        "energy-acceleration"
+      ],
+      "synergy": [
+        "energy-acceleration"
+      ],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "clc-8",
+    "name": "Pikachu",
+    "setId": "clc",
+    "number": "8",
+    "kind": "pokemon",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "battleEnabled": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "subtype": "Lightning",
+    "types": [
+      "Lightning"
+    ],
+    "hp": 40,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Gnaw",
+        "cost": "C",
+        "damage": 10,
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Thunder Jolt",
+        "cost": "LC",
+        "damage": 30,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "noop"
+          },
+          "tails": {
+            "type": "selfDamage",
+            "amount": 10
+          }
+        },
+        "text": "Flip a coin. On tails, Pikachu takes 10 damage."
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "deckEligible": true,
+    "rarity": "Promo",
+    "reprintOf": "base1-58",
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredPartners": []
+    }
+  },
+  {
+    "id": "clc-9",
+    "setId": "clc",
+    "number": "9",
+    "name": "Raichu",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "stage": "Stage 1",
+    "hp": 130,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "evolvesFrom": "Pikachu",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Pain-Full Punch",
+        "cost": "C",
+        "damage": 40,
+        "damageText": "40",
+        "text": "",
+        "gxAttack": false,
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Mach Bolt",
+        "cost": "LLC",
+        "damage": 120,
+        "damageText": "120",
+        "text": "",
+        "gxAttack": false,
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "ancientTrait": null,
+    "prizeCards": 1,
+    "tagTeam": false,
+    "pokemonGX": false,
+    "isPokemonGX": false,
+    "pokemonV": false,
+    "pokemonVMAX": false,
+    "ruleBox": false,
+    "pokemonEX": false,
+    "pokemonEx": false,
+    "megaEvolution": false,
+    "breakEvolution": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Pikachu"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "swsh1-66"
+  },
+  {
+    "id": "clc-10",
+    "name": "Voltorb",
+    "setId": "clc",
+    "number": "10",
+    "kind": "pokemon",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "battleEnabled": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "subtype": "Lightning",
+    "types": [
+      "Lightning"
+    ],
+    "hp": 40,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Tackle",
+        "cost": "C",
+        "damage": 10,
+        "effect": {
+          "type": "noop"
+        },
+        "printedText": ""
+      }
+    ],
+    "ability": null,
+    "deckEligible": true,
+    "printed": {
+      "id": "base1-67",
+      "name": "Voltorb",
+      "supertype": "Pokémon",
+      "subtypes": [
+        "Basic"
+      ],
+      "hp": "40",
+      "types": [
+        "Lightning"
+      ],
+      "attacks": [
+        {
+          "name": "Tackle",
+          "cost": [
+            "Colorless"
+          ],
+          "damage": "10",
+          "text": ""
+        }
+      ],
+      "weaknesses": [
+        {
+          "type": "Fighting",
+          "value": "×2"
+        }
+      ],
+      "retreatCost": [
+        "Colorless"
+      ]
+    },
+    "rarity": "Promo",
+    "reprintOf": "base1-67",
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredPartners": []
+    }
+  },
+  {
+    "id": "clc-11",
+    "name": "Electrode",
+    "setId": "clc",
+    "number": "11",
+    "kind": "pokemon",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "battleEnabled": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Stage 1",
+    "subtype": "Lightning",
+    "types": [
+      "Lightning"
+    ],
+    "hp": 80,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Voltorb",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Thunder Jolt",
+        "cost": "LLL",
+        "damage": 50,
+        "effect": {
+          "type": "coinFlip",
+          "tails": {
+            "type": "selfDamage",
+            "amount": 10
+          }
+        },
+        "text": "Flip a coin. On tails, Electrode takes 10 damage."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Buzzap",
+        "type": "activated",
+        "oncePerTurn": true,
+        "disabledByStatus": true,
+        "effect": {
+          "type": "selfKoAttachAsEnergy",
+          "amount": 2,
+          "flexible": true
+        },
+        "text": "Knock Out this Pokémon and attach it to another friendly Pokémon as a Special Energy providing two flexible Energy units.",
+        "printedPowerType": "power"
+      }
+    ],
+    "ability": null,
+    "deckEligible": true,
+    "rarity": "Promo",
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredPartners": []
+    }
+  },
+  {
+    "name": "Zapdos",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 120,
+    "retreat": 1,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-20",
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Thunder Shock",
+        "cost": "L",
+        "damage": 20,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Heads: Paralyze the opposing Active.",
+        "damageText": "20"
+      },
+      {
+        "name": "Drill Peck",
+        "cost": "CCCC",
+        "damage": 120,
+        "effect": {
+          "type": "noop"
+        },
+        "text": "",
+        "damageText": "120"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Lightning",
+        "value": "×2"
+      }
+    ],
+    "resistances": [
+      {
+        "type": "Fighting",
+        "value": "-20"
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "status"
+      ],
+      "synergy": [
+        "status"
+      ],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning"
+      ],
+      "preferredPartners": [],
+      "inflicts": [
+        "paralysis"
+      ],
+      "payoffs": []
+    },
+    "id": "clc-12",
+    "setId": "clc",
+    "number": "12",
+    "rarity": "Promo",
+    "reprintOf": "smp-SM145"
+  },
+  {
+    "id": "clc-13",
+    "name": "Clefairy",
+    "setId": "clc",
+    "number": "13",
+    "kind": "pokemon",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "battleEnabled": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "types": [
+      "Colorless"
+    ],
+    "hp": 40,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Sing",
+        "cost": "C",
+        "damage": 0,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "sleep"
+          }
+        },
+        "text": "Flip a coin. On heads, the Defending Pokémon falls Asleep."
+      },
+      {
+        "name": "Metronome",
+        "cost": "CCC",
+        "damage": 0,
+        "effect": {
+          "type": "copyAttack",
+          "source": "opponentActive",
+          "ignoreUseCosts": true
+        },
+        "text": "Choose an attack on the Defending Pokémon. Metronome copies that attack without paying its usual Energy or discard costs."
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "deckEligible": true,
+    "rarity": "Promo",
+    "reprintOf": "base1-5",
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredPartners": []
+    }
+  },
+  {
+    "name": "Clefable",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 2,
+    "subtype": "Colorless",
+    "types": [
+      "Colorless"
+    ],
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Clefairy",
+    "attacks": [
+      {
+        "name": "Metronome",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "copyAttack",
+          "source": "opponentActive",
+          "ignoreUseCosts": true
+        },
+        "text": "Choose an attack of the Defending Pokémon and copy it. Ignore its Energy and discard requirements."
+      },
+      {
+        "name": "Minimize",
+        "cost": "CC",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "modifier",
+          "stat": "damageReduction",
+          "amount": 20,
+          "duration": "opponentTurn",
+          "scope": "self"
+        },
+        "text": "Reduce attack damage to Clefable by 20 during your opponent’s next turn."
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "clc-14",
+    "setId": "clc",
+    "number": "14",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Promo",
+    "reprintOf": "base2-1",
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredPartners": []
+    }
+  },
+  {
+    "id": "clc-15",
+    "setId": "clc",
+    "number": "15",
+    "name": "Dunsparce",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "deckMeta": {
+      "roles": [
+        "search"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": []
+    },
+    "kind": "pokemon",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Strike and Run",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Bench up to three Basics from your deck, then optionally switch Dunsparce to the Bench.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex2:strikeAndRun"
+        }
+      },
+      {
+        "name": "Sudden Flash",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "On heads, Paralyze the Defending Pokémon.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "ex2-60"
+  },
+  {
+    "id": "clc-16",
+    "setId": "clc",
+    "number": "16",
+    "name": "Stantler",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 70,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "retreat": 1,
+    "evolvesFrom": null,
+    "weakness": "Fighting",
+    "weaknessValue": "+20",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "+20"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Lead",
+        "cost": "",
+        "damage": 0,
+        "damageText": null,
+        "text": "Search your deck for a Supporter, reveal it and put it into your hand; shuffle your deck.",
+        "effect": {
+          "type": "searchChosen",
+          "source": "deck",
+          "filter": {
+            "kind": "trainer",
+            "trainerType": "Supporter"
+          },
+          "amount": 1
+        }
+      },
+      {
+        "name": "Frighten Horn",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "If the Defending Pokémon is not Evolved, it is now Confused.",
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "confusion",
+          "condition": {
+            "type": "opponentMatches",
+            "filter": {
+              "stage": "Basic"
+            }
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "search",
+        "status"
+      ],
+      "synergy": [
+        "draw",
+        "search",
+        "status"
+      ],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "dp3-113"
+  },
+  {
+    "id": "clc-17",
+    "setId": "clc",
+    "number": "17",
+    "name": "Miltank",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 90,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "retreat": 2,
+    "evolvesFrom": null,
+    "weakness": "Fighting",
+    "weaknessValue": "+20",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "+20"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Healing Milk",
+        "cost": "",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip two coins. Heal 30 damage per heads from one of your Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "dp3:55:healingMilk"
+        }
+      },
+      {
+        "name": "Continuous Tumble",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20×",
+        "text": "Flip until tails; 20 damage per heads.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": "untilTails",
+          "amount": 20,
+          "mode": "replace"
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "levelUpFrom": null,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "babyEvolutionSupport": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "dp3-55"
+  },
+  {
+    "id": "clc-18",
+    "setId": "clc",
+    "number": "18",
+    "name": "Bill",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "trainerType": "Supporter",
+    "text": "You can play only one Supporter card each turn. When you play this card, put it next to your Active Pokémon. When your turn ends, discard this card.\nDraw 2 cards.",
+    "printedAbilities": [],
+    "effect": {
+      "type": "draw",
+      "amount": 2
+    },
+    "reprintOf": "hgss1-89"
+  },
+  {
+    "id": "clc-19",
+    "setId": "clc",
+    "number": "19",
+    "name": "Boss's Orders",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "trainerType": "Supporter",
+    "attacks": [],
+    "text": "Switch 1 of your opponent's Benched Pokémon with their Active Pokémon.\nYou may play only 1 Supporter card during your turn.",
+    "effect": {
+      "type": "forceOpponentSwitch",
+      "chooseBy": "attacker"
+    },
+    "aceSpec": false,
+    "reprintOf": "swsh2-154"
+  },
+  {
+    "id": "clc-20",
+    "name": "Computer Search",
+    "setId": "clc",
+    "number": "20",
+    "kind": "trainer",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "battleEnabled": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "trainerType": "Item",
+    "effect": {
+      "type": "sequence",
+      "effects": [
+        {
+          "type": "discardChosenHand",
+          "side": "self",
+          "amount": 2,
+          "required": true
+        },
+        {
+          "type": "searchChosen",
+          "source": "deck",
+          "amount": 1,
+          "filter": {}
+        }
+      ]
+    },
+    "onAttach": null,
+    "expires": null,
+    "deckEligible": true,
+    "text": "Discard 2 other cards from your hand, then search your deck for any 1 card and put it into your hand.",
+    "rarity": "Promo",
+    "reprintOf": "base1-71"
+  },
+  {
+    "id": "clc-21",
+    "setId": "clc",
+    "number": "21",
+    "name": "Poké Ball",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "teamPlasma": false,
+    "trainerType": "Item",
+    "text": "Flip a coin. If heads, search your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.\nYou may play as many Item cards as you like during your turn (before your attack).",
+    "effect": {
+      "type": "coinFlip",
+      "heads": {
+        "type": "searchChosen",
+        "source": "deck",
+        "amount": 1,
+        "filter": {
+          "kind": "pokemon"
+        }
+      }
+    },
+    "aceSpec": false,
+    "maxDeckCopies": 4,
+    "reprintOf": "sm1-125"
+  },
+  {
+    "id": "clc-22",
+    "setId": "clc",
+    "number": "22",
+    "name": "Pokémon Fan Club",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "trainerType": "Supporter",
+    "text": "Search your deck for up to 2 Basic Pokémon, reveal them, and put them into your hand. Then, shuffle your deck.\nYou may play only 1 Supporter card during your turn (before your attack).",
+    "effect": {
+      "type": "searchChosen",
+      "amount": 2,
+      "filter": {
+        "kind": "pokemon",
+        "stage": "Basic"
+      }
+    },
+    "aceSpec": false,
+    "reprintOf": "sm5-133"
+  },
+  {
+    "id": "clc-23",
+    "name": "Professor Oak",
+    "setId": "clc",
+    "number": "23",
+    "kind": "trainer",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "battleEnabled": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "trainerType": "Supporter",
+    "effect": {
+      "type": "sequence",
+      "effects": [
+        {
+          "type": "discardHand",
+          "side": "self",
+          "amount": 999
+        },
+        {
+          "type": "draw",
+          "side": "self",
+          "amount": 7
+        }
+      ]
+    },
+    "onAttach": null,
+    "expires": null,
+    "deckEligible": true,
+    "text": "Discard your hand and draw 7 cards. You may play only 1 Supporter card during your turn.",
+    "rarity": "Promo",
+    "reprintOf": "base1-88"
+  },
+  {
+    "id": "clc-24",
+    "setId": "clc",
+    "number": "24",
+    "name": "Rare Candy",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "teamPlasma": false,
+    "trainerType": "Item",
+    "text": "Choose 1 of your Basic Pokémon in play. If you have a Stage 2 card in your hand that evolves from that Pokémon, put that card onto the Basic Pokémon to evolve it. You can't use this card during your first turn or on a Basic Pokémon that was put into play this turn.\nYou may play as many Item cards as you like during your turn (before your attack).",
+    "effect": {
+      "type": "rareCandy"
+    },
+    "aceSpec": false,
+    "maxDeckCopies": 4,
+    "reprintOf": "sm1-129"
+  },
+  {
+    "id": "clc-25",
+    "setId": "clc",
+    "number": "25",
+    "name": "Rocket's Admin.",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "trainerType": "Supporter",
+    "technicalMachine": false,
+    "attacks": [],
+    "text": "You can play only one Supporter card each turn. When you play this card, put it next to your Active Pokémon. When your turn ends, discard this card. § Each player shuffles his or her hand into his or her deck. Then, each player counts his or her Prize cards left and draws up to that many cards. (You draw your cards first.)",
+    "effect": {
+      "type": "neoRule",
+      "rule": "ex7:trainer:86"
+    },
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "disruption",
+        "rocket",
+        "support"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "ex7-86"
+  },
+  {
+    "id": "clc-26",
+    "setId": "clc",
+    "number": "26",
+    "name": "Scorching Charcoal",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "singleStrike": false,
+    "rapidStrike": false,
+    "fusionStrike": false,
+    "trainerType": "Tool",
+    "attacks": [],
+    "text": "The attacks used by the Charizard this card is attached to do 100 more damage to the opposing Active Pokémon before Weakness and Resistance.",
+    "effect": {
+      "type": "modifier",
+      "stat": "attackDamageActiveOnly",
+      "amount": 100,
+      "scope": "self",
+      "duration": "whileInPlay",
+      "filter": {
+        "name": "Charizard"
+      }
+    },
+    "aceSpec": false
+  },
+  {
+    "id": "clc-27",
+    "setId": "clc",
+    "number": "27",
+    "name": "Super Rod",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "trainerType": "Item",
+    "text": "Shuffle 3 in any combination of Pokémon and basic Energy cards from your discard pile back into your deck.\nYou may play as many Item cards as you like during your turn (before your attack).",
+    "effect": {
+      "type": "neoRule",
+      "rule": "bw3:superRod"
+    },
+    "tags": [],
+    "reprintOf": "bw3-95"
+  },
+  {
+    "id": "clc-28",
+    "setId": "clc",
+    "number": "28",
+    "name": "Super Scoop Up",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "teamPlasma": false,
+    "trainerType": "Item",
+    "text": "Flip a coin. If heads, put 1 of your Pokémon and all cards attached to it into your hand.\nYou may play as many Item cards as you like during your turn (before your attack).",
+    "effect": {
+      "type": "neoRule",
+      "rule": "hgss2:83:superScoopUp"
+    },
+    "aceSpec": false,
+    "maxDeckCopies": 4,
+    "reprintOf": "sm3-124"
+  },
+  {
+    "id": "clc-29",
+    "name": "Switch",
+    "number": "29",
+    "setId": "clc",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "trainerType": "Item",
+    "effect": {
+      "type": "switch",
+      "side": "self"
+    },
+    "reprintOf": "sv1-194"
+  },
+  {
+    "id": "clc-30",
+    "setId": "clc",
+    "number": "30",
+    "name": "Ultra Ball",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "singleStrike": false,
+    "rapidStrike": false,
+    "fusionStrike": false,
+    "trainerType": "Item",
+    "attacks": [],
+    "text": "You can use this card only if you discard 2 other cards from your hand. Search your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.\nYou may play any number of Item cards during your turn.",
+    "effect": {
+      "type": "sm7Rule",
+      "rule": "sm10Pay",
+      "amount": 2,
+      "filter": {},
+      "after": {
+        "type": "searchChosen",
+        "amount": 1,
+        "filter": {
+          "kind": "pokemon"
+        }
+      },
+      "trainer": true
+    },
+    "aceSpec": false,
+    "reprintOf": "swsh9-150"
+  },
+  {
+    "id": "clc-31",
+    "setId": "clc",
+    "number": "31",
+    "name": "VS Seeker",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "trainerType": "Item",
+    "text": "Search your discard pile for a Supporter card, show it to your opponent, and put it into your hand.",
+    "effect": {
+      "type": "searchChosen",
+      "source": "discard",
+      "amount": 1,
+      "filter": {
+        "kind": "trainer",
+        "trainerType": "Supporter"
+      },
+      "excludePlayedTrainer": true
+    },
+    "reprintOf": "pl3-140"
+  },
+  {
+    "id": "clc-32",
+    "name": "Double Colorless Energy",
+    "setId": "clc",
+    "number": "32",
+    "kind": "energy",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "battleEnabled": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "subtype": "Colorless",
+    "specialEnergy": true,
+    "deckEligible": true,
+    "effect": {
+      "type": "specialEnergy",
+      "provides": {
+        "Colorless": 2
+      }
+    },
+    "text": "Provides 2 Colorless Energy while attached to a Pokémon. In LuckyDex Classic, this card attaches separately from the once-per-turn Basic Energy Zone placement.",
+    "rarity": "Promo",
+    "reprintOf": "base1-96"
+  },
+  {
+    "id": "clc-33",
+    "name": "Fire Energy",
+    "setId": "clc",
+    "number": "33",
+    "kind": "energy",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "battleEnabled": false,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "subtype": "Fire",
+    "basicEnergy": true,
+    "deckEligible": false,
+    "text": "Provides 1 Fire Energy. LuckyDex Classic supplies Basic Energy through the Energy Zone rather than as deck cards.",
+    "rarity": "Promo",
+    "reprintOf": "base1-98"
+  },
+  {
+    "id": "clc-34",
+    "name": "Lightning Energy",
+    "setId": "clc",
+    "number": "34",
+    "kind": "energy",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "battleEnabled": false,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "subtype": "Lightning",
+    "basicEnergy": true,
+    "deckEligible": false,
+    "text": "Provides 1 Lightning Energy. LuckyDex Classic supplies Basic Energy through the Energy Zone rather than as deck cards.",
+    "rarity": "Promo",
+    "reprintOf": "base1-100"
+  }
+]

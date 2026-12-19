@@ -1,0 +1,8934 @@
+[
+  {
+    "id": "B1-001",
+    "name": "Pinsir",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 90,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fire",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "X-Scissor",
+        "cost": "GGC",
+        "damage": 50,
+        "text": "Flip a coin. If heads, this attack does 50 more damage.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 1,
+          "amount": 50,
+          "mode": "add"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:010830"
+  },
+  {
+    "id": "B1-002",
+    "name": "Mega Pinsir ex",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [
+      "ex",
+      "mega"
+    ],
+    "hp": 170,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fire",
+    "points": 3,
+    "attacks": [
+      {
+        "name": "Critical Scissors",
+        "cost": "GGC",
+        "damage": 80,
+        "text": "Flip a coin. If heads, this attack does 70 more damage.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 1,
+          "amount": 70,
+          "mode": "add"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:010840"
+  },
+  {
+    "id": "B1-003",
+    "name": "Wurmple",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 50,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Ram",
+        "cost": "G",
+        "damage": 20,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:010850"
+  },
+  {
+    "id": "B1-004",
+    "name": "Silcoon",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 80,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "stage": "Stage 1",
+    "evolvesFrom": "Wurmple",
+    "retreat": 3,
+    "weakness": "Fire",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Harden",
+        "cost": "G",
+        "damage": 0,
+        "text": "During your opponent's next turn, prevent all damage done to this Pokémon by attacks if that damage is 40 or less.",
+        "effect": {
+          "type": "preventDamage",
+          "target": "self",
+          "duration": "opponentTurn",
+          "effects": false,
+          "maxDamage": 40
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:010860"
+  },
+  {
+    "id": "B1-005",
+    "name": "Beautifly",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 130,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "stage": "Stage 2",
+    "evolvesFrom": "Silcoon",
+    "retreat": 1,
+    "weakness": "Fire",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Skill Dive",
+        "cost": "G",
+        "damage": 0,
+        "text": "This attack does 50 damage to 1 of your opponent's Pokémon.",
+        "effect": {
+          "type": "selectedDamage",
+          "target": "opponentPokemon",
+          "amount": 50
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:010870"
+  },
+  {
+    "id": "B1-006",
+    "name": "Cascoon",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 80,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "stage": "Stage 1",
+    "evolvesFrom": "Wurmple",
+    "retreat": 3,
+    "weakness": "Fire",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Harden",
+        "cost": "G",
+        "damage": 0,
+        "text": "During your opponent's next turn, prevent all damage done to this Pokémon by attacks if that damage is 40 or less.",
+        "effect": {
+          "type": "preventDamage",
+          "target": "self",
+          "duration": "opponentTurn",
+          "effects": false,
+          "maxDamage": 40
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:010880"
+  },
+  {
+    "id": "B1-007",
+    "name": "Dustox",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 130,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "stage": "Stage 2",
+    "evolvesFrom": "Cascoon",
+    "retreat": 1,
+    "weakness": "Fire",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Select Powder",
+        "cost": "G",
+        "damage": 60,
+        "text": "Choose either Poisoned or Confused. Your opponent's Active Pokémon is now affected by that Special Condition.",
+        "effect": {
+          "type": "chooseOption",
+          "options": [
+            {
+              "label": "Poisoned",
+              "effect": {
+                "type": "status",
+                "target": "opponentActive",
+                "status": "poison"
+              }
+            },
+            {
+              "label": "Confused",
+              "effect": {
+                "type": "status",
+                "target": "opponentActive",
+                "status": "confusion"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:010890"
+  },
+  {
+    "id": "B1-008",
+    "name": "Seedot",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 50,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Rollout",
+        "cost": "G",
+        "damage": 20,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:010900"
+  },
+  {
+    "id": "B1-009",
+    "name": "Nuzleaf",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 80,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "stage": "Stage 1",
+    "evolvesFrom": "Seedot",
+    "retreat": 1,
+    "weakness": "Fire",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Gentle Slap",
+        "cost": "GG",
+        "damage": 40,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:010910"
+  },
+  {
+    "id": "B1-010",
+    "name": "Shiftry",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 140,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "stage": "Stage 2",
+    "evolvesFrom": "Nuzleaf",
+    "retreat": 1,
+    "weakness": "Fire",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Nipping Cyclone",
+        "cost": "GG",
+        "damage": 70,
+        "text": "Discard a random card from your opponent's hand.",
+        "effect": {
+          "type": "discardHand",
+          "side": "opponent",
+          "amount": 1,
+          "random": true
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:010920"
+  },
+  {
+    "id": "B1-011",
+    "name": "Shroomish",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 60,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Tackle",
+        "cost": "G",
+        "damage": 20,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:010930"
+  },
+  {
+    "id": "B1-012",
+    "name": "Breloom",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 100,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "stage": "Stage 1",
+    "evolvesFrom": "Shroomish",
+    "retreat": 1,
+    "weakness": "Fire",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Seed Bomb",
+        "cost": "G",
+        "damage": 40,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:010940"
+  },
+  {
+    "id": "B1-013",
+    "name": "Pansage",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 60,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Beat",
+        "cost": "C",
+        "damage": 10,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:010950"
+  },
+  {
+    "id": "B1-014",
+    "name": "Simisage",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 100,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "stage": "Stage 1",
+    "evolvesFrom": "Pansage",
+    "retreat": 1,
+    "weakness": "Fire",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Fury Swipes",
+        "cost": "GC",
+        "damage": 40,
+        "text": "Flip 3 coins. This attack does 40 damage for each heads.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 3,
+          "amount": 40,
+          "mode": "replace"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:010960"
+  },
+  {
+    "id": "B1-015",
+    "name": "Cottonee",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 50,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Razor Leaf",
+        "cost": "G",
+        "damage": 20,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:010970"
+  },
+  {
+    "id": "B1-016",
+    "name": "Whimsicott ex",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [
+      "ex"
+    ],
+    "hp": 140,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "stage": "Stage 1",
+    "evolvesFrom": "Cottonee",
+    "retreat": 1,
+    "weakness": "Fire",
+    "points": 2,
+    "attacks": [
+      {
+        "name": "Grass Knot",
+        "cost": "GC",
+        "damage": 40,
+        "text": "This attack does 30 more damage for each Energy in your opponent's Active Pokémon's Retreat Cost.",
+        "effect": {
+          "type": "retreatCostDamage",
+          "amount": 30,
+          "mode": "add"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:010980"
+  },
+  {
+    "id": "B1-017",
+    "name": "Petilil",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 60,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Flop",
+        "cost": "C",
+        "damage": 10,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:010990"
+  },
+  {
+    "id": "B1-018",
+    "name": "Lilligant",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 80,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "stage": "Stage 1",
+    "evolvesFrom": "Petilil",
+    "retreat": 1,
+    "weakness": "Fire",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Smack",
+        "cost": "GC",
+        "damage": 50,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Toughness Aroma",
+        "text": "Each of your {G} Pokémon gets +20 HP.",
+        "type": "passive",
+        "effect": {
+          "type": "modifier",
+          "stat": "maxHp",
+          "amount": 20,
+          "duration": "whileInPlay",
+          "scope": "team",
+          "filter": {
+            "subtype": "Grass"
+          }
+        }
+      }
+    ],
+    "ability": {
+      "name": "Toughness Aroma",
+      "text": "Each of your {G} Pokémon gets +20 HP.",
+      "type": "passive",
+      "effect": {
+        "type": "modifier",
+        "stat": "maxHp",
+        "amount": 20,
+        "duration": "whileInPlay",
+        "scope": "team",
+        "filter": {
+          "subtype": "Grass"
+        }
+      }
+    },
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011000"
+  },
+  {
+    "id": "B1-019",
+    "name": "Maractus",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 80,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Dazzle Dance",
+        "cost": "GC",
+        "damage": 40,
+        "text": "Your opponent's Active Pokémon is now Confused.",
+        "effect": {
+          "type": "status",
+          "status": "confusion",
+          "target": "opponentActive"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011010"
+  },
+  {
+    "id": "B1-020",
+    "name": "Virizion",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 100,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Sacred Sword",
+        "cost": "GGC",
+        "damage": 110,
+        "text": "During your next turn, this Pokémon can't use Sacred Sword.",
+        "effect": {
+          "type": "lock",
+          "target": "self",
+          "action": "attack",
+          "attackName": "Sacred Sword",
+          "duration": "nextOwnTurn"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011020"
+  },
+  {
+    "id": "B1-021",
+    "name": "Skiddo",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 80,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fire",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Razor Leaf",
+        "cost": "GC",
+        "damage": 30,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011030"
+  },
+  {
+    "id": "B1-022",
+    "name": "Gogoat",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 120,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "stage": "Stage 1",
+    "evolvesFrom": "Skiddo",
+    "retreat": 2,
+    "weakness": "Fire",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Double-Edge",
+        "cost": "GGC",
+        "damage": 100,
+        "text": "This Pokémon also does 20 damage to itself.",
+        "effect": {
+          "type": "selfDamage",
+          "amount": 20
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011040"
+  },
+  {
+    "id": "B1-023",
+    "name": "Phantump",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 60,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Branch Poke",
+        "cost": "GG",
+        "damage": 40,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011050"
+  },
+  {
+    "id": "B1-024",
+    "name": "Trevenant",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 110,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "stage": "Stage 1",
+    "evolvesFrom": "Phantump",
+    "retreat": 2,
+    "weakness": "Fire",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Horn Leech",
+        "cost": "GG",
+        "damage": 60,
+        "text": "Heal 20 damage from this Pokémon.",
+        "effect": {
+          "type": "healSelf",
+          "amount": 20
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011060"
+  },
+  {
+    "id": "B1-025",
+    "name": "Grookey",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 60,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Beat",
+        "cost": "G",
+        "damage": 20,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011070"
+  },
+  {
+    "id": "B1-026",
+    "name": "Thwackey",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 90,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "stage": "Stage 1",
+    "evolvesFrom": "Grookey",
+    "retreat": 2,
+    "weakness": "Fire",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Hammer In",
+        "cost": "GG",
+        "damage": 50,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011080"
+  },
+  {
+    "id": "B1-027",
+    "name": "Rillaboom",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 150,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "stage": "Stage 2",
+    "evolvesFrom": "Thwackey",
+    "retreat": 3,
+    "weakness": "Fire",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Drum Rush",
+        "cost": "GGGC",
+        "damage": 120,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Captivating Rhythm",
+        "text": "Once during your turn, you may flip a coin. If heads, switch in 1 of your opponent's Benched Pokémon to the Active Spot.",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "switch",
+            "side": "opponent"
+          }
+        }
+      }
+    ],
+    "ability": {
+      "name": "Captivating Rhythm",
+      "text": "Once during your turn, you may flip a coin. If heads, switch in 1 of your opponent's Benched Pokémon to the Active Spot.",
+      "type": "activated",
+      "oncePerTurn": true,
+      "effect": {
+        "type": "coinFlip",
+        "heads": {
+          "type": "switch",
+          "side": "opponent"
+        }
+      }
+    },
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011090"
+  },
+  {
+    "id": "B1-028",
+    "name": "Growlithe",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 70,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Water",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Dig Claws",
+        "cost": "R",
+        "damage": 20,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011100"
+  },
+  {
+    "id": "B1-029",
+    "name": "Arcanine",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 120,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "stage": "Stage 1",
+    "evolvesFrom": "Growlithe",
+    "retreat": 3,
+    "weakness": "Water",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Fire Fang",
+        "cost": "RR",
+        "damage": 50,
+        "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Burned.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "status": "burn",
+            "target": "opponentActive"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011110"
+  },
+  {
+    "id": "B1-030",
+    "name": "Ponyta",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 60,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Water",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Combustion",
+        "cost": "RR",
+        "damage": 40,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011120"
+  },
+  {
+    "id": "B1-031",
+    "name": "Rapidash ex",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [
+      "ex"
+    ],
+    "hp": 150,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "stage": "Stage 1",
+    "evolvesFrom": "Ponyta",
+    "retreat": 2,
+    "weakness": "Water",
+    "points": 2,
+    "attacks": [
+      {
+        "name": "Sprinting Flare",
+        "cost": "RRR",
+        "damage": 110,
+        "text": "This attack also does 20 damage to 1 of your opponent's Benched Pokémon.",
+        "effect": {
+          "type": "benchDamage",
+          "amount": 20,
+          "side": "opponent",
+          "all": false
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011130"
+  },
+  {
+    "id": "B1-032",
+    "name": "Ho-Oh",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 120,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Lightning",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Blessed Burn",
+        "cost": "RRCC",
+        "damage": 100,
+        "text": "Heal 30 damage from each of your Benched Basic Pokémon.",
+        "effect": {
+          "type": "heal",
+          "amount": 30,
+          "target": "selfBenchAll",
+          "filter": {
+            "stage": "Basic"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011140"
+  },
+  {
+    "id": "B1-033",
+    "name": "Torchic",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 60,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Water",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Peck",
+        "cost": "R",
+        "damage": 20,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011150"
+  },
+  {
+    "id": "B1-034",
+    "name": "Combusken",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 80,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "stage": "Stage 1",
+    "evolvesFrom": "Torchic",
+    "retreat": 1,
+    "weakness": "Water",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "High Jump Kick",
+        "cost": "RR",
+        "damage": 50,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011160"
+  },
+  {
+    "id": "B1-035",
+    "name": "Blaziken",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 140,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "stage": "Stage 2",
+    "evolvesFrom": "Combusken",
+    "retreat": 1,
+    "weakness": "Water",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Blaze Kick",
+        "cost": "RR",
+        "damage": 100,
+        "text": "Discard a {R} Energy from this Pokémon.",
+        "effect": {
+          "type": "discardEnergy",
+          "target": "self",
+          "energyType": "Fire",
+          "amount": 1
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011170"
+  },
+  {
+    "id": "B1-036",
+    "name": "Mega Blaziken ex",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [
+      "ex",
+      "mega"
+    ],
+    "hp": 210,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "stage": "Stage 2",
+    "evolvesFrom": "Combusken",
+    "retreat": 1,
+    "weakness": "Water",
+    "points": 3,
+    "attacks": [
+      {
+        "name": "Mega Burning",
+        "cost": "RR",
+        "damage": 120,
+        "text": "Discard Fire{R} Energy from this Pokémon. Your opponent's Active Pokémon is now Burned.",
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "discardEnergy",
+              "target": "self",
+              "energyType": "Fire",
+              "amount": 1
+            },
+            {
+              "type": "status",
+              "status": "burn",
+              "target": "opponentActive"
+            }
+          ]
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011180"
+  },
+  {
+    "id": "B1-037",
+    "name": "Pansear",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 60,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Water",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Beat",
+        "cost": "C",
+        "damage": 10,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011190"
+  },
+  {
+    "id": "B1-038",
+    "name": "Simisear",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 100,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "stage": "Stage 1",
+    "evolvesFrom": "Pansear",
+    "retreat": 1,
+    "weakness": "Water",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Fury Swipes",
+        "cost": "RC",
+        "damage": 40,
+        "text": "Flip 3 coins. This attack does 40 damage for each heads.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 3,
+          "amount": 40,
+          "mode": "replace"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011200"
+  },
+  {
+    "id": "B1-039",
+    "name": "Darumaka",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 70,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Water",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Reckless Charge",
+        "cost": "RR",
+        "damage": 50,
+        "text": "This Pokémon also does 10 damage to itself.",
+        "effect": {
+          "type": "selfDamage",
+          "amount": 10
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011210"
+  },
+  {
+    "id": "B1-040",
+    "name": "Darmanitan",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 130,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "stage": "Stage 1",
+    "evolvesFrom": "Darumaka",
+    "retreat": 3,
+    "weakness": "Water",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Darmani-Hands",
+        "cost": "RRRC",
+        "damage": 80,
+        "text": "Flip 2 coins. This attack does 30 more damage for each heads.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 2,
+          "amount": 30,
+          "mode": "add"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011220"
+  },
+  {
+    "id": "B1-041",
+    "name": "Litwick",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 50,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Water",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Flare",
+        "cost": "R",
+        "damage": 20,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011230"
+  },
+  {
+    "id": "B1-042",
+    "name": "Lampent",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 80,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "stage": "Stage 1",
+    "evolvesFrom": "Litwick",
+    "retreat": 1,
+    "weakness": "Water",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Will-O-Wisp",
+        "cost": "RR",
+        "damage": 40,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011240"
+  },
+  {
+    "id": "B1-043",
+    "name": "Chandelure",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 140,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "stage": "Stage 2",
+    "evolvesFrom": "Lampent",
+    "retreat": 2,
+    "weakness": "Water",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Heat Blast",
+        "cost": "RR",
+        "damage": 80,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Slow Sear",
+        "text": "Once during your turn, you may discard the top card of your opponent's deck.",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "discardTop",
+          "side": "opponent",
+          "amount": 1
+        }
+      }
+    ],
+    "ability": {
+      "name": "Slow Sear",
+      "text": "Once during your turn, you may discard the top card of your opponent's deck.",
+      "type": "activated",
+      "oncePerTurn": true,
+      "effect": {
+        "type": "discardTop",
+        "side": "opponent",
+        "amount": 1
+      }
+    },
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011250"
+  },
+  {
+    "id": "B1-044",
+    "name": "Heatmor",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 80,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Water",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Tongue Whip",
+        "cost": "R",
+        "damage": 0,
+        "text": "This attack does 30 damage to 1 of your opponent's Benched Pokémon.",
+        "effect": {
+          "type": "selectedDamage",
+          "target": "opponentBench",
+          "amount": 30
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011260"
+  },
+  {
+    "id": "B1-045",
+    "name": "Litleo",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 60,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Water",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Live Coal",
+        "cost": "R",
+        "damage": 20,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011270"
+  },
+  {
+    "id": "B1-046",
+    "name": "Pyroar",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 130,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "stage": "Stage 1",
+    "evolvesFrom": "Litleo",
+    "retreat": 2,
+    "weakness": "Water",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Fire Blast",
+        "cost": "RRC",
+        "damage": 130,
+        "text": "Discard 2 {R} Energy from this Pokémon.",
+        "effect": {
+          "type": "discardEnergy",
+          "target": "self",
+          "energyType": "Fire",
+          "amount": 2
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011280"
+  },
+  {
+    "id": "B1-047",
+    "name": "Turtonator",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 110,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Water",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Shell Trap",
+        "cost": "RR",
+        "damage": 40,
+        "text": "During your opponent's next turn, if this Pokémon is damaged by an attack, do 20 damage to the Attacking Pokémon.",
+        "effect": {
+          "type": "retaliateDamage",
+          "target": "self",
+          "amount": 20,
+          "duration": "opponentTurn"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011290"
+  },
+  {
+    "id": "B1-048",
+    "name": "Psyduck",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 60,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Rain Splash",
+        "cost": "W",
+        "damage": 20,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011300"
+  },
+  {
+    "id": "B1-049",
+    "name": "Golduck",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 90,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "stage": "Stage 1",
+    "evolvesFrom": "Psyduck",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Wave Splash",
+        "cost": "W",
+        "damage": 50,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011310"
+  },
+  {
+    "id": "B1-050",
+    "name": "Magikarp",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 30,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Waterfall Evolution",
+        "cost": "WWC",
+        "damage": 0,
+        "text": "Put a random card from your deck that evolves from this Pokémon onto this Pokémon to evolve it.",
+        "effect": {
+          "type": "evolveFromDeck"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011320"
+  },
+  {
+    "id": "B1-051",
+    "name": "Gyarados",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 140,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "stage": "Stage 1",
+    "evolvesFrom": "Magikarp",
+    "retreat": 3,
+    "weakness": "Lightning",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Hammering Tail",
+        "cost": "WWWC",
+        "damage": 100,
+        "text": "Discard the top card of your opponent's deck.",
+        "effect": {
+          "type": "discardTop",
+          "side": "opponent",
+          "amount": 1
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011330"
+  },
+  {
+    "id": "B1-052",
+    "name": "Mega Gyarados ex",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [
+      "ex",
+      "mega"
+    ],
+    "hp": 210,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "stage": "Stage 1",
+    "evolvesFrom": "Magikarp",
+    "retreat": 3,
+    "weakness": "Lightning",
+    "points": 3,
+    "attacks": [
+      {
+        "name": "Mega Blaster",
+        "cost": "WWWC",
+        "damage": 140,
+        "text": "Discard the top 3 cards of your opponent's deck.",
+        "effect": {
+          "type": "discardTop",
+          "side": "opponent",
+          "amount": 3
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011340"
+  },
+  {
+    "id": "B1-053",
+    "name": "Lotad",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 60,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Water Gun",
+        "cost": "W",
+        "damage": 20,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011350"
+  },
+  {
+    "id": "B1-054",
+    "name": "Lombre",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 90,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "stage": "Stage 1",
+    "evolvesFrom": "Lotad",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Gentle Slap",
+        "cost": "WW",
+        "damage": 40,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011360"
+  },
+  {
+    "id": "B1-055",
+    "name": "Ludicolo",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 140,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "stage": "Stage 2",
+    "evolvesFrom": "Lombre",
+    "retreat": 2,
+    "weakness": "Lightning",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Rhythmic Steps",
+        "cost": "WW",
+        "damage": 60,
+        "text": "If you have exactly 1, 3, or 5 cards in your hand, this attack does 60 more damage.",
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 60,
+          "condition": {
+            "type": "handSizeOneOf",
+            "values": [
+              1,
+              3,
+              5
+            ]
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011370"
+  },
+  {
+    "id": "B1-056",
+    "name": "Wailmer",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 100,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Lightning",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Surf",
+        "cost": "CCC",
+        "damage": 50,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011380"
+  },
+  {
+    "id": "B1-057",
+    "name": "Wailord",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 200,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "stage": "Stage 1",
+    "evolvesFrom": "Wailmer",
+    "retreat": 4,
+    "weakness": "Lightning",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Whale Pump",
+        "cost": "CCCC",
+        "damage": 60,
+        "text": "This attack does 10 more damage for each {W} Energy attached to this Pokémon.",
+        "effect": {
+          "type": "energyDamage",
+          "amount": 10,
+          "source": "self",
+          "energyType": "Water",
+          "mode": "add"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011390"
+  },
+  {
+    "id": "B1-058",
+    "name": "Corphish",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 70,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Lightning",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Water Gun",
+        "cost": "W",
+        "damage": 20,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011400"
+  },
+  {
+    "id": "B1-059",
+    "name": "Crawdaunt",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 100,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "stage": "Stage 1",
+    "evolvesFrom": "Corphish",
+    "retreat": 2,
+    "weakness": "Lightning",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Guillotine",
+        "cost": "WWC",
+        "damage": 90,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011410"
+  },
+  {
+    "id": "B1-060",
+    "name": "Luvdisc",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 70,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Paired Tackle",
+        "cost": "WW",
+        "damage": 30,
+        "text": "If you have exactly 2, 4, or 6 cards in your hand, this attack does 30 more damage.",
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 30,
+          "condition": {
+            "type": "handSizeOneOf",
+            "values": [
+              2,
+              4,
+              6
+            ]
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011420"
+  },
+  {
+    "id": "B1-061",
+    "name": "Panpour",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 60,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Beat",
+        "cost": "C",
+        "damage": 10,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011430"
+  },
+  {
+    "id": "B1-062",
+    "name": "Simipour",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 100,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "stage": "Stage 1",
+    "evolvesFrom": "Panpour",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Fury Swipes",
+        "cost": "WC",
+        "damage": 40,
+        "text": "Flip 3 coins. This attack does 40 damage for each heads.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 3,
+          "amount": 40,
+          "mode": "replace"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011440"
+  },
+  {
+    "id": "B1-063",
+    "name": "Tympole",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 60,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Mud-Slap",
+        "cost": "WC",
+        "damage": 30,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011450"
+  },
+  {
+    "id": "B1-064",
+    "name": "Palpitoad",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 90,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "stage": "Stage 1",
+    "evolvesFrom": "Tympole",
+    "retreat": 2,
+    "weakness": "Lightning",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Hyper Voice",
+        "cost": "WWC",
+        "damage": 60,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011460"
+  },
+  {
+    "id": "B1-065",
+    "name": "Seismitoad",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 150,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "stage": "Stage 2",
+    "evolvesFrom": "Palpitoad",
+    "retreat": 3,
+    "weakness": "Lightning",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Split Spiral Punch",
+        "cost": "WWC",
+        "damage": 90,
+        "text": "Your opponent's Active Pokémon is now Confused.",
+        "effect": {
+          "type": "status",
+          "status": "confusion",
+          "target": "opponentActive"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011470"
+  },
+  {
+    "id": "B1-066",
+    "name": "Tirtouga",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 90,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "stage": "Stage 1",
+    "evolvesFrom": "Cover Fossil",
+    "retreat": 2,
+    "weakness": "Lightning",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Shell Attack",
+        "cost": "WC",
+        "damage": 50,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011480"
+  },
+  {
+    "id": "B1-067",
+    "name": "Carracosta",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 150,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "stage": "Stage 2",
+    "evolvesFrom": "Tirtouga",
+    "retreat": 3,
+    "weakness": "Lightning",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Blocking Shell",
+        "cost": "WWC",
+        "damage": 100,
+        "text": "Prevent all damage done to this Pokémon by attacks from Basic Pokémon during your opponent's next turn.",
+        "effect": {
+          "type": "preventDamage",
+          "target": "self",
+          "duration": "opponentTurn",
+          "attackerFilter": {
+            "stage": "Basic"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011490"
+  },
+  {
+    "id": "B1-068",
+    "name": "Frillish",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 60,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Water Gun",
+        "cost": "W",
+        "damage": 20,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011500"
+  },
+  {
+    "id": "B1-069",
+    "name": "Jellicent",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 120,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "stage": "Stage 1",
+    "evolvesFrom": "Frillish",
+    "retreat": 2,
+    "weakness": "Lightning",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Surf",
+        "cost": "WW",
+        "damage": 60,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Bouncy Body",
+        "text": "If this Pokémon is in the Active Spot and is damaged by an attack from your opponent's Pokémon, take a {W} Energy from your Energy Zone and attach it to 1 of your Benched Pokémon.",
+        "type": "triggered",
+        "event": "damagedByAttack",
+        "activeOnly": true,
+        "effect": {
+          "type": "attachEnergy",
+          "target": "selfBench",
+          "energyType": "Water",
+          "amount": 1
+        }
+      }
+    ],
+    "ability": {
+      "name": "Bouncy Body",
+      "text": "If this Pokémon is in the Active Spot and is damaged by an attack from your opponent's Pokémon, take a {W} Energy from your Energy Zone and attach it to 1 of your Benched Pokémon.",
+      "type": "triggered",
+      "event": "damagedByAttack",
+      "activeOnly": true,
+      "effect": {
+        "type": "attachEnergy",
+        "target": "selfBench",
+        "energyType": "Water",
+        "amount": 1
+      }
+    },
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011510"
+  },
+  {
+    "id": "B1-070",
+    "name": "Keldeo",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 100,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Sacred Sword",
+        "cost": "WWC",
+        "damage": 110,
+        "text": "During your next turn, this Pokémon can't use Sacred Sword.",
+        "effect": {
+          "type": "lock",
+          "target": "self",
+          "action": "attack",
+          "attackName": "Sacred Sword",
+          "duration": "nextOwnTurn"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011520"
+  },
+  {
+    "id": "B1-071",
+    "name": "Froakie",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 60,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Water Drip",
+        "cost": "W",
+        "damage": 20,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011530"
+  },
+  {
+    "id": "B1-072",
+    "name": "Frogadier",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 80,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "stage": "Stage 1",
+    "evolvesFrom": "Froakie",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Bounce",
+        "cost": "WW",
+        "damage": 40,
+        "text": "Switch this Pokémon with 1 of your Benched Pokémon.",
+        "effect": {
+          "type": "switch",
+          "side": "self"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011540"
+  },
+  {
+    "id": "B1-073",
+    "name": "Greninja ex",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [
+      "ex"
+    ],
+    "hp": 170,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "stage": "Stage 2",
+    "evolvesFrom": "Frogadier",
+    "retreat": 2,
+    "weakness": "Lightning",
+    "points": 2,
+    "attacks": [
+      {
+        "name": "Aqua Edge",
+        "cost": "WW",
+        "damage": 100,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Shifting Stream",
+        "text": "Once during your turn, you may switch your Active {W} Pokémon with 1 of your Benched Pokémon.",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "switch",
+          "side": "self",
+          "condition": {
+            "type": "activeMatches",
+            "filter": {
+              "subtype": "Water"
+            }
+          }
+        }
+      }
+    ],
+    "ability": {
+      "name": "Shifting Stream",
+      "text": "Once during your turn, you may switch your Active {W} Pokémon with 1 of your Benched Pokémon.",
+      "type": "activated",
+      "oncePerTurn": true,
+      "effect": {
+        "type": "switch",
+        "side": "self",
+        "condition": {
+          "type": "activeMatches",
+          "filter": {
+            "subtype": "Water"
+          }
+        }
+      }
+    },
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011550"
+  },
+  {
+    "id": "B1-074",
+    "name": "Bergmite",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 70,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Metal",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Icicle",
+        "cost": "WC",
+        "damage": 30,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011560"
+  },
+  {
+    "id": "B1-075",
+    "name": "Avalugg",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 140,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "stage": "Stage 1",
+    "evolvesFrom": "Bergmite",
+    "retreat": 4,
+    "weakness": "Metal",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Frost Barrier",
+        "cost": "WWC",
+        "damage": 70,
+        "text": "During your opponent's next turn, this Pokémon takes −20 damage from attacks.",
+        "effect": {
+          "type": "modifier",
+          "stat": "damageReduction",
+          "amount": 20,
+          "duration": "opponentTurn"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011570"
+  },
+  {
+    "id": "B1-076",
+    "name": "Chewtle",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 80,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Lightning",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Wave Splash",
+        "cost": "WW",
+        "damage": 40,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011580"
+  },
+  {
+    "id": "B1-077",
+    "name": "Drednaw",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 130,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "stage": "Stage 1",
+    "evolvesFrom": "Chewtle",
+    "retreat": 3,
+    "weakness": "Lightning",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Jaw Lock",
+        "cost": "WWC",
+        "damage": 70,
+        "text": "During your opponent's next turn, the Defending Pokémon can't retreat.",
+        "effect": {
+          "type": "lock",
+          "target": "opponentActive",
+          "action": "retreat",
+          "duration": "opponentTurn"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011590"
+  },
+  {
+    "id": "B1-078",
+    "name": "Arrokuda",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 60,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Peck",
+        "cost": "W",
+        "damage": 20,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011600"
+  },
+  {
+    "id": "B1-079",
+    "name": "Barraskewda",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 90,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "stage": "Stage 1",
+    "evolvesFrom": "Arrokuda",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Double-Edge",
+        "cost": "WC",
+        "damage": 80,
+        "text": "This Pokémon also does 20 damage to itself.",
+        "effect": {
+          "type": "selfDamage",
+          "amount": 20
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011610"
+  },
+  {
+    "id": "B1-080",
+    "name": "Eiscue",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 80,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Ram",
+        "cost": "WW",
+        "damage": 50,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Ice Face",
+        "text": "If this Pokémon has full HP, it takes −40 damage from attacks from your opponent's Pokémon.",
+        "type": "passive",
+        "effect": {
+          "type": "modifier",
+          "stat": "damageReduction",
+          "amount": 40,
+          "duration": "whileInPlay",
+          "condition": {
+            "type": "selfUndamaged"
+          }
+        }
+      }
+    ],
+    "ability": {
+      "name": "Ice Face",
+      "text": "If this Pokémon has full HP, it takes −40 damage from attacks from your opponent's Pokémon.",
+      "type": "passive",
+      "effect": {
+        "type": "modifier",
+        "stat": "damageReduction",
+        "amount": 40,
+        "duration": "whileInPlay",
+        "condition": {
+          "type": "selfUndamaged"
+        }
+      }
+    },
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011620"
+  },
+  {
+    "id": "B1-081",
+    "name": "Jolteon ex",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [
+      "ex"
+    ],
+    "hp": 140,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "stage": "Stage 1",
+    "evolvesFrom": "Eevee",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "points": 2,
+    "attacks": [
+      {
+        "name": "Mach Bolt",
+        "cost": "LL",
+        "damage": 80,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Electromagnetic Wall",
+        "text": "As long as this Pokémon is in the Active Spot, whenever your opponent attaches an Energy from their Energy Zone to 1 of their Pokémon, do 20 damage to that Pokémon.",
+        "type": "triggered",
+        "event": "opponentEnergyAttached",
+        "activeOnly": true,
+        "effect": {
+          "type": "damage",
+          "target": "eventPokemon",
+          "amount": 20
+        }
+      }
+    ],
+    "ability": {
+      "name": "Electromagnetic Wall",
+      "text": "As long as this Pokémon is in the Active Spot, whenever your opponent attaches an Energy from their Energy Zone to 1 of their Pokémon, do 20 damage to that Pokémon.",
+      "type": "triggered",
+      "event": "opponentEnergyAttached",
+      "activeOnly": true,
+      "effect": {
+        "type": "damage",
+        "target": "eventPokemon",
+        "amount": 20
+      }
+    },
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011630"
+  },
+  {
+    "id": "B1-082",
+    "name": "Mareep",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 70,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Rear Kick",
+        "cost": "L",
+        "damage": 10,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011640"
+  },
+  {
+    "id": "B1-083",
+    "name": "Flaaffy",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 90,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "stage": "Stage 1",
+    "evolvesFrom": "Mareep",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Electric Punch",
+        "cost": "LC",
+        "damage": 40,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011650"
+  },
+  {
+    "id": "B1-084",
+    "name": "Ampharos",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 140,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "stage": "Stage 2",
+    "evolvesFrom": "Flaaffy",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Zapping Bullet",
+        "cost": "LLC",
+        "damage": 90,
+        "text": "1 of your opponent's Benched Pokémon is chosen at random. This attack also does 20 damage to it.",
+        "effect": {
+          "type": "randomPokemonDamage",
+          "hits": 1,
+          "amount": 20,
+          "zone": "bench"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011660"
+  },
+  {
+    "id": "B1-085",
+    "name": "Mega Ampharos ex",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [
+      "ex",
+      "mega"
+    ],
+    "hp": 210,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "stage": "Stage 2",
+    "evolvesFrom": "Flaaffy",
+    "retreat": 2,
+    "weakness": "Fighting",
+    "points": 3,
+    "attacks": [
+      {
+        "name": "Lightning Lancer",
+        "cost": "LLC",
+        "damage": 100,
+        "text": "1 of your opponent's Benched Pokémon is chosen at random 3 times. For each time a Pokémon was chosen, also do 20 damage to it.",
+        "effect": {
+          "type": "randomPokemonDamage",
+          "hits": 3,
+          "amount": 20,
+          "zone": "bench"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011670"
+  },
+  {
+    "id": "B1-086",
+    "name": "Shinx",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 60,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Flop",
+        "cost": "C",
+        "damage": 10,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011680"
+  },
+  {
+    "id": "B1-087",
+    "name": "Luxio",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 90,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "stage": "Stage 1",
+    "evolvesFrom": "Shinx",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Bite",
+        "cost": "L",
+        "damage": 30,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011690"
+  },
+  {
+    "id": "B1-088",
+    "name": "Luxray",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 130,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "stage": "Stage 2",
+    "evolvesFrom": "Luxio",
+    "retreat": 0,
+    "weakness": "Fighting",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Flash Impact",
+        "cost": "LC",
+        "damage": 110,
+        "text": "This attack also does 20 damage to 1 of your Benched Pokémon.",
+        "effect": {
+          "type": "benchDamage",
+          "amount": 20,
+          "side": "self",
+          "all": false
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011700"
+  },
+  {
+    "id": "B1-089",
+    "name": "Pachirisu",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 70,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Attack the Wound",
+        "cost": "LC",
+        "damage": 30,
+        "text": "If your opponent's Active Pokémon has damage on it, this attack does 30 more damage.",
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 30,
+          "condition": {
+            "type": "opponentDamaged"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011710"
+  },
+  {
+    "id": "B1-090",
+    "name": "Blitzle",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 70,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Tiny Charge",
+        "cost": "L",
+        "damage": 10,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011720"
+  },
+  {
+    "id": "B1-091",
+    "name": "Zebstrika",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 100,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "stage": "Stage 1",
+    "evolvesFrom": "Blitzle",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Electric Ball",
+        "cost": "LLL",
+        "damage": 90,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011730"
+  },
+  {
+    "id": "B1-092",
+    "name": "Joltik",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 30,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 0,
+    "weakness": "Fighting",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Attach",
+        "cost": "L",
+        "damage": 20,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011740"
+  },
+  {
+    "id": "B1-093",
+    "name": "Galvantula",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 80,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "stage": "Stage 1",
+    "evolvesFrom": "Joltik",
+    "retreat": 0,
+    "weakness": "Fighting",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Electro Ball",
+        "cost": "L",
+        "damage": 50,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011750"
+  },
+  {
+    "id": "B1-094",
+    "name": "Dedenne",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 70,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Electric Nibbling",
+        "cost": "C",
+        "damage": 20,
+        "text": "Discard a {L} Energy from your opponent's Active Pokémon.",
+        "effect": {
+          "type": "discardEnergy",
+          "target": "opponentActive",
+          "energyType": "Lightning",
+          "amount": 1
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011760"
+  },
+  {
+    "id": "B1-095",
+    "name": "Yamper",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 60,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Roar",
+        "cost": "C",
+        "damage": 0,
+        "text": "Switch out your opponent's Active Pokémon to the Bench. (Your opponent chooses the new Active Pokémon.)",
+        "effect": {
+          "type": "forceOpponentSwitch"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011770"
+  },
+  {
+    "id": "B1-096",
+    "name": "Boltund",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 110,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "stage": "Stage 1",
+    "evolvesFrom": "Yamper",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Zap Kick",
+        "cost": "LC",
+        "damage": 60,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011780"
+  },
+  {
+    "id": "B1-097",
+    "name": "Natu",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 60,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Peck",
+        "cost": "C",
+        "damage": 10,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011790"
+  },
+  {
+    "id": "B1-098",
+    "name": "Xatu",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 100,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "stage": "Stage 1",
+    "evolvesFrom": "Natu",
+    "retreat": 1,
+    "weakness": "Darkness",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Zen Headbutt",
+        "cost": "PCC",
+        "damage": 80,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011800"
+  },
+  {
+    "id": "B1-099",
+    "name": "Misdreavus",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 60,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Double Spin",
+        "cost": "P",
+        "damage": 20,
+        "text": "Flip 2 coins. This attack does 20 damage for each heads.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 2,
+          "amount": 20,
+          "mode": "replace"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011810"
+  },
+  {
+    "id": "B1-100",
+    "name": "Mismagius",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 90,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "stage": "Stage 1",
+    "evolvesFrom": "Misdreavus",
+    "retreat": 1,
+    "weakness": "Darkness",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Spooky Shot",
+        "cost": "PP",
+        "damage": 70,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011820"
+  },
+  {
+    "id": "B1-101",
+    "name": "Sableye",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 80,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Dirty Throw",
+        "cost": "PP",
+        "damage": 70,
+        "text": "Discard a card from your hand. If you can't, this attack does nothing.",
+        "effect": {
+          "type": "discardChosenHand",
+          "side": "self",
+          "amount": 1,
+          "required": true,
+          "zeroDamageIfFailed": true
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011830"
+  },
+  {
+    "id": "B1-102",
+    "name": "Mega Altaria ex",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [
+      "ex",
+      "mega"
+    ],
+    "hp": 190,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "stage": "Stage 1",
+    "evolvesFrom": "Swablu",
+    "retreat": 1,
+    "weakness": "Metal",
+    "points": 3,
+    "attacks": [
+      {
+        "name": "Mega Harmony",
+        "cost": "PP",
+        "damage": 40,
+        "text": "This attack does 30 more damage for each of your Benched Pokémon.",
+        "effect": {
+          "type": "benchCountDamage",
+          "amount": 30,
+          "side": "self",
+          "mode": "add"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011840"
+  },
+  {
+    "id": "B1-103",
+    "name": "Duskull",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 50,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Ambush",
+        "cost": "P",
+        "damage": 10,
+        "text": "Flip a coin. If heads, this attack does 30 more damage.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 1,
+          "amount": 30,
+          "mode": "add"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011850"
+  },
+  {
+    "id": "B1-104",
+    "name": "Dusclops",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 90,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "stage": "Stage 1",
+    "evolvesFrom": "Duskull",
+    "retreat": 2,
+    "weakness": "Darkness",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Will-O-Wisp",
+        "cost": "P",
+        "damage": 30,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011860"
+  },
+  {
+    "id": "B1-105",
+    "name": "Dusknoir",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 150,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "stage": "Stage 2",
+    "evolvesFrom": "Dusclops",
+    "retreat": 2,
+    "weakness": "Darkness",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Hammer In",
+        "cost": "PC",
+        "damage": 80,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Fade into Darkness",
+        "text": "When this Pokémon is Knocked Out, flip a coin. If heads, your opponent can't get any points for it.",
+        "type": "passive",
+        "effect": {
+          "type": "koGuard",
+          "mode": "noPointsCoin"
+        }
+      }
+    ],
+    "ability": {
+      "name": "Fade into Darkness",
+      "text": "When this Pokémon is Knocked Out, flip a coin. If heads, your opponent can't get any points for it.",
+      "type": "passive",
+      "effect": {
+        "type": "koGuard",
+        "mode": "noPointsCoin"
+      }
+    },
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011870"
+  },
+  {
+    "id": "B1-106",
+    "name": "Jirachi",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 50,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Star Drop",
+        "cost": "P",
+        "damage": 0,
+        "text": "This attack does 30 damage to 1 of your opponent's Pokémon.",
+        "effect": {
+          "type": "selectedDamage",
+          "target": "opponentPokemon",
+          "amount": 30
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011880"
+  },
+  {
+    "id": "B1-107",
+    "name": "Drifloon",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 60,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Wind Blast",
+        "cost": "P",
+        "damage": 0,
+        "text": "This attack does 20 damage to 1 of your opponent's Benched Pokémon.",
+        "effect": {
+          "type": "selectedDamage",
+          "target": "opponentBench",
+          "amount": 20
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011890"
+  },
+  {
+    "id": "B1-108",
+    "name": "Drifblim",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 100,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "stage": "Stage 1",
+    "evolvesFrom": "Drifloon",
+    "retreat": 2,
+    "weakness": "Darkness",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Balloon Barrage",
+        "cost": "PC",
+        "damage": 20,
+        "text": "This attack does 20 more damage for each Energy attached to this Pokémon.",
+        "effect": {
+          "type": "energyDamage",
+          "amount": 20,
+          "source": "self",
+          "mode": "add"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011900"
+  },
+  {
+    "id": "B1-109",
+    "name": "Chingling",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 30,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 0,
+    "weakness": "Colorless",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Jingly Noise",
+        "cost": "",
+        "damage": 10,
+        "text": "During your opponent's next turn, they can't play any Item cards from their hand.",
+        "effect": {
+          "type": "actionLock",
+          "side": "opponent",
+          "cardType": "Item",
+          "duration": "opponentTurn"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011910"
+  },
+  {
+    "id": "B1-110",
+    "name": "Yamask",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 70,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Darkness",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Mumble",
+        "cost": "P",
+        "damage": 20,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011920"
+  },
+  {
+    "id": "B1-111",
+    "name": "Cofagrigus",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 120,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "stage": "Stage 1",
+    "evolvesFrom": "Yamask",
+    "retreat": 2,
+    "weakness": "Darkness",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Soul Shot",
+        "cost": "PP",
+        "damage": 120,
+        "text": "Discard 2 cards from your hand. If you can't discard 2 cards, this attack does nothing.",
+        "effect": {
+          "type": "discardChosenHand",
+          "side": "self",
+          "amount": 2,
+          "required": true,
+          "zeroDamageIfFailed": true
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011930"
+  },
+  {
+    "id": "B1-112",
+    "name": "Gothita",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 60,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Stampede",
+        "cost": "P",
+        "damage": 20,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011940"
+  },
+  {
+    "id": "B1-113",
+    "name": "Gothorita",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 80,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "stage": "Stage 1",
+    "evolvesFrom": "Gothita",
+    "retreat": 1,
+    "weakness": "Darkness",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Slap",
+        "cost": "P",
+        "damage": 30,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011950"
+  },
+  {
+    "id": "B1-114",
+    "name": "Gothitelle",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 130,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "stage": "Stage 2",
+    "evolvesFrom": "Gothorita",
+    "retreat": 2,
+    "weakness": "Darkness",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Stellar Cradle",
+        "cost": "PP",
+        "damage": 70,
+        "text": "During your opponent's next turn, if they attach Energy from their Energy Zone to the Defending Pokémon, that Pokémon will be Asleep.",
+        "effect": {
+          "type": "energyAttachStatusTrap",
+          "target": "opponentActive",
+          "status": "sleep"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011960"
+  },
+  {
+    "id": "B1-115",
+    "name": "Spritzee",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 60,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Fairy Wind",
+        "cost": "P",
+        "damage": 20,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011970"
+  },
+  {
+    "id": "B1-116",
+    "name": "Aromatisse",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 90,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "stage": "Stage 1",
+    "evolvesFrom": "Spritzee",
+    "retreat": 1,
+    "weakness": "Metal",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Confounding Cologne",
+        "cost": "P",
+        "damage": 40,
+        "text": "Your opponent's Active Pokémon is now Confused.",
+        "effect": {
+          "type": "status",
+          "status": "confusion",
+          "target": "opponentActive"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011980"
+  },
+  {
+    "id": "B1-117",
+    "name": "Swirlix",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 60,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Cotton Guard",
+        "cost": "P",
+        "damage": 10,
+        "text": "During your opponent's next turn, this Pokémon takes −20 damage from attacks.",
+        "effect": {
+          "type": "modifier",
+          "stat": "damageReduction",
+          "amount": 20,
+          "duration": "opponentTurn"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:011990"
+  },
+  {
+    "id": "B1-118",
+    "name": "Slurpuff",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 110,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "stage": "Stage 1",
+    "evolvesFrom": "Swirlix",
+    "retreat": 3,
+    "weakness": "Metal",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Draining Kiss",
+        "cost": "PC",
+        "damage": 50,
+        "text": "Heal 30 damage from this Pokémon.",
+        "effect": {
+          "type": "healSelf",
+          "amount": 30
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012000"
+  },
+  {
+    "id": "B1-119",
+    "name": "Carbink",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 50,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Guard Press",
+        "cost": "P",
+        "damage": 30,
+        "text": "During your opponent's next turn, this Pokémon takes −30 damage from attacks.",
+        "effect": {
+          "type": "modifier",
+          "stat": "damageReduction",
+          "amount": 30,
+          "duration": "opponentTurn"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012010"
+  },
+  {
+    "id": "B1-120",
+    "name": "Klefki",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 50,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Metal",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Hook",
+        "cost": "C",
+        "damage": 20,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Dismantling Keys",
+        "text": "Once during your turn, if this Pokémon is on your Bench, you may discard all Pokémon Tools from your opponent's Active Pokémon. If you do, discard this Pokémon.",
+        "type": "activated",
+        "oncePerTurn": true,
+        "benchOnly": true,
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "discardTool",
+              "target": "opponentActive"
+            },
+            {
+              "type": "discardSelf"
+            }
+          ]
+        }
+      }
+    ],
+    "ability": {
+      "name": "Dismantling Keys",
+      "text": "Once during your turn, if this Pokémon is on your Bench, you may discard all Pokémon Tools from your opponent's Active Pokémon. If you do, discard this Pokémon.",
+      "type": "activated",
+      "oncePerTurn": true,
+      "benchOnly": true,
+      "effect": {
+        "type": "sequence",
+        "effects": [
+          {
+            "type": "discardTool",
+            "target": "opponentActive"
+          },
+          {
+            "type": "discardSelf"
+          }
+        ]
+      }
+    },
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012020"
+  },
+  {
+    "id": "B1-121",
+    "name": "Indeedee ex",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [
+      "ex"
+    ],
+    "hp": 130,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "points": 2,
+    "attacks": [
+      {
+        "name": "Psychic",
+        "cost": "PP",
+        "damage": 30,
+        "text": "This attack does 30 more damage for each Energy attached to your opponent's Active Pokémon.",
+        "effect": {
+          "type": "energyDamage",
+          "amount": 30,
+          "source": "opponent",
+          "mode": "add"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Watch Over",
+        "text": "Once during your turn, you may heal 20 damage from your Active Pokémon.",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "heal",
+          "target": "selfActive",
+          "amount": 20
+        }
+      }
+    ],
+    "ability": {
+      "name": "Watch Over",
+      "text": "Once during your turn, you may heal 20 damage from your Active Pokémon.",
+      "type": "activated",
+      "oncePerTurn": true,
+      "effect": {
+        "type": "heal",
+        "target": "selfActive",
+        "amount": 20
+      }
+    },
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012030"
+  },
+  {
+    "id": "B1-122",
+    "name": "Sandshrew",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 60,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Grass",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Sand Spray",
+        "cost": "F",
+        "damage": 20,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012040"
+  },
+  {
+    "id": "B1-123",
+    "name": "Sandslash",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 90,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "stage": "Stage 1",
+    "evolvesFrom": "Sandshrew",
+    "retreat": 1,
+    "weakness": "Grass",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Cut",
+        "cost": "F",
+        "damage": 50,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012050"
+  },
+  {
+    "id": "B1-124",
+    "name": "Hitmonchan ex",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [
+      "ex"
+    ],
+    "hp": 130,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "points": 2,
+    "attacks": [
+      {
+        "name": "Quick Straight",
+        "cost": "F",
+        "damage": 50,
+        "text": "This attack's damage isn't affected by Weakness.",
+        "effect": {
+          "type": "damageRule",
+          "ignoreWeakness": true
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012060"
+  },
+  {
+    "id": "B1-125",
+    "name": "Sudowoodo",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 90,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Grass",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Fight Back",
+        "cost": "FF",
+        "damage": 30,
+        "text": "If this Pokémon has damage on it, this attack does 50 more damage.",
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 50,
+          "condition": {
+            "type": "selfDamaged"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012070"
+  },
+  {
+    "id": "B1-126",
+    "name": "Makuhita",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 80,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Psychic",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Lunge Out",
+        "cost": "FFC",
+        "damage": 50,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012080"
+  },
+  {
+    "id": "B1-127",
+    "name": "Hariyama",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 130,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "stage": "Stage 1",
+    "evolvesFrom": "Makuhita",
+    "retreat": 4,
+    "weakness": "Psychic",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Slapping Knockdown",
+        "cost": "FFFC",
+        "damage": 110,
+        "text": "Before doing damage, discard all Pokémon Tools from your opponent's Active Pokémon.",
+        "effect": {
+          "type": "discardTool",
+          "target": "opponentActive"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012090"
+  },
+  {
+    "id": "B1-128",
+    "name": "Hippopotas",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 80,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Grass",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Mud Shot",
+        "cost": "FC",
+        "damage": 30,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012100"
+  },
+  {
+    "id": "B1-129",
+    "name": "Hippowdon",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 130,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "stage": "Stage 1",
+    "evolvesFrom": "Hippopotas",
+    "retreat": 4,
+    "weakness": "Grass",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Crashing Fangs",
+        "cost": "FFC",
+        "damage": 100,
+        "text": "Flip a coin. If tails, during your next turn, this Pokémon can't attack.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "noop"
+          },
+          "tails": {
+            "type": "lock",
+            "target": "self",
+            "action": "attack",
+            "duration": "nextOwnTurn"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012110"
+  },
+  {
+    "id": "B1-130",
+    "name": "Sandile",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 60,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Grass",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Gnaw",
+        "cost": "F",
+        "damage": 20,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012120"
+  },
+  {
+    "id": "B1-131",
+    "name": "Krokorok",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 90,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "stage": "Stage 1",
+    "evolvesFrom": "Sandile",
+    "retreat": 2,
+    "weakness": "Grass",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Bite",
+        "cost": "FC",
+        "damage": 40,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012130"
+  },
+  {
+    "id": "B1-132",
+    "name": "Krookodile",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 160,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "stage": "Stage 2",
+    "evolvesFrom": "Krokorok",
+    "retreat": 3,
+    "weakness": "Grass",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Chomp Chomp Bite",
+        "cost": "FFC",
+        "damage": 90,
+        "text": "Flip a coin until you get tails. For each heads, discard a random Energy from your opponent's Active Pokémon.",
+        "effect": {
+          "type": "coinUntilTails",
+          "effect": {
+            "type": "discardEnergy",
+            "target": "opponentActive",
+            "amount": 1,
+            "random": true
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012140"
+  },
+  {
+    "id": "B1-133",
+    "name": "Archen",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 90,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "stage": "Stage 1",
+    "evolvesFrom": "Plume Fossil",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Rock Throw",
+        "cost": "F",
+        "damage": 40,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012150"
+  },
+  {
+    "id": "B1-134",
+    "name": "Archeops",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 140,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "stage": "Stage 2",
+    "evolvesFrom": "Archen",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Wild Spin",
+        "cost": "F",
+        "damage": 0,
+        "text": "This attack does 20 damage to each of your opponent's Pokémon. During your next turn, this Pokémon's Wild Spin attack does +20 damage to each of your opponent's Pokémon.",
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "bonusDamage",
+              "amount": 20,
+              "mode": "replace"
+            },
+            {
+              "type": "benchDamage",
+              "side": "opponent",
+              "all": true,
+              "amount": 20
+            },
+            {
+              "type": "nextAttackBonus",
+              "attackName": "Wild Spin",
+              "amount": 20,
+              "allTargets": true
+            }
+          ]
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012160"
+  },
+  {
+    "id": "B1-135",
+    "name": "Golett",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 80,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Grass",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Stampede",
+        "cost": "F",
+        "damage": 20,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012170"
+  },
+  {
+    "id": "B1-136",
+    "name": "Golurk",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 130,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "stage": "Stage 1",
+    "evolvesFrom": "Golett",
+    "retreat": 3,
+    "weakness": "Grass",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Heavy Rocket",
+        "cost": "FF",
+        "damage": 60,
+        "text": "Reveal the top 3 cards of your deck. This attack does 60 damage for each Pokémon with a Retreat Cost of 3 or more you find there. Shuffle the revealed cards back into your deck.",
+        "effect": {
+          "type": "topDeckCountDamage",
+          "count": 3,
+          "filter": {
+            "kind": "pokemon",
+            "retreatAtLeast": 3
+          },
+          "amount": 60,
+          "mode": "replace",
+          "shuffleAfter": true
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012180"
+  },
+  {
+    "id": "B1-137",
+    "name": "Terrakion",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 120,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Grass",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Sacred Sword",
+        "cost": "FFC",
+        "damage": 110,
+        "text": "During your next turn, this Pokémon can't use Sacred Sword.",
+        "effect": {
+          "type": "lock",
+          "target": "self",
+          "action": "attack",
+          "attackName": "Sacred Sword",
+          "duration": "nextOwnTurn"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012190"
+  },
+  {
+    "id": "B1-138",
+    "name": "Pancham",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 60,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Punch",
+        "cost": "C",
+        "damage": 20,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012200"
+  },
+  {
+    "id": "B1-139",
+    "name": "Crabrawler",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 80,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Psychic",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Knuckle Punch",
+        "cost": "F",
+        "damage": 20,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012210"
+  },
+  {
+    "id": "B1-140",
+    "name": "Crabominable",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 120,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "stage": "Stage 1",
+    "evolvesFrom": "Crabrawler",
+    "retreat": 3,
+    "weakness": "Psychic",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Last-Chance Punch",
+        "cost": "F",
+        "damage": 30,
+        "text": "If this Pokémon's remaining HP is 30 or less, this attack does 60 more damage.",
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 60,
+          "condition": {
+            "type": "selfRemainingHpAtMost",
+            "amount": 30
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012220"
+  },
+  {
+    "id": "B1-141",
+    "name": "Stufful",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 70,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Psychic",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Magnum Punch",
+        "cost": "FF",
+        "damage": 40,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012230"
+  },
+  {
+    "id": "B1-142",
+    "name": "Bewear",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 130,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "stage": "Stage 1",
+    "evolvesFrom": "Stufful",
+    "retreat": 3,
+    "weakness": "Psychic",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Heavy Impact",
+        "cost": "FFF",
+        "damage": 90,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012240"
+  },
+  {
+    "id": "B1-143",
+    "name": "Sandygast",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 80,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Grass",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Sand Attack",
+        "cost": "FC",
+        "damage": 20,
+        "text": "During your opponent's next turn, if the Defending Pokémon tries to use an attack, your opponent flips a coin. If tails, that attack doesn't happen.",
+        "effect": {
+          "type": "attackCoinGate",
+          "target": "opponentActive",
+          "duration": "opponentTurn"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012250"
+  },
+  {
+    "id": "B1-144",
+    "name": "Palossand",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 140,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "stage": "Stage 1",
+    "evolvesFrom": "Sandygast",
+    "retreat": 3,
+    "weakness": "Grass",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Life Sucker",
+        "cost": "FFC",
+        "damage": 70,
+        "text": "Heal 20 damage from this Pokémon.",
+        "effect": {
+          "type": "healSelf",
+          "amount": 20
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012260"
+  },
+  {
+    "id": "B1-145",
+    "name": "Rolycoly",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 70,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Grass",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Ram",
+        "cost": "F",
+        "damage": 20,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012270"
+  },
+  {
+    "id": "B1-146",
+    "name": "Carkol",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 90,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "stage": "Stage 1",
+    "evolvesFrom": "Rolycoly",
+    "retreat": 2,
+    "weakness": "Grass",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Heat Crash",
+        "cost": "FF",
+        "damage": 50,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012280"
+  },
+  {
+    "id": "B1-147",
+    "name": "Coalossal",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 150,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "stage": "Stage 2",
+    "evolvesFrom": "Carkol",
+    "retreat": 4,
+    "weakness": "Grass",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Coal Drop",
+        "cost": "FFF",
+        "damage": 100,
+        "text": "If your opponent's Active Pokémon is a {G} Pokémon, this attack does 50 more damage.",
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 50,
+          "condition": {
+            "type": "opponentMatches",
+            "filter": {
+              "subtype": "Grass"
+            }
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012290"
+  },
+  {
+    "id": "B1-148",
+    "name": "Murkrow",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 70,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Glide",
+        "cost": "CC",
+        "damage": 20,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012300"
+  },
+  {
+    "id": "B1-149",
+    "name": "Honchkrow",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 100,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "stage": "Stage 1",
+    "evolvesFrom": "Murkrow",
+    "retreat": 2,
+    "weakness": "Lightning",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Evil Admonition",
+        "cost": "CC",
+        "damage": 40,
+        "text": "This attack does 40 more damage for each of your opponent's Pokémon in play that has an Ability.",
+        "effect": {
+          "type": "fieldCountDamage",
+          "amount": 40,
+          "mode": "add",
+          "side": "opponent",
+          "filter": {
+            "hasAbility": true
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012310"
+  },
+  {
+    "id": "B1-150",
+    "name": "Absol",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 80,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Grass",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Ominous Claw",
+        "cost": "DD",
+        "damage": 50,
+        "text": "Flip a coin. If heads, your opponent reveals their hand. Choose a Supporter card you find there and discard it.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "sequence",
+            "effects": [
+              {
+                "type": "revealHand",
+                "side": "opponent"
+              },
+              {
+                "type": "discardChosenHand",
+                "side": "opponent",
+                "amount": 1,
+                "filter": {
+                  "kind": "trainer",
+                  "trainerType": "Supporter"
+                }
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012320"
+  },
+  {
+    "id": "B1-151",
+    "name": "Mega Absol ex",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [
+      "ex",
+      "mega"
+    ],
+    "hp": 170,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Grass",
+    "points": 3,
+    "attacks": [
+      {
+        "name": "Darkness Claw",
+        "cost": "DD",
+        "damage": 80,
+        "text": "Your opponent reveals their hand. Choose a Supporter card you find there and discard it.",
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "revealHand",
+              "side": "opponent"
+            },
+            {
+              "type": "discardChosenHand",
+              "side": "opponent",
+              "amount": 1,
+              "filter": {
+                "kind": "trainer",
+                "trainerType": "Supporter"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012330"
+  },
+  {
+    "id": "B1-152",
+    "name": "Skorupi",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 60,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Bug Bite",
+        "cost": "D",
+        "damage": 20,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012340"
+  },
+  {
+    "id": "B1-153",
+    "name": "Drapion",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 130,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "stage": "Stage 1",
+    "evolvesFrom": "Skorupi",
+    "retreat": 3,
+    "weakness": "Fighting",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Stun Poison",
+        "cost": "DDC",
+        "damage": 50,
+        "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Poisoned and Paralyzed.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "sequence",
+            "effects": [
+              {
+                "type": "status",
+                "status": "poison",
+                "target": "opponentActive"
+              },
+              {
+                "type": "status",
+                "status": "paralysis",
+                "target": "opponentActive"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012350"
+  },
+  {
+    "id": "B1-154",
+    "name": "Darkrai",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 120,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Grass",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Shadow Cage",
+        "cost": "DDC",
+        "damage": 70,
+        "text": "During your opponent's next turn, the Defending Pokémon can't retreat.",
+        "effect": {
+          "type": "lock",
+          "target": "opponentActive",
+          "action": "retreat",
+          "duration": "opponentTurn"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012360"
+  },
+  {
+    "id": "B1-155",
+    "name": "Deino",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 60,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Grass",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Headbutt",
+        "cost": "D",
+        "damage": 20,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012370"
+  },
+  {
+    "id": "B1-156",
+    "name": "Zweilous",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 90,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "stage": "Stage 1",
+    "evolvesFrom": "Deino",
+    "retreat": 2,
+    "weakness": "Grass",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Darkness Fang",
+        "cost": "DD",
+        "damage": 40,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012380"
+  },
+  {
+    "id": "B1-157",
+    "name": "Hydreigon",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 150,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "stage": "Stage 2",
+    "evolvesFrom": "Zweilous",
+    "retreat": 2,
+    "weakness": "Grass",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Hyper Ray",
+        "cost": "DDD",
+        "damage": 130,
+        "text": "Discard all Energy from this Pokémon.",
+        "effect": {
+          "type": "discardEnergy",
+          "target": "self",
+          "amount": "all"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Roar in Unison",
+        "text": "Once during your turn, you may take 2 {D} Energy from your Energy Zone and attach it to this Pokémon. If you do, do 30 damage to this Pokémon.",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "attachEnergy",
+              "target": "self",
+              "energyType": "Darkness",
+              "amount": 2
+            },
+            {
+              "type": "selfDamage",
+              "amount": 30
+            }
+          ]
+        }
+      }
+    ],
+    "ability": {
+      "name": "Roar in Unison",
+      "text": "Once during your turn, you may take 2 {D} Energy from your Energy Zone and attach it to this Pokémon. If you do, do 30 damage to this Pokémon.",
+      "type": "activated",
+      "oncePerTurn": true,
+      "effect": {
+        "type": "sequence",
+        "effects": [
+          {
+            "type": "attachEnergy",
+            "target": "self",
+            "energyType": "Darkness",
+            "amount": 2
+          },
+          {
+            "type": "selfDamage",
+            "amount": 30
+          }
+        ]
+      }
+    },
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012390"
+  },
+  {
+    "id": "B1-158",
+    "name": "Pangoro",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 120,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "stage": "Stage 1",
+    "evolvesFrom": "Pancham",
+    "retreat": 3,
+    "weakness": "Grass",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Overdrive Smash",
+        "cost": "D",
+        "damage": 30,
+        "text": "During your next turn, this Pokémon's Overdrive Smash attack does +30 damage.",
+        "effect": {
+          "type": "nextAttackBonus",
+          "attackName": "Overdrive Smash",
+          "amount": 30
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012400"
+  },
+  {
+    "id": "B1-159",
+    "name": "Skrelp",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 60,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Razor Fin",
+        "cost": "DC",
+        "damage": 40,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012410"
+  },
+  {
+    "id": "B1-160",
+    "name": "Dragalge ex",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [
+      "ex"
+    ],
+    "hp": 150,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "stage": "Stage 1",
+    "evolvesFrom": "Skrelp",
+    "retreat": 2,
+    "weakness": "Fighting",
+    "points": 2,
+    "attacks": [
+      {
+        "name": "Draconic Whip",
+        "cost": "DC",
+        "damage": 80,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Poison Point",
+        "text": "If this Pokémon is in the Active Spot and is damaged by an attack from your opponent's Pokémon, the Attacking Pokémon is now Poisoned.",
+        "type": "triggered",
+        "event": "damagedByAttack",
+        "activeOnly": true,
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "poison"
+        }
+      }
+    ],
+    "ability": {
+      "name": "Poison Point",
+      "text": "If this Pokémon is in the Active Spot and is damaged by an attack from your opponent's Pokémon, the Attacking Pokémon is now Poisoned.",
+      "type": "triggered",
+      "event": "damagedByAttack",
+      "activeOnly": true,
+      "effect": {
+        "type": "status",
+        "target": "opponentActive",
+        "status": "poison"
+      }
+    },
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012420"
+  },
+  {
+    "id": "B1-161",
+    "name": "Mareanie",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 60,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Poison Sting",
+        "cost": "D",
+        "damage": 0,
+        "text": "Your opponent's Active Pokémon is now Poisoned.",
+        "effect": {
+          "type": "status",
+          "status": "poison",
+          "target": "opponentActive"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012430"
+  },
+  {
+    "id": "B1-162",
+    "name": "Toxapex",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 100,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "stage": "Stage 1",
+    "evolvesFrom": "Mareanie",
+    "retreat": 2,
+    "weakness": "Fighting",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Venoshock",
+        "cost": "DD",
+        "damage": 50,
+        "text": "If your opponent's Active Pokémon is Poisoned, this attack does 70 more damage.",
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 70,
+          "condition": {
+            "type": "opponentStatus",
+            "status": "poison"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012440"
+  },
+  {
+    "id": "B1-163",
+    "name": "Impidimp",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 60,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Grass",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Bite",
+        "cost": "D",
+        "damage": 20,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012450"
+  },
+  {
+    "id": "B1-164",
+    "name": "Morgrem",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 90,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "stage": "Stage 1",
+    "evolvesFrom": "Impidimp",
+    "retreat": 2,
+    "weakness": "Grass",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "False Surrender",
+        "cost": "DD",
+        "damage": 50,
+        "text": "This attack's damage isn't affected by any effects on your opponent's Active Pokémon.",
+        "effect": {
+          "type": "damageRule",
+          "ignoreEffects": true
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012460"
+  },
+  {
+    "id": "B1-165",
+    "name": "Grimmsnarl",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 160,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "stage": "Stage 2",
+    "evolvesFrom": "Morgrem",
+    "retreat": 3,
+    "weakness": "Grass",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Wrack Down",
+        "cost": "DDD",
+        "damage": 100,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012470"
+  },
+  {
+    "id": "B1-166",
+    "name": "Ferroseed",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 60,
+    "types": [
+      "Metal"
+    ],
+    "subtype": "Metal",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fire",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Rolling Tackle",
+        "cost": "M",
+        "damage": 20,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012480"
+  },
+  {
+    "id": "B1-167",
+    "name": "Ferrothorn",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 110,
+    "types": [
+      "Metal"
+    ],
+    "subtype": "Metal",
+    "stage": "Stage 1",
+    "evolvesFrom": "Ferroseed",
+    "retreat": 3,
+    "weakness": "Fire",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Guard Press",
+        "cost": "MM",
+        "damage": 50,
+        "text": "During your opponent's next turn, this Pokémon takes −20 damage from attacks.",
+        "effect": {
+          "type": "modifier",
+          "stat": "damageReduction",
+          "amount": 20,
+          "duration": "opponentTurn"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012490"
+  },
+  {
+    "id": "B1-168",
+    "name": "Durant",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 80,
+    "types": [
+      "Metal"
+    ],
+    "subtype": "Metal",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Bite Together",
+        "cost": "MC",
+        "damage": 40,
+        "text": "If Durant is on your Bench, this attack does 40 more damage.",
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 40,
+          "condition": {
+            "type": "pokemonPresent",
+            "zone": "bench",
+            "filter": {
+              "name": "Durant"
+            }
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012500"
+  },
+  {
+    "id": "B1-169",
+    "name": "Cobalion",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 110,
+    "types": [
+      "Metal"
+    ],
+    "subtype": "Metal",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fire",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Sacred Sword",
+        "cost": "MMC",
+        "damage": 110,
+        "text": "During your next turn, this Pokémon can't use Sacred Sword.",
+        "effect": {
+          "type": "lock",
+          "target": "self",
+          "action": "attack",
+          "attackName": "Sacred Sword",
+          "duration": "nextOwnTurn"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012510"
+  },
+  {
+    "id": "B1-170",
+    "name": "Honedge",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 60,
+    "types": [
+      "Metal"
+    ],
+    "subtype": "Metal",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Pierce",
+        "cost": "M",
+        "damage": 20,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012520"
+  },
+  {
+    "id": "B1-171",
+    "name": "Doublade",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 90,
+    "types": [
+      "Metal"
+    ],
+    "subtype": "Metal",
+    "stage": "Stage 1",
+    "evolvesFrom": "Honedge",
+    "retreat": 2,
+    "weakness": "Fire",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Slash",
+        "cost": "MC",
+        "damage": 40,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012530"
+  },
+  {
+    "id": "B1-172",
+    "name": "Aegislash",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 140,
+    "types": [
+      "Metal"
+    ],
+    "subtype": "Metal",
+    "stage": "Stage 2",
+    "evolvesFrom": "Doublade",
+    "retreat": 2,
+    "weakness": "Fire",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Slicing Blade",
+        "cost": "MCC",
+        "damage": 70,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Cursed Metal",
+        "text": "Attacks used by your {P} Pokémon and {M} Pokémon do +30 damage to your opponent's Active Pokémon.",
+        "type": "passive",
+        "effect": {
+          "type": "modifier",
+          "stat": "attackDamage",
+          "amount": 30,
+          "duration": "whileInPlay",
+          "scope": "team",
+          "filter": {
+            "subtype": [
+              "Psychic",
+              "Metal"
+            ]
+          }
+        }
+      }
+    ],
+    "ability": {
+      "name": "Cursed Metal",
+      "text": "Attacks used by your {P} Pokémon and {M} Pokémon do +30 damage to your opponent's Active Pokémon.",
+      "type": "passive",
+      "effect": {
+        "type": "modifier",
+        "stat": "attackDamage",
+        "amount": 30,
+        "duration": "whileInPlay",
+        "scope": "team",
+        "filter": {
+          "subtype": [
+            "Psychic",
+            "Metal"
+          ]
+        }
+      }
+    },
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012540"
+  },
+  {
+    "id": "B1-173",
+    "name": "Meltan",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 70,
+    "types": [
+      "Metal"
+    ],
+    "subtype": "Metal",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fire",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Beam",
+        "cost": "M",
+        "damage": 20,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012550"
+  },
+  {
+    "id": "B1-174",
+    "name": "Melmetal ex",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [
+      "ex"
+    ],
+    "hp": 170,
+    "types": [
+      "Metal"
+    ],
+    "subtype": "Metal",
+    "stage": "Stage 1",
+    "evolvesFrom": "Meltan",
+    "retreat": 3,
+    "weakness": "Fire",
+    "points": 2,
+    "attacks": [
+      {
+        "name": "Headbutt",
+        "cost": "MMC",
+        "damage": 80,
+        "text": "",
+        "effect": null
+      },
+      {
+        "name": "Metal Arms",
+        "cost": "MMMC",
+        "damage": 100,
+        "text": "If this Pokémon has a Pokémon Tool attached, this attack does 50 more damage.",
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 50,
+          "condition": {
+            "type": "selfHasTool"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012560"
+  },
+  {
+    "id": "B1-175",
+    "name": "Corviknight",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 140,
+    "types": [
+      "Metal"
+    ],
+    "subtype": "Metal",
+    "stage": "Stage 2",
+    "evolvesFrom": "Corvisquire",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Iron Wings",
+        "cost": "MMC",
+        "damage": 100,
+        "text": "Discard 2 {M} Energy from this Pokémon. During your opponent's next turn, this Pokémon takes −50 damage from attacks.",
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "discardEnergy",
+              "target": "self",
+              "energyType": "Metal",
+              "amount": 2
+            },
+            {
+              "type": "modifier",
+              "stat": "damageReduction",
+              "amount": 50,
+              "duration": "opponentTurn"
+            }
+          ]
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012570"
+  },
+  {
+    "id": "B1-176",
+    "name": "Druddigon",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 110,
+    "types": [
+      "Dragon"
+    ],
+    "subtype": "Dragon",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Colorless",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Giga Claw",
+        "cost": "RWCC",
+        "damage": 120,
+        "text": "Flip 2 coins. If both of them are tails, this attack does nothing.",
+        "effect": {
+          "type": "coinAnyHeadsGate",
+          "coins": 2
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012580"
+  },
+  {
+    "id": "B1-177",
+    "name": "Goomy",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 40,
+    "types": [
+      "Dragon"
+    ],
+    "subtype": "Dragon",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Colorless",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Ram",
+        "cost": "WP",
+        "damage": 30,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Sticky Membrane",
+        "text": "As long as this Pokémon is in the Active Spot, attacks used by your opponent's Active Pokémon cost 1 {C} more.",
+        "type": "passive",
+        "activeOnly": true,
+        "effect": {
+          "type": "modifier",
+          "stat": "attackCost",
+          "amount": 1,
+          "duration": "whileActive",
+          "scope": "opponentActive"
+        }
+      }
+    ],
+    "ability": {
+      "name": "Sticky Membrane",
+      "text": "As long as this Pokémon is in the Active Spot, attacks used by your opponent's Active Pokémon cost 1 {C} more.",
+      "type": "passive",
+      "activeOnly": true,
+      "effect": {
+        "type": "modifier",
+        "stat": "attackCost",
+        "amount": 1,
+        "duration": "whileActive",
+        "scope": "opponentActive"
+      }
+    },
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012590"
+  },
+  {
+    "id": "B1-178",
+    "name": "Sliggoo",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 90,
+    "types": [
+      "Dragon"
+    ],
+    "subtype": "Dragon",
+    "stage": "Stage 1",
+    "evolvesFrom": "Goomy",
+    "retreat": 2,
+    "weakness": "Colorless",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Gentle Slap",
+        "cost": "WP",
+        "damage": 60,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012600"
+  },
+  {
+    "id": "B1-179",
+    "name": "Goodra",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 150,
+    "types": [
+      "Dragon"
+    ],
+    "subtype": "Dragon",
+    "stage": "Stage 2",
+    "evolvesFrom": "Sliggoo",
+    "retreat": 3,
+    "weakness": "Colorless",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Spiral Drain",
+        "cost": "WPC",
+        "damage": 100,
+        "text": "Heal 40 damage from this Pokémon.",
+        "effect": {
+          "type": "healSelf",
+          "amount": 40
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012610"
+  },
+  {
+    "id": "B1-180",
+    "name": "Pidgey",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 60,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Peck",
+        "cost": "CC",
+        "damage": 30,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012620"
+  },
+  {
+    "id": "B1-181",
+    "name": "Pidgeotto",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 90,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "stage": "Stage 1",
+    "evolvesFrom": "Pidgey",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Speed Wing",
+        "cost": "CC",
+        "damage": 40,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012630"
+  },
+  {
+    "id": "B1-182",
+    "name": "Pidgeot",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 150,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "stage": "Stage 2",
+    "evolvesFrom": "Pidgeotto",
+    "retreat": 2,
+    "weakness": "Lightning",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Twister",
+        "cost": "CC",
+        "damage": 80,
+        "text": "Flip 2 coins. For each heads, discard a random Energy from your opponent's Active Pokémon. If both of them are tails, this attack does nothing.",
+        "effect": {
+          "type": "coinRepeatEffect",
+          "coins": 2,
+          "effect": {
+            "type": "discardEnergy",
+            "target": "opponentActive",
+            "amount": 1,
+            "random": true
+          },
+          "zeroDamageIfNoHeads": true
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012640"
+  },
+  {
+    "id": "B1-183",
+    "name": "Tauros ex",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [
+      "ex"
+    ],
+    "hp": 140,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "points": 2,
+    "attacks": [
+      {
+        "name": "Wild Tackle",
+        "cost": "CC",
+        "damage": 90,
+        "text": "Flip a coin. If tails, this Pokémon also does 30 damage to itself.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "noop"
+          },
+          "tails": {
+            "type": "selfDamage",
+            "amount": 30
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012650"
+  },
+  {
+    "id": "B1-184",
+    "name": "Eevee",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 50,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Stampede",
+        "cost": "C",
+        "damage": 10,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Boosted Evolution",
+        "text": "As long as this Pokémon is in the Active Spot, it can evolve during your first turn or the turn you play it.",
+        "type": "passive",
+        "activeOnly": true,
+        "effect": {
+          "type": "evolutionTimingOverride",
+          "firstTurn": true,
+          "sameTurn": true
+        }
+      }
+    ],
+    "ability": {
+      "name": "Boosted Evolution",
+      "text": "As long as this Pokémon is in the Active Spot, it can evolve during your first turn or the turn you play it.",
+      "type": "passive",
+      "activeOnly": true,
+      "effect": {
+        "type": "evolutionTimingOverride",
+        "firstTurn": true,
+        "sameTurn": true
+      }
+    },
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012660"
+  },
+  {
+    "id": "B1-185",
+    "name": "Aipom",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 60,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Tail Smash",
+        "cost": "C",
+        "damage": 40,
+        "text": "Flip a coin. If tails, this attack does nothing.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 1,
+          "amount": 40,
+          "mode": "replace"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012670"
+  },
+  {
+    "id": "B1-186",
+    "name": "Ambipom",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 100,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "stage": "Stage 1",
+    "evolvesFrom": "Aipom",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Excited Tail",
+        "cost": "C",
+        "damage": 30,
+        "text": "Flip 2 coins. This attack does 30 damage for each heads. If this Pokémon has Lucky Mittens attached, flip 4 coins instead.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 2,
+          "amount": 30,
+          "mode": "replace",
+          "extraCoinsIfTool": {
+            "name": "Lucky Mittens",
+            "amount": 2
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012680"
+  },
+  {
+    "id": "B1-187",
+    "name": "Miltank",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 100,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Body Slam",
+        "cost": "CC",
+        "damage": 40,
+        "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "status": "paralysis",
+            "target": "opponentActive"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012690"
+  },
+  {
+    "id": "B1-188",
+    "name": "Zigzagoon",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 60,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Tackle",
+        "cost": "C",
+        "damage": 20,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012700"
+  },
+  {
+    "id": "B1-189",
+    "name": "Linoone",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 100,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "stage": "Stage 1",
+    "evolvesFrom": "Zigzagoon",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Jet Headbutt",
+        "cost": "C",
+        "damage": 40,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012710"
+  },
+  {
+    "id": "B1-190",
+    "name": "Whismur",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 60,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Pound",
+        "cost": "C",
+        "damage": 20,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012720"
+  },
+  {
+    "id": "B1-191",
+    "name": "Loudred",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 90,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "stage": "Stage 1",
+    "evolvesFrom": "Whismur",
+    "retreat": 2,
+    "weakness": "Fighting",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Hyper Voice",
+        "cost": "CC",
+        "damage": 40,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012730"
+  },
+  {
+    "id": "B1-192",
+    "name": "Exploud",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 150,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "stage": "Stage 2",
+    "evolvesFrom": "Loudred",
+    "retreat": 3,
+    "weakness": "Fighting",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Booming Roar",
+        "cost": "CCC",
+        "damage": 90,
+        "text": "During your opponent's next turn, they can't play any Item cards from their hand.",
+        "effect": {
+          "type": "actionLock",
+          "side": "opponent",
+          "cardType": "Item",
+          "duration": "opponentTurn"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012740"
+  },
+  {
+    "id": "B1-193",
+    "name": "Skitty",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 50,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Play Rough",
+        "cost": "C",
+        "damage": 10,
+        "text": "Flip a coin. If heads, this attack does 30 more damage.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 1,
+          "amount": 30,
+          "mode": "add"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012750"
+  },
+  {
+    "id": "B1-194",
+    "name": "Delcatty",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 80,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "stage": "Stage 1",
+    "evolvesFrom": "Skitty",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Cat Kick",
+        "cost": "CC",
+        "damage": 40,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Search for Friends",
+        "text": "Once during your turn, when you play this Pokémon from your hand to evolve 1 of your Pokémon, you may put a Supporter card from your discard pile into your hand.",
+        "type": "triggered",
+        "event": "evolved",
+        "effect": {
+          "type": "searchChosen",
+          "source": "discard",
+          "amount": 1,
+          "filter": {
+            "kind": "trainer",
+            "trainerType": "Supporter"
+          }
+        }
+      }
+    ],
+    "ability": {
+      "name": "Search for Friends",
+      "text": "Once during your turn, when you play this Pokémon from your hand to evolve 1 of your Pokémon, you may put a Supporter card from your discard pile into your hand.",
+      "type": "triggered",
+      "event": "evolved",
+      "effect": {
+        "type": "searchChosen",
+        "source": "discard",
+        "amount": 1,
+        "filter": {
+          "kind": "trainer",
+          "trainerType": "Supporter"
+        }
+      }
+    },
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012760"
+  },
+  {
+    "id": "B1-195",
+    "name": "Spinda",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 70,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Dizzying Headbutt",
+        "cost": "C",
+        "damage": 30,
+        "text": "Both Active Pokémon are now Confused.",
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "status",
+              "target": "selfActive",
+              "status": "confusion"
+            },
+            {
+              "type": "status",
+              "target": "opponentActive",
+              "status": "confusion"
+            }
+          ]
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012770"
+  },
+  {
+    "id": "B1-196",
+    "name": "Swablu",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 50,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Sing",
+        "cost": "C",
+        "damage": 0,
+        "text": "Your opponent's Active Pokémon is now Asleep.",
+        "effect": {
+          "type": "status",
+          "status": "sleep",
+          "target": "opponentActive"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012780"
+  },
+  {
+    "id": "B1-197",
+    "name": "Altaria",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 100,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "stage": "Stage 1",
+    "evolvesFrom": "Swablu",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Do the Wave",
+        "cost": "CC",
+        "damage": 20,
+        "text": "This attack does 20 more damage for each of your Benched Pokémon.",
+        "effect": {
+          "type": "benchCountDamage",
+          "amount": 20,
+          "side": "self",
+          "mode": "add"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012790"
+  },
+  {
+    "id": "B1-198",
+    "name": "Chatot",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 70,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Sleepy Song",
+        "cost": "CC",
+        "damage": 30,
+        "text": "Your opponent's Active Pokémon is now Asleep.",
+        "effect": {
+          "type": "status",
+          "status": "sleep",
+          "target": "opponentActive"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012800"
+  },
+  {
+    "id": "B1-199",
+    "name": "Patrat",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 60,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Bite",
+        "cost": "C",
+        "damage": 20,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012810"
+  },
+  {
+    "id": "B1-200",
+    "name": "Watchog",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 100,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "stage": "Stage 1",
+    "evolvesFrom": "Patrat",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Biting Fang",
+        "cost": "CC",
+        "damage": 40,
+        "text": "Flip a coin. If heads, this attack does 40 more damage.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 1,
+          "amount": 40,
+          "mode": "add"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012820"
+  },
+  {
+    "id": "B1-201",
+    "name": "Lillipup",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 60,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Collect",
+        "cost": "C",
+        "damage": 0,
+        "text": "Draw a card.",
+        "effect": {
+          "type": "draw",
+          "amount": 1
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012830"
+  },
+  {
+    "id": "B1-202",
+    "name": "Herdier",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 90,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "stage": "Stage 1",
+    "evolvesFrom": "Lillipup",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Headbutt Bounce",
+        "cost": "CC",
+        "damage": 40,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012840"
+  },
+  {
+    "id": "B1-203",
+    "name": "Stoutland",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 150,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "stage": "Stage 2",
+    "evolvesFrom": "Herdier",
+    "retreat": 3,
+    "weakness": "Fighting",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Dangerous Bite",
+        "cost": "CCC",
+        "damage": 70,
+        "text": "If your opponent's Active Pokémon is a Basic Pokémon, this attack does 70 more damage.",
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 70,
+          "condition": {
+            "type": "opponentMatches",
+            "filter": {
+              "stage": "Basic"
+            }
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012850"
+  },
+  {
+    "id": "B1-204",
+    "name": "Rufflet",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 60,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Wing Attack",
+        "cost": "CC",
+        "damage": 40,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012860"
+  },
+  {
+    "id": "B1-205",
+    "name": "Braviary",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 120,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "stage": "Stage 1",
+    "evolvesFrom": "Rufflet",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Slash",
+        "cost": "CCC",
+        "damage": 80,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012870"
+  },
+  {
+    "id": "B1-206",
+    "name": "Furfrou",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 80,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Sharp Fang",
+        "cost": "CC",
+        "damage": 50,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Fur Coat",
+        "text": "This Pokémon takes −20 damage from attacks.",
+        "type": "passive",
+        "effect": {
+          "type": "modifier",
+          "stat": "damageReduction",
+          "amount": 20,
+          "duration": "whileInPlay"
+        }
+      }
+    ],
+    "ability": {
+      "name": "Fur Coat",
+      "text": "This Pokémon takes −20 damage from attacks.",
+      "type": "passive",
+      "effect": {
+        "type": "modifier",
+        "stat": "damageReduction",
+        "amount": 20,
+        "duration": "whileInPlay"
+      }
+    },
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012880"
+  },
+  {
+    "id": "B1-209",
+    "name": "Rookidee",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 60,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Flap",
+        "cost": "C",
+        "damage": 20,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012890"
+  },
+  {
+    "id": "B1-210",
+    "name": "Corvisquire",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 80,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "stage": "Stage 1",
+    "evolvesFrom": "Rookidee",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Drill Peck",
+        "cost": "CC",
+        "damage": 40,
+        "text": "",
+        "effect": null
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012900"
+  },
+  {
+    "id": "B1-211",
+    "name": "Wooloo",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 70,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Continuous Tumble",
+        "cost": "CC",
+        "damage": 40,
+        "text": "Flip a coin until you get tails. This attack does 40 damage for each heads.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": "untilTails",
+          "amount": 40,
+          "mode": "replace"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012910"
+  },
+  {
+    "id": "B1-212",
+    "name": "Dubwool",
+    "setId": "B1",
+    "kind": "pokemon",
+    "ruleBoxes": [],
+    "tags": [],
+    "hp": 130,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "stage": "Stage 1",
+    "evolvesFrom": "Wooloo",
+    "retreat": 2,
+    "weakness": "Fighting",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Boundless Power",
+        "cost": "CCC",
+        "damage": 100,
+        "text": "During your next turn, this Pokémon can't attack.",
+        "effect": {
+          "type": "lock",
+          "target": "self",
+          "action": "attack",
+          "duration": "nextOwnTurn"
+        }
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cPK:012920"
+  },
+  {
+    "id": "B1-213",
+    "name": "Prank Spinner",
+    "setId": "B1",
+    "kind": "trainer",
+    "ruleBoxes": [],
+    "tags": [],
+    "trainerType": "Item",
+    "text": "A card from among both player's hands is chosen at random, revealed to the other player, and shuffled into its owner's deck.",
+    "attacks": [],
+    "ability": null,
+    "effect": {
+      "type": "shuffleRandomCombinedHandCard"
+    },
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cTR:000870"
+  },
+  {
+    "id": "B1-214",
+    "name": "Plume Fossil",
+    "setId": "B1",
+    "kind": "trainer",
+    "ruleBoxes": [],
+    "tags": [
+      "fossil"
+    ],
+    "trainerType": "Item",
+    "text": "Play this card as if it were a 40-HP Basic {C} Pokémon. At any time during your turn, you may discard this card from play. This card can't retreat.",
+    "attacks": [],
+    "ability": {
+      "name": "Discard",
+      "text": "Discard this Fossil from play without awarding points.",
+      "type": "activated",
+      "effect": {
+        "type": "discardSelf"
+      }
+    },
+    "effect": {
+      "type": "playFossil",
+      "hp": 40,
+      "subtype": "Colorless",
+      "canRetreat": false
+    },
+    "hp": 40,
+    "subtype": "Colorless",
+    "stage": "Basic",
+    "points": 1,
+    "retreat": 0,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cTR:000880"
+  },
+  {
+    "id": "B1-215",
+    "name": "Hitting Hammer",
+    "setId": "B1",
+    "kind": "trainer",
+    "ruleBoxes": [],
+    "tags": [],
+    "trainerType": "Item",
+    "text": "Flip 2 coins. If both of them are heads, discard a random Energy from your opponent's Active Pokémon.",
+    "attacks": [],
+    "ability": null,
+    "effect": {
+      "type": "allHeadsEffect",
+      "coins": 2,
+      "heads": {
+        "type": "discardEnergy",
+        "target": "opponentActive",
+        "amount": 1,
+        "random": true
+      }
+    },
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cTR:000890"
+  },
+  {
+    "id": "B1-216",
+    "name": "Cover Fossil",
+    "setId": "B1",
+    "kind": "trainer",
+    "ruleBoxes": [],
+    "tags": [
+      "fossil"
+    ],
+    "trainerType": "Item",
+    "text": "Play this card as if it were a 40-HP Basic {C} Pokémon. At any time during your turn, you may discard this card from play. This card can't retreat.",
+    "attacks": [],
+    "ability": {
+      "name": "Discard",
+      "text": "Discard this Fossil from play without awarding points.",
+      "type": "activated",
+      "effect": {
+        "type": "discardSelf"
+      }
+    },
+    "effect": {
+      "type": "playFossil",
+      "hp": 40,
+      "subtype": "Colorless",
+      "canRetreat": false
+    },
+    "hp": 40,
+    "subtype": "Colorless",
+    "stage": "Basic",
+    "points": 1,
+    "retreat": 0,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cTR:000900"
+  },
+  {
+    "id": "B1-217",
+    "name": "Flame Patch",
+    "setId": "B1",
+    "kind": "trainer",
+    "ruleBoxes": [],
+    "tags": [],
+    "trainerType": "Item",
+    "text": "Attach a {R} Energy from your discard pile to your Active {R} Pokémon.",
+    "attacks": [],
+    "ability": null,
+    "effect": {
+      "type": "attachEnergyFromDiscard",
+      "target": "selfActive",
+      "energyType": "Fire",
+      "amount": 1,
+      "filter": {
+        "subtype": "Fire"
+      }
+    },
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cTR:000910"
+  },
+  {
+    "id": "B1-218",
+    "name": "Sitrus Berry",
+    "setId": "B1",
+    "kind": "trainer",
+    "ruleBoxes": [],
+    "tags": [],
+    "trainerType": "Tool",
+    "text": "At the end of each turn, if the Pokémon this card is attached to has half of its maximum HP or less remaining, heal 30 damage from it. If you do, discard this card.",
+    "attacks": [],
+    "ability": null,
+    "effect": {
+      "type": "triggeredEffect",
+      "event": "endTurn",
+      "effect": {
+        "type": "sequence",
+        "effects": [
+          {
+            "type": "healSelf",
+            "amount": 30,
+            "condition": {
+              "type": "selfRemainingHpFractionAtMost",
+              "fraction": 0.5
+            }
+          },
+          {
+            "type": "discardTool",
+            "target": "self",
+            "sourceOnly": true,
+            "condition": {
+              "type": "selfRemainingHpFractionAtMost",
+              "fraction": 0.5
+            }
+          }
+        ]
+      }
+    },
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cTR:000920"
+  },
+  {
+    "id": "B1-219",
+    "name": "Heavy Helmet",
+    "setId": "B1",
+    "kind": "trainer",
+    "ruleBoxes": [],
+    "tags": [],
+    "trainerType": "Tool",
+    "text": "If the Pokémon this card is attached to has a Retreat Cost of 3 or more, it takes −20 damage from attacks from your opponent's Pokémon.",
+    "attacks": [],
+    "ability": null,
+    "effect": {
+      "type": "modifier",
+      "stat": "damageReduction",
+      "amount": 20,
+      "duration": "whileInPlay",
+      "condition": {
+        "type": "selfRetreatCostAtLeast",
+        "amount": 3
+      }
+    },
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cTR:000930"
+  },
+  {
+    "id": "B1-220",
+    "name": "Lucky Mittens",
+    "setId": "B1",
+    "kind": "trainer",
+    "ruleBoxes": [],
+    "tags": [],
+    "trainerType": "Tool",
+    "text": "Whenever your opponent's Pokémon is Knocked Out by damage from an attack used by the Pokémon this card is attached to, draw a card.",
+    "attacks": [],
+    "ability": null,
+    "effect": {
+      "type": "triggeredEffect",
+      "event": "opponentKnockedOut",
+      "effect": {
+        "type": "draw",
+        "amount": 1
+      }
+    },
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cTR:000940"
+  },
+  {
+    "id": "B1-221",
+    "name": "Marlon",
+    "setId": "B1",
+    "kind": "trainer",
+    "ruleBoxes": [],
+    "tags": [],
+    "trainerType": "Supporter",
+    "text": "Heal 70 damage from 1 of your Carracosta or Jellicent.",
+    "attacks": [],
+    "ability": null,
+    "effect": {
+      "type": "heal",
+      "target": "selfPokemon",
+      "amount": 70,
+      "filter": {
+        "name": [
+          "Carracosta",
+          "Jellicent"
+        ]
+      }
+    },
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cTR:000950"
+  },
+  {
+    "id": "B1-222",
+    "name": "Hala",
+    "setId": "B1",
+    "kind": "trainer",
+    "ruleBoxes": [],
+    "tags": [],
+    "trainerType": "Supporter",
+    "text": "During your opponent's next turn, if your Hariyama or Crabominable would be Knocked Out by damage from an attack, it is not Knocked Out and its remaining HP becomes 10.",
+    "attacks": [],
+    "ability": null,
+    "effect": {
+      "type": "koGuard",
+      "target": "selfAll",
+      "filter": {
+        "name": [
+          "Hariyama",
+          "Crabominable"
+        ]
+      },
+      "mode": "survive",
+      "remainingHp": 10,
+      "attackOnly": true,
+      "duration": "opponentTurn"
+    },
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cTR:000960"
+  },
+  {
+    "id": "B1-223",
+    "name": "May",
+    "setId": "B1",
+    "kind": "trainer",
+    "ruleBoxes": [],
+    "tags": [],
+    "trainerType": "Supporter",
+    "text": "Put 2 random Pokémon from your deck into your hand. For each Pokémon you put into your hand in this way, choose a Pokémon to shuffle from your hand into your deck.",
+    "attacks": [],
+    "ability": null,
+    "effect": {
+      "type": "searchThenShuffleChosen",
+      "amount": 2,
+      "filter": {
+        "kind": "pokemon"
+      },
+      "handFilter": {
+        "kind": "pokemon"
+      }
+    },
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cTR:000970"
+  },
+  {
+    "id": "B1-224",
+    "name": "Fantina",
+    "setId": "B1",
+    "kind": "trainer",
+    "ruleBoxes": [],
+    "tags": [],
+    "trainerType": "Supporter",
+    "text": "Take a {P} Energy from your Energy Zone and attach it to each of your Drifblim and Mismagius.",
+    "attacks": [],
+    "ability": null,
+    "effect": {
+      "type": "attachEnergy",
+      "target": "selfAll",
+      "energyType": "Psychic",
+      "amount": 1,
+      "filter": {
+        "name": [
+          "Drifblim",
+          "Mismagius"
+        ]
+      }
+    },
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cTR:000980"
+  },
+  {
+    "id": "B1-225",
+    "name": "Copycat",
+    "setId": "B1",
+    "kind": "trainer",
+    "ruleBoxes": [],
+    "tags": [],
+    "trainerType": "Supporter",
+    "text": "Shuffle your hand into your deck. Draw a card for each card in your opponent's hand.",
+    "attacks": [],
+    "ability": null,
+    "effect": {
+      "type": "handShuffle",
+      "side": "self",
+      "draw": "opponentHandCount"
+    },
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cTR:000990"
+  },
+  {
+    "id": "B1-226",
+    "name": "Lisia",
+    "setId": "B1",
+    "kind": "trainer",
+    "ruleBoxes": [],
+    "tags": [],
+    "trainerType": "Supporter",
+    "text": "Put 2 random Basic Pokémon with 50 HP or less from your deck into your hand.",
+    "attacks": [],
+    "ability": null,
+    "effect": {
+      "type": "search",
+      "source": "deck",
+      "random": true,
+      "amount": 2,
+      "filter": {
+        "kind": "pokemon",
+        "stage": "Basic",
+        "hpAtMost": 50
+      }
+    },
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "battleEnabled": true,
+    "sourceGameplayKey": "cTR:001000"
+  }
+]

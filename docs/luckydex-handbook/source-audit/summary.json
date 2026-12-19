@@ -1,0 +1,17 @@
+{
+  "classic": {
+    "records": 20203,
+    "enabled": 20164,
+    "status": {
+      "FULL": 20203
+    }
+  },
+  "pocket": {
+    "records": 2451,
+    "enabled": 2451,
+    "status": {
+      "FULL": 2450,
+      "UNKNOWN": 1
+    }
+  }
+}

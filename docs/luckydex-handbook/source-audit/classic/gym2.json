@@ -1,0 +1,6131 @@
+[
+  {
+    "id": "gym2-1",
+    "setId": "gym2",
+    "number": "1",
+    "name": "Blaine's Arcanine",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 90,
+    "retreat": 3,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "evolvesFrom": "Blaine's Growlithe",
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Heat Tackle",
+        "cost": "RCC",
+        "damage": 40,
+        "damageText": null,
+        "effect": {
+          "type": "selfDamage",
+          "amount": 10
+        },
+        "text": "Do 10 damage to Blaine's Arcanine."
+      },
+      {
+        "name": "Firestorm",
+        "cost": "RRRR",
+        "damage": 120,
+        "damageText": null,
+        "effect": {
+          "type": "discardEnergyCard",
+          "target": "self",
+          "energyType": "Fire",
+          "amount": 3,
+          "useCost": true
+        },
+        "text": "Discard three attached Fire Energy cards to use this attack."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Rare Holo"
+  },
+  {
+    "id": "gym2-2",
+    "setId": "gym2",
+    "number": "2",
+    "name": "Blaine's Charizard",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Stage 2",
+    "hp": 100,
+    "retreat": 3,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "evolvesFrom": "Blaine's Charmeleon",
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Roaring Flames",
+        "cost": "R",
+        "damage": 20,
+        "damageText": "20+",
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "energyDamage",
+              "source": "self",
+              "energyType": "Fire",
+              "amount": 20
+            },
+            {
+              "type": "discardEnergyCard",
+              "target": "self",
+              "energyType": "Fire",
+              "amount": "all"
+            }
+          ]
+        },
+        "text": "Discard all Fire Energy attached to Blaine's Charizard; deal 20 additional damage for each Fire Energy discarded."
+      },
+      {
+        "name": "Flame Jet",
+        "cost": "RR",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "sequence",
+            "effects": [
+              {
+                "type": "selectedDamage",
+                "target": "opponentPokemon",
+                "amount": 40
+              },
+              {
+                "type": "damageRule",
+                "ignoreWeakness": true,
+                "ignoreResistance": true
+              }
+            ]
+          }
+        },
+        "text": "Flip a coin. On heads, deal 40 damage to one opposing Pokémon, ignoring Weakness and Resistance."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Rare Holo"
+  },
+  {
+    "id": "gym2-3",
+    "setId": "gym2",
+    "number": "3",
+    "name": "Brock's Ninetales",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 1,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "evolvesFrom": "Brock's Vulpix",
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Will-o'-the-wisp",
+        "cost": "RR",
+        "damage": 30,
+        "damageText": null,
+        "effect": null,
+        "text": "Deal 30 damage."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Shapeshift",
+        "text": "Attach an Evolution card from hand and treat Brock’s Ninetales as that Pokémon without its Power. Discard that Evolution on status or choice.",
+        "type": "activated",
+        "disabledByStatus": true,
+        "oncePerTurn": false,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:shapeshift"
+        }
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Rare Holo"
+  },
+  {
+    "id": "gym2-4",
+    "setId": "gym2",
+    "number": "4",
+    "name": "Erika's Venusaur",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Stage 2",
+    "hp": 90,
+    "retreat": 2,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": "Erika's Ivysaur",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Growth",
+        "cost": "G",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:growth"
+        },
+        "text": "Flip heads to attach up to two Grass Energy from your hand."
+      },
+      {
+        "name": "Wide Solarbeam",
+        "cost": "GGGG",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "multiTargetDamage",
+          "target": "opponentBench",
+          "count": 2,
+          "amount": 20
+        },
+        "text": "Deal 20 damage to up to two opposing Benched Pokémon."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Rare Holo"
+  },
+  {
+    "id": "gym2-5",
+    "setId": "gym2",
+    "number": "5",
+    "name": "Giovanni's Gyarados",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 90,
+    "retreat": 3,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "evolvesFrom": "Giovanni's Magikarp",
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Summon Storm",
+        "cost": "W",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:summonStorm"
+        },
+        "text": "On two heads, deal 20 to all other Pokémon on both sides."
+      },
+      {
+        "name": "Dragon Tornado",
+        "cost": "WWCC",
+        "damage": 40,
+        "damageText": null,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:dragonTornado"
+        },
+        "text": "After damage, switch opponent’s Active with one of their Bench unless knocked out."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Rare Holo"
+  },
+  {
+    "id": "gym2-6",
+    "setId": "gym2",
+    "number": "6",
+    "name": "Giovanni's Machamp",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Stage 2",
+    "hp": 100,
+    "retreat": 3,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "evolvesFrom": "Giovanni's Machoke",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Hurricane Punch",
+        "cost": "FFFC",
+        "damage": 30,
+        "damageText": "30×",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 4,
+          "amount": 30,
+          "mode": "replace"
+        },
+        "text": "Flip four coins; 30 damage per heads."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Fortitude",
+        "text": "If an opponent attack would Knock Out Giovanni’s Machamp, flip heads to survive with 10 HP.",
+        "type": "passive",
+        "disabledByStatus": true,
+        "effect": {
+          "type": "koGuard",
+          "mode": "surviveCoin",
+          "remainingHp": 10,
+          "attackOnly": true
+        }
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Rare Holo"
+  },
+  {
+    "id": "gym2-7",
+    "setId": "gym2",
+    "number": "7",
+    "name": "Giovanni's Nidoking",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Stage 2",
+    "hp": 120,
+    "retreat": 3,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": "Giovanni's Nidorino",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Intimidate",
+        "cost": "G",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:intimidate"
+        },
+        "text": "The defender cannot attack Giovanni’s Nidoking next turn if its printed HP is 50 or lower."
+      },
+      {
+        "name": "Tumbling Attack",
+        "cost": "GGGC",
+        "damage": 40,
+        "damageText": "40+",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 30
+          }
+        },
+        "text": "Flip heads to add 30 damage."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Rare Holo"
+  },
+  {
+    "id": "gym2-8",
+    "setId": "gym2",
+    "number": "8",
+    "name": "Giovanni's Persian",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 60,
+    "retreat": 0,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "evolvesFrom": "Giovanni's Meowth",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Ambush",
+        "cost": "CCC",
+        "damage": 20,
+        "damageText": "20+",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 20
+          }
+        },
+        "text": "Flip heads to add 20 damage."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Call the Boss",
+        "text": "When Giovanni’s Persian evolves, search the deck for Giovanni Trainer and put it in hand.",
+        "type": "triggered",
+        "event": "evolved",
+        "effect": {
+          "type": "searchChosen",
+          "source": "deck",
+          "amount": 1,
+          "filter": {
+            "kind": "trainer",
+            "name": "Giovanni"
+          }
+        }
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Rare Holo"
+  },
+  {
+    "id": "gym2-9",
+    "setId": "gym2",
+    "number": "9",
+    "name": "Koga's Beedrill",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Stage 2",
+    "hp": 80,
+    "retreat": 0,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": "Koga's Kakuna",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Nerve Poison",
+        "cost": "GG",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "sequence",
+            "effects": [
+              {
+                "type": "status",
+                "status": "poison",
+                "target": "opponentActive"
+              },
+              {
+                "type": "status",
+                "status": "paralysis",
+                "target": "opponentActive"
+              }
+            ]
+          }
+        },
+        "text": "Flip heads to Paralyze and Poison."
+      },
+      {
+        "name": "Hyper Needle",
+        "cost": "CCC",
+        "damage": 70,
+        "damageText": null,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:hyperNeedle"
+        },
+        "text": "Flip tails to miss; this attack may only be used once while Koga’s Beedrill remains in play."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Rare Holo"
+  },
+  {
+    "id": "gym2-10",
+    "setId": "gym2",
+    "number": "10",
+    "name": "Koga's Ditto",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "evolvesFrom": null,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Giant Growth",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:giantGrowth"
+        },
+        "text": "Flip heads to raise Koga’s Ditto’s HP to 80 and Pound damage to 30 until it leaves Active."
+      },
+      {
+        "name": "Pound",
+        "cost": "C",
+        "damage": 10,
+        "damageText": null,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:dittoPound"
+        },
+        "text": "Deal 10 damage, or 30 after a successful Giant Growth."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Rare Holo"
+  },
+  {
+    "id": "gym2-11",
+    "setId": "gym2",
+    "number": "11",
+    "name": "Lt. Surge's Raichu",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 80,
+    "retreat": 2,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "evolvesFrom": "Lt. Surge's Pikachu",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Kerzap",
+        "cost": "LL",
+        "damage": 20,
+        "damageText": "20+",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "sequence",
+            "effects": [
+              {
+                "type": "bonusDamage",
+                "amount": 30
+              },
+              {
+                "type": "discardEnergyCard",
+                "target": "self",
+                "energyType": "Lightning",
+                "amount": "all"
+              }
+            ]
+          }
+        },
+        "text": "Flip heads to add 30 damage and discard all attached Lightning Energy."
+      },
+      {
+        "name": "Thundertackle",
+        "cost": "LLCC",
+        "damage": 40,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "status": "paralysis",
+            "target": "opponentActive"
+          },
+          "tails": {
+            "type": "selfDamage",
+            "amount": 20
+          }
+        },
+        "text": "Flip heads to Paralyze; tails deals 20 self-damage."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Rare Holo"
+  },
+  {
+    "id": "gym2-12",
+    "setId": "gym2",
+    "number": "12",
+    "name": "Misty's Golduck",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 1,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "evolvesFrom": "Misty's Psyduck",
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Electro Beam",
+        "cost": "WC",
+        "damage": 40,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "noop"
+          },
+          "tails": {
+            "type": "discardEnergyCard",
+            "target": "self",
+            "amount": "all"
+          }
+        },
+        "text": "Flip tails to discard all attached Energy."
+      },
+      {
+        "name": "Super Removal",
+        "cost": "PC",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:superRemoval"
+        },
+        "text": "Flip heads to discard an attached Energy card from every opposing Pokémon."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Rare Holo"
+  },
+  {
+    "id": "gym2-13",
+    "setId": "gym2",
+    "number": "13",
+    "name": "Misty's Gyarados",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 100,
+    "retreat": 3,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "evolvesFrom": "Misty's Magikarp",
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Tidal Wave",
+        "cost": "WWWW",
+        "damage": 70,
+        "damageText": null,
+        "effect": null,
+        "text": "Deal 70 damage."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Rebellion",
+        "text": "Flip two coins before attacking; if both tails, shuffle Misty’s Gyarados and attachments into deck instead.",
+        "type": "passive",
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:rebellion"
+        }
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Rare Holo"
+  },
+  {
+    "id": "gym2-14",
+    "setId": "gym2",
+    "number": "14",
+    "name": "Rocket's Mewtwo",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 70,
+    "retreat": 2,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": null,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Juxtapose",
+        "cost": "P",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challengeJuxtapose"
+        },
+        "text": "Flip a coin. On heads, swap the number of damage counters on Rocket's Mewtwo and the defender."
+      },
+      {
+        "name": "Hypnoblast",
+        "cost": "PP",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "status": "sleep",
+            "target": "opponentActive"
+          }
+        },
+        "text": "Flip a coin. On heads, put the defender Asleep."
+      },
+      {
+        "name": "Psyburn",
+        "cost": "PPPC",
+        "damage": 60,
+        "damageText": null,
+        "effect": null,
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Rare Holo"
+  },
+  {
+    "id": "gym2-15",
+    "setId": "gym2",
+    "number": "15",
+    "name": "Rocket's Zapdos",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 70,
+    "retreat": 2,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "evolvesFrom": null,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Plasma",
+        "cost": "L",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "attachEnergyFromDiscard",
+          "target": "self",
+          "amount": 1,
+          "energyType": "Lightning"
+        },
+        "text": "Attach a Lightning Energy from discard if possible."
+      },
+      {
+        "name": "Electroburn",
+        "cost": "LLLC",
+        "damage": 70,
+        "damageText": null,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:electroburn"
+        },
+        "text": "Self-damage 10 times attached Lightning Energy."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Rare Holo"
+  },
+  {
+    "id": "gym2-16",
+    "setId": "gym2",
+    "number": "16",
+    "name": "Sabrina's Alakazam",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Stage 2",
+    "hp": 80,
+    "retreat": 3,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": "Sabrina's Kadabra",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Mega Burn",
+        "cost": "PCCC",
+        "damage": 60,
+        "damageText": null,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:noNextTurn"
+        },
+        "text": "Cannot use this attack next turn."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Psylink",
+        "text": "Sabrina’s Alakazam may use attacks of all your other Psychic Pokémon in play with their Energy costs.",
+        "type": "passive",
+        "disabledByStatus": true,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:psylink"
+        }
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Rare Holo"
+  },
+  {
+    "id": "gym2-17",
+    "setId": "gym2",
+    "number": "17",
+    "name": "Blaine",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "trainerType": "Item",
+    "text": "Instead of your normal Energy Zone attachment this turn, attach two Fire Energy to one Blaine Pokémon.",
+    "effect": {
+      "type": "gymRule",
+      "rule": "challenge:blaine"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Rare Holo"
+  },
+  {
+    "id": "gym2-18",
+    "setId": "gym2",
+    "number": "18",
+    "name": "Giovanni",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "trainerType": "Item",
+    "text": "This turn Giovanni Pokémon may evolve immediately, including on the first turn.",
+    "effect": {
+      "type": "gymRule",
+      "rule": "challenge:giovanni"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Rare Holo"
+  },
+  {
+    "id": "gym2-19",
+    "setId": "gym2",
+    "number": "19",
+    "name": "Koga",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "trainerType": "Item",
+    "text": "Attacks from Koga Pokémon that deal damage Poison the defender this turn.",
+    "effect": {
+      "type": "gymRule",
+      "rule": "challenge:koga"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Rare Holo"
+  },
+  {
+    "id": "gym2-20",
+    "setId": "gym2",
+    "number": "20",
+    "name": "Sabrina",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "trainerType": "Item",
+    "text": "Move all Energy from one Sabrina Pokémon to another Sabrina Pokémon.",
+    "effect": {
+      "type": "gymRule",
+      "rule": "challenge:sabrina"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Rare Holo"
+  },
+  {
+    "id": "gym2-21",
+    "setId": "gym2",
+    "number": "21",
+    "name": "Blaine's Ninetales",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 60,
+    "retreat": 2,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "evolvesFrom": "Blaine's Vulpix",
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Burn Up",
+        "cost": "RR",
+        "damage": 50,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "noop"
+          },
+          "tails": {
+            "type": "discardEnergyCard",
+            "target": "self",
+            "energyType": "Fire",
+            "amount": "all"
+          }
+        },
+        "text": "Flip tails to discard all attached Fire Energy."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Healing Fire",
+        "text": "Attaching Fire Energy from hand heals one damage counter on Blaine’s Ninetales.",
+        "type": "triggered",
+        "event": "energyAttached",
+        "energyType": "Fire",
+        "disabledByStatus": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 10
+        }
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Rare"
+  },
+  {
+    "id": "gym2-22",
+    "setId": "gym2",
+    "number": "22",
+    "name": "Brock's Dugtrio",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "evolvesFrom": "Brock's Diglett",
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": "Lightning",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Lie Low",
+        "cost": "F",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "modifier",
+          "stat": "damageReduction",
+          "amount": 20,
+          "duration": "opponentTurn",
+          "scope": "self"
+        },
+        "text": "Reduce incoming damage by 20 next turn."
+      },
+      {
+        "name": "Earthdrill",
+        "cost": "FFC",
+        "damage": 60,
+        "damageText": null,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:earthdrill"
+        },
+        "text": "Only usable after Lie Low last turn."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Rare"
+  },
+  {
+    "id": "gym2-23",
+    "setId": "gym2",
+    "number": "23",
+    "name": "Giovanni's Nidoqueen",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Stage 2",
+    "hp": 100,
+    "retreat": 3,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": "Giovanni's Nidorina",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Mega Kick",
+        "cost": "GGC",
+        "damage": 40,
+        "damageText": null,
+        "effect": null,
+        "text": "Deal 40 damage."
+      },
+      {
+        "name": "Love Lariat",
+        "cost": "GGCC",
+        "damage": 50,
+        "damageText": "50+",
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:loveLariat"
+        },
+        "text": "Flip heads to add 50 when Giovanni’s Nidoking is on your Bench; tails misses."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Rare"
+  },
+  {
+    "id": "gym2-24",
+    "setId": "gym2",
+    "number": "24",
+    "name": "Giovanni's Pinsir",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 70,
+    "retreat": 2,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": null,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Snapping Pincers",
+        "cost": "GC",
+        "damage": 10,
+        "damageText": "10+",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 10
+          }
+        },
+        "text": "Flip heads to add 10 damage."
+      },
+      {
+        "name": "Overhead Toss",
+        "cost": "GCC",
+        "damage": 40,
+        "damageText": null,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:overheadToss"
+        },
+        "text": "Flip tails to deal 20 to one of your own Benched Pokémon."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Rare"
+  },
+  {
+    "id": "gym2-25",
+    "setId": "gym2",
+    "number": "25",
+    "name": "Koga's Arbok",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 90,
+    "retreat": 2,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": "Koga's Ekans",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Poison Buildup",
+        "cost": "G",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "status",
+          "status": "poison",
+          "target": "self"
+        },
+        "text": "Koga’s Arbok becomes Poisoned."
+      },
+      {
+        "name": "Poison Power",
+        "cost": "GG",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:poisonPower"
+        },
+        "text": "If Koga’s Arbok is Poisoned, deal 40 damage and Poison defender."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Rare"
+  },
+  {
+    "id": "gym2-26",
+    "setId": "gym2",
+    "number": "26",
+    "name": "Koga's Muk",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 80,
+    "retreat": 3,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": "Koga's Grimer",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Sludge Whirlpool",
+        "cost": "GGC",
+        "damage": 40,
+        "damageText": null,
+        "effect": null,
+        "text": "Deal 40 damage."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Energy Drain",
+        "text": "After an opponent’s attack damages Koga’s Muk, flip heads to discard Energy from the attacker.",
+        "type": "triggered",
+        "event": "damagedByAttack",
+        "disabledByStatus": true,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:energyDrain"
+        }
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Rare"
+  },
+  {
+    "id": "gym2-27",
+    "setId": "gym2",
+    "number": "27",
+    "name": "Koga's Pidgeotto",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 60,
+    "retreat": 0,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "evolvesFrom": "Koga's Pidgey",
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Quick Turn",
+        "cost": "CCC",
+        "damage": 30,
+        "damageText": "30×",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 2,
+          "amount": 30,
+          "mode": "replace"
+        },
+        "text": "Flip two coins; deal 30 damage per heads."
+      },
+      {
+        "name": "Aerial Maneuvers",
+        "cost": "CCCC",
+        "damage": 10,
+        "damageText": "10+",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "sequence",
+            "effects": [
+              {
+                "type": "bonusDamage",
+                "amount": 30
+              },
+              {
+                "type": "preventDamage",
+                "target": "self",
+                "duration": "opponentTurn",
+                "effects": true
+              }
+            ]
+          }
+        },
+        "text": "Flip a coin. Heads adds 30 damage and prevents attack effects on Koga's Pidgeotto next turn."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Rare"
+  },
+  {
+    "id": "gym2-28",
+    "setId": "gym2",
+    "number": "28",
+    "name": "Lt. Surge's Jolteon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 1,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "evolvesFrom": "Lt. Surge's Eevee",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "High Voltage",
+        "cost": "LC",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "actionLock",
+            "cardType": "Trainer",
+            "side": "opponent",
+            "duration": "opponentTurn"
+          }
+        },
+        "text": "Flip a coin. Heads prevents your opponent from playing Trainers next turn."
+      },
+      {
+        "name": "Thunder Flare",
+        "cost": "LLL",
+        "damage": 30,
+        "damageText": "30+",
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "damageFromDamage",
+              "source": "self",
+              "amount": 1
+            },
+            {
+              "type": "coinFlip",
+              "heads": {
+                "type": "noop"
+              },
+              "tails": {
+                "type": "selfDamage",
+                "amount": 30
+              }
+            }
+          ]
+        },
+        "text": "Deal an additional 10 damage per damage counter on Lt. Surge's Jolteon. Flip a coin; on tails, do 30 damage to itself."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Rare"
+  },
+  {
+    "id": "gym2-29",
+    "setId": "gym2",
+    "number": "29",
+    "name": "Sabrina's Gengar",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Stage 2",
+    "hp": 90,
+    "retreat": 2,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": "Sabrina's Haunter",
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Dark Wave",
+        "cost": "PP",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:suppressPower"
+        },
+        "text": "Disable all Pokémon Powers through opponent’s next turn."
+      },
+      {
+        "name": "Shadow Bind",
+        "cost": "PPP",
+        "damage": 40,
+        "damageText": null,
+        "effect": {
+          "type": "lock",
+          "target": "opponentActive",
+          "action": "retreat",
+          "duration": "opponentTurn"
+        },
+        "text": "Prevent retreat next turn."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Rare"
+  },
+  {
+    "id": "gym2-30",
+    "setId": "gym2",
+    "number": "30",
+    "name": "Sabrina's Golduck",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 2,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "evolvesFrom": "Sabrina's Psyduck",
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Damage Shift",
+        "cost": "PP",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:damageShift"
+        },
+        "text": "Move one damage counter from each of your damaged Pokémon to defender."
+      },
+      {
+        "name": "Water Spray",
+        "cost": "WCC",
+        "damage": 20,
+        "damageText": "20+",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 20
+          }
+        },
+        "text": "Flip heads to add 20 damage."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Rare"
+  },
+  {
+    "id": "gym2-31",
+    "setId": "gym2",
+    "number": "31",
+    "name": "Blaine's Charmeleon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 2,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "evolvesFrom": "Blaine's Charmander",
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Fire Claws",
+        "cost": "RR",
+        "damage": 30,
+        "damageText": null,
+        "effect": null,
+        "text": ""
+      },
+      {
+        "name": "Bonfire",
+        "cost": "RRR",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challengeBonfire"
+        },
+        "text": "Flip three coins. For each heads, discard one Fire Energy attached to Blaine's Charmeleon and deal 10 damage to every opposing Pokémon, ignoring Weakness and Resistance. If insufficient Fire Energy, the attack does nothing."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "gym2-32",
+    "setId": "gym2",
+    "number": "32",
+    "name": "Blaine's Dodrio",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "evolvesFrom": "Blaine's Doduo",
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Mega Peck",
+        "cost": "CC",
+        "damage": 50,
+        "damageText": null,
+        "effect": {
+          "type": "coinAttackGate",
+          "heads": {
+            "type": "noop"
+          }
+        },
+        "text": "Flip a coin. If tails, this attack does nothing."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "gym2-33",
+    "setId": "gym2",
+    "number": "33",
+    "name": "Blaine's Rapidash",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 0,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "evolvesFrom": "Blaine's Ponyta",
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Fire Mane",
+        "cost": "R",
+        "damage": 20,
+        "damageText": null,
+        "effect": null,
+        "text": ""
+      },
+      {
+        "name": "Stamp",
+        "cost": "RCC",
+        "damage": 30,
+        "damageText": "30+",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "sequence",
+            "effects": [
+              {
+                "type": "bonusDamage",
+                "amount": 10
+              },
+              {
+                "type": "benchDamage",
+                "side": "opponent",
+                "amount": 10,
+                "all": true
+              }
+            ]
+          }
+        },
+        "text": "Flip a coin. Heads adds 10 damage to the defender and deals 10 to each opposing Benched Pokémon."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "gym2-34",
+    "setId": "gym2",
+    "number": "34",
+    "name": "Brock's Graveler",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 2,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "evolvesFrom": "Brock's Geodude",
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Tackle",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": null,
+        "effect": null,
+        "text": ""
+      },
+      {
+        "name": "Detonate",
+        "cost": "FFF",
+        "damage": 50,
+        "damageText": null,
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "benchDamage",
+              "side": "opponent",
+              "amount": 10,
+              "all": true
+            },
+            {
+              "type": "benchDamage",
+              "side": "self",
+              "amount": 10,
+              "all": true
+            },
+            {
+              "type": "selfDamage",
+              "amount": 50
+            },
+            {
+              "type": "discardStadium"
+            }
+          ]
+        },
+        "text": "Deal 10 to each Benched Pokémon on both sides, 50 to Brock's Graveler, and discard the Stadium."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "gym2-35",
+    "setId": "gym2",
+    "number": "35",
+    "name": "Brock's Primeape",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 1,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "evolvesFrom": "Brock's Mankey",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Mega Thrash",
+        "cost": "FFF",
+        "damage": 60,
+        "damageText": null,
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "selfDamage",
+              "amount": 20
+            },
+            {
+              "type": "discardStadium"
+            }
+          ]
+        },
+        "text": "Deal 20 self-damage and discard Stadium."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Scram",
+        "text": "If Brock’s Primeape has exactly 10 HP left, shuffle it and its attachments into deck.",
+        "type": "triggered",
+        "event": "damagedByAttack",
+        "disabledByStatus": true,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:scram"
+        }
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "gym2-36",
+    "setId": "gym2",
+    "number": "36",
+    "name": "Brock's Sandslash",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 1,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "evolvesFrom": "Brock's Sandshrew",
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": "Lightning",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Swift",
+        "cost": "FC",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "damageRule",
+          "ignoreWeakness": true,
+          "ignoreResistance": true,
+          "ignoreEffects": true
+        },
+        "text": "Ignore Weakness, Resistance and effects affecting the defender."
+      },
+      {
+        "name": "Needle Ball",
+        "cost": "FF",
+        "damage": 30,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "status": "poison",
+            "target": "opponentActive"
+          }
+        },
+        "text": "Flip a coin. Heads Poisons the defender."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "gym2-37",
+    "setId": "gym2",
+    "number": "37",
+    "name": "Brock's Vulpix",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "evolvesFrom": null,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Hypnotic Gaze",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "status",
+          "status": "sleep",
+          "target": "opponentActive"
+        },
+        "text": "The Defending Pokémon falls Asleep."
+      },
+      {
+        "name": "Fire Ring",
+        "cost": "RR",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "benchDamage",
+          "side": "opponent",
+          "all": false,
+          "amount": 10
+        },
+        "text": "Deal 10 to one opposing Benched Pokémon, if available."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "gym2-38",
+    "setId": "gym2",
+    "number": "38",
+    "name": "Erika's Bellsprout",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": null,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Stretch Vine",
+        "cost": "G",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "selectedDamage",
+          "target": "opponentBench",
+          "amount": 10
+        },
+        "text": "Deal 10 damage to one opposing Benched Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Soak Up",
+        "text": "Move up to two Grass Energy from your other Pokémon to Erika’s Bellsprout.",
+        "type": "activated",
+        "disabledByStatus": true,
+        "oncePerTurn": true,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:soakUp"
+        }
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "gym2-39",
+    "setId": "gym2",
+    "number": "39",
+    "name": "Erika's Bulbasaur",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": null,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Sleep Seed",
+        "cost": "G",
+        "damage": 10,
+        "damageText": null,
+        "effect": {
+          "type": "status",
+          "status": "sleep",
+          "target": "opponentActive"
+        },
+        "text": "The Defending Pokémon falls Asleep."
+      },
+      {
+        "name": "Errand-Running",
+        "cost": "GG",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "searchChosen",
+            "source": "deck",
+            "amount": 1,
+            "filter": {
+              "kind": "trainer"
+            }
+          }
+        },
+        "text": "Flip a coin. Heads searches your deck for a Trainer, revealing it and adding it to hand."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "gym2-40",
+    "setId": "gym2",
+    "number": "40",
+    "name": "Erika's Clefairy",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "evolvesFrom": null,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Lunar Power",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:lunarPower"
+        },
+        "text": "Flip heads to evolve one of your Benched Pokémon from deck."
+      },
+      {
+        "name": "Moon Kick",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": null,
+        "effect": null,
+        "text": "Deal 20 damage."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "gym2-41",
+    "setId": "gym2",
+    "number": "41",
+    "name": "Erika's Ivysaur",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 60,
+    "retreat": 2,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": "Erika's Bulbasaur",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Double Razor Leaf",
+        "cost": "GGG",
+        "damage": 40,
+        "damageText": "40×",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 2,
+          "amount": 40,
+          "mode": "replace"
+        },
+        "text": "Flip two coins, 40 per heads."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Relaxing Scent",
+        "text": "While Erika’s Ivysaur is Active, damage done by attacks to any Pokémon is halved (rounded up to ten).",
+        "type": "passive",
+        "activeOnly": true,
+        "disabledByStatus": true,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:relaxingScent"
+        }
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "gym2-42",
+    "setId": "gym2",
+    "number": "42",
+    "name": "Giovanni's Machoke",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 80,
+    "retreat": 2,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "evolvesFrom": "Giovanni's Machop",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Risky Attack",
+        "cost": "F",
+        "damage": 60,
+        "damageText": null,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:riskyAttack"
+        },
+        "text": "Flip tails to miss and deal 100 self-damage."
+      },
+      {
+        "name": "Headlock",
+        "cost": "FFC",
+        "damage": 20,
+        "damageText": "20+",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "sequence",
+            "effects": [
+              {
+                "type": "bonusDamage",
+                "amount": 20
+              },
+              {
+                "type": "status",
+                "status": "paralysis",
+                "target": "opponentActive"
+              }
+            ]
+          }
+        },
+        "text": "Flip heads to add 20 and Paralyze defender."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "gym2-43",
+    "setId": "gym2",
+    "number": "43",
+    "name": "Giovanni's Meowth",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "evolvesFrom": null,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "False Charity",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:falseCharity"
+        },
+        "text": "Flip heads to look at opponent’s top deck card; discard it if Trainer, otherwise put in their hand."
+      },
+      {
+        "name": "Double Scratch",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20×",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 2,
+          "amount": 20,
+          "mode": "replace"
+        },
+        "text": "Flip two coins; deal 20 damage per heads."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "gym2-44",
+    "setId": "gym2",
+    "number": "44",
+    "name": "Giovanni's Nidorina",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 80,
+    "retreat": 2,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": "Giovanni's Nidoran ♀",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Poison Sting Tackle",
+        "cost": "GC",
+        "damage": 30,
+        "damageText": null,
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "selfDamage",
+              "amount": 20
+            },
+            {
+              "type": "coinFlip",
+              "heads": {
+                "type": "status",
+                "status": "poison",
+                "target": "opponentActive"
+              }
+            }
+          ]
+        },
+        "text": "Do 20 damage to Giovanni's Nidorina. Flip a coin; heads Poisons the defender."
+      },
+      {
+        "name": "Body Slam",
+        "cost": "GCC",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "status": "paralysis",
+            "target": "opponentActive"
+          }
+        },
+        "text": "Flip a coin. Heads Paralyzes the defender."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "gym2-45",
+    "setId": "gym2",
+    "number": "45",
+    "name": "Giovanni's Nidorino",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 2,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": "Giovanni's Nidoran ♂",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Rend",
+        "cost": "GCC",
+        "damage": 20,
+        "damageText": "20+",
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 20,
+          "condition": {
+            "type": "opponentDamaged"
+          }
+        },
+        "text": "Deal 20 extra damage if the defender already has damage counters."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "gym2-46",
+    "setId": "gym2",
+    "number": "46",
+    "name": "Koga's Golbat",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 60,
+    "retreat": 0,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": "Koga's Zubat",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Bite",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": null,
+        "effect": null,
+        "text": ""
+      },
+      {
+        "name": "Sonic Scream",
+        "cost": "GGG",
+        "damage": 30,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "status": "confusion",
+            "target": "opponentActive"
+          }
+        },
+        "text": "Flip a coin. Heads Confuses the defender."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "gym2-47",
+    "setId": "gym2",
+    "number": "47",
+    "name": "Koga's Kakuna",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 2,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": "Koga's Weedle",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Toxic Secretion",
+        "cost": "G",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:toxicSecretion"
+        },
+        "text": "Flip heads to Poison defender for 20 damage between turns."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Emerge",
+        "text": "Flip heads to evolve Koga’s Kakuna into Koga’s Beedrill from deck.",
+        "type": "activated",
+        "disabledByStatus": true,
+        "oncePerTurn": true,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:emerge"
+        }
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "gym2-48",
+    "setId": "gym2",
+    "number": "48",
+    "name": "Koga's Koffing",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": null,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Smokescreen",
+        "cost": "G",
+        "damage": 10,
+        "damageText": null,
+        "effect": {
+          "type": "attackCoinGate",
+          "target": "opponentActive",
+          "duration": "opponentTurn"
+        },
+        "text": "The defender must flip heads to attack successfully next turn."
+      },
+      {
+        "name": "Obscuring Gas",
+        "cost": "GC",
+        "damage": 30,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "shuffleIntoDeck",
+            "target": "self",
+            "includeAttached": true
+          }
+        },
+        "text": "After doing damage, on heads shuffle Koga's Koffing and all attached cards into your deck."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "gym2-49",
+    "setId": "gym2",
+    "number": "49",
+    "name": "Koga's Pidgey",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "evolvesFrom": null,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Messenger",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:messenger"
+        },
+        "text": "Return Koga’s Pidgey to the top of your deck and search a different Pokémon."
+      },
+      {
+        "name": "Wing Attack",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": null,
+        "effect": null,
+        "text": "Deal 20 damage."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "gym2-50",
+    "setId": "gym2",
+    "number": "50",
+    "name": "Koga's Weezing",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 2,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": "Koga's Koffing",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Spontaneous Explosion",
+        "cost": "GG",
+        "damage": 10,
+        "damageText": "10+",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "sequence",
+            "effects": [
+              {
+                "type": "bonusDamage",
+                "amount": 30
+              },
+              {
+                "type": "selfDamage",
+                "amount": 30
+              }
+            ]
+          }
+        },
+        "text": "Flip heads to add 30 and deal 30 self-damage."
+      },
+      {
+        "name": "Toxic Cloud",
+        "cost": "GGC",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:toxicCloud"
+        },
+        "text": "Flip heads to Poison defender for 20 damage between turns."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "gym2-51",
+    "setId": "gym2",
+    "number": "51",
+    "name": "Lt. Surge's Eevee",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "evolvesFrom": null,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Surprise",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "shuffleRandomHandCard",
+          "side": "opponent"
+        },
+        "text": "Return a random card from your opponent's hand to their deck and shuffle."
+      },
+      {
+        "name": "Scratch",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": null,
+        "effect": null,
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "gym2-52",
+    "setId": "gym2",
+    "number": "52",
+    "name": "Lt. Surge's Electrode",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 2,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "evolvesFrom": "Lt. Surge's Voltorb",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Power Ball",
+        "cost": "LLC",
+        "damage": 30,
+        "damageText": "30+",
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:powerBall"
+        },
+        "text": "Flip 3 coins; add 10 damage per heads."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Shock Blast",
+        "text": "When Lt. Surge’s Electrode is Active and damaged, flip tails to deal 20 to each Active Pokémon.",
+        "type": "triggered",
+        "event": "damagedByAttack",
+        "activeOnly": true,
+        "disabledByStatus": false,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:shockBlast"
+        }
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "gym2-53",
+    "setId": "gym2",
+    "number": "53",
+    "name": "Lt. Surge's Raticate",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "evolvesFrom": "Lt. Surge's Rattata",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Focus Energy",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:focusDoubleEdge"
+        },
+        "text": "Double your next Double-edge attack’s damage and self-damage."
+      },
+      {
+        "name": "Double-edge",
+        "cost": "CC",
+        "damage": 40,
+        "damageText": null,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:doubleEdge"
+        },
+        "text": "Deal 20 self-damage (doubled after Focus Energy)."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "gym2-54",
+    "setId": "gym2",
+    "number": "54",
+    "name": "Misty's Dewgong",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 80,
+    "retreat": 2,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "evolvesFrom": "Misty's Seel",
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Ice Throw",
+        "cost": "WW",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 20,
+          "condition": {
+            "type": "opponentMatches",
+            "filter": {
+              "subtype": "Fighting"
+            }
+          }
+        },
+        "text": "Double this attack's base damage when the defender is Fighting-type."
+      },
+      {
+        "name": "Take Down",
+        "cost": "WCCC",
+        "damage": 60,
+        "damageText": null,
+        "effect": {
+          "type": "selfDamage",
+          "amount": 20
+        },
+        "text": "Misty's Dewgong does 20 damage to itself."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "gym2-55",
+    "setId": "gym2",
+    "number": "55",
+    "name": "Sabrina's Haunter",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 0,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": "Sabrina's Gastly",
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Nightmare",
+        "cost": "PP",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "status",
+          "status": "sleep",
+          "target": "opponentActive"
+        },
+        "text": "Put the defender Asleep."
+      },
+      {
+        "name": "Shadow Attack",
+        "cost": "PPP",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "selectedDamage",
+            "target": "opponentBench",
+            "amount": 30
+          }
+        },
+        "text": "Flip a coin. On heads, deal 30 damage to one opposing Benched Pokémon if available."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "gym2-56",
+    "setId": "gym2",
+    "number": "56",
+    "name": "Sabrina's Hypno",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 2,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": "Sabrina's Drowzee",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Invigorate",
+        "cost": "P",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:invigorate"
+        },
+        "text": "Put a Basic Pokémon from either discard onto its owner’s Bench with half its HP in damage."
+      },
+      {
+        "name": "Pendulum Curse",
+        "cost": "PP",
+        "damage": 20,
+        "damageText": "20×",
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:pendulumCurse"
+        },
+        "text": "Flip once per defender’s damage counter; deal 20 per heads."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "gym2-57",
+    "setId": "gym2",
+    "number": "57",
+    "name": "Sabrina's Jynx",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": null,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Helping Hand",
+        "cost": "P",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:helpingHand"
+        },
+        "text": "Heal any number of damage counters from an opposing Pokémon and draw as many cards."
+      },
+      {
+        "name": "Hug",
+        "cost": "PC",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "lock",
+            "target": "opponentActive",
+            "action": "retreat",
+            "duration": "opponentTurn"
+          }
+        },
+        "text": "Flip heads to prevent defender retreating next turn."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "gym2-58",
+    "setId": "gym2",
+    "number": "58",
+    "name": "Sabrina's Kadabra",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 1,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": "Sabrina's Abra",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Life Drain",
+        "cost": "P",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "setRemainingHp",
+            "target": "opponentActive",
+            "amount": 10
+          }
+        },
+        "text": "Flip a coin. On heads, reduce the defender's remaining HP to 10."
+      },
+      {
+        "name": "Psyshot",
+        "cost": "PCC",
+        "damage": 30,
+        "damageText": null,
+        "effect": null,
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "gym2-59",
+    "setId": "gym2",
+    "number": "59",
+    "name": "Sabrina's Mr. Mime",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": null,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Magic Darts",
+        "cost": "PC",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:magicDarts"
+        },
+        "text": "Choose an opposing Pokémon and flip three coins; deal 10 damage per heads."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "gym2-60",
+    "setId": "gym2",
+    "number": "60",
+    "name": "Blaine's Charmander",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "evolvesFrom": null,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Fire Tail Slap",
+        "cost": "R",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "noop"
+          },
+          "tails": {
+            "type": "discardEnergyCard",
+            "target": "self",
+            "energyType": "Fire",
+            "amount": 1
+          }
+        },
+        "text": "Flip a coin. On tails, discard one attached Fire Energy card."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Common"
+  },
+  {
+    "id": "gym2-61",
+    "setId": "gym2",
+    "number": "61",
+    "name": "Blaine's Doduo",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 0,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "evolvesFrom": null,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Wild Kick",
+        "cost": "C",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "coinAttackGate",
+          "heads": {
+            "type": "noop"
+          }
+        },
+        "text": "Flip a coin. On tails, this attack does nothing."
+      },
+      {
+        "name": "Retaliate",
+        "cost": "CC",
+        "damage": 10,
+        "damageText": "10×",
+        "effect": {
+          "type": "damageFromDamage",
+          "source": "self",
+          "amount": 1,
+          "mode": "replace"
+        },
+        "text": "Deal 10 damage per damage counter on Blaine's Doduo."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Common"
+  },
+  {
+    "id": "gym2-62",
+    "setId": "gym2",
+    "number": "62",
+    "name": "Blaine's Growlithe",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "evolvesFrom": null,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Stoke",
+        "cost": "R",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "attachEnergy",
+          "target": "self",
+          "energyType": "Fire",
+          "amount": 1
+        },
+        "text": "LuckyDex Energy Zone adaptation: attach one Fire Energy from the generated Energy pool."
+      },
+      {
+        "name": "Body Slam",
+        "cost": "RCC",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "status": "paralysis",
+            "target": "opponentActive"
+          }
+        },
+        "text": "Flip a coin. On heads, Paralyze the defender."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Common"
+  },
+  {
+    "id": "gym2-63",
+    "setId": "gym2",
+    "number": "63",
+    "name": "Blaine's Mankey",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 0,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "evolvesFrom": null,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Pranks",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:pranks"
+        },
+        "text": "Flip heads to move one card from opponent’s discard to top of deck."
+      },
+      {
+        "name": "Fury Swipes",
+        "cost": "F",
+        "damage": 10,
+        "damageText": "10×",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 3,
+          "amount": 10,
+          "mode": "replace"
+        },
+        "text": "Flip three coins; 10 damage per heads."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Common"
+  },
+  {
+    "id": "gym2-64",
+    "setId": "gym2",
+    "number": "64",
+    "name": "Blaine's Ponyta",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "evolvesFrom": null,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Hind Kick",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "switch"
+          }
+        },
+        "text": "Flip a coin. On heads, switch Blaine's Ponyta with a Benched Pokémon if available."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Common"
+  },
+  {
+    "id": "gym2-65",
+    "setId": "gym2",
+    "number": "65",
+    "name": "Blaine's Rhyhorn",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 2,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "evolvesFrom": null,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": "Lightning",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Horn Charge",
+        "cost": "F",
+        "damage": 30,
+        "damageText": null,
+        "effect": {
+          "type": "coinAttackGate",
+          "heads": {
+            "type": "noop"
+          }
+        },
+        "text": "Flip a coin. On tails, the attack does nothing."
+      },
+      {
+        "name": "Overrun",
+        "cost": "CCC",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "benchDamage",
+            "side": "opponent",
+            "all": false,
+            "amount": 20
+          }
+        },
+        "text": "Flip a coin. On heads, deal 20 damage to one opposing Benched Pokémon if available."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Common"
+  },
+  {
+    "id": "gym2-66",
+    "setId": "gym2",
+    "number": "66",
+    "name": "Blaine's Vulpix",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "evolvesFrom": null,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Bite",
+        "cost": "C",
+        "damage": 10,
+        "damageText": null,
+        "effect": null,
+        "text": "Deal 10 damage."
+      },
+      {
+        "name": "Call Will-o'-the-wisp",
+        "cost": "R",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:callFire"
+        },
+        "text": "Flip three coins and recover one Fire Energy from discard per heads."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Common"
+  },
+  {
+    "id": "gym2-67",
+    "setId": "gym2",
+    "number": "67",
+    "name": "Brock's Diglett",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "evolvesFrom": null,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": "Lightning",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Surprise Attack",
+        "cost": "F",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "coinAttackGate",
+          "heads": {
+            "type": "noop"
+          }
+        },
+        "text": "Flip a coin. On tails, deal no damage."
+      },
+      {
+        "name": "Tremor",
+        "cost": "FC",
+        "damage": 40,
+        "damageText": null,
+        "effect": {
+          "type": "benchDamage",
+          "side": "self",
+          "amount": 10,
+          "all": true
+        },
+        "text": "Deal 10 damage to each of your own Benched Pokémon."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Common"
+  },
+  {
+    "id": "gym2-68",
+    "setId": "gym2",
+    "number": "68",
+    "name": "Brock's Geodude",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "evolvesFrom": null,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Rock Toss",
+        "cost": "F",
+        "damage": 10,
+        "damageText": "10×",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 3,
+          "amount": 10,
+          "mode": "replace"
+        },
+        "text": "Flip three coins, dealing 10 damage per heads."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Common"
+  },
+  {
+    "id": "gym2-69",
+    "setId": "gym2",
+    "number": "69",
+    "name": "Erika's Jigglypuff",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "evolvesFrom": null,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Group Therapy",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "heal",
+              "target": "selfAll",
+              "amount": 10
+            },
+            {
+              "type": "heal",
+              "target": "opponentAll",
+              "amount": 10
+            }
+          ]
+        },
+        "text": "Heal 10 damage from each damaged Pokémon on both sides."
+      },
+      {
+        "name": "Pulled Punch",
+        "cost": "CC",
+        "damage": 40,
+        "damageText": null,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:pulledPunch"
+        },
+        "text": "Deal 40 if defender has no damage, otherwise 10."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Common"
+  },
+  {
+    "id": "gym2-70",
+    "setId": "gym2",
+    "number": "70",
+    "name": "Erika's Oddish",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": null,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Strange Powder",
+        "cost": "G",
+        "damage": 10,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "status": "confusion",
+            "target": "opponentActive"
+          },
+          "tails": {
+            "type": "status",
+            "status": "sleep",
+            "target": "opponentActive"
+          }
+        },
+        "text": "Heads Confuses the defender, tails puts it Asleep."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Common"
+  },
+  {
+    "id": "gym2-71",
+    "setId": "gym2",
+    "number": "71",
+    "name": "Erika's Paras",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": null,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Irongrip",
+        "cost": "C",
+        "damage": 10,
+        "damageText": null,
+        "effect": null,
+        "text": ""
+      },
+      {
+        "name": "Poison Spore",
+        "cost": "GG",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "sequence",
+            "effects": [
+              {
+                "type": "status",
+                "status": "poison",
+                "target": "opponentActive"
+              },
+              {
+                "type": "benchDamage",
+                "side": "opponent",
+                "amount": 10,
+                "all": true
+              }
+            ]
+          }
+        },
+        "text": "Flip a coin. On heads, Poison the defender and deal 10 damage to each opposing Benched Pokémon."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Common"
+  },
+  {
+    "id": "gym2-72",
+    "setId": "gym2",
+    "number": "72",
+    "name": "Giovanni's Machop",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "evolvesFrom": null,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Chop",
+        "cost": "C",
+        "damage": 10,
+        "damageText": null,
+        "effect": null,
+        "text": "Deal 10 damage."
+      },
+      {
+        "name": "Fury Punch",
+        "cost": "FF",
+        "damage": 20,
+        "damageText": "20×",
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:furyPunch"
+        },
+        "text": "Flip heads to deal 20 damage per self damage counter."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Common"
+  },
+  {
+    "id": "gym2-73",
+    "setId": "gym2",
+    "number": "73",
+    "name": "Giovanni's Magikarp",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 30,
+    "retreat": 1,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "evolvesFrom": null,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Ancestral Memory",
+        "cost": "W",
+        "damage": 40,
+        "damageText": null,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:ancestralMemory"
+        },
+        "text": "Flip tails to miss; may only use once while Giovanni’s Magikarp remains in play."
+      },
+      {
+        "name": "Flail Around",
+        "cost": "WC",
+        "damage": 10,
+        "damageText": "10×",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 3,
+          "amount": 10,
+          "mode": "replace"
+        },
+        "text": "Flip three coins; deal 10 damage per heads."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Common"
+  },
+  {
+    "id": "gym2-74",
+    "setId": "gym2",
+    "number": "74",
+    "name": "Giovanni's Meowth",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 2,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "evolvesFrom": null,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Cat Fleas",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "status": "confusion",
+            "target": "opponentActive"
+          }
+        },
+        "text": "Flip a coin. On heads, Confuse the defender."
+      },
+      {
+        "name": "Cat Kick",
+        "cost": "CCC",
+        "damage": 30,
+        "damageText": null,
+        "effect": null,
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Common"
+  },
+  {
+    "id": "gym2-75",
+    "setId": "gym2",
+    "number": "75",
+    "name": "Giovanni's Nidoran ♀",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": null,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Horn Thrust",
+        "cost": "G",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "coinAttackGate",
+          "heads": {
+            "type": "noop"
+          }
+        },
+        "text": "Flip a coin. On tails, deal no damage."
+      },
+      {
+        "name": "Double-edge",
+        "cost": "CC",
+        "damage": 30,
+        "damageText": null,
+        "effect": {
+          "type": "selfDamage",
+          "amount": 20
+        },
+        "text": "Do 20 damage to Giovanni's Nidoran female."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Common"
+  },
+  {
+    "id": "gym2-76",
+    "setId": "gym2",
+    "number": "76",
+    "name": "Giovanni's Nidoran ♂",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": null,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Double Kick",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10×",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 2,
+          "amount": 10,
+          "mode": "replace"
+        },
+        "text": "Flip two coins; deal 10 damage per heads."
+      },
+      {
+        "name": "Retaliation",
+        "cost": "G",
+        "damage": 30,
+        "damageText": null,
+        "effect": {
+          "type": "attackRequirement",
+          "condition": {
+            "type": "selfRemainingHpAtMost",
+            "amount": 20
+          }
+        },
+        "text": "Can only use this attack with at least two damage counters on Giovanni's Nidoran male."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Common"
+  },
+  {
+    "id": "gym2-77",
+    "setId": "gym2",
+    "number": "77",
+    "name": "Koga's Ekans",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": null,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Fast-Acting Poison",
+        "cost": "G",
+        "damage": 10,
+        "damageText": null,
+        "effect": {
+          "type": "allHeadsEffect",
+          "coins": 2,
+          "heads": {
+            "type": "sequence",
+            "effects": [
+              {
+                "type": "status",
+                "status": "confusion",
+                "target": "opponentActive"
+              },
+              {
+                "type": "status",
+                "status": "poison",
+                "target": "opponentActive"
+              }
+            ]
+          }
+        },
+        "text": "Flip two coins. If both heads, Confuse and Poison the defender."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Common"
+  },
+  {
+    "id": "gym2-78",
+    "setId": "gym2",
+    "number": "78",
+    "name": "Koga's Grimer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": null,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Sludge Grip",
+        "cost": "G",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "sequence",
+            "effects": [
+              {
+                "type": "forceOpponentSwitch"
+              },
+              {
+                "type": "status",
+                "status": "poison",
+                "target": "opponentActive"
+              }
+            ]
+          }
+        },
+        "text": "Flip heads to switch in one opposing Benched Pokémon and Poison it."
+      },
+      {
+        "name": "Sludge Toss",
+        "cost": "GC",
+        "damage": 20,
+        "damageText": null,
+        "effect": null,
+        "text": "Deal 20 damage."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Common"
+  },
+  {
+    "id": "gym2-79",
+    "setId": "gym2",
+    "number": "79",
+    "name": "Koga's Koffing",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": null,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Smelly Gas",
+        "cost": "G",
+        "damage": 10,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "sequence",
+            "effects": [
+              {
+                "type": "benchDamage",
+                "side": "opponent",
+                "amount": 10,
+                "all": true
+              },
+              {
+                "type": "benchDamage",
+                "side": "self",
+                "amount": 10,
+                "all": true
+              }
+            ]
+          }
+        },
+        "text": "Flip a coin. On heads, deal 10 damage to all Benched Pokémon on both sides."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Common"
+  },
+  {
+    "id": "gym2-80",
+    "setId": "gym2",
+    "number": "80",
+    "name": "Koga's Pidgey",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "evolvesFrom": null,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Peck",
+        "cost": "C",
+        "damage": 10,
+        "damageText": null,
+        "effect": null,
+        "text": ""
+      },
+      {
+        "name": "Sand-attack",
+        "cost": "CCC",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "attackCoinGate",
+          "target": "opponentActive",
+          "duration": "opponentTurn"
+        },
+        "text": "The defender must flip heads to attack successfully next turn."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Common"
+  },
+  {
+    "id": "gym2-81",
+    "setId": "gym2",
+    "number": "81",
+    "name": "Koga's Tangela",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 2,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": null,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Sleep Powder",
+        "cost": "G",
+        "damage": 10,
+        "damageText": null,
+        "effect": {
+          "type": "status",
+          "status": "sleep",
+          "target": "opponentActive"
+        },
+        "text": "Put the defender Asleep."
+      },
+      {
+        "name": "Grasping Vine",
+        "cost": "GC",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "draw",
+            "amount": 2
+          }
+        },
+        "text": "Flip a coin. On heads, draw two cards."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Common"
+  },
+  {
+    "id": "gym2-82",
+    "setId": "gym2",
+    "number": "82",
+    "name": "Koga's Weedle",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": null,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Sting",
+        "cost": "C",
+        "damage": 10,
+        "damageText": null,
+        "effect": null,
+        "text": ""
+      },
+      {
+        "name": "Sharp Stinger",
+        "cost": "GC",
+        "damage": 10,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "status": "poison",
+            "target": "opponentActive"
+          },
+          "tails": {
+            "type": "status",
+            "status": "paralysis",
+            "target": "opponentActive"
+          }
+        },
+        "text": "Heads Poisons the defender; tails Paralyzes it."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Common"
+  },
+  {
+    "id": "gym2-83",
+    "setId": "gym2",
+    "number": "83",
+    "name": "Koga's Zubat",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 0,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": null,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Group Attack",
+        "cost": "GC",
+        "damage": 10,
+        "damageText": "10×",
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:groupAttack"
+        },
+        "text": "Search your deck for Koga’s Zubat to fill free Bench slots, then deal 10 per Koga’s Zubat in play."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Common"
+  },
+  {
+    "id": "gym2-84",
+    "setId": "gym2",
+    "number": "84",
+    "name": "Lt. Surge's Pikachu",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 0,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "evolvesFrom": null,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Quick Attack",
+        "cost": "CC",
+        "damage": 10,
+        "damageText": "10+",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 20
+          }
+        },
+        "text": "Flip a coin. On heads, deal 20 more damage."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Common"
+  },
+  {
+    "id": "gym2-85",
+    "setId": "gym2",
+    "number": "85",
+    "name": "Lt. Surge's Rattata",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 30,
+    "retreat": 0,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "evolvesFrom": null,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Focus Energy",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "nextAttackBonus",
+          "attackName": "Quick Attack",
+          "amount": 10
+        },
+        "text": "Next turn Lt. Surge's Rattata's Quick Attack deals 10 additional base damage."
+      },
+      {
+        "name": "Quick Attack",
+        "cost": "CC",
+        "damage": 10,
+        "damageText": "10+",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 20
+          }
+        },
+        "text": "Flip a coin. On heads, deal 20 more damage."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Common"
+  },
+  {
+    "id": "gym2-86",
+    "setId": "gym2",
+    "number": "86",
+    "name": "Lt. Surge's Voltorb",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "evolvesFrom": null,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Bouncing Ball",
+        "cost": "LC",
+        "damage": 30,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "noop"
+          },
+          "tails": {
+            "type": "selfDamage",
+            "amount": 10
+          }
+        },
+        "text": "Flip a coin. On tails, do 10 damage to Lt. Surge's Voltorb."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Common"
+  },
+  {
+    "id": "gym2-87",
+    "setId": "gym2",
+    "number": "87",
+    "name": "Misty's Horsea",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 0,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "evolvesFrom": null,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Ink Spurt",
+        "cost": "WW",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "attackCoinGate",
+            "target": "opponentActive",
+            "duration": "opponentTurn"
+          }
+        },
+        "text": "Flip heads to make defender flip for every attack until evolved or Benched."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Common"
+  },
+  {
+    "id": "gym2-88",
+    "setId": "gym2",
+    "number": "88",
+    "name": "Misty's Magikarp",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 30,
+    "retreat": 1,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "evolvesFrom": null,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Play Dead",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "preventDamage",
+            "target": "self",
+            "duration": "opponentTurn",
+            "effects": true
+          }
+        },
+        "text": "Flip a coin. On heads, prevent all effects of attacks done to Misty's Magikarp next turn."
+      },
+      {
+        "name": "Leap",
+        "cost": "C",
+        "damage": 10,
+        "damageText": null,
+        "effect": null,
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Common"
+  },
+  {
+    "id": "gym2-89",
+    "setId": "gym2",
+    "number": "89",
+    "name": "Misty's Poliwag",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "evolvesFrom": null,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Bubbles",
+        "cost": "W",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:bubbles"
+        },
+        "text": "Flip tails to prevent Bubbles next turn."
+      },
+      {
+        "name": "Amnesia",
+        "cost": "WW",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:amnesia"
+        },
+        "text": "Choose one defender attack and prevent it next turn."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Common"
+  },
+  {
+    "id": "gym2-90",
+    "setId": "gym2",
+    "number": "90",
+    "name": "Misty's Psyduck",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "evolvesFrom": null,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "ESP",
+        "cost": "P",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:mistyESP"
+        },
+        "text": "Flip three coins; one heads draws one, two heads deals 20, three heads copies defender’s attack."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Common"
+  },
+  {
+    "id": "gym2-91",
+    "setId": "gym2",
+    "number": "91",
+    "name": "Misty's Seel",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "evolvesFrom": null,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Frostbite",
+        "cost": "W",
+        "damage": 10,
+        "damageText": null,
+        "effect": {
+          "type": "lock",
+          "target": "opponentActive",
+          "action": "retreat",
+          "duration": "opponentTurn"
+        },
+        "text": "The defender cannot retreat on its next turn."
+      },
+      {
+        "name": "Mirage",
+        "cost": "WC",
+        "damage": 10,
+        "damageText": null,
+        "effect": {
+          "type": "attackCoinGate",
+          "target": "opponentActive",
+          "duration": "opponentTurn"
+        },
+        "text": "The defender must flip heads to attack successfully next turn."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Common"
+  },
+  {
+    "id": "gym2-92",
+    "setId": "gym2",
+    "number": "92",
+    "name": "Misty's Staryu",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "evolvesFrom": null,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Star Boomerang",
+        "cost": "W",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "returnToHand",
+            "target": "self",
+            "returnBasicEnergy": true
+          }
+        },
+        "text": "Flip a coin. Heads returns Misty's Staryu and all attached cards to your hand after damage."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Common"
+  },
+  {
+    "id": "gym2-93",
+    "setId": "gym2",
+    "number": "93",
+    "name": "Sabrina's Abra",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 0,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": null,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Pound",
+        "cost": "C",
+        "damage": 10,
+        "damageText": null,
+        "effect": null,
+        "text": ""
+      },
+      {
+        "name": "Synchronize",
+        "cost": "PC",
+        "damage": 40,
+        "damageText": null,
+        "effect": {
+          "type": "attackRequirement",
+          "condition": {
+            "type": "equalEnergyCount"
+          }
+        },
+        "text": "You may use this attack only if both Active Pokémon have the same number of attached Energy cards."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Common"
+  },
+  {
+    "id": "gym2-94",
+    "setId": "gym2",
+    "number": "94",
+    "name": "Sabrina's Abra",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": null,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Psyscan",
+        "cost": "P",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "revealHand",
+          "side": "opponent"
+        },
+        "text": "Look at your opponent's hand."
+      },
+      {
+        "name": "Quick Attack",
+        "cost": "P",
+        "damage": 10,
+        "damageText": "10+",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 20
+          }
+        },
+        "text": "Flip a coin. On heads, deal 20 more damage."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Common"
+  },
+  {
+    "id": "gym2-95",
+    "setId": "gym2",
+    "number": "95",
+    "name": "Sabrina's Drowzee",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": null,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Energy Support",
+        "cost": "P",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:energySupport"
+        },
+        "text": "Search deck for Psychic Energy; LuckyDex Energy Zone adaptation returns generated Psychic Energy to hand."
+      },
+      {
+        "name": "Mind Shock",
+        "cost": "PC",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "damageRule",
+          "ignoreWeakness": true,
+          "ignoreResistance": true,
+          "ignoreEffects": true
+        },
+        "text": "Ignore Weakness and Resistance."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Common"
+  },
+  {
+    "id": "gym2-96",
+    "setId": "gym2",
+    "number": "96",
+    "name": "Sabrina's Gastly",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 30,
+    "retreat": 0,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": null,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Lick",
+        "cost": "P",
+        "damage": 10,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "status": "paralysis",
+            "target": "opponentActive"
+          }
+        },
+        "text": "Flip a coin. On heads, Paralyze the defender."
+      },
+      {
+        "name": "Fade Out",
+        "cost": "PP",
+        "damage": 30,
+        "damageText": null,
+        "effect": {
+          "type": "returnToHand",
+          "target": "self",
+          "returnBasicEnergy": true,
+          "discardTools": true
+        },
+        "text": "Return Sabrina's Gastly and its Energy cards to your hand, discarding other attachments."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Common"
+  },
+  {
+    "id": "gym2-97",
+    "setId": "gym2",
+    "number": "97",
+    "name": "Sabrina's Gastly",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": null,
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Suffocating Gas",
+        "cost": "PP",
+        "damage": 30,
+        "damageText": null,
+        "effect": null,
+        "text": "Deal 30 damage."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Gaseous Form",
+        "text": "Sabrina’s Gastly gains 10 maximum HP per Psychic Energy attached.",
+        "type": "passive",
+        "disabledByStatus": false,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:gaseousForm"
+        }
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Common"
+  },
+  {
+    "id": "gym2-98",
+    "setId": "gym2",
+    "number": "98",
+    "name": "Sabrina's Porygon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "evolvesFrom": null,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Sharp Point",
+        "cost": "C",
+        "damage": 10,
+        "damageText": null,
+        "effect": null,
+        "text": ""
+      },
+      {
+        "name": "Barrier Attack",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "modifier",
+          "stat": "damageReduction",
+          "amount": 10,
+          "duration": "opponentTurn",
+          "scope": "self"
+        },
+        "text": "Reduce damage from attacks against Sabrina's Porygon by 10 during your opponent's next turn."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Common"
+  },
+  {
+    "id": "gym2-99",
+    "setId": "gym2",
+    "number": "99",
+    "name": "Sabrina's Psyduck",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "evolvesFrom": null,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Scratch",
+        "cost": "C",
+        "damage": 10,
+        "damageText": null,
+        "effect": null,
+        "text": "Deal 10 damage."
+      },
+      {
+        "name": "Random ESP",
+        "cost": "P",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "gymRule",
+          "rule": "challenge:randomESP"
+        },
+        "text": "Flip heads to Confuse defender; tails misses and Confuses Sabrina’s Psyduck."
+      }
+    ],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Common"
+  },
+  {
+    "id": "gym2-100",
+    "setId": "gym2",
+    "number": "100",
+    "name": "Blaine",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "trainerType": "Item",
+    "text": "Instead of your normal Energy Zone attachment this turn, attach two Fire Energy to one Blaine Pokémon.",
+    "effect": {
+      "type": "gymRule",
+      "rule": "challenge:blaine"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Rare"
+  },
+  {
+    "id": "gym2-101",
+    "setId": "gym2",
+    "number": "101",
+    "name": "Brock's Protection",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "trainerType": "AttachedTrainer",
+    "text": "Attach to a Brock Pokémon. The opponent cannot discard that Pokémon’s Energy with attacks or Trainers.",
+    "effect": {
+      "type": "gymRule",
+      "rule": "challenge:brockProtection"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Rare"
+  },
+  {
+    "id": "gym2-102",
+    "setId": "gym2",
+    "number": "102",
+    "name": "Chaos Gym",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "trainerType": "Stadium",
+    "text": "Stadium. Flip for each non-Stadium Trainer; on tails opponent may play its effects instead.",
+    "effect": {
+      "type": "gymRule",
+      "rule": "challenge:chaosGym"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Rare"
+  },
+  {
+    "id": "gym2-103",
+    "setId": "gym2",
+    "number": "103",
+    "name": "Erika's Kindness",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "trainerType": "Item",
+    "text": "Heal 20 damage from every Pokémon in play, yours and your opponent’s.",
+    "effect": {
+      "type": "sequence",
+      "effects": [
+        {
+          "type": "heal",
+          "target": "selfAll",
+          "amount": 20
+        },
+        {
+          "type": "heal",
+          "target": "opponentAll",
+          "amount": 20
+        }
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Rare"
+  },
+  {
+    "id": "gym2-104",
+    "setId": "gym2",
+    "number": "104",
+    "name": "Giovanni",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "trainerType": "Item",
+    "text": "This turn Giovanni Pokémon may evolve immediately, including on the first turn.",
+    "effect": {
+      "type": "gymRule",
+      "rule": "challenge:giovanni"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Rare"
+  },
+  {
+    "id": "gym2-105",
+    "setId": "gym2",
+    "number": "105",
+    "name": "Giovanni's Last Resort",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "trainerType": "Item",
+    "text": "Heal all damage from a Giovanni Pokémon, then discard your hand.",
+    "effect": {
+      "type": "gymRule",
+      "rule": "challenge:giovanniLastResort"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Rare"
+  },
+  {
+    "id": "gym2-106",
+    "setId": "gym2",
+    "number": "106",
+    "name": "Koga",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "trainerType": "Item",
+    "text": "Attacks from Koga Pokémon that deal damage Poison the defender this turn.",
+    "effect": {
+      "type": "gymRule",
+      "rule": "challenge:koga"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Rare"
+  },
+  {
+    "id": "gym2-107",
+    "setId": "gym2",
+    "number": "107",
+    "name": "Lt. Surge's Secret Plan",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "trainerType": "Item",
+    "text": "Place a face-down hand card on your Bench as a Basic Pokémon; reveal it when it acts or is affected.",
+    "effect": {
+      "type": "gymRule",
+      "rule": "challenge:surgeSecretPlan"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Rare"
+  },
+  {
+    "id": "gym2-108",
+    "setId": "gym2",
+    "number": "108",
+    "name": "Misty's Wish",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "trainerType": "Item",
+    "text": "Look at one Prize. Opponent may allow exchanging it with a hand card; otherwise draw one.",
+    "effect": {
+      "type": "gymRule",
+      "rule": "challenge:mistyWish"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Rare"
+  },
+  {
+    "id": "gym2-109",
+    "setId": "gym2",
+    "number": "109",
+    "name": "Resistance Gym",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "trainerType": "Stadium",
+    "text": "Stadium. Each Pokémon Resistance is reduced by 20.",
+    "effect": {
+      "type": "gymRule",
+      "rule": "challenge:resistanceGym"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Rare"
+  },
+  {
+    "id": "gym2-110",
+    "setId": "gym2",
+    "number": "110",
+    "name": "Sabrina",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "trainerType": "Item",
+    "text": "Move all Energy from one Sabrina Pokémon to another Sabrina Pokémon.",
+    "effect": {
+      "type": "gymRule",
+      "rule": "challenge:sabrina"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Rare"
+  },
+  {
+    "id": "gym2-111",
+    "setId": "gym2",
+    "number": "111",
+    "name": "Blaine's Quiz #2",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "trainerType": "Item",
+    "text": "Show a hand card. Opponent guesses Pokémon/Trainer/Energy; correct guesses draw two for opponent, otherwise you.",
+    "effect": {
+      "type": "gymRule",
+      "rule": "challenge:blainesQuiz2"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "gym2-112",
+    "setId": "gym2",
+    "number": "112",
+    "name": "Blaine's Quiz #3",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "trainerType": "Item",
+    "text": "Show a Pokémon from hand and name an attack. Opponent guesses its name; correct guesses draw three for opponent, otherwise you.",
+    "effect": {
+      "type": "gymRule",
+      "rule": "challenge:blainesQuiz3"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "gym2-113",
+    "setId": "gym2",
+    "number": "113",
+    "name": "Cinnabar City Gym",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "trainerType": "Stadium",
+    "text": "Stadium. Water damage to Blaine Pokémon does not gain Weakness.",
+    "effect": {
+      "type": "gymRule",
+      "rule": "challenge:cinnabarGym"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "gym2-114",
+    "setId": "gym2",
+    "number": "114",
+    "name": "Fuchsia City Gym",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "trainerType": "Stadium",
+    "text": "Stadium. Once per turn, flip heads to return a Koga Pokémon and attachments to its owner’s deck.",
+    "effect": {
+      "type": "stadiumAction",
+      "effect": {
+        "type": "gymRule",
+        "rule": "challenge:fuchsiaGym"
+      }
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "gym2-115",
+    "setId": "gym2",
+    "number": "115",
+    "name": "Koga's Ninja Trick",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "trainerType": "AttachedTrainer",
+    "text": "Attach to Active Koga Pokémon. When attacked, you may switch it before damage. Discard if it goes to Bench.",
+    "effect": {
+      "type": "gymRule",
+      "rule": "challenge:ninjaTrick"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "gym2-116",
+    "setId": "gym2",
+    "number": "116",
+    "name": "Master Ball",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "trainerType": "Item",
+    "text": "Look at the top seven cards of your deck and take one Pokémon; shuffle the rest back.",
+    "effect": {
+      "type": "gymRule",
+      "rule": "challenge:masterBall"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "gym2-117",
+    "setId": "gym2",
+    "number": "117",
+    "name": "Max Revive",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "trainerType": "Item",
+    "text": "Discard two Energy cards from hand and Bench a Basic Pokémon from discard.",
+    "effect": {
+      "type": "gymRule",
+      "rule": "challenge:maxRevive"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "gym2-118",
+    "setId": "gym2",
+    "number": "118",
+    "name": "Misty's Tears",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "trainerType": "Item",
+    "text": "Discard one other hand card to take up to two Water Energy cards into your hand.",
+    "effect": {
+      "type": "gymRule",
+      "rule": "challenge:mistyTears"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "gym2-119",
+    "setId": "gym2",
+    "number": "119",
+    "name": "Rocket's Minefield Gym",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "trainerType": "Stadium",
+    "text": "Stadium. Benching a Basic Pokémon from hand triggers a coin flip; tails damages that Pokémon.",
+    "effect": {
+      "type": "gymRule",
+      "rule": "challenge:minefieldGym"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "gym2-120",
+    "setId": "gym2",
+    "number": "120",
+    "name": "Rocket's Secret Experiment",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "trainerType": "Item",
+    "text": "Flip heads to search your deck for any card. Tails locks your Trainers until next turn ends.",
+    "effect": {
+      "type": "coinFlip",
+      "heads": {
+        "type": "searchChosen",
+        "source": "deck",
+        "amount": 1
+      },
+      "tails": {
+        "type": "actionLock",
+        "side": "self",
+        "cardType": "Trainer",
+        "duration": "opponentTurn"
+      }
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "gym2-121",
+    "setId": "gym2",
+    "number": "121",
+    "name": "Sabrina's Psychic Control",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "trainerType": "Item",
+    "text": "Flip heads to play the effect of a Trainer in your opponent’s discard (without moving it).",
+    "effect": {
+      "type": "gymRule",
+      "rule": "challenge:psychicControl"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "gym2-122",
+    "setId": "gym2",
+    "number": "122",
+    "name": "Saffron City Gym",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "trainerType": "Stadium",
+    "text": "Stadium. During your turn you may return Basic Energy attached to Sabrina Pokémon to hand.",
+    "effect": {
+      "type": "stadiumAction",
+      "effect": {
+        "type": "gymRule",
+        "rule": "challenge:saffronGym"
+      }
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "gym2-123",
+    "setId": "gym2",
+    "number": "123",
+    "name": "Viridian City Gym",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "trainerType": "Stadium",
+    "text": "Stadium. Whenever a Giovanni Pokémon evolves, heal 20 damage from it.",
+    "effect": {
+      "type": "gymRule",
+      "rule": "challenge:viridianGym"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Uncommon"
+  },
+  {
+    "id": "gym2-124",
+    "setId": "gym2",
+    "number": "124",
+    "name": "Fervor",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "trainerType": "Item",
+    "text": "Reveal the top three cards of your deck; take Fire Energy, discard the rest.",
+    "effect": {
+      "type": "gymRule",
+      "rule": "challenge:fervor"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Common"
+  },
+  {
+    "id": "gym2-125",
+    "setId": "gym2",
+    "number": "125",
+    "name": "Transparent Walls",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "trainerType": "Item",
+    "text": "Until the end of your opponent’s next turn, prevent all attack damage to your Benched Pokémon; other attack effects still apply.",
+    "effect": {
+      "type": "preventDamage",
+      "target": "selfBenchAll",
+      "duration": "opponentTurn"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Common"
+  },
+  {
+    "id": "gym2-126",
+    "setId": "gym2",
+    "number": "126",
+    "name": "Warp Point",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "trainerType": "Item",
+    "text": "Opponent switches their Active with a Benched Pokémon, then you do the same.",
+    "effect": {
+      "type": "gymRule",
+      "rule": "challenge:warpPoint"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "Common"
+  },
+  {
+    "id": "gym2-127",
+    "setId": "gym2",
+    "number": "127",
+    "name": "Fighting Energy",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "energy",
+    "basicEnergy": true,
+    "subtype": "Fighting",
+    "types": [
+      "Fighting"
+    ],
+    "battleEnabled": false,
+    "deckEligible": false,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "No Rarity"
+  },
+  {
+    "id": "gym2-128",
+    "setId": "gym2",
+    "number": "128",
+    "name": "Fire Energy",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "energy",
+    "basicEnergy": true,
+    "subtype": "Fire",
+    "types": [
+      "Fire"
+    ],
+    "battleEnabled": false,
+    "deckEligible": false,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "No Rarity"
+  },
+  {
+    "id": "gym2-129",
+    "setId": "gym2",
+    "number": "129",
+    "name": "Grass Energy",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "energy",
+    "basicEnergy": true,
+    "subtype": "Grass",
+    "types": [
+      "Grass"
+    ],
+    "battleEnabled": false,
+    "deckEligible": false,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "No Rarity"
+  },
+  {
+    "id": "gym2-130",
+    "setId": "gym2",
+    "number": "130",
+    "name": "Lightning Energy",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "energy",
+    "basicEnergy": true,
+    "subtype": "Lightning",
+    "types": [
+      "Lightning"
+    ],
+    "battleEnabled": false,
+    "deckEligible": false,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "No Rarity"
+  },
+  {
+    "id": "gym2-131",
+    "setId": "gym2",
+    "number": "131",
+    "name": "Psychic Energy",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "energy",
+    "basicEnergy": true,
+    "subtype": "Psychic",
+    "types": [
+      "Psychic"
+    ],
+    "battleEnabled": false,
+    "deckEligible": false,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "No Rarity"
+  },
+  {
+    "id": "gym2-132",
+    "setId": "gym2",
+    "number": "132",
+    "name": "Water Energy",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "energy",
+    "basicEnergy": true,
+    "subtype": "Water",
+    "types": [
+      "Water"
+    ],
+    "battleEnabled": false,
+    "deckEligible": false,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "rarity": "No Rarity"
+  }
+]

@@ -1,0 +1,8178 @@
+[
+  {
+    "id": "bwp-BW01",
+    "name": "Snivy",
+    "hp": 60,
+    "types": [
+      "Grass"
+    ],
+    "retreat": 1,
+    "weakness": "Fire",
+    "resistance": "Water",
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Slam",
+        "cost": "GC",
+        "damage": 0,
+        "damageText": "20×",
+        "text": "Flip 2 coins. This attack does 20 damage times the number of heads.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 2,
+          "amount": 20,
+          "mode": "replace"
+        }
+      }
+    ],
+    "setId": "bwp",
+    "number": "BW01",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "subtype": "Grass",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fire",
+        "value": "×2"
+      }
+    ],
+    "resistanceValue": "-20",
+    "resistances": [
+      {
+        "type": "Water",
+        "value": "-20"
+      }
+    ],
+    "abilities": [],
+    "tags": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "mcd11-1"
+  },
+  {
+    "id": "bwp-BW02",
+    "name": "Tepig",
+    "hp": 70,
+    "types": [
+      "Fire"
+    ],
+    "retreat": 2,
+    "weakness": "Water",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Ember",
+        "cost": "RC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "Discard an Energy attached to this Pokémon.",
+        "effect": {
+          "type": "discardEnergyCard",
+          "amount": 1,
+          "target": "self"
+        }
+      }
+    ],
+    "setId": "bwp",
+    "number": "BW02",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "subtype": "Fire",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Water",
+        "value": "×2"
+      }
+    ],
+    "resistanceValue": null,
+    "resistances": [],
+    "abilities": [],
+    "tags": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Fire"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "mcd11-3"
+  },
+  {
+    "id": "bwp-BW03",
+    "name": "Oshawott",
+    "hp": 60,
+    "types": [
+      "Water"
+    ],
+    "retreat": 1,
+    "weakness": "Lightning",
+    "resistance": null,
+    "stage": "Basic",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Water Pulse",
+        "cost": "WC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Flip a coin. If heads, the Defending Pokémon is now Asleep.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "sleep"
+          }
+        }
+      }
+    ],
+    "setId": "bwp",
+    "number": "BW03",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "subtype": "Water",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Lightning",
+        "value": "×2"
+      }
+    ],
+    "resistanceValue": null,
+    "resistances": [],
+    "abilities": [],
+    "tags": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "status"
+      ],
+      "synergy": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "mcd11-4"
+  },
+  {
+    "id": "bwp-BW004",
+    "setId": "bwp",
+    "number": "BW004",
+    "name": "Reshiram",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "hp": 130,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Water",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Outrage",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20+",
+        "text": "Does 10 more damage for each damage counter on this Pokémon.",
+        "effect": {
+          "type": "damageFromDamage",
+          "source": "self",
+          "amount": 1
+        }
+      },
+      {
+        "name": "Blue Flare",
+        "cost": "RRC",
+        "damage": 120,
+        "damageText": "120",
+        "text": "Discard 2 Fire Energy attached to this Pokémon.",
+        "effect": {
+          "type": "discardEnergyCard",
+          "amount": 2,
+          "target": "self",
+          "energyType": "Fire",
+          "strictEnergyType": true,
+          "chooseEachEnergy": true
+        }
+      }
+    ],
+    "abilities": [],
+    "tags": [],
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "ramp",
+        "control"
+      ],
+      "synergy": [
+        "ramp",
+        "control"
+      ],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Fire"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "bw1-26"
+  },
+  {
+    "id": "bwp-BW005",
+    "setId": "bwp",
+    "number": "BW005",
+    "name": "Zekrom",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "hp": 130,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Outrage",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20+",
+        "text": "Does 10 more damage for each damage counter on this Pokémon.",
+        "effect": {
+          "type": "damageFromDamage",
+          "source": "self",
+          "amount": 1
+        }
+      },
+      {
+        "name": "Bolt Strike",
+        "cost": "LLC",
+        "damage": 120,
+        "damageText": "120",
+        "text": "This Pokémon does 40 damage to itself.",
+        "effect": {
+          "type": "selfDamage",
+          "amount": 40
+        }
+      }
+    ],
+    "abilities": [],
+    "tags": [],
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "bw1-47"
+  },
+  {
+    "id": "bwp-BW09",
+    "setId": "bwp",
+    "number": "BW09",
+    "name": "Zoroark",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Stage 1",
+    "hp": 100,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "evolvesFrom": "Zorua",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistance": "Psychic",
+    "resistanceValue": "-20",
+    "resistances": [
+      {
+        "type": "Psychic",
+        "value": "-20"
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Nasty Plot",
+        "cost": "D",
+        "damage": 0,
+        "damageText": null,
+        "text": "Search your deck for a card and put it into your hand. Shuffle your deck afterward.",
+        "effect": {
+          "type": "searchChosen",
+          "source": "deck",
+          "amount": 1,
+          "filter": {}
+        }
+      },
+      {
+        "name": "Foul Play",
+        "cost": "CC",
+        "damage": 0,
+        "damageText": null,
+        "text": "Choose 1 of the Defending Pokémon's attacks and use it as this attack.",
+        "effect": {
+          "type": "copyAttack",
+          "source": "opponentActive"
+        }
+      }
+    ],
+    "abilities": [],
+    "tags": [],
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "search"
+      ],
+      "synergy": [
+        "draw",
+        "search"
+      ],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredEnergyTypes": [
+        "Darkness"
+      ],
+      "preferredPartners": [
+        "Zorua"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "bw1-71"
+  },
+  {
+    "id": "bwp-BW15",
+    "setId": "bwp",
+    "number": "BW15",
+    "name": "Pidove",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "hp": 50,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Lightning",
+        "value": "×2"
+      }
+    ],
+    "resistance": "Fighting",
+    "resistanceValue": "-20",
+    "resistances": [
+      {
+        "type": "Fighting",
+        "value": "-20"
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Gust",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "tags": [],
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "bw2-80"
+  },
+  {
+    "id": "bwp-BW17",
+    "setId": "bwp",
+    "number": "BW17",
+    "name": "Ducklett",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "hp": 60,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Lightning",
+        "value": "×2"
+      }
+    ],
+    "resistance": "Fighting",
+    "resistanceValue": "-20",
+    "resistances": [
+      {
+        "type": "Fighting",
+        "value": "-20"
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Water Gun",
+        "cost": "W",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "tags": [],
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "bw1-36"
+  },
+  {
+    "id": "bwp-BW20",
+    "setId": "bwp",
+    "number": "BW20",
+    "name": "Serperior",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Stage 2",
+    "hp": 130,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": "Servine",
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fire",
+        "value": "×2"
+      }
+    ],
+    "resistance": "Water",
+    "resistanceValue": "-20",
+    "resistances": [
+      {
+        "type": "Water",
+        "value": "-20"
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Leaf Tornado",
+        "cost": "GC",
+        "damage": 60,
+        "damageText": "60",
+        "text": "Move as many Grass Energy attached to your Pokémon to your other Pokémon in any way you like.",
+        "effect": {
+          "type": "redistributeEnergy",
+          "allowedEnergyTypes": [
+            "Grass"
+          ],
+          "includeSpecialEnergy": true
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Royal Heal",
+        "text": "At any time between turns, heal 10 damage from each of your Pokémon.",
+        "type": "triggered",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "event": "checkup",
+        "effect": {
+          "type": "neoRule",
+          "rule": "bw1:royalHeal"
+        }
+      }
+    ],
+    "tags": [],
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "ramp",
+        "heal",
+        "control"
+      ],
+      "synergy": [
+        "ramp",
+        "heal",
+        "control"
+      ],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "preferredPartners": [
+        "Servine"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "bw1-6"
+  },
+  {
+    "id": "bwp-BW21",
+    "setId": "bwp",
+    "number": "BW21",
+    "name": "Emboar",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Stage 2",
+    "hp": 150,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "evolvesFrom": "Pignite",
+    "retreat": 4,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Water",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Heat Crash",
+        "cost": "RRCC",
+        "damage": 80,
+        "damageText": "80",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Inferno Fandango",
+        "text": "As often as you like during your turn (before your attack), you may attach a Fire Energy card from your hand to 1 of your Pokémon.",
+        "type": "activated",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "oncePerTurn": false,
+        "effect": {
+          "type": "neoRule",
+          "rule": "bw1:infernoFandango"
+        }
+      }
+    ],
+    "tags": [],
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "ramp"
+      ],
+      "synergy": [
+        "ramp"
+      ],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Fire"
+      ],
+      "preferredPartners": [
+        "Pignite"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "bw1-20"
+  },
+  {
+    "id": "bwp-BW22",
+    "setId": "bwp",
+    "number": "BW22",
+    "name": "Samurott",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Stage 2",
+    "hp": 140,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "evolvesFrom": "Dewott",
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Lightning",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Hydro Pump",
+        "cost": "CCC",
+        "damage": 70,
+        "damageText": "70+",
+        "text": "Does 10 more damage for each Water Energy attached to this Pokémon.",
+        "effect": {
+          "type": "energyDamage",
+          "source": "self",
+          "energyType": "Water",
+          "amount": 10,
+          "mode": "add"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Shell Armor",
+        "text": "Any damage done to this Pokémon by attacks is reduced by 20 (after applying Weakness and Resistance).",
+        "type": "passive",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "effect": {
+          "type": "modifier",
+          "stat": "damageReduction",
+          "amount": 20,
+          "scope": "self",
+          "duration": "whileInPlay"
+        }
+      }
+    ],
+    "tags": [],
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "ramp"
+      ],
+      "synergy": [
+        "ramp"
+      ],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [
+        "Dewott"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "bw1-32"
+  },
+  {
+    "id": "bwp-BW23",
+    "setId": "bwp",
+    "number": "BW23",
+    "name": "Reshiram",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "hp": 130,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Water",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Outrage",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20+",
+        "text": "Does 10 more damage for each damage counter on this Pokémon.",
+        "effect": {
+          "type": "damageFromDamage",
+          "source": "self",
+          "amount": 1
+        }
+      },
+      {
+        "name": "Blue Flare",
+        "cost": "RRC",
+        "damage": 120,
+        "damageText": "120",
+        "text": "Discard 2 Fire Energy attached to this Pokémon.",
+        "effect": {
+          "type": "discardEnergyCard",
+          "amount": 2,
+          "target": "self",
+          "energyType": "Fire",
+          "strictEnergyType": true,
+          "chooseEachEnergy": true
+        }
+      }
+    ],
+    "abilities": [],
+    "tags": [],
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "ramp",
+        "control"
+      ],
+      "synergy": [
+        "ramp",
+        "control"
+      ],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Fire"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "bw1-26"
+  },
+  {
+    "id": "bwp-BW24",
+    "setId": "bwp",
+    "number": "BW24",
+    "name": "Zekrom",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "hp": 130,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Outrage",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20+",
+        "text": "Does 10 more damage for each damage counter on this Pokémon.",
+        "effect": {
+          "type": "damageFromDamage",
+          "source": "self",
+          "amount": 1
+        }
+      },
+      {
+        "name": "Bolt Strike",
+        "cost": "LLC",
+        "damage": 120,
+        "damageText": "120",
+        "text": "This Pokémon does 40 damage to itself.",
+        "effect": {
+          "type": "selfDamage",
+          "amount": 40
+        }
+      }
+    ],
+    "abilities": [],
+    "tags": [],
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "bw1-47"
+  },
+  {
+    "id": "bwp-BW32",
+    "setId": "bwp",
+    "number": "BW32",
+    "name": "Victini",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "hp": 60,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Water",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Stored Power",
+        "cost": "RC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "Move all Energy attached to this Pokémon to 1 of your Benched Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "bw3:storedPower"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Victory Star",
+        "text": "Once during your turn, after you flip any coins for an attack, you may ignore all effects of those coin flips and being flipping those coins again. You can't use more than 1 Victory Star Ability each turn.",
+        "type": "passive",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "effect": {
+          "type": "coinReroll",
+          "scope": "attack"
+        }
+      }
+    ],
+    "tags": [],
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "ramp",
+        "control"
+      ],
+      "synergy": [
+        "ramp",
+        "control"
+      ],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Fire"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "bw3-14"
+  },
+  {
+    "id": "bwp-BW36",
+    "setId": "bwp",
+    "number": "BW36",
+    "name": "Reshiram-EX",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "hp": 180,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Water",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Glinting Claw",
+        "cost": "RCC",
+        "damage": 50,
+        "damageText": "50+",
+        "text": "Flip a coin. If heads, this attack does 30 more damage.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 30
+          }
+        }
+      },
+      {
+        "name": "Brave Fire",
+        "cost": "RRCC",
+        "damage": 150,
+        "damageText": "150",
+        "text": "Flip a coin. If tails, this Pokémon does 50 damage to itself.",
+        "effect": {
+          "type": "coinFlip",
+          "tails": {
+            "type": "selfDamage",
+            "amount": 50
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "tags": [
+      "pokemon-ex"
+    ],
+    "prizeCards": 2,
+    "pokemonEX": true,
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Fire"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "bw4-22"
+  },
+  {
+    "id": "bwp-BW37",
+    "setId": "bwp",
+    "number": "BW37",
+    "name": "Kyurem-EX",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "hp": 180,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Metal",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Frozen Wings",
+        "cost": "WCC",
+        "damage": 60,
+        "damageText": "60",
+        "text": "Discard a Special Energy attached to the Defending Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "bw4:frozenWings"
+        }
+      },
+      {
+        "name": "Hail Blizzard",
+        "cost": "WWCC",
+        "damage": 120,
+        "damageText": "120",
+        "text": "This Pokémon can't use Hail Blizzard during your next turn.",
+        "effect": {
+          "type": "lock",
+          "action": "attack",
+          "attackName": "Hail Blizzard",
+          "target": "self",
+          "duration": "nextOwnTurn"
+        }
+      }
+    ],
+    "abilities": [],
+    "tags": [
+      "pokemon-ex"
+    ],
+    "prizeCards": 2,
+    "pokemonEX": true,
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "ramp",
+        "control"
+      ],
+      "synergy": [
+        "ramp",
+        "control"
+      ],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "bw4-38"
+  },
+  {
+    "id": "bwp-BW38",
+    "setId": "bwp",
+    "number": "BW38",
+    "name": "Zekrom-EX",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "hp": 180,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Glinting Claw",
+        "cost": "LCC",
+        "damage": 50,
+        "damageText": "50+",
+        "text": "Flip a coin. If heads, this attack does 30 more damage.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 30
+          }
+        }
+      },
+      {
+        "name": "Strong Volt",
+        "cost": "LLCC",
+        "damage": 150,
+        "damageText": "150",
+        "text": "Discard 2 Energy attached to this Pokémon.",
+        "effect": {
+          "type": "discardEnergyCard",
+          "amount": 2,
+          "target": "self",
+          "chooseEachEnergy": true
+        }
+      }
+    ],
+    "abilities": [],
+    "tags": [
+      "pokemon-ex"
+    ],
+    "prizeCards": 2,
+    "pokemonEX": true,
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "ramp",
+        "control"
+      ],
+      "synergy": [
+        "ramp",
+        "control"
+      ],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "bw4-51"
+  },
+  {
+    "id": "bwp-BW40",
+    "setId": "bwp",
+    "number": "BW40",
+    "name": "Volcarona",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Stage 1",
+    "hp": 110,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "evolvesFrom": "Larvesta",
+    "retreat": 3,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Water",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Burning Wind",
+        "cost": "RCC",
+        "damage": 70,
+        "damageText": "70",
+        "text": "You may discard an Energy attached to this Pokémon. If you do, the Defending Pokémon is now Burned.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "bw5:burningWind"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Scorching Scales",
+        "text": "Put 4 damage counters instead of 2 on your opponent's Burned Pokémon between turns.",
+        "type": "passive",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "effect": {
+          "type": "neoRule",
+          "rule": "bw5:scorchingScales"
+        }
+      }
+    ],
+    "tags": [],
+    "prizeCards": 1,
+    "pokemonEX": false,
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "ramp",
+        "status",
+        "control"
+      ],
+      "synergy": [
+        "ramp",
+        "status",
+        "control"
+      ],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Fire"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Larvesta"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "bw5-22"
+  },
+  {
+    "id": "bwp-BW43",
+    "setId": "bwp",
+    "number": "BW43",
+    "name": "Landorus",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "hp": 110,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Water",
+        "value": "×2"
+      }
+    ],
+    "resistance": "Lightning",
+    "resistanceValue": "-20",
+    "resistances": [
+      {
+        "type": "Lightning",
+        "value": "-20"
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Abundant Harvest",
+        "cost": "F",
+        "damage": 0,
+        "damageText": null,
+        "text": "Attach a basic Energy card from your discard pile to this Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "bw3:abundantHarvest"
+        }
+      },
+      {
+        "name": "Gaia Hammer",
+        "cost": "FFC",
+        "damage": 80,
+        "damageText": "80",
+        "text": "Does 10 damage to each Benched Pokémon (both yours and your opponent's). (Don't apply Weakness and Resistance for Benched Pokémon.)",
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "benchDamage",
+              "amount": 10,
+              "side": "opponent",
+              "all": true
+            },
+            {
+              "type": "benchDamage",
+              "amount": 10,
+              "side": "self",
+              "all": true
+            }
+          ]
+        }
+      }
+    ],
+    "abilities": [],
+    "tags": [],
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "ramp",
+        "control"
+      ],
+      "synergy": [
+        "ramp",
+        "control"
+      ],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "preferredEnergyTypes": [
+        "Fighting"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "bw3-74"
+  },
+  {
+    "id": "bwp-BW44",
+    "setId": "bwp",
+    "number": "BW44",
+    "name": "Kyurem",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "hp": 130,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Metal",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Outrage",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20+",
+        "text": "Does 10 more damage for each damage counter on this Pokémon.",
+        "effect": {
+          "type": "damageFromDamage",
+          "source": "self",
+          "amount": 1
+        }
+      },
+      {
+        "name": "Glaciate",
+        "cost": "WWC",
+        "damage": 0,
+        "damageText": null,
+        "text": "This attack does 30 damage to each of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)",
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "damage",
+              "target": "opponentActive",
+              "amount": 30
+            },
+            {
+              "type": "benchDamage",
+              "amount": 30,
+              "side": "opponent",
+              "all": true
+            }
+          ]
+        }
+      }
+    ],
+    "abilities": [],
+    "tags": [],
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "bw3-34"
+  },
+  {
+    "id": "bwp-BW45",
+    "setId": "bwp",
+    "number": "BW45",
+    "name": "Mewtwo-EX",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "hp": 170,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Psychic",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "X Ball",
+        "cost": "CC",
+        "damage": 0,
+        "damageText": "20×",
+        "text": "Does 20 damage times the amount of Energy attached to this Pokémon and the Defending Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "bw4:xBall"
+        }
+      },
+      {
+        "name": "Psydrive",
+        "cost": "PPC",
+        "damage": 120,
+        "damageText": "120",
+        "text": "Discard an Energy attached to this Pokémon.",
+        "effect": {
+          "type": "discardEnergyCard",
+          "amount": 1,
+          "target": "self"
+        }
+      }
+    ],
+    "abilities": [],
+    "tags": [
+      "pokemon-ex"
+    ],
+    "prizeCards": 2,
+    "pokemonEX": true,
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "ramp",
+        "control"
+      ],
+      "synergy": [
+        "ramp",
+        "control"
+      ],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "bw4-54"
+  },
+  {
+    "id": "bwp-BW46",
+    "setId": "bwp",
+    "number": "BW46",
+    "name": "Darkrai-EX",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "hp": 180,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistance": "Psychic",
+    "resistanceValue": "-20",
+    "resistances": [
+      {
+        "type": "Psychic",
+        "value": "-20"
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Night Spear",
+        "cost": "DDC",
+        "damage": 90,
+        "damageText": "90",
+        "text": "Does 30 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)",
+        "effect": {
+          "type": "benchDamage",
+          "amount": 30,
+          "side": "opponent"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Dark Cloak",
+        "text": "Each of your Pokémon that has any Darkness Energy attached to it has no Retreat Cost.",
+        "type": "passive",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "effect": {
+          "type": "neoRule",
+          "rule": "bw5:darkCloak"
+        }
+      }
+    ],
+    "tags": [
+      "pokemon-ex"
+    ],
+    "prizeCards": 2,
+    "pokemonEX": true,
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "ramp"
+      ],
+      "synergy": [
+        "ramp"
+      ],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredEnergyTypes": [
+        "Darkness"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "bw5-63"
+  },
+  {
+    "id": "bwp-BW47",
+    "setId": "bwp",
+    "number": "BW47",
+    "name": "Rayquaza-EX",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "hp": 170,
+    "types": [
+      "Dragon"
+    ],
+    "subtype": "Dragon",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Dragon",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Dragon",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Celestial Roar",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Discard the top 3 cards of your deck. If any of those cards are Energy cards, attach them to this Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "bw6:celestialRoar"
+        }
+      },
+      {
+        "name": "Dragon Burst",
+        "cost": "RL",
+        "damage": 0,
+        "damageText": "60×",
+        "text": "Discard all basic Fire Energy or all basic Lightning Energy attached to this Pokémon. This attack does 60 damage times the number of Energy you discarded.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "bw6:dragonBurst"
+        }
+      }
+    ],
+    "abilities": [],
+    "tags": [
+      "pokemon-ex"
+    ],
+    "prizeCards": 2,
+    "noPrize": false,
+    "pokemonEX": true,
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "ramp",
+        "control"
+      ],
+      "synergy": [
+        "ramp",
+        "control"
+      ],
+      "energyTypes": [
+        "Fire",
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Fire",
+        "Lightning"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "bw6-85"
+  },
+  {
+    "id": "bwp-BW48",
+    "setId": "bwp",
+    "number": "BW48",
+    "name": "Altaria",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Stage 1",
+    "hp": 70,
+    "types": [
+      "Dragon"
+    ],
+    "subtype": "Dragon",
+    "evolvesFrom": "Swablu",
+    "retreat": 1,
+    "weakness": "Dragon",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Dragon",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Glide",
+        "cost": "WMC",
+        "damage": 40,
+        "damageText": "40",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Fight Song",
+        "text": "Your Dragon Pokémon's attacks do 20 more damage to the Active Pokémon (before applying Weakness and Resistance).",
+        "type": "passive",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "effect": {
+          "type": "neoRule",
+          "rule": "bw6:fightSong"
+        }
+      }
+    ],
+    "tags": [],
+    "prizeCards": 1,
+    "noPrize": false,
+    "pokemonEX": false,
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Water",
+        "Metal"
+      ],
+      "preferredEnergyTypes": [
+        "Water",
+        "Metal"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Swablu"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "bw6-84"
+  },
+  {
+    "id": "bwp-BW51",
+    "setId": "bwp",
+    "number": "BW51",
+    "name": "Crobat",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [
+      "team-plasma"
+    ],
+    "teamPlasma": true,
+    "stage": "Stage 2",
+    "hp": 130,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": "Golbat",
+    "retreat": 0,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Lightning",
+        "value": "×2"
+      }
+    ],
+    "resistance": "Fighting",
+    "resistanceValue": "-20",
+    "resistances": [
+      {
+        "type": "Fighting",
+        "value": "-20"
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Ultra-Toxic Fang",
+        "cost": "PCC",
+        "damage": 40,
+        "damageText": "40",
+        "text": "The Defending Pokémon is now Poisoned. Put 4 damage counters instead of 1 on this Pokémon between turns.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "bw8:ultraToxicFang"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Night Sight",
+        "text": "Once during your turn (before your attack), you may draw a card.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "draw",
+          "amount": 1
+        }
+      }
+    ],
+    "prizeCards": 1,
+    "pokemonEX": false,
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "status"
+      ],
+      "synergy": [
+        "draw",
+        "status",
+        "plasma"
+      ],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Golbat"
+      ],
+      "inflicts": [],
+      "payoffs": [
+        "plasma"
+      ]
+    },
+    "reprintOf": "bw8-55"
+  },
+  {
+    "id": "bwp-BW53",
+    "setId": "bwp",
+    "number": "BW53",
+    "name": "Flygon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Stage 2",
+    "hp": 140,
+    "types": [
+      "Dragon"
+    ],
+    "subtype": "Dragon",
+    "evolvesFrom": "Vibrava",
+    "retreat": 1,
+    "weakness": "Dragon",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Dragon",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Flying Beatdown",
+        "cost": "GFCC",
+        "damage": 80,
+        "damageText": "80",
+        "text": "You may discard a Grass Energy and a Fighting Energy attached to this Pokémon. If you do, the Defending Pokémon is now Paralyzed.",
+        "allowAsleep": false,
+        "effect": {
+          "type": "neoRule",
+          "rule": "bw7:flyingBeatdown"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Sand Slammer",
+        "text": "At any time between turns, if this Pokémon is your Active Pokémon, put 1 damage counter on each of your opponent's Pokémon.",
+        "type": "triggered",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "event": "checkup",
+        "activeOnly": true,
+        "effect": {
+          "type": "neoRule",
+          "rule": "bw7:sandSlammer"
+        }
+      }
+    ],
+    "tags": [],
+    "prizeCards": 1,
+    "pokemonEX": false,
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "ramp",
+        "status",
+        "control"
+      ],
+      "synergy": [
+        "ramp",
+        "status",
+        "control"
+      ],
+      "energyTypes": [
+        "Grass",
+        "Fighting"
+      ],
+      "preferredEnergyTypes": [
+        "Grass",
+        "Fighting"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Vibrava"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "bw7-99"
+  },
+  {
+    "id": "bwp-BW58",
+    "setId": "bwp",
+    "number": "BW58",
+    "name": "Black Kyurem",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "hp": 130,
+    "types": [
+      "Dragon"
+    ],
+    "subtype": "Dragon",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Dragon",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Dragon",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Dual Claw",
+        "cost": "LC",
+        "damage": 0,
+        "damageText": "20×",
+        "text": "Flip 2 coins. This attack does 20 damage times the number of heads.",
+        "allowAsleep": false,
+        "effect": {
+          "type": "coinDamage",
+          "coins": 2,
+          "amount": 20,
+          "mode": "replace"
+        }
+      },
+      {
+        "name": "Flash Freeze",
+        "cost": "WLCC",
+        "damage": 100,
+        "damageText": "100",
+        "text": "Discard an Energy attached to this Pokémon.",
+        "allowAsleep": false,
+        "effect": {
+          "type": "discardEnergyCard",
+          "target": "self",
+          "amount": 1
+        }
+      }
+    ],
+    "abilities": [],
+    "tags": [],
+    "prizeCards": 1,
+    "pokemonEX": false,
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "ramp",
+        "control"
+      ],
+      "synergy": [
+        "ramp",
+        "control"
+      ],
+      "energyTypes": [
+        "Lightning",
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning",
+        "Water"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "bw7-100"
+  },
+  {
+    "id": "bwp-BW59",
+    "setId": "bwp",
+    "number": "BW59",
+    "name": "White Kyurem",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "hp": 130,
+    "types": [
+      "Dragon"
+    ],
+    "subtype": "Dragon",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Dragon",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Dragon",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Damage Rush",
+        "cost": "RC",
+        "damage": 0,
+        "damageText": "20×",
+        "text": "Flip a coin until you get tails. This attack does 20 damage times the number of heads.",
+        "allowAsleep": false,
+        "effect": {
+          "type": "coinDamage",
+          "coins": "untilTails",
+          "amount": 20,
+          "mode": "replace"
+        }
+      },
+      {
+        "name": "Cold Fire",
+        "cost": "RWCC",
+        "damage": 80,
+        "damageText": "80+",
+        "text": "Flip a coin. If heads, this attack does 40 more damage.",
+        "allowAsleep": false,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 40
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "tags": [],
+    "prizeCards": 1,
+    "pokemonEX": false,
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fire",
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Fire",
+        "Water"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "bw7-102"
+  },
+  {
+    "id": "bwp-BW61",
+    "setId": "bwp",
+    "number": "BW61",
+    "name": "Keldeo-EX",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "hp": 170,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Grass",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Secret Sword",
+        "cost": "CCC",
+        "damage": 50,
+        "damageText": "50+",
+        "text": "Does 20 more damage for each Water Energy attached to this Pokémon.",
+        "allowAsleep": false,
+        "effect": {
+          "type": "energyDamage",
+          "source": "self",
+          "energyType": "Water",
+          "amount": 20,
+          "mode": "add"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Rush In",
+        "text": "Once during your turn (before your attack), if this Pokémon is on your Bench, you may switch this Pokémon with your Active Pokémon.",
+        "type": "activated",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "oncePerTurn": true,
+        "effect": {
+          "type": "neoRule",
+          "rule": "bw7:rushIn"
+        }
+      }
+    ],
+    "tags": [
+      "pokemon-ex"
+    ],
+    "prizeCards": 2,
+    "pokemonEX": true,
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "ramp"
+      ],
+      "synergy": [
+        "ramp"
+      ],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "bw7-49"
+  },
+  {
+    "id": "bwp-BW62",
+    "setId": "bwp",
+    "number": "BW62",
+    "name": "Black Kyurem-EX",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "hp": 180,
+    "types": [
+      "Dragon"
+    ],
+    "subtype": "Dragon",
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Dragon",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Dragon",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Dragon Fang",
+        "cost": "LCC",
+        "damage": 60,
+        "damageText": "60",
+        "text": "Flip a coin. If heads, the Defending Pokémon is now Paralyzed.",
+        "allowAsleep": false,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          }
+        }
+      },
+      {
+        "name": "Freeze Shock",
+        "cost": "WLLC",
+        "damage": 150,
+        "damageText": "150",
+        "text": "This Pokémon can't attack during your next turn.",
+        "allowAsleep": false,
+        "effect": {
+          "type": "lock",
+          "action": "attack",
+          "target": "self",
+          "duration": "nextOwnTurn"
+        }
+      }
+    ],
+    "abilities": [],
+    "tags": [
+      "pokemon-ex"
+    ],
+    "prizeCards": 2,
+    "pokemonEX": true,
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "status"
+      ],
+      "synergy": [
+        "status"
+      ],
+      "energyTypes": [
+        "Lightning",
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning",
+        "Water"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "bw7-101"
+  },
+  {
+    "id": "bwp-BW63",
+    "setId": "bwp",
+    "number": "BW63",
+    "name": "White Kyurem-EX",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "hp": 180,
+    "types": [
+      "Dragon"
+    ],
+    "subtype": "Dragon",
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Dragon",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Dragon",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Dragon Stream",
+        "cost": "RCC",
+        "damage": 60,
+        "damageText": "60",
+        "text": "Flip a coin. If heads, attach a basic Energy card from your discard pile to this Pokémon.",
+        "allowAsleep": false,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "neoRule",
+            "rule": "bw7:dragonStream"
+          }
+        }
+      },
+      {
+        "name": "Ice Burn",
+        "cost": "RRWC",
+        "damage": 150,
+        "damageText": "150",
+        "text": "Discard 2 Fire Energy attached to this Pokémon. The Defending Pokémon is now Burned.",
+        "allowAsleep": false,
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "discardEnergyCard",
+              "target": "self",
+              "amount": 2,
+              "energyType": "Fire",
+              "strictEnergyType": true,
+              "chooseEachEnergy": true
+            },
+            {
+              "type": "status",
+              "target": "opponentActive",
+              "status": "burn"
+            }
+          ]
+        }
+      }
+    ],
+    "abilities": [],
+    "tags": [
+      "pokemon-ex"
+    ],
+    "prizeCards": 2,
+    "pokemonEX": true,
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "ramp",
+        "status",
+        "control"
+      ],
+      "synergy": [
+        "ramp",
+        "status",
+        "control"
+      ],
+      "energyTypes": [
+        "Fire",
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Fire",
+        "Water"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "bw7-103"
+  },
+  {
+    "id": "bwp-BW64",
+    "setId": "bwp",
+    "number": "BW64",
+    "name": "Drifblim",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Stage 1",
+    "hp": 100,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": "Drifloon",
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Darkness",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Shadow Steal",
+        "cost": "C",
+        "damage": 0,
+        "damageText": "50×",
+        "text": "Does 50 damage times the number of Special Energy cards in your opponent's discard pile.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "bw6:shadowSteal"
+        }
+      },
+      {
+        "name": "Plentiful Placement",
+        "cost": "PC",
+        "damage": 0,
+        "damageText": null,
+        "text": "Put 4 damage counters on 1 of your opponent's Pokémon.",
+        "effect": {
+          "type": "selectedDamage",
+          "target": "opponentPokemon",
+          "amount": 40,
+          "ignoreWeakness": true,
+          "ignoreResistance": true
+        }
+      }
+    ],
+    "abilities": [],
+    "tags": [],
+    "prizeCards": 1,
+    "noPrize": false,
+    "pokemonEX": false,
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "ramp",
+        "control"
+      ],
+      "synergy": [
+        "ramp",
+        "control"
+      ],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Drifloon"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "bw6-51"
+  },
+  {
+    "id": "bwp-BW66",
+    "setId": "bwp",
+    "number": "BW66",
+    "name": "Ninetales",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Stage 1",
+    "hp": 90,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "evolvesFrom": "Vulpix",
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Water",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Hexed Flame",
+        "cost": "R",
+        "damage": 20,
+        "damageText": "20+",
+        "text": "Does 50 more damage for each Special Condition affecting the Defending Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "bw6:hexedFlame"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Bright Look",
+        "text": "When you play this Pokémon from your hand to evolve 1 of your Pokémon, you may switch 1 of your opponent's Benched Pokémon with his or her Active Pokémon.",
+        "type": "triggered",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "event": "evolved",
+        "fromHandOnly": true,
+        "effect": {
+          "type": "forceOpponentSwitch",
+          "chooseBy": "attacker"
+        }
+      }
+    ],
+    "tags": [],
+    "prizeCards": 1,
+    "noPrize": false,
+    "pokemonEX": false,
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Fire"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Vulpix"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "bw6-19"
+  },
+  {
+    "id": "bwp-BW74",
+    "setId": "bwp",
+    "number": "BW74",
+    "name": "Giratina",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [
+      "team-plasma"
+    ],
+    "teamPlasma": true,
+    "stage": "Basic",
+    "hp": 130,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Darkness",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Hex",
+        "cost": "PCC",
+        "damage": 50,
+        "damageText": "50+",
+        "text": "If the Defending Pokémon is affected by a Special Condition, this attack does 50 more damage.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "bw8:hex"
+        }
+      },
+      {
+        "name": "Shadow Claw",
+        "cost": "PPCC",
+        "damage": 90,
+        "damageText": "90",
+        "text": "Discard a random card from your opponent's hand.",
+        "effect": {
+          "type": "discardHand",
+          "side": "opponent",
+          "amount": 1,
+          "random": true
+        }
+      }
+    ],
+    "abilities": [],
+    "prizeCards": 1,
+    "pokemonEX": false,
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "control"
+      ],
+      "synergy": [
+        "control",
+        "plasma"
+      ],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": [
+        "plasma"
+      ]
+    },
+    "reprintOf": "bw8-62"
+  },
+  {
+    "id": "bwp-BW75",
+    "setId": "bwp",
+    "number": "BW75",
+    "name": "Metagross",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [
+      "team-plasma"
+    ],
+    "teamPlasma": true,
+    "stage": "Stage 2",
+    "hp": 140,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": "Metang",
+    "retreat": 2,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Psychic",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Mind Bend",
+        "cost": "PCCC",
+        "damage": 60,
+        "damageText": "60",
+        "text": "The Defending Pokémon is now Confused.",
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "confusion"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Plasma Search",
+        "text": "Once during your turn (before your attack), you may search your deck for a Team Plasma card, reveal it, and put it in your hand. Shuffle your deck afterward. You may not use an Ability with the same name during your turn.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "neoRule",
+          "rule": "bw9:plasmaSearch"
+        }
+      }
+    ],
+    "prizeCards": 1,
+    "pokemonEX": false,
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "search",
+        "status"
+      ],
+      "synergy": [
+        "search",
+        "status",
+        "plasma"
+      ],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Metang"
+      ],
+      "inflicts": [],
+      "payoffs": [
+        "plasma"
+      ]
+    },
+    "reprintOf": "bw9-52"
+  },
+  {
+    "id": "bwp-BW81",
+    "setId": "bwp",
+    "number": "BW81",
+    "name": "Thundurus-EX",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [
+      "team-plasma",
+      "pokemon-ex"
+    ],
+    "teamPlasma": true,
+    "stage": "Basic",
+    "hp": 170,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Raiden Knuckle",
+        "cost": "L",
+        "damage": 30,
+        "damageText": "30",
+        "text": "Attach an Energy card from your discard pile to 1 of your Benched Team Plasma Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "bw9:raidenKnuckle"
+        }
+      },
+      {
+        "name": "Thunderous Noise",
+        "cost": "LLCC",
+        "damage": 90,
+        "damageText": "90",
+        "text": "If this Pokémon has any Plasma Energy attached to it, discard an Energy attached to the Defending Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "bw9:thunderousNoise"
+        }
+      }
+    ],
+    "abilities": [],
+    "prizeCards": 2,
+    "pokemonEX": true,
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "control",
+        "ramp"
+      ],
+      "synergy": [
+        "control",
+        "ramp",
+        "plasma"
+      ],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Plasma Energy"
+      ],
+      "inflicts": [],
+      "payoffs": [
+        "plasma"
+      ]
+    },
+    "reprintOf": "bw9-38"
+  },
+  {
+    "id": "bwp-BW82",
+    "setId": "bwp",
+    "number": "BW82",
+    "name": "Deoxys-EX",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [
+      "team-plasma",
+      "pokemon-ex"
+    ],
+    "teamPlasma": true,
+    "stage": "Basic",
+    "hp": 170,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Psychic",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Helix Force",
+        "cost": "PC",
+        "damage": 30,
+        "damageText": "30+",
+        "text": "If this Pokémon has any Plasma Energy attached to it, this attack does 30 more damage for each Energy attached to the Defending Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "bw9:helixForce"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Power Connect",
+        "text": "Your Team Plasma Pokémon's attacks (excluding Deoxys-EX) do 10 more damage to the Active Pokémon (before applying Weakness and Resistance).",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "passive",
+        "effect": {
+          "type": "neoRule",
+          "rule": "bw9:powerConnect"
+        }
+      }
+    ],
+    "prizeCards": 2,
+    "pokemonEX": true,
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [
+        "plasma"
+      ],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Team Plasma Pokémon",
+        "Plasma Energy"
+      ],
+      "inflicts": [],
+      "payoffs": [
+        "plasma"
+      ]
+    },
+    "reprintOf": "bw9-53"
+  },
+  {
+    "id": "bwp-BW83",
+    "setId": "bwp",
+    "number": "BW83",
+    "name": "Lugia-EX",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [
+      "team-plasma",
+      "pokemon-ex"
+    ],
+    "teamPlasma": true,
+    "stage": "Basic",
+    "hp": 180,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Lightning",
+        "value": "×2"
+      }
+    ],
+    "resistance": "Fighting",
+    "resistanceValue": "-20",
+    "resistances": [
+      {
+        "type": "Fighting",
+        "value": "-20"
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Plasma Gale",
+        "cost": "CCCC",
+        "damage": 120,
+        "damageText": "120",
+        "text": "Discard a Plasma Energy attached to this Pokémon. If you can't discard a Plasma Energy, this attack does nothing.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "bw8:plasmaGale"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Overflow",
+        "text": "If your opponent's Pokémon is Knocked Out by damage from an attack of this Pokémon, take 1 more Prize card.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "passive",
+        "effect": {
+          "type": "neoRule",
+          "rule": "bw8:overflow"
+        }
+      }
+    ],
+    "prizeCards": 2,
+    "pokemonEX": true,
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "control"
+      ],
+      "synergy": [
+        "control",
+        "plasma"
+      ],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Plasma Energy"
+      ],
+      "inflicts": [],
+      "payoffs": [
+        "plasma"
+      ]
+    },
+    "reprintOf": "bw8-108"
+  },
+  {
+    "id": "bwp-BW87",
+    "setId": "bwp",
+    "number": "BW87",
+    "name": "Leafeon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Stage 1",
+    "hp": 90,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": "Eevee",
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fire",
+        "value": "×2"
+      }
+    ],
+    "resistance": "Water",
+    "resistanceValue": "-20",
+    "resistances": [
+      {
+        "type": "Water",
+        "value": "-20"
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Quick Attack",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "Flip a coin. If heads, this attack does 30 more damage.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 30
+          }
+        }
+      },
+      {
+        "name": "Energy Assist",
+        "cost": "GC",
+        "damage": 40,
+        "damageText": "40",
+        "text": "Attach a basic Energy card from your discard pile to 1 of your Benched Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "bw5:energyAssist"
+        }
+      }
+    ],
+    "abilities": [],
+    "tags": [],
+    "prizeCards": 1,
+    "pokemonEX": false,
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "ramp",
+        "control"
+      ],
+      "synergy": [
+        "ramp",
+        "control"
+      ],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Eevee"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "bw5-6"
+  },
+  {
+    "id": "bwp-BW88",
+    "setId": "bwp",
+    "number": "BW88",
+    "name": "Flareon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Stage 1",
+    "hp": 90,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "evolvesFrom": "Eevee",
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Water",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Sand-Attack",
+        "cost": "C",
+        "damage": 20,
+        "damageText": "20",
+        "text": "If the Defending Pokémon tries to attack during your opponent's next turn, your opponent flips a coin. If tails, that attack does nothing.",
+        "effect": {
+          "type": "attackCoinGate",
+          "target": "opponentActive",
+          "duration": "opponentTurn"
+        }
+      },
+      {
+        "name": "Fire Slash",
+        "cost": "RCC",
+        "damage": 60,
+        "damageText": "60+",
+        "text": "You may discard a Fire Energy attached to this Pokémon. If you do, this attack does 30 more damage.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "bw5:fireSlash"
+        }
+      }
+    ],
+    "abilities": [],
+    "tags": [],
+    "prizeCards": 1,
+    "pokemonEX": false,
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "ramp",
+        "control"
+      ],
+      "synergy": [
+        "ramp",
+        "control"
+      ],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Fire"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Eevee"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "bw5-12"
+  },
+  {
+    "id": "bwp-BW89",
+    "setId": "bwp",
+    "number": "BW89",
+    "name": "Vaporeon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Stage 1",
+    "hp": 110,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "evolvesFrom": "Eevee",
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Lightning",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Muddy Water",
+        "cost": "C",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Does 20 damage to 1 of your opponent's Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)",
+        "effect": {
+          "type": "multiTargetDamage",
+          "target": "opponentBench",
+          "count": 1,
+          "amount": 20,
+          "upTo": true
+        }
+      },
+      {
+        "name": "Spiral Drain",
+        "cost": "WCC",
+        "damage": 60,
+        "damageText": "60",
+        "text": "Heal 20 damage from this Pokémon.",
+        "effect": {
+          "type": "heal",
+          "amount": 20,
+          "target": "self"
+        }
+      }
+    ],
+    "abilities": [],
+    "tags": [],
+    "prizeCards": 1,
+    "pokemonEX": false,
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "heal"
+      ],
+      "synergy": [
+        "heal"
+      ],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Eevee"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "bw5-25"
+  },
+  {
+    "id": "bwp-BW90",
+    "setId": "bwp",
+    "number": "BW90",
+    "name": "Glaceon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Stage 1",
+    "hp": 90,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "evolvesFrom": "Eevee",
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Metal",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Quick Attack",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "Flip a coin. If heads, this attack does 30 more damage.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 30
+          }
+        }
+      },
+      {
+        "name": "Reflect Energy",
+        "cost": "WC",
+        "damage": 40,
+        "damageText": "40",
+        "text": "Move an Energy from this Pokémon to 1 of your Benched Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "bw5:reflectEnergy"
+        }
+      }
+    ],
+    "abilities": [],
+    "tags": [],
+    "prizeCards": 1,
+    "pokemonEX": false,
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "ramp",
+        "control"
+      ],
+      "synergy": [
+        "ramp",
+        "control"
+      ],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Eevee"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "bw5-30"
+  },
+  {
+    "id": "bwp-BW91",
+    "setId": "bwp",
+    "number": "BW91",
+    "name": "Jolteon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Stage 1",
+    "hp": 90,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "evolvesFrom": "Eevee",
+    "retreat": 0,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Electrigun",
+        "cost": "C",
+        "damage": 20,
+        "damageText": "20+",
+        "text": "You may discard a Lightning Energy attached to this Pokémon. If you do, this attack does 40 more damage.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "bw5:electrigun"
+        }
+      },
+      {
+        "name": "Pin Missile",
+        "cost": "LCC",
+        "damage": 0,
+        "damageText": "40×",
+        "text": "Flip 4 coins. This attack does 40 damage times the number of heads.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 4,
+          "amount": 40,
+          "mode": "replace"
+        }
+      }
+    ],
+    "abilities": [],
+    "tags": [],
+    "prizeCards": 1,
+    "pokemonEX": false,
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "ramp",
+        "control"
+      ],
+      "synergy": [
+        "ramp",
+        "control"
+      ],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Eevee"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "bw5-37"
+  },
+  {
+    "id": "bwp-BW92",
+    "setId": "bwp",
+    "number": "BW92",
+    "name": "Espeon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Stage 1",
+    "hp": 90,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": "Eevee",
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Psychic",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Psy Report",
+        "cost": "PCC",
+        "damage": 60,
+        "damageText": "60",
+        "text": "Your opponent reveals his or her hand.",
+        "effect": {
+          "type": "revealHand",
+          "side": "opponent"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Solar Revelation",
+        "text": "Prevent all effects of your opponent's attacks, except damage, done to each of your Pokémon that has any Energy attached to it.",
+        "type": "passive",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "effect": {
+          "type": "neoRule",
+          "rule": "bw5:solarRevelation"
+        }
+      }
+    ],
+    "tags": [],
+    "prizeCards": 1,
+    "pokemonEX": false,
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "ramp"
+      ],
+      "synergy": [
+        "ramp"
+      ],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Eevee"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "bw5-48"
+  },
+  {
+    "id": "bwp-BW93",
+    "setId": "bwp",
+    "number": "BW93",
+    "name": "Umbreon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Stage 1",
+    "hp": 100,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "evolvesFrom": "Eevee",
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistance": "Psychic",
+    "resistanceValue": "-20",
+    "resistances": [
+      {
+        "type": "Psychic",
+        "value": "-20"
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Shadow Drain",
+        "cost": "CC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "Heal from this Pokémon the same amount of damage you did to the Defending Pokémon.",
+        "effect": {
+          "type": "drain"
+        }
+      },
+      {
+        "name": "Slashing Strike",
+        "cost": "DCC",
+        "damage": 80,
+        "damageText": "80",
+        "text": "This Pokémon can't use Slashing Strike during your next turn.",
+        "effect": {
+          "type": "lock",
+          "action": "attack",
+          "attackName": "Slashing Strike",
+          "target": "self",
+          "duration": "nextOwnTurn"
+        }
+      }
+    ],
+    "abilities": [],
+    "tags": [],
+    "prizeCards": 1,
+    "pokemonEX": false,
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "heal"
+      ],
+      "synergy": [
+        "heal"
+      ],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredEnergyTypes": [
+        "Darkness"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Eevee"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "bw5-60"
+  },
+  {
+    "id": "bwp-BW94",
+    "setId": "bwp",
+    "number": "BW94",
+    "name": "Eevee",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "teamPlasma": false,
+    "stage": "Basic",
+    "hp": 60,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Growl",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "During your opponent's next turn, any damage done by attacks from the Defending Pokémon is reduced by 20 (before applying Weakness and Resistance).",
+        "effect": {
+          "type": "neoRule",
+          "rule": "bw9:growl"
+        }
+      },
+      {
+        "name": "Quick Attack",
+        "cost": "CC",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "Flip a coin. If heads, this attack does 10 more damage.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 10
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "prizeCards": 1,
+    "pokemonEX": false,
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "bw9-89"
+  },
+  {
+    "id": "bwp-BW96",
+    "setId": "bwp",
+    "number": "BW96",
+    "name": "Tornadus-EX",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "hp": 170,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Lightning",
+        "value": "×2"
+      }
+    ],
+    "resistance": "Fighting",
+    "resistanceValue": "-20",
+    "resistances": [
+      {
+        "type": "Fighting",
+        "value": "-20"
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Blow Through",
+        "cost": "CC",
+        "damage": 30,
+        "damageText": "30+",
+        "text": "If there is any Stadium card in play, this attack does 30 more damage.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "bw5:blowThrough"
+        }
+      },
+      {
+        "name": "Power Blast",
+        "cost": "CCC",
+        "damage": 100,
+        "damageText": "100",
+        "text": "Flip a coin. If tails, discard an Energy attached to this Pokémon.",
+        "effect": {
+          "type": "coinFlip",
+          "tails": {
+            "type": "discardEnergyCard",
+            "amount": 1,
+            "target": "self"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "tags": [
+      "pokemon-ex"
+    ],
+    "prizeCards": 2,
+    "pokemonEX": true,
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "ramp",
+        "control"
+      ],
+      "synergy": [
+        "ramp",
+        "control"
+      ],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "bw5-90"
+  },
+  {
+    "id": "bwp-BW97",
+    "setId": "bwp",
+    "number": "BW97",
+    "name": "Eevee",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "teamPlasma": false,
+    "stage": "Basic",
+    "hp": 60,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Growl",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "During your opponent's next turn, any damage done by attacks from the Defending Pokémon is reduced by 20 (before applying Weakness and Resistance).",
+        "effect": {
+          "type": "neoRule",
+          "rule": "bw9:growl"
+        }
+      },
+      {
+        "name": "Quick Attack",
+        "cost": "CC",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "Flip a coin. If heads, this attack does 10 more damage.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 10
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "prizeCards": 1,
+    "pokemonEX": false,
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "bw9-89"
+  },
+  {
+    "id": "bwp-BW100",
+    "setId": "bwp",
+    "number": "BW100",
+    "name": "N",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "trainerType": "Supporter",
+    "text": "Each player shuffles his or her hand into his or her deck. Then, each player draws a card for each of his or her remaining Prize cards.\nYou may play only 1 Supporter card during your turn (before your attack).",
+    "effect": {
+      "type": "neoRule",
+      "rule": "bw3:n"
+    },
+    "tags": [],
+    "reprintOf": "bw3-92"
+  },
+  {
+    "name": "Snivy",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Water",
+    "resistanceValue": "-20",
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Paralyzing Gaze",
+        "cost": "C",
+        "damage": 0,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Heads: Paralyze.",
+        "damageText": ""
+      },
+      {
+        "name": "Tail Smack",
+        "cost": "GC",
+        "damage": 20,
+        "effect": {
+          "type": "noop"
+        },
+        "text": "",
+        "damageText": "20"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Fire",
+        "value": "×2"
+      }
+    ],
+    "resistances": [
+      {
+        "type": "Water",
+        "value": "-20"
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "status"
+      ],
+      "synergy": [
+        "status"
+      ],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "preferredPartners": [],
+      "inflicts": [
+        "paralysis"
+      ],
+      "payoffs": []
+    },
+    "id": "bwp-BW06",
+    "setId": "bwp",
+    "number": "BW06",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Tepig",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Singe",
+        "cost": "C",
+        "damage": 0,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "burn"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Heads: Burn.",
+        "damageText": ""
+      },
+      {
+        "name": "Firebreathing",
+        "cost": "RC",
+        "damage": 10,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 20
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Heads: 20 extra damage.",
+        "damageText": "10+"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Water",
+        "value": "×2"
+      }
+    ],
+    "resistances": [],
+    "deckMeta": {
+      "roles": [
+        "status"
+      ],
+      "synergy": [
+        "status"
+      ],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Fire"
+      ],
+      "preferredPartners": [],
+      "inflicts": [
+        "burn"
+      ],
+      "payoffs": []
+    },
+    "id": "bwp-BW07",
+    "setId": "bwp",
+    "number": "BW07",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Oshawott",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Sleep Pulse",
+        "cost": "C",
+        "damage": 0,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "sleep"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Heads: Sleep.",
+        "damageText": ""
+      },
+      {
+        "name": "Surprise Attack",
+        "cost": "WC",
+        "damage": 30,
+        "effect": {
+          "type": "coinAttackGate",
+          "heads": {
+            "type": "noop"
+          }
+        },
+        "text": "Tails: attack fails.",
+        "damageText": "30"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Lightning",
+        "value": "×2"
+      }
+    ],
+    "resistances": [],
+    "deckMeta": {
+      "roles": [
+        "status"
+      ],
+      "synergy": [
+        "status"
+      ],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "preferredPartners": [],
+      "inflicts": [
+        "sleep"
+      ],
+      "payoffs": []
+    },
+    "id": "bwp-BW08",
+    "setId": "bwp",
+    "number": "BW08",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Axew",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Dragon Rage",
+        "cost": "CC",
+        "damage": 0,
+        "effect": {
+          "type": "allHeadsBonus",
+          "coins": 2,
+          "amount": 50
+        },
+        "text": "Two heads: deal 50; otherwise no damage.",
+        "damageText": "50"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [],
+    "resistances": [],
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "bwp-BW10",
+    "setId": "bwp",
+    "number": "BW10",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Pansage",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Water",
+    "resistanceValue": "-20",
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Bullet Seed",
+        "cost": "GC",
+        "damage": 0,
+        "effect": {
+          "type": "coinDamage",
+          "coins": 4,
+          "amount": 10,
+          "mode": "replace"
+        },
+        "text": "Four coins: 10 damage per heads.",
+        "damageText": "10×"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Fire",
+        "value": "×2"
+      }
+    ],
+    "resistances": [
+      {
+        "type": "Water",
+        "value": "-20"
+      }
+    ],
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "bwp-BW11",
+    "setId": "bwp",
+    "number": "BW11",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Zorua",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-20",
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Jump On",
+        "cost": "DC",
+        "damage": 20,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 10
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Heads: 10 extra damage.",
+        "damageText": "20+"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistances": [
+      {
+        "type": "Psychic",
+        "value": "-20"
+      }
+    ],
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredEnergyTypes": [
+        "Darkness"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "bwp-BW12",
+    "setId": "bwp",
+    "number": "BW12",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Minccino",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Gnaw",
+        "cost": "C",
+        "damage": 10,
+        "effect": {
+          "type": "noop"
+        },
+        "text": "",
+        "damageText": "10"
+      },
+      {
+        "name": "Tail Smack",
+        "cost": "CC",
+        "damage": 20,
+        "effect": {
+          "type": "noop"
+        },
+        "text": "",
+        "damageText": "20"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistances": [],
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "bwp-BW13",
+    "setId": "bwp",
+    "number": "BW13",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Darumaka",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 2,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Searing Flame",
+        "cost": "RC",
+        "damage": 20,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "burn"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Heads: Burn.",
+        "damageText": "20"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Water",
+        "value": "×2"
+      }
+    ],
+    "resistances": [],
+    "deckMeta": {
+      "roles": [
+        "status"
+      ],
+      "synergy": [
+        "status"
+      ],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Fire"
+      ],
+      "preferredPartners": [],
+      "inflicts": [
+        "burn"
+      ],
+      "payoffs": []
+    },
+    "id": "bwp-BW18",
+    "setId": "bwp",
+    "number": "BW18",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Scraggy",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-20",
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Paralyzing Gaze",
+        "cost": "C",
+        "damage": 0,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Heads: Paralyze.",
+        "damageText": ""
+      },
+      {
+        "name": "High Jump Kick",
+        "cost": "DCC",
+        "damage": 30,
+        "effect": {
+          "type": "noop"
+        },
+        "text": "",
+        "damageText": "30"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistances": [
+      {
+        "type": "Psychic",
+        "value": "-20"
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "status"
+      ],
+      "synergy": [
+        "status"
+      ],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredEnergyTypes": [
+        "Darkness"
+      ],
+      "preferredPartners": [],
+      "inflicts": [
+        "paralysis"
+      ],
+      "payoffs": []
+    },
+    "id": "bwp-BW25",
+    "setId": "bwp",
+    "number": "BW25",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Axew",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Big Bite",
+        "cost": "CC",
+        "damage": 20,
+        "effect": {
+          "type": "lock",
+          "target": "opponentActive",
+          "action": "retreat",
+          "duration": "opponentTurn"
+        },
+        "text": "The opposing Active cannot retreat next turn.",
+        "damageText": "20"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [],
+    "resistances": [],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "synergy": [
+        "disruption"
+      ],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "bwp-BW26",
+    "setId": "bwp",
+    "number": "BW26",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Litwick",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Call for Family",
+        "cost": "C",
+        "damage": 0,
+        "effect": {
+          "type": "benchFromDeck",
+          "amount": 1,
+          "filter": {
+            "stage": "Basic"
+          }
+        },
+        "text": "Search the deck for a Basic Pokémon and put it on your Bench.",
+        "damageText": ""
+      },
+      {
+        "name": "Will-O-Wisp",
+        "cost": "PC",
+        "damage": 20,
+        "effect": {
+          "type": "noop"
+        },
+        "text": "",
+        "damageText": "20"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Darkness",
+        "value": "×2"
+      }
+    ],
+    "resistances": [],
+    "deckMeta": {
+      "roles": [
+        "search",
+        "setup"
+      ],
+      "synergy": [
+        "search",
+        "setup"
+      ],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "bwp-BW27",
+    "setId": "bwp",
+    "number": "BW27",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Tropical Beach",
+    "kind": "trainer",
+    "trainerType": "Stadium",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "effect": {
+      "type": "stadiumAction",
+      "effect": {
+        "type": "sequence",
+        "effects": [
+          {
+            "type": "drawToHandSize",
+            "size": 7
+          },
+          {
+            "type": "endTurn"
+          }
+        ]
+      }
+    },
+    "text": "Once per turn, either player may draw until they have seven cards in hand, then end their turn.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "draw"
+      ],
+      "synergy": [
+        "draw"
+      ],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "bwp-BW28",
+    "setId": "bwp",
+    "number": "BW28",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Victory Cup",
+    "kind": "trainer",
+    "trainerType": "Item",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "effect": {
+      "type": "coinFlip",
+      "heads": {
+        "type": "searchChosen",
+        "source": "deck",
+        "amount": 1,
+        "filter": {
+          "kind": "pokemon"
+        }
+      },
+      "tails": {
+        "type": "noop"
+      }
+    },
+    "text": "Heads: search your deck for a Pokémon and put it into your hand.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "search"
+      ],
+      "synergy": [
+        "search"
+      ],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "bwp-BW29",
+    "setId": "bwp",
+    "number": "BW29",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Battle City",
+    "kind": "trainer",
+    "trainerType": "Stadium",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "effect": {
+      "type": "stadiumAction",
+      "effect": {
+        "type": "coinFlip",
+        "heads": {
+          "type": "draw",
+          "amount": 1
+        },
+        "tails": {
+          "type": "noop"
+        }
+      }
+    },
+    "text": "Once per turn, either player may flip a coin. Heads: draw a card.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "draw"
+      ],
+      "synergy": [
+        "draw"
+      ],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "bwp-BW39",
+    "setId": "bwp",
+    "number": "BW39",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Pansage",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Water",
+    "resistanceValue": "-20",
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Bullet Seed",
+        "cost": "GC",
+        "damage": 0,
+        "effect": {
+          "type": "coinDamage",
+          "coins": 4,
+          "amount": 10,
+          "mode": "replace"
+        },
+        "text": "Four coins: 10 damage per heads.",
+        "damageText": "10×"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Fire",
+        "value": "×2"
+      }
+    ],
+    "resistances": [
+      {
+        "type": "Water",
+        "value": "-20"
+      }
+    ],
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "bwp-BW14",
+    "setId": "bwp",
+    "number": "BW14",
+    "rarity": "Promo",
+    "reprintOf": "bwp-BW11"
+  },
+  {
+    "name": "Axew",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": null,
+    "weaknessValue": null,
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Dragon Rage",
+        "cost": "CC",
+        "damage": 0,
+        "effect": {
+          "type": "allHeadsBonus",
+          "coins": 2,
+          "amount": 50
+        },
+        "text": "Two heads: deal 50; otherwise no damage.",
+        "damageText": "50"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [],
+    "resistances": [],
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "bwp-BW16",
+    "setId": "bwp",
+    "number": "BW16",
+    "rarity": "Promo",
+    "reprintOf": "bwp-BW10"
+  },
+  {
+    "name": "Victory Cup",
+    "kind": "trainer",
+    "trainerType": "Item",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "effect": {
+      "type": "coinFlip",
+      "heads": {
+        "type": "searchChosen",
+        "source": "deck",
+        "amount": 1,
+        "filter": {
+          "kind": "pokemon"
+        }
+      },
+      "tails": {
+        "type": "noop"
+      }
+    },
+    "text": "Heads: search your deck for a Pokémon and put it into your hand.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "search"
+      ],
+      "synergy": [
+        "search"
+      ],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "bwp-BW30",
+    "setId": "bwp",
+    "number": "BW30",
+    "rarity": "Promo",
+    "reprintOf": "bwp-BW29"
+  },
+  {
+    "name": "Victory Cup",
+    "kind": "trainer",
+    "trainerType": "Item",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "effect": {
+      "type": "coinFlip",
+      "heads": {
+        "type": "searchChosen",
+        "source": "deck",
+        "amount": 1,
+        "filter": {
+          "kind": "pokemon"
+        }
+      },
+      "tails": {
+        "type": "noop"
+      }
+    },
+    "text": "Heads: search your deck for a Pokémon and put it into your hand.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "search"
+      ],
+      "synergy": [
+        "search"
+      ],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "bwp-BW31",
+    "setId": "bwp",
+    "number": "BW31",
+    "rarity": "Promo",
+    "reprintOf": "bwp-BW29"
+  },
+  {
+    "name": "Tropical Beach",
+    "kind": "trainer",
+    "trainerType": "Stadium",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "effect": {
+      "type": "stadiumAction",
+      "effect": {
+        "type": "sequence",
+        "effects": [
+          {
+            "type": "drawToHandSize",
+            "size": 7
+          },
+          {
+            "type": "endTurn"
+          }
+        ]
+      }
+    },
+    "text": "Once per turn, either player may draw until they have seven cards in hand, then end their turn.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "draw"
+      ],
+      "synergy": [
+        "draw"
+      ],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "bwp-BW50",
+    "setId": "bwp",
+    "number": "BW50",
+    "rarity": "Promo",
+    "reprintOf": "bwp-BW28"
+  },
+  {
+    "name": "Riolu",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Run Around",
+        "cost": "C",
+        "damage": 0,
+        "effect": {
+          "type": "switch",
+          "side": "self"
+        },
+        "text": "Switch with a friendly Benched Pokémon.",
+        "damageText": ""
+      },
+      {
+        "name": "Hook",
+        "cost": "FC",
+        "damage": 30,
+        "effect": {
+          "type": "noop"
+        },
+        "text": "",
+        "damageText": "30"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Psychic",
+        "value": "×2"
+      }
+    ],
+    "resistances": [],
+    "deckMeta": {
+      "roles": [
+        "mobility"
+      ],
+      "synergy": [
+        "mobility"
+      ],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "preferredEnergyTypes": [
+        "Fighting"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "bwp-BW33",
+    "setId": "bwp",
+    "number": "BW33",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Luxio",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 80,
+    "retreat": 1,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Shinx",
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Dazzle Blast",
+        "cost": "L",
+        "damage": 10,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "confusion"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Heads: Confuse.",
+        "damageText": "10"
+      },
+      {
+        "name": "Random Spark",
+        "cost": "LCC",
+        "damage": 0,
+        "effect": {
+          "type": "selectedDamage",
+          "target": "opponentPokemon",
+          "amount": 40
+        },
+        "text": "Deal 40 damage to one opposing Pokémon; Bench ignores Weakness and Resistance.",
+        "damageText": ""
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistances": [],
+    "deckMeta": {
+      "roles": [
+        "sniper",
+        "status"
+      ],
+      "synergy": [
+        "sniper",
+        "status"
+      ],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning"
+      ],
+      "preferredPartners": [
+        "Shinx"
+      ],
+      "inflicts": [
+        "confusion"
+      ],
+      "payoffs": []
+    },
+    "id": "bwp-BW34",
+    "setId": "bwp",
+    "number": "BW34",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Meowth",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Nap",
+        "cost": "C",
+        "damage": 0,
+        "effect": {
+          "type": "healSelf",
+          "amount": 20
+        },
+        "text": "Heal 20 damage.",
+        "damageText": ""
+      },
+      {
+        "name": "Jump On",
+        "cost": "CC",
+        "damage": 20,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 10
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Heads: 10 extra damage.",
+        "damageText": "20+"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistances": [],
+    "deckMeta": {
+      "roles": [
+        "healing"
+      ],
+      "synergy": [
+        "healing"
+      ],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "bwp-BW35",
+    "setId": "bwp",
+    "number": "BW35",
+    "rarity": "Promo"
+  },
+  {
+    "id": "bwp-BW41",
+    "setId": "bwp",
+    "number": "BW41",
+    "name": "Thundurus",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "hp": 110,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Charge",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Search your deck for a Lightning Energy card and attach it to this Pokémon. Shuffle your deck afterward.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "bw2:charge"
+        }
+      },
+      {
+        "name": "Disaster Volt",
+        "cost": "LLC",
+        "damage": 80,
+        "damageText": "80",
+        "text": "Discard an Energy attached to this Pokémon.",
+        "effect": {
+          "type": "discardEnergyCard",
+          "amount": 1,
+          "target": "self"
+        }
+      }
+    ],
+    "abilities": [],
+    "tags": [],
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "search",
+        "ramp",
+        "control"
+      ],
+      "synergy": [
+        "search",
+        "ramp",
+        "control"
+      ],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "bw2-35"
+  },
+  {
+    "id": "bwp-BW42",
+    "setId": "bwp",
+    "number": "BW42",
+    "name": "Tornadus",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "hp": 110,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Lightning",
+        "value": "×2"
+      }
+    ],
+    "resistance": "Fighting",
+    "resistanceValue": "-20",
+    "resistances": [
+      {
+        "type": "Fighting",
+        "value": "-20"
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Energy Wheel",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Move an Energy from 1 of your Benched Pokémon to this Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "bw2:energyWheel"
+        }
+      },
+      {
+        "name": "Hurricane",
+        "cost": "CCC",
+        "damage": 80,
+        "damageText": "80",
+        "text": "Move a basic Energy from this Pokémon to 1 of your Benched Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "bw2:hurricane"
+        }
+      }
+    ],
+    "abilities": [],
+    "tags": [],
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "ramp",
+        "control"
+      ],
+      "synergy": [
+        "ramp",
+        "control"
+      ],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "bw2-89"
+  },
+  {
+    "name": "Lilligant",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 90,
+    "retreat": 1,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Water",
+    "resistanceValue": "-20",
+    "evolvesFrom": "Petilil",
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Lead",
+        "cost": "C",
+        "damage": 0,
+        "effect": {
+          "type": "searchChosen",
+          "source": "deck",
+          "amount": 1,
+          "filter": {
+            "kind": "trainer",
+            "trainerType": "Supporter"
+          }
+        },
+        "text": "Search for a Supporter.",
+        "damageText": ""
+      },
+      {
+        "name": "Dream Dance",
+        "cost": "GC",
+        "damage": 30,
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "status",
+              "target": "opponentActive",
+              "status": "sleep"
+            },
+            {
+              "type": "status",
+              "target": "self",
+              "status": "sleep"
+            }
+          ]
+        },
+        "text": "Both Active Pokémon become Asleep.",
+        "damageText": "30"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Fire",
+        "value": "×2"
+      }
+    ],
+    "resistances": [
+      {
+        "type": "Water",
+        "value": "-20"
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "search",
+        "status"
+      ],
+      "synergy": [
+        "search",
+        "status"
+      ],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "preferredPartners": [
+        "Petilil"
+      ],
+      "inflicts": [
+        "sleep"
+      ],
+      "payoffs": []
+    },
+    "id": "bwp-BW49",
+    "setId": "bwp",
+    "number": "BW49",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Lillipup",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Knock Away",
+        "cost": "CC",
+        "damage": 10,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 10
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Heads: 10 extra damage.",
+        "damageText": "10+"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistances": [],
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "bwp-BW52",
+    "setId": "bwp",
+    "number": "BW52",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Pikachu",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Quick Attack",
+        "cost": "L",
+        "damage": 10,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 10
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Heads: 10 extra damage.",
+        "damageText": "10+"
+      },
+      {
+        "name": "Electro Ball",
+        "cost": "LLC",
+        "damage": 50,
+        "effect": {
+          "type": "noop"
+        },
+        "text": "",
+        "damageText": "50"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistances": [],
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "bwp-BW54",
+    "setId": "bwp",
+    "number": "BW54",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Elgyem",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [
+      {
+        "name": "Weak Barrier",
+        "text": "With Psychic Energy attached, this Pokémon has no Weakness.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "passive",
+        "effect": {
+          "type": "weaknessGuard",
+          "duration": "whileInPlay",
+          "condition": {
+            "type": "selfHasEnergyType",
+            "energyType": "Psychic"
+          }
+        }
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Quick Blow",
+        "cost": "CC",
+        "damage": 10,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 20
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Heads: 20 extra damage.",
+        "damageText": "10+"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Psychic",
+        "value": "×2"
+      }
+    ],
+    "resistances": [],
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": [],
+      "conditionalAttackEnergyTypes": [
+        "Psychic"
+      ]
+    },
+    "id": "bwp-BW55",
+    "setId": "bwp",
+    "number": "BW55",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Haxorus",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 2",
+    "hp": 140,
+    "retreat": 3,
+    "types": [
+      "Dragon"
+    ],
+    "subtype": "Dragon",
+    "weakness": "Dragon",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Fraxure",
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Armor Press",
+        "cost": "MC",
+        "damage": 40,
+        "effect": {
+          "type": "modifier",
+          "stat": "damageReduction",
+          "amount": 20,
+          "scope": "self",
+          "duration": "opponentTurn"
+        },
+        "text": "Take 20 less attack damage next turn after Weakness and Resistance.",
+        "damageText": "40"
+      },
+      {
+        "name": "Dual Chop",
+        "cost": "FMC",
+        "damage": 0,
+        "effect": {
+          "type": "coinDamage",
+          "coins": 2,
+          "amount": 90,
+          "mode": "replace"
+        },
+        "text": "Two coins: 90 damage per heads.",
+        "damageText": "90×"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Dragon",
+        "value": "×2"
+      }
+    ],
+    "resistances": [],
+    "deckMeta": {
+      "roles": [
+        "tank"
+      ],
+      "synergy": [
+        "tank"
+      ],
+      "energyTypes": [
+        "Metal",
+        "Fighting"
+      ],
+      "preferredEnergyTypes": [
+        "Metal",
+        "Fighting"
+      ],
+      "preferredPartners": [
+        "Fraxure"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "bwp-BW57",
+    "setId": "bwp",
+    "number": "BW57",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Keldeo",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 90,
+    "retreat": 1,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Swords Dance",
+        "cost": "C",
+        "damage": 0,
+        "effect": {
+          "type": "nextAttackBonus",
+          "attackName": "Aqua Blade",
+          "amount": 60
+        },
+        "text": "Next turn Aqua Blade has base damage 120.",
+        "damageText": ""
+      },
+      {
+        "name": "Aqua Blade",
+        "cost": "WWC",
+        "damage": 60,
+        "effect": {
+          "type": "noop"
+        },
+        "text": "",
+        "damageText": "60"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Grass",
+        "value": "×2"
+      }
+    ],
+    "resistances": [],
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "bwp-BW60",
+    "setId": "bwp",
+    "number": "BW60",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Jigglypuff",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Continuous Tumble",
+        "cost": "C",
+        "damage": 0,
+        "effect": {
+          "type": "coinDamage",
+          "coins": "untilTails",
+          "amount": 10,
+          "mode": "replace"
+        },
+        "text": "Flip until tails: 10 damage per heads.",
+        "damageText": "10×"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistances": [],
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "bwp-BW65",
+    "setId": "bwp",
+    "number": "BW65",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Meloetta",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 80,
+    "retreat": 1,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Sing",
+        "cost": "P",
+        "damage": 0,
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "sleep"
+        },
+        "text": "Put opponent to Sleep.",
+        "damageText": ""
+      },
+      {
+        "name": "Psyburn",
+        "cost": "PCC",
+        "damage": 50,
+        "effect": {
+          "type": "noop"
+        },
+        "text": "",
+        "damageText": "50"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Psychic",
+        "value": "×2"
+      }
+    ],
+    "resistances": [],
+    "deckMeta": {
+      "roles": [
+        "status"
+      ],
+      "synergy": [
+        "status"
+      ],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "preferredPartners": [],
+      "inflicts": [
+        "sleep"
+      ],
+      "payoffs": []
+    },
+    "id": "bwp-BW68",
+    "setId": "bwp",
+    "number": "BW68",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Meloetta",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 80,
+    "retreat": 1,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Smack",
+        "cost": "F",
+        "damage": 10,
+        "effect": {
+          "type": "noop"
+        },
+        "text": "",
+        "damageText": "10"
+      },
+      {
+        "name": "Acrobatics",
+        "cost": "FCC",
+        "damage": 40,
+        "effect": {
+          "type": "coinDamage",
+          "coins": 2,
+          "amount": 20,
+          "mode": "add"
+        },
+        "text": "Two coins: 20 extra damage per heads.",
+        "damageText": "40+"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Psychic",
+        "value": "×2"
+      }
+    ],
+    "resistances": [],
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "preferredEnergyTypes": [
+        "Fighting"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "bwp-BW69",
+    "setId": "bwp",
+    "number": "BW69",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Virizion",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 100,
+    "retreat": 1,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Water",
+    "resistanceValue": "-20",
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [
+      {
+        "name": "Justified",
+        "text": "This Pokémon’s attacks do 50 more damage to Darkness Pokémon before Weakness and Resistance.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "passive",
+        "effect": {
+          "type": "modifier",
+          "stat": "attackDamage",
+          "amount": 50,
+          "scope": "self",
+          "duration": "whileInPlay",
+          "opponentFilter": {
+            "subtype": "Darkness"
+          }
+        }
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Leaf Blade",
+        "cost": "GCC",
+        "damage": 50,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 30
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Heads: 30 extra damage.",
+        "damageText": "50+"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Fire",
+        "value": "×2"
+      }
+    ],
+    "resistances": [
+      {
+        "type": "Water",
+        "value": "-20"
+      }
+    ],
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "bwp-BW70",
+    "setId": "bwp",
+    "number": "BW70",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Terrakion",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 130,
+    "retreat": 4,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [
+      {
+        "name": "Justified",
+        "text": "This Pokémon’s attacks do 50 more damage to Darkness Pokémon before Weakness and Resistance.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "passive",
+        "effect": {
+          "type": "modifier",
+          "stat": "attackDamage",
+          "amount": 50,
+          "scope": "self",
+          "duration": "whileInPlay",
+          "opponentFilter": {
+            "subtype": "Darkness"
+          }
+        }
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Crushing Blow",
+        "cost": "FFCC",
+        "damage": 80,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "discardEnergyCard",
+            "target": "opponentActive",
+            "amount": 1
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Heads: discard an opposing Active Energy.",
+        "damageText": "80"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Grass",
+        "value": "×2"
+      }
+    ],
+    "resistances": [],
+    "deckMeta": {
+      "roles": [
+        "control"
+      ],
+      "synergy": [
+        "control"
+      ],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "preferredEnergyTypes": [
+        "Fighting"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "bwp-BW71",
+    "setId": "bwp",
+    "number": "BW71",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Cobalion",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 120,
+    "retreat": 3,
+    "types": [
+      "Metal"
+    ],
+    "subtype": "Metal",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-20",
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [
+      {
+        "name": "Justified",
+        "text": "This Pokémon’s attacks do 50 more damage to Darkness Pokémon before Weakness and Resistance.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "passive",
+        "effect": {
+          "type": "modifier",
+          "stat": "attackDamage",
+          "amount": 50,
+          "scope": "self",
+          "duration": "whileInPlay",
+          "opponentFilter": {
+            "subtype": "Darkness"
+          }
+        }
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Iron Head",
+        "cost": "MMC",
+        "damage": 60,
+        "effect": {
+          "type": "coinDamage",
+          "coins": "untilTails",
+          "amount": 20,
+          "mode": "add"
+        },
+        "text": "Flip until tails: 20 extra damage per heads.",
+        "damageText": "60+"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Fire",
+        "value": "×2"
+      }
+    ],
+    "resistances": [
+      {
+        "type": "Psychic",
+        "value": "-20"
+      }
+    ],
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Metal"
+      ],
+      "preferredEnergyTypes": [
+        "Metal"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "bwp-BW72",
+    "setId": "bwp",
+    "number": "BW72",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Darkrai",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 110,
+    "retreat": 2,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-20",
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Hide in Shadows",
+        "cost": "DC",
+        "damage": 30,
+        "effect": {
+          "type": "chooseOption",
+          "options": [
+            {
+              "label": "Switch with a friendly Benched Pokémon",
+              "effect": {
+                "type": "switch",
+                "side": "self"
+              }
+            },
+            {
+              "label": "Do not use",
+              "effect": {
+                "type": "noop"
+              }
+            }
+          ]
+        },
+        "text": "You may switch with a friendly Benched Pokémon.",
+        "damageText": "30"
+      },
+      {
+        "name": "Dark Hole",
+        "cost": "DDCC",
+        "damage": 90,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "sleep"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Heads: Sleep.",
+        "damageText": "90"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistances": [
+      {
+        "type": "Psychic",
+        "value": "-20"
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "mobility",
+        "status"
+      ],
+      "synergy": [
+        "mobility",
+        "status"
+      ],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredEnergyTypes": [
+        "Darkness"
+      ],
+      "preferredPartners": [],
+      "inflicts": [
+        "sleep"
+      ],
+      "payoffs": []
+    },
+    "id": "bwp-BW73",
+    "setId": "bwp",
+    "number": "BW73",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Landorus",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 110,
+    "retreat": 2,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": "Lightning",
+    "resistanceValue": "-20",
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Extrasensory",
+        "cost": "FC",
+        "damage": 20,
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 30,
+          "condition": {
+            "type": "handSizesEqual"
+          }
+        },
+        "text": "Equal hand sizes: 30 extra damage.",
+        "damageText": "20+"
+      },
+      {
+        "name": "Rock Tomb",
+        "cost": "FFCC",
+        "damage": 90,
+        "effect": {
+          "type": "lock",
+          "target": "opponentActive",
+          "action": "retreat",
+          "duration": "opponentTurn"
+        },
+        "text": "Opponent Active cannot retreat next turn.",
+        "damageText": "90"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [
+      "team-plasma"
+    ],
+    "teamPlasma": true,
+    "weaknesses": [
+      {
+        "type": "Water",
+        "value": "×2"
+      }
+    ],
+    "resistances": [
+      {
+        "type": "Lightning",
+        "value": "-20"
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "synergy": [
+        "disruption"
+      ],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "preferredEnergyTypes": [
+        "Fighting"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "bwp-BW79",
+    "setId": "bwp",
+    "number": "BW79",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Druddigon",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 100,
+    "retreat": 2,
+    "types": [
+      "Dragon"
+    ],
+    "subtype": "Dragon",
+    "weakness": "Dragon",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Taunt",
+        "cost": "C",
+        "damage": 0,
+        "effect": {
+          "type": "forceOpponentSwitch"
+        },
+        "text": "Choose an opposing Benched Pokémon to switch in.",
+        "damageText": ""
+      },
+      {
+        "name": "Boost Claw",
+        "cost": "RWC",
+        "damage": 60,
+        "effect": {
+          "type": "nextAttackBonus",
+          "attackName": "*",
+          "amount": 30
+        },
+        "text": "This Pokémon’s attacks do 30 more damage next turn.",
+        "damageText": "60"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [
+      "team-plasma"
+    ],
+    "teamPlasma": true,
+    "weaknesses": [
+      {
+        "type": "Dragon",
+        "value": "×2"
+      }
+    ],
+    "resistances": [],
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "synergy": [
+        "disruption"
+      ],
+      "energyTypes": [
+        "Fire",
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Fire",
+        "Water"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "bwp-BW80",
+    "setId": "bwp",
+    "number": "BW80",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Lucario",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 100,
+    "retreat": 2,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Riolu",
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [
+      {
+        "name": "Intuition",
+        "text": "When evolved from hand, you may draw two cards.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "triggered",
+        "event": "evolved",
+        "fromHandOnly": true,
+        "effect": {
+          "type": "chooseOption",
+          "options": [
+            {
+              "label": "Draw two cards",
+              "effect": {
+                "type": "draw",
+                "amount": 2
+              }
+            },
+            {
+              "label": "Do not use",
+              "effect": {
+                "type": "noop"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Fast Punch",
+        "cost": "FCC",
+        "damage": 60,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 30
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Heads: 30 extra damage.",
+        "damageText": "60+"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Psychic",
+        "value": "×2"
+      }
+    ],
+    "resistances": [],
+    "deckMeta": {
+      "roles": [
+        "draw"
+      ],
+      "synergy": [
+        "draw"
+      ],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "preferredEnergyTypes": [
+        "Fighting"
+      ],
+      "preferredPartners": [
+        "Riolu"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "bwp-BW85",
+    "setId": "bwp",
+    "number": "BW85",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Genesect",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 100,
+    "retreat": 2,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Signal Beam",
+        "cost": "GC",
+        "damage": 30,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "confusion"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Heads: Confuse.",
+        "damageText": "30"
+      },
+      {
+        "name": "Overdrive Smash",
+        "cost": "GGCC",
+        "damage": 60,
+        "effect": {
+          "type": "nextAttackBonus",
+          "attackName": "Overdrive Smash",
+          "amount": 60
+        },
+        "text": "Overdrive Smash does 60 more next turn.",
+        "damageText": "60"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [
+      "team-plasma"
+    ],
+    "teamPlasma": true,
+    "weaknesses": [
+      {
+        "type": "Fire",
+        "value": "×2"
+      }
+    ],
+    "resistances": [],
+    "deckMeta": {
+      "roles": [
+        "status"
+      ],
+      "synergy": [
+        "status"
+      ],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "preferredPartners": [],
+      "inflicts": [
+        "confusion"
+      ],
+      "payoffs": []
+    },
+    "id": "bwp-BW86",
+    "setId": "bwp",
+    "number": "BW86",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Mew",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [
+      {
+        "name": "Psyscan",
+        "text": "Once per turn while Active, you may reveal the opponent’s hand.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "activated",
+        "oncePerTurn": true,
+        "activeOnly": true,
+        "effect": {
+          "type": "revealHand",
+          "side": "opponent"
+        }
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Psychic Exchange",
+        "cost": "P",
+        "damage": 0,
+        "effect": {
+          "type": "handShuffle",
+          "side": "self",
+          "draw": 6
+        },
+        "text": "Shuffle your hand into your deck, then draw six.",
+        "damageText": ""
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Psychic",
+        "value": "×2"
+      }
+    ],
+    "resistances": [],
+    "deckMeta": {
+      "roles": [
+        "draw"
+      ],
+      "synergy": [
+        "draw"
+      ],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "bwp-BW98",
+    "setId": "bwp",
+    "number": "BW98",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Genesect",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 110,
+    "retreat": 2,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Hyper Beam",
+        "cost": "CC",
+        "damage": 30,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "discardEnergyCard",
+            "target": "opponentActive",
+            "amount": 1
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Heads: discard an opposing Active Energy.",
+        "damageText": "30"
+      },
+      {
+        "name": "Breaker Bazooka",
+        "cost": "GGC",
+        "damage": 100,
+        "effect": {
+          "type": "discardEnergyCard",
+          "target": "self",
+          "amount": "all",
+          "energyType": "Grass",
+          "strictEnergyType": true
+        },
+        "text": "Discard all Grass Energy from this Pokémon.",
+        "damageText": "100"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Fire",
+        "value": "×2"
+      }
+    ],
+    "resistances": [],
+    "deckMeta": {
+      "roles": [
+        "control"
+      ],
+      "synergy": [
+        "control"
+      ],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "bwp-BW99",
+    "setId": "bwp",
+    "number": "BW99",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Genesect",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Basic",
+    "hp": 110,
+    "retreat": 2,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Hyper Beam",
+        "cost": "CC",
+        "damage": 30,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "discardEnergyCard",
+            "target": "opponentActive",
+            "amount": 1
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Heads: discard an opposing Active Energy.",
+        "damageText": "30"
+      },
+      {
+        "name": "Breaker Bazooka",
+        "cost": "GGC",
+        "damage": 100,
+        "effect": {
+          "type": "discardEnergyCard",
+          "target": "self",
+          "amount": "all",
+          "energyType": "Grass",
+          "strictEnergyType": true
+        },
+        "text": "Discard all Grass Energy from this Pokémon.",
+        "damageText": "100"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Fire",
+        "value": "×2"
+      }
+    ],
+    "resistances": [],
+    "deckMeta": {
+      "roles": [
+        "control"
+      ],
+      "synergy": [
+        "control"
+      ],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "bwp-BW101",
+    "setId": "bwp",
+    "number": "BW101",
+    "rarity": "Promo",
+    "reprintOf": "bwp-BW99"
+  },
+  {
+    "name": "Zoroark",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 100,
+    "retreat": 1,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-20",
+    "evolvesFrom": "Zorua",
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Punishment",
+        "cost": "C",
+        "damage": 20,
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 20,
+          "condition": {
+            "type": "opponentMatches",
+            "filter": {
+              "stage": "Stage 2"
+            }
+          }
+        },
+        "text": "Against a Stage 2, deal 20 extra damage.",
+        "damageText": "20+"
+      },
+      {
+        "name": "Snarl",
+        "cost": "DDC",
+        "damage": 60,
+        "effect": {
+          "type": "modifier",
+          "stat": "bwpSnarlDamage",
+          "amount": -20,
+          "target": "opponentActive",
+          "scope": "self",
+          "duration": "opponentTurn"
+        },
+        "text": "The Defending Pokémon’s attacks deal 20 less damage next turn, after Weakness and Resistance.",
+        "damageText": "60"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistances": [
+      {
+        "type": "Psychic",
+        "value": "-20"
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "tank"
+      ],
+      "synergy": [
+        "tank"
+      ],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredEnergyTypes": [
+        "Darkness"
+      ],
+      "preferredPartners": [
+        "Zorua"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "bwp-BW19",
+    "setId": "bwp",
+    "number": "BW19",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Empoleon",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 2",
+    "hp": 140,
+    "retreat": 2,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Prinplup",
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Fury Attack",
+        "cost": "W",
+        "damage": 0,
+        "effect": {
+          "type": "coinDamage",
+          "coins": 3,
+          "amount": 30,
+          "mode": "replace"
+        },
+        "text": "Three coins: 30 damage per heads.",
+        "damageText": "30×"
+      },
+      {
+        "name": "Cold Crush",
+        "cost": "WCC",
+        "damage": 70,
+        "effect": {
+          "type": "neoRule",
+          "rule": "bw10:bwpColdCrush"
+        },
+        "text": "You may discard one attached Energy to discard one Energy from the opposing Active.",
+        "damageText": "70"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Lightning",
+        "value": "×2"
+      }
+    ],
+    "resistances": [],
+    "deckMeta": {
+      "roles": [
+        "control"
+      ],
+      "synergy": [
+        "control"
+      ],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "preferredPartners": [
+        "Prinplup"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "bwp-BW56",
+    "setId": "bwp",
+    "number": "BW56",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Ampharos",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 2",
+    "hp": 140,
+    "retreat": 2,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Flaaffy",
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Random Spark",
+        "cost": "L",
+        "damage": 0,
+        "effect": {
+          "type": "selectedDamage",
+          "target": "opponentPokemon",
+          "amount": 30
+        },
+        "text": "Deal 30 damage to one opposing Pokémon; Bench ignores Weakness and Resistance.",
+        "damageText": ""
+      },
+      {
+        "name": "Electricannon",
+        "cost": "LLC",
+        "damage": 60,
+        "effect": {
+          "type": "sm7Rule",
+          "rule": "sm10Electricannon",
+          "bonus": 60,
+          "baseDamage": 60
+        },
+        "text": "You may discard all attached Lightning Energy to deal 60 extra damage.",
+        "damageText": "60+"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistances": [],
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning"
+      ],
+      "preferredPartners": [
+        "Flaaffy"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "bwp-BW67",
+    "setId": "bwp",
+    "number": "BW67",
+    "rarity": "Promo"
+  },
+  {
+    "name": "Electrode",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "stage": "Stage 1",
+    "hp": 100,
+    "retreat": 0,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Voltorb",
+    "baby": false,
+    "prizeCards": 1,
+    "abilities": [],
+    "attacks": [
+      {
+        "name": "Electribeam",
+        "cost": "L",
+        "damage": 20,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        },
+        "text": "Heads: Paralyze.",
+        "damageText": "20"
+      },
+      {
+        "name": "Self Destruct",
+        "cost": "LCC",
+        "damage": 100,
+        "effect": {
+          "type": "selfDamage",
+          "amount": 100
+        },
+        "text": "This Pokémon takes 100 damage.",
+        "damageText": "100"
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [
+      "team-plasma"
+    ],
+    "teamPlasma": true,
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistances": [],
+    "deckMeta": {
+      "roles": [
+        "status"
+      ],
+      "synergy": [
+        "status"
+      ],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning"
+      ],
+      "preferredPartners": [
+        "Voltorb"
+      ],
+      "inflicts": [
+        "paralysis"
+      ],
+      "payoffs": []
+    },
+    "id": "bwp-BW76",
+    "setId": "bwp",
+    "number": "BW76",
+    "rarity": "Promo"
+  },
+  {
+    "id": "bwp-BW84",
+    "setId": "bwp",
+    "number": "BW84",
+    "name": "Porygon-Z",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [
+      "team-plasma"
+    ],
+    "teamPlasma": true,
+    "stage": "Stage 2",
+    "hp": 130,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "evolvesFrom": "Porygon2",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Tri Attack",
+        "cost": "CCC",
+        "damage": 0,
+        "damageText": "50×",
+        "text": "Flip 3 coins. This attack does 50 damage times the number of heads.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 3,
+          "amount": 50,
+          "mode": "replace"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Plasma Transfer",
+        "text": "As often as you like during your turn (before your attack), you may move a Plasma Energy attached to 1 of your Pokémon to another of your Pokémon.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "activated",
+        "effect": {
+          "type": "neoRule",
+          "rule": "bw10:plasmaTransfer"
+        },
+        "oncePerTurn": false
+      }
+    ],
+    "prizeCards": 1,
+    "pokemonEX": false,
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [
+        "plasma"
+      ],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Porygon2",
+        "Plasma Energy"
+      ],
+      "inflicts": [],
+      "payoffs": [
+        "plasma"
+      ]
+    }
+  },
+  {
+    "name": "Champions Festival",
+    "kind": "trainer",
+    "trainerType": "Stadium",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "effect": {
+      "type": "stadiumAction",
+      "effect": {
+        "type": "heal",
+        "target": "selfAll",
+        "amount": 10,
+        "condition": {
+          "type": "benchAtLeast",
+          "amount": 3
+        }
+      }
+    },
+    "text": "Once during each player’s turn, if that player has at least four Pokémon in play (one Active and three Benched), they may heal 10 damage from each of their Pokémon.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deckMeta": {
+      "roles": [
+        "healing"
+      ],
+      "synergy": [
+        "healing"
+      ],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "id": "bwp-BW95",
+    "setId": "bwp",
+    "number": "BW95",
+    "rarity": "Promo"
+  }
+]

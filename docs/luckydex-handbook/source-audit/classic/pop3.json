@@ -1,0 +1,1303 @@
+[
+  {
+    "id": "pop3-1",
+    "setId": "pop3",
+    "number": "1",
+    "name": "Blastoise",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "stage": "Stage 2",
+    "hp": 120,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknesses": [
+      {
+        "type": "Lightning",
+        "value": "×2"
+      }
+    ],
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistances": [],
+    "resistanceValue": null,
+    "evolvesFrom": "Wartortle",
+    "pokemonEx": false,
+    "isEx": false,
+    "pokemonStar": false,
+    "isPokemonStar": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Smash Turn",
+        "cost": "CC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "Optionally switch with a Benched Pokémon.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex11:40:0"
+        }
+      },
+      {
+        "name": "Rocket Tackle",
+        "cost": "WWCC",
+        "damage": 60,
+        "damageText": "60",
+        "text": "10 recoil; heads prevents incoming attack damage next turn.",
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "selfDamage",
+              "amount": 10
+            },
+            {
+              "type": "coinFlip",
+              "heads": {
+                "type": "preventDamage",
+                "target": "self",
+                "duration": "opponentTurn",
+                "effects": false
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop3-2",
+    "setId": "pop3",
+    "number": "2",
+    "name": "Flareon",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "stage": "Stage 1",
+    "hp": 70,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknesses": [
+      {
+        "type": "Water",
+        "value": "×2"
+      }
+    ],
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistances": [],
+    "resistanceValue": null,
+    "evolvesFrom": "Eevee",
+    "pokemonEx": false,
+    "isEx": false,
+    "pokemonStar": false,
+    "isPokemonStar": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Quick Attack",
+        "cost": "CC",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "Heads: +20.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 20
+          }
+        }
+      },
+      {
+        "name": "Fire Spin",
+        "cost": "RRC",
+        "damage": 70,
+        "damageText": "70",
+        "text": "Discard two attached Basic Energy or attack fails.",
+        "effect": {
+          "type": "discardEnergy",
+          "target": "self",
+          "amount": 2,
+          "pop1RequiredBasic": true
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop3-3",
+    "setId": "pop3",
+    "number": "3",
+    "name": "Jolteon",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "stage": "Stage 1",
+    "hp": 70,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "retreat": 0,
+    "weakness": "Fighting",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "weaknessValue": "×2",
+    "resistance": "Metal",
+    "resistances": [
+      {
+        "type": "Metal",
+        "value": "-30"
+      }
+    ],
+    "resistanceValue": "-30",
+    "evolvesFrom": "Eevee",
+    "pokemonEx": false,
+    "isEx": false,
+    "pokemonStar": false,
+    "isPokemonStar": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Thundershock",
+        "cost": "LC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Heads: Paralyze.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          }
+        }
+      },
+      {
+        "name": "Pin Missile",
+        "cost": "LCC",
+        "damage": 0,
+        "damageText": "20×",
+        "text": "20 per heads from four coins.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 4,
+          "amount": 20,
+          "mode": "replace"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop3-4",
+    "setId": "pop3",
+    "number": "4",
+    "name": "Minun",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "stage": "Basic",
+    "hp": 50,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "weaknessValue": "×2",
+    "resistance": "Metal",
+    "resistances": [
+      {
+        "type": "Metal",
+        "value": "-30"
+      }
+    ],
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "pokemonStar": false,
+    "isPokemonStar": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Cheer Up",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Draw one; two with Plusle in play.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "pop3:cheer",
+          "partner": "Plusle"
+        }
+      },
+      {
+        "name": "Negative Ion",
+        "cost": "LC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Defending Pokémon deals 10 less next turn.",
+        "effect": {
+          "type": "modifier",
+          "stat": "attackDamage",
+          "amount": -10,
+          "duration": "opponentTurn",
+          "scope": "opponentActive"
+        }
+      },
+      {
+        "name": "Power Bolt",
+        "cost": "LL",
+        "damage": 0,
+        "damageText": null,
+        "text": "Deal 30 to an opposing Pokémon with a Poké-Power.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "pop3:bolt",
+          "powerType": "power"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop3-5",
+    "setId": "pop3",
+    "number": "5",
+    "name": "Plusle",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "stage": "Basic",
+    "hp": 50,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "weaknessValue": "×2",
+    "resistance": "Metal",
+    "resistances": [
+      {
+        "type": "Metal",
+        "value": "-30"
+      }
+    ],
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "pokemonStar": false,
+    "isPokemonStar": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Cheer Up",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Draw one; two with Minun in play.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "pop3:cheer",
+          "partner": "Minun"
+        }
+      },
+      {
+        "name": "Positive Ion",
+        "cost": "LC",
+        "damage": 20,
+        "damageText": "20+",
+        "text": "Heads: +10.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 10
+          }
+        }
+      },
+      {
+        "name": "Body Bolt",
+        "cost": "LL",
+        "damage": 0,
+        "damageText": null,
+        "text": "Deal 30 to an opposing Pokémon with a Poké-Body.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "pop3:bolt",
+          "powerType": "body"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop3-6",
+    "setId": "pop3",
+    "number": "6",
+    "name": "Vaporeon",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "stage": "Stage 1",
+    "hp": 70,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknesses": [
+      {
+        "type": "Lightning",
+        "value": "×2"
+      }
+    ],
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistances": [],
+    "resistanceValue": null,
+    "evolvesFrom": "Eevee",
+    "pokemonEx": false,
+    "isEx": false,
+    "pokemonStar": false,
+    "isPokemonStar": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Bite",
+        "cost": "C",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Water Gun",
+        "cost": "WC",
+        "damage": 30,
+        "damageText": "30+",
+        "text": "Add 20 per extra Water Energy after paying cost, maximum 40.",
+        "effect": {
+          "type": "energyDamage",
+          "source": "self",
+          "energyType": "Water",
+          "extraAbove": 1,
+          "maxCount": 2,
+          "amount": 20,
+          "pop3WaterGun": true
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop3-7",
+    "setId": "pop3",
+    "number": "7",
+    "name": "Combusken",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Stage 1",
+    "hp": 70,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknesses": [
+      {
+        "type": "Water",
+        "value": "×2"
+      }
+    ],
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistances": [],
+    "resistanceValue": null,
+    "evolvesFrom": "Torchic",
+    "pokemonEx": false,
+    "isEx": false,
+    "pokemonStar": false,
+    "isPokemonStar": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Scratch",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Flamethrower",
+        "cost": "RCC",
+        "damage": 50,
+        "damageText": "50",
+        "text": "Discard one Fire Energy.",
+        "effect": {
+          "type": "discardEnergyCard",
+          "target": "self",
+          "energyType": "Fire",
+          "amount": 1,
+          "useCost": true
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop3-8",
+    "setId": "pop3",
+    "number": "8",
+    "name": "Donphan",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Stage 1",
+    "hp": 80,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknesses": [
+      {
+        "type": "Grass",
+        "value": "×2"
+      }
+    ],
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistances": [],
+    "resistanceValue": null,
+    "evolvesFrom": "Phanpy",
+    "pokemonEx": false,
+    "isEx": false,
+    "pokemonStar": false,
+    "isPokemonStar": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Sniff Out",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Recover any one discarded card.",
+        "effect": {
+          "type": "searchChosen",
+          "source": "discard",
+          "amount": 1
+        }
+      },
+      {
+        "name": "Fury Attack",
+        "cost": "FCC",
+        "damage": 0,
+        "damageText": "30×",
+        "text": "30 per heads from three coins.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 3,
+          "amount": 30,
+          "mode": "replace"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop3-9",
+    "setId": "pop3",
+    "number": "9",
+    "name": "Forretress",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Stage 1",
+    "hp": 70,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknesses": [
+      {
+        "type": "Fire",
+        "value": "×2"
+      }
+    ],
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistances": [],
+    "resistanceValue": null,
+    "evolvesFrom": "Pineco",
+    "pokemonEx": false,
+    "isEx": false,
+    "pokemonStar": false,
+    "isPokemonStar": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Tackle",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Toxic",
+        "cost": "GGC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Poison for 20 between turns.",
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "poison",
+          "amount": 20
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [],
+      "energyTypes": [
+        "Grass"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop3-10",
+    "setId": "pop3",
+    "number": "10",
+    "name": "High Pressure System",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "trainerType": "Stadium",
+    "effect": {
+      "type": "neoRule",
+      "rule": "ex3:highPressureSystem"
+    },
+    "text": "This card stays in play when you play it. Discard this card if another Stadium card comes into play. § Each player pays Colorless less to retreat his or her Fire and Water Pokémon.",
+    "deckMeta": {
+      "roles": [
+        "stall",
+        "disruption",
+        "support"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop3-11",
+    "setId": "pop3",
+    "number": "11",
+    "name": "Low Pressure System",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "trainerType": "Stadium",
+    "effect": {
+      "type": "neoRule",
+      "rule": "ex3:lowPressureSystem"
+    },
+    "text": "This card stays in play when you play it. Discard this card if another Stadium card comes into play. § Each Grass and Lightning Pokémon in play (both yours and your opponent's) gets +10 HP.",
+    "deckMeta": {
+      "roles": [
+        "disruption",
+        "support"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop3-12",
+    "setId": "pop3",
+    "number": "12",
+    "name": "Ditto",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "hp": 60,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknesses": [
+      {
+        "type": "Psychic",
+        "value": "×2"
+      }
+    ],
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistances": [],
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "pokemonStar": false,
+    "isPokemonStar": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Psybeam",
+        "cost": "PC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Heads: Confuse.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "confusion"
+          }
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Duplicate",
+        "type": "activated",
+        "printedPowerType": "power",
+        "oncePerTurn": true,
+        "disabledByStatus": true,
+        "text": "Once during your turn (before your attack), you may search your deck for another Ditto and switch it with Ditto. (Any cards attached to Ditto, damage counters, Special Conditions, and effects on it are now on the new Pokémon.) If you do, put Ditto on top of your deck. Shuffle your deck afterward. You can't use more than 1 Duplicate Poké-Power each turn.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex11:power:35"
+        },
+        "supportStatus": "FULL",
+        "sharedOncePerTurn": "duplicate"
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop3-13",
+    "setId": "pop3",
+    "number": "13",
+    "name": "Eevee",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "hp": 50,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistances": [],
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "pokemonStar": false,
+    "isPokemonStar": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Tackle",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Take Down",
+        "cost": "CC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "10 recoil.",
+        "effect": {
+          "type": "selfDamage",
+          "amount": 10
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [],
+      "energyTypes": [],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop3-14",
+    "setId": "pop3",
+    "number": "14",
+    "name": "Ivysaur",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Stage 1",
+    "hp": 70,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknesses": [
+      {
+        "type": "Psychic",
+        "value": "×2"
+      }
+    ],
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistances": [],
+    "resistanceValue": null,
+    "evolvesFrom": "Bulbasaur",
+    "pokemonEx": false,
+    "isEx": false,
+    "pokemonStar": false,
+    "isPokemonStar": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Gouge",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "Heads: +10.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 10
+          }
+        }
+      },
+      {
+        "name": "Poisonpowder",
+        "cost": "GCC",
+        "damage": 40,
+        "damageText": "40",
+        "text": "Poison.",
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "poison"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [],
+      "energyTypes": [
+        "Grass"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop3-15",
+    "setId": "pop3",
+    "number": "15",
+    "name": "Marshtomp",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Stage 1",
+    "hp": 70,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknesses": [
+      {
+        "type": "Grass",
+        "value": "×2"
+      }
+    ],
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistances": [],
+    "resistanceValue": null,
+    "evolvesFrom": "Mudkip",
+    "pokemonEx": false,
+    "isEx": false,
+    "pokemonStar": false,
+    "isPokemonStar": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Mud Slap",
+        "cost": "F",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Double-edge",
+        "cost": "CCC",
+        "damage": 40,
+        "damageText": "40",
+        "text": "10 recoil.",
+        "effect": {
+          "type": "selfDamage",
+          "amount": 10
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop3-16",
+    "setId": "pop3",
+    "number": "16",
+    "name": "Pichu Bros.",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "hp": 60,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistances": [],
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "pokemonStar": false,
+    "isPokemonStar": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Bustle",
+        "cost": "LL",
+        "damage": 0,
+        "damageText": "20×",
+        "text": "20 per heads; confuse if at least one heads.",
+        "effect": {
+          "type": "coinDamageStatus",
+          "coins": 2,
+          "amount": 20,
+          "minHeads": 1,
+          "status": "confusion",
+          "mode": "replace"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop3-17",
+    "setId": "pop3",
+    "number": "17",
+    "name": "Ho-Oh ex",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "stage": "Basic",
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "hp": 110,
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": true,
+    "isEx": true,
+    "pokemonStar": false,
+    "isPokemonStar": false,
+    "prizeCards": 2,
+    "attacks": [
+      {
+        "name": "Rainbow Burn",
+        "cost": "CCC",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "Does 10 damage plus 20 more damage for each type of basic Energy card attached to Ho-Oh ex.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex10:104:0"
+        },
+        "supportStatus": "FULL"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Golden Wing",
+        "type": "triggered",
+        "printedPowerType": "power",
+        "oncePerTurn": false,
+        "disabledByStatus": true,
+        "text": "If Ho-Oh ex would be Knocked Out by damage from an opponent's attack, you may move up to 2 Energy attached to Ho-Oh ex to your Pokémon in any way you like.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex10:power:104"
+        },
+        "supportStatus": "FULL",
+        "event": "knockedOut",
+        "activeOnly": false
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "pokemon-ex"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "requiredStages": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  }
+]

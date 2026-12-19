@@ -1,0 +1,3585 @@
+[
+  {
+    "name": "Clefable",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 2,
+    "subtype": "Colorless",
+    "types": [
+      "Colorless"
+    ],
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Clefairy",
+    "attacks": [
+      {
+        "name": "Metronome",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "copyAttack",
+          "source": "opponentActive",
+          "ignoreUseCosts": true
+        },
+        "text": "Choose an attack of the Defending Pokémon and copy it. Ignore its Energy and discard requirements."
+      },
+      {
+        "name": "Minimize",
+        "cost": "CC",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "modifier",
+          "stat": "damageReduction",
+          "amount": 20,
+          "duration": "opponentTurn",
+          "scope": "self"
+        },
+        "text": "Reduce attack damage to Clefable by 20 during your opponent’s next turn."
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-1",
+    "setId": "base2",
+    "number": "1",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Rare Holo"
+  },
+  {
+    "name": "Electrode",
+    "stage": "Stage 1",
+    "hp": 90,
+    "retreat": 1,
+    "subtype": "Lightning",
+    "types": [
+      "Lightning"
+    ],
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Voltorb",
+    "attacks": [
+      {
+        "name": "Tackle",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": null,
+        "effect": null,
+        "text": ""
+      },
+      {
+        "name": "Chain Lightning",
+        "cost": "LLL",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "chainLightning",
+          "amount": 10
+        },
+        "text": "Deal 10 damage to each Benched Pokémon on both sides sharing the Defending Pokémon’s type, unless that type is Colorless."
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-2",
+    "setId": "base2",
+    "number": "2",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Rare Holo"
+  },
+  {
+    "name": "Flareon",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 1,
+    "subtype": "Fire",
+    "types": [
+      "Fire"
+    ],
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Eevee",
+    "attacks": [
+      {
+        "name": "Quick Attack",
+        "cost": "CC",
+        "damage": 10,
+        "damageText": "+",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 20
+          }
+        },
+        "text": "Flip a coin: on heads, this attack does 20 additional damage."
+      },
+      {
+        "name": "Flamethrower",
+        "cost": "RRCC",
+        "damage": 60,
+        "damageText": null,
+        "effect": {
+          "type": "discardEnergyCard",
+          "target": "self",
+          "energyType": "Fire",
+          "amount": 1,
+          "useCost": true
+        },
+        "text": "Discard one attached Fire Energy to use this attack."
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-3",
+    "setId": "base2",
+    "number": "3",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Rare Holo"
+  },
+  {
+    "name": "Jolteon",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 1,
+    "subtype": "Lightning",
+    "types": [
+      "Lightning"
+    ],
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Eevee",
+    "attacks": [
+      {
+        "name": "Quick Attack",
+        "cost": "CC",
+        "damage": 10,
+        "damageText": "+",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 20
+          }
+        },
+        "text": "Flip a coin: on heads, this attack does 20 additional damage."
+      },
+      {
+        "name": "Pin Missile",
+        "cost": "LLC",
+        "damage": 0,
+        "damageText": "×",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 4,
+          "amount": 20,
+          "mode": "replace"
+        },
+        "text": "Flip four coins; deal 20 damage per heads."
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-4",
+    "setId": "base2",
+    "number": "4",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Rare Holo"
+  },
+  {
+    "name": "Kangaskhan",
+    "stage": "Basic",
+    "hp": 90,
+    "retreat": 3,
+    "subtype": "Colorless",
+    "types": [
+      "Colorless"
+    ],
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Fetch",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "draw",
+          "side": "self",
+          "amount": 1
+        },
+        "text": "Draw one card."
+      },
+      {
+        "name": "Comet Punch",
+        "cost": "CCCC",
+        "damage": 0,
+        "damageText": "×",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 4,
+          "amount": 20,
+          "mode": "replace"
+        },
+        "text": "Flip four coins; deal 20 damage per heads."
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-5",
+    "setId": "base2",
+    "number": "5",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Rare Holo"
+  },
+  {
+    "name": "Mr. Mime",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "subtype": "Psychic",
+    "types": [
+      "Psychic"
+    ],
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Meditate",
+        "cost": "PC",
+        "damage": 10,
+        "damageText": "+",
+        "effect": {
+          "type": "damageFromDamage",
+          "source": "opponent",
+          "amount": 1
+        },
+        "text": "Deal 10 more damage for each damage counter on the Defending Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Invisible Wall",
+        "type": "passive",
+        "disabledByStatus": true,
+        "effect": {
+          "type": "preventDamage",
+          "target": "self",
+          "duration": "whileInPlay",
+          "minDamage": 30
+        },
+        "text": "Prevent attack damage of 30 or more to Mr. Mime after Weakness and Resistance; other attack effects still apply. This Power stops working while Mr. Mime is affected by a Special Condition."
+      }
+    ],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-6",
+    "setId": "base2",
+    "number": "6",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Rare Holo"
+  },
+  {
+    "name": "Nidoqueen",
+    "stage": "Stage 2",
+    "hp": 90,
+    "retreat": 3,
+    "subtype": "Grass",
+    "types": [
+      "Grass"
+    ],
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Nidorina",
+    "attacks": [
+      {
+        "name": "Boyfriends",
+        "cost": "GC",
+        "damage": 20,
+        "damageText": "+",
+        "effect": {
+          "type": "fieldCountDamage",
+          "side": "self",
+          "amount": 20,
+          "filter": {
+            "name": "Nidoking"
+          }
+        },
+        "text": "Deal 20 more damage for each Nidoking you have in play."
+      },
+      {
+        "name": "Mega Punch",
+        "cost": "GGCC",
+        "damage": 50,
+        "damageText": null,
+        "effect": null,
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-7",
+    "setId": "base2",
+    "number": "7",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Rare Holo"
+  },
+  {
+    "name": "Pidgeot",
+    "stage": "Stage 2",
+    "hp": 80,
+    "retreat": 0,
+    "subtype": "Colorless",
+    "types": [
+      "Colorless"
+    ],
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Pidgeotto",
+    "attacks": [
+      {
+        "name": "Wing Attack",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": null,
+        "effect": null,
+        "text": ""
+      },
+      {
+        "name": "Hurricane",
+        "cost": "CCC",
+        "damage": 30,
+        "damageText": null,
+        "effect": {
+          "type": "returnIfSurvives",
+          "target": "opponentActive"
+        },
+        "text": "After damage, unless it knocks out the defender, return that Pokémon and all attached cards to its owner’s hand."
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-8",
+    "setId": "base2",
+    "number": "8",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Rare Holo"
+  },
+  {
+    "name": "Pinsir",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "subtype": "Grass",
+    "types": [
+      "Grass"
+    ],
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Irongrip",
+        "cost": "GG",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          }
+        },
+        "text": "Flip a coin: on heads, the Defending Pokémon is Paralyzed."
+      },
+      {
+        "name": "Guillotine",
+        "cost": "GGCC",
+        "damage": 50,
+        "damageText": null,
+        "effect": null,
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-9",
+    "setId": "base2",
+    "number": "9",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Rare Holo"
+  },
+  {
+    "name": "Scyther",
+    "stage": "Basic",
+    "hp": 70,
+    "retreat": 0,
+    "subtype": "Grass",
+    "types": [
+      "Grass"
+    ],
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Swords Dance",
+        "cost": "G",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "nextAttackBonus",
+          "attackName": "Slash",
+          "amount": 30
+        },
+        "text": "During your next turn, Slash deals 60 damage rather than 30."
+      },
+      {
+        "name": "Slash",
+        "cost": "CCC",
+        "damage": 30,
+        "damageText": null,
+        "effect": null,
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-10",
+    "setId": "base2",
+    "number": "10",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Rare Holo"
+  },
+  {
+    "name": "Snorlax",
+    "stage": "Basic",
+    "hp": 90,
+    "retreat": 4,
+    "subtype": "Colorless",
+    "types": [
+      "Colorless"
+    ],
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Body Slam",
+        "cost": "CCCC",
+        "damage": 30,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          }
+        },
+        "text": "Flip a coin: on heads, the Defending Pokémon is Paralyzed."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Thick Skinned",
+        "type": "passive",
+        "disabledByStatus": true,
+        "effect": {
+          "type": "preventStatus",
+          "target": "self",
+          "duration": "whileInPlay"
+        },
+        "text": "Snorlax cannot be Asleep, Confused, Paralyzed or Poisoned unless this Power is disabled."
+      }
+    ],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-11",
+    "setId": "base2",
+    "number": "11",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Rare Holo"
+  },
+  {
+    "name": "Vaporeon",
+    "stage": "Stage 1",
+    "hp": 80,
+    "retreat": 1,
+    "subtype": "Water",
+    "types": [
+      "Water"
+    ],
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Eevee",
+    "attacks": [
+      {
+        "name": "Quick Attack",
+        "cost": "CC",
+        "damage": 10,
+        "damageText": "+",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 20
+          }
+        },
+        "text": "Flip a coin: on heads, this attack does 20 additional damage."
+      },
+      {
+        "name": "Water Gun",
+        "cost": "WWC",
+        "damage": 30,
+        "damageText": "+",
+        "effect": {
+          "type": "energyDamage",
+          "source": "self",
+          "energyType": "Water",
+          "extraAbove": 2,
+          "maxCount": 2,
+          "amount": 10
+        },
+        "text": "Deal 10 more damage for each extra Water Energy beyond the two required, maximum 20 extra."
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-12",
+    "setId": "base2",
+    "number": "12",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Rare Holo"
+  },
+  {
+    "name": "Venomoth",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 0,
+    "subtype": "Grass",
+    "types": [
+      "Grass"
+    ],
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Venonat",
+    "attacks": [
+      {
+        "name": "Venom Powder",
+        "cost": "GG",
+        "damage": 10,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "sequence",
+            "effects": [
+              {
+                "type": "status",
+                "target": "opponentActive",
+                "status": "confusion"
+              },
+              {
+                "type": "status",
+                "target": "opponentActive",
+                "status": "poison"
+              }
+            ]
+          }
+        },
+        "text": "Flip a coin: on heads, the Defending Pokémon becomes both Confused and Poisoned."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Shift",
+        "type": "activated",
+        "oncePerTurn": true,
+        "disabledByStatus": true,
+        "effect": {
+          "type": "chooseTypeOverride",
+          "target": "self",
+          "stat": "type",
+          "energyTypes": [
+            "Grass",
+            "Fire",
+            "Water",
+            "Lightning",
+            "Psychic",
+            "Fighting"
+          ]
+        },
+        "text": "Once per turn, choose a non-Colorless type of another Pokémon in play; Venomoth becomes that type until your next turn."
+      }
+    ],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-13",
+    "setId": "base2",
+    "number": "13",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Rare Holo"
+  },
+  {
+    "name": "Victreebel",
+    "stage": "Stage 2",
+    "hp": 80,
+    "retreat": 2,
+    "subtype": "Grass",
+    "types": [
+      "Grass"
+    ],
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Weepinbell",
+    "attacks": [
+      {
+        "name": "Lure",
+        "cost": "G",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "switch",
+          "side": "opponent"
+        },
+        "text": "Choose an opponent’s Benched Pokémon to replace their Active Pokémon."
+      },
+      {
+        "name": "Acid",
+        "cost": "GG",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "lock",
+            "action": "retreat",
+            "target": "opponentActive",
+            "duration": "opponentTurn"
+          }
+        },
+        "text": "Flip a coin; on heads, the Defending Pokémon cannot retreat next turn."
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-14",
+    "setId": "base2",
+    "number": "14",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Rare Holo"
+  },
+  {
+    "name": "Vileplume",
+    "stage": "Stage 2",
+    "hp": 80,
+    "retreat": 2,
+    "subtype": "Grass",
+    "types": [
+      "Grass"
+    ],
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Gloom",
+    "attacks": [
+      {
+        "name": "Petal Dance",
+        "cost": "GGG",
+        "damage": 0,
+        "damageText": "×",
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "coinDamage",
+              "coins": 3,
+              "amount": 40,
+              "mode": "replace"
+            },
+            {
+              "type": "status",
+              "target": "self",
+              "status": "confusion"
+            }
+          ]
+        },
+        "text": "Flip three coins and deal 40 damage per heads. Afterwards Vileplume becomes Confused."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Heal",
+        "type": "activated",
+        "oncePerTurn": true,
+        "disabledByStatus": true,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "heal",
+            "target": "selfPokemon",
+            "amount": 10
+          }
+        },
+        "text": "Once per turn, flip a coin. On heads, remove one damage counter from one of your Pokémon."
+      }
+    ],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-15",
+    "setId": "base2",
+    "number": "15",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Rare Holo"
+  },
+  {
+    "name": "Wigglytuff",
+    "stage": "Stage 1",
+    "hp": 80,
+    "retreat": 2,
+    "subtype": "Colorless",
+    "types": [
+      "Colorless"
+    ],
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Jigglypuff",
+    "attacks": [
+      {
+        "name": "Lullaby",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "sleep"
+        },
+        "text": "The Defending Pokémon becomes Asleep."
+      },
+      {
+        "name": "Do the Wave",
+        "cost": "CCC",
+        "damage": 10,
+        "damageText": "+",
+        "effect": {
+          "type": "benchCountDamage",
+          "side": "self",
+          "amount": 10
+        },
+        "text": "Deal 10 extra damage for each Pokémon on your Bench."
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-16",
+    "setId": "base2",
+    "number": "16",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Rare Holo"
+  },
+  {
+    "name": "Clefable",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 2,
+    "subtype": "Colorless",
+    "types": [
+      "Colorless"
+    ],
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Clefairy",
+    "attacks": [
+      {
+        "name": "Metronome",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "copyAttack",
+          "source": "opponentActive",
+          "ignoreUseCosts": true
+        },
+        "text": "Choose an attack of the Defending Pokémon and copy it. Ignore its Energy and discard requirements."
+      },
+      {
+        "name": "Minimize",
+        "cost": "CC",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "modifier",
+          "stat": "damageReduction",
+          "amount": 20,
+          "duration": "opponentTurn",
+          "scope": "self"
+        },
+        "text": "Reduce attack damage to Clefable by 20 during your opponent’s next turn."
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-17",
+    "setId": "base2",
+    "number": "17",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Rare"
+  },
+  {
+    "name": "Electrode",
+    "stage": "Stage 1",
+    "hp": 90,
+    "retreat": 1,
+    "subtype": "Lightning",
+    "types": [
+      "Lightning"
+    ],
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Voltorb",
+    "attacks": [
+      {
+        "name": "Tackle",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": null,
+        "effect": null,
+        "text": ""
+      },
+      {
+        "name": "Chain Lightning",
+        "cost": "LLL",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "chainLightning",
+          "amount": 10
+        },
+        "text": "Deal 10 damage to each Benched Pokémon on both sides sharing the Defending Pokémon’s type, unless that type is Colorless."
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-18",
+    "setId": "base2",
+    "number": "18",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Rare"
+  },
+  {
+    "name": "Flareon",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 1,
+    "subtype": "Fire",
+    "types": [
+      "Fire"
+    ],
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Eevee",
+    "attacks": [
+      {
+        "name": "Quick Attack",
+        "cost": "CC",
+        "damage": 10,
+        "damageText": "+",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 20
+          }
+        },
+        "text": "Flip a coin: on heads, this attack does 20 additional damage."
+      },
+      {
+        "name": "Flamethrower",
+        "cost": "RRCC",
+        "damage": 60,
+        "damageText": null,
+        "effect": {
+          "type": "discardEnergyCard",
+          "target": "self",
+          "energyType": "Fire",
+          "amount": 1,
+          "useCost": true
+        },
+        "text": "Discard one attached Fire Energy to use this attack."
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-19",
+    "setId": "base2",
+    "number": "19",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Rare"
+  },
+  {
+    "name": "Jolteon",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 1,
+    "subtype": "Lightning",
+    "types": [
+      "Lightning"
+    ],
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Eevee",
+    "attacks": [
+      {
+        "name": "Quick Attack",
+        "cost": "CC",
+        "damage": 10,
+        "damageText": "+",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 20
+          }
+        },
+        "text": "Flip a coin: on heads, this attack does 20 additional damage."
+      },
+      {
+        "name": "Pin Missile",
+        "cost": "LLC",
+        "damage": 0,
+        "damageText": "×",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 4,
+          "amount": 20,
+          "mode": "replace"
+        },
+        "text": "Flip four coins; deal 20 damage per heads."
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-20",
+    "setId": "base2",
+    "number": "20",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Rare"
+  },
+  {
+    "name": "Kangaskhan",
+    "stage": "Basic",
+    "hp": 90,
+    "retreat": 3,
+    "subtype": "Colorless",
+    "types": [
+      "Colorless"
+    ],
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Fetch",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "draw",
+          "side": "self",
+          "amount": 1
+        },
+        "text": "Draw one card."
+      },
+      {
+        "name": "Comet Punch",
+        "cost": "CCCC",
+        "damage": 0,
+        "damageText": "×",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 4,
+          "amount": 20,
+          "mode": "replace"
+        },
+        "text": "Flip four coins; deal 20 damage per heads."
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-21",
+    "setId": "base2",
+    "number": "21",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Rare"
+  },
+  {
+    "name": "Mr. Mime",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "subtype": "Psychic",
+    "types": [
+      "Psychic"
+    ],
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Meditate",
+        "cost": "PC",
+        "damage": 10,
+        "damageText": "+",
+        "effect": {
+          "type": "damageFromDamage",
+          "source": "opponent",
+          "amount": 1
+        },
+        "text": "Deal 10 more damage for each damage counter on the Defending Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Invisible Wall",
+        "type": "passive",
+        "disabledByStatus": true,
+        "effect": {
+          "type": "preventDamage",
+          "target": "self",
+          "duration": "whileInPlay",
+          "minDamage": 30
+        },
+        "text": "Prevent attack damage of 30 or more to Mr. Mime after Weakness and Resistance; other attack effects still apply. This Power stops working while Mr. Mime is affected by a Special Condition."
+      }
+    ],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-22",
+    "setId": "base2",
+    "number": "22",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Rare"
+  },
+  {
+    "name": "Nidoqueen",
+    "stage": "Stage 2",
+    "hp": 90,
+    "retreat": 3,
+    "subtype": "Grass",
+    "types": [
+      "Grass"
+    ],
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Nidorina",
+    "attacks": [
+      {
+        "name": "Boyfriends",
+        "cost": "GC",
+        "damage": 20,
+        "damageText": "+",
+        "effect": {
+          "type": "fieldCountDamage",
+          "side": "self",
+          "amount": 20,
+          "filter": {
+            "name": "Nidoking"
+          }
+        },
+        "text": "Deal 20 more damage for each Nidoking you have in play."
+      },
+      {
+        "name": "Mega Punch",
+        "cost": "GGCC",
+        "damage": 50,
+        "damageText": null,
+        "effect": null,
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-23",
+    "setId": "base2",
+    "number": "23",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Rare"
+  },
+  {
+    "name": "Pidgeot",
+    "stage": "Stage 2",
+    "hp": 80,
+    "retreat": 0,
+    "subtype": "Colorless",
+    "types": [
+      "Colorless"
+    ],
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Pidgeotto",
+    "attacks": [
+      {
+        "name": "Wing Attack",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": null,
+        "effect": null,
+        "text": ""
+      },
+      {
+        "name": "Hurricane",
+        "cost": "CCC",
+        "damage": 30,
+        "damageText": null,
+        "effect": {
+          "type": "returnIfSurvives",
+          "target": "opponentActive"
+        },
+        "text": "After damage, unless it knocks out the defender, return that Pokémon and all attached cards to its owner’s hand."
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-24",
+    "setId": "base2",
+    "number": "24",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Rare"
+  },
+  {
+    "name": "Pinsir",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "subtype": "Grass",
+    "types": [
+      "Grass"
+    ],
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Irongrip",
+        "cost": "GG",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          }
+        },
+        "text": "Flip a coin: on heads, the Defending Pokémon is Paralyzed."
+      },
+      {
+        "name": "Guillotine",
+        "cost": "GGCC",
+        "damage": 50,
+        "damageText": null,
+        "effect": null,
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-25",
+    "setId": "base2",
+    "number": "25",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Rare"
+  },
+  {
+    "name": "Scyther",
+    "stage": "Basic",
+    "hp": 70,
+    "retreat": 0,
+    "subtype": "Grass",
+    "types": [
+      "Grass"
+    ],
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Swords Dance",
+        "cost": "G",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "nextAttackBonus",
+          "attackName": "Slash",
+          "amount": 30
+        },
+        "text": "During your next turn, Slash deals 60 damage rather than 30."
+      },
+      {
+        "name": "Slash",
+        "cost": "CCC",
+        "damage": 30,
+        "damageText": null,
+        "effect": null,
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-26",
+    "setId": "base2",
+    "number": "26",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Rare"
+  },
+  {
+    "name": "Snorlax",
+    "stage": "Basic",
+    "hp": 90,
+    "retreat": 4,
+    "subtype": "Colorless",
+    "types": [
+      "Colorless"
+    ],
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Body Slam",
+        "cost": "CCCC",
+        "damage": 30,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          }
+        },
+        "text": "Flip a coin: on heads, the Defending Pokémon is Paralyzed."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Thick Skinned",
+        "type": "passive",
+        "disabledByStatus": true,
+        "effect": {
+          "type": "preventStatus",
+          "target": "self",
+          "duration": "whileInPlay"
+        },
+        "text": "Snorlax cannot be Asleep, Confused, Paralyzed or Poisoned unless this Power is disabled."
+      }
+    ],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-27",
+    "setId": "base2",
+    "number": "27",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Rare"
+  },
+  {
+    "name": "Vaporeon",
+    "stage": "Stage 1",
+    "hp": 80,
+    "retreat": 1,
+    "subtype": "Water",
+    "types": [
+      "Water"
+    ],
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Eevee",
+    "attacks": [
+      {
+        "name": "Quick Attack",
+        "cost": "CC",
+        "damage": 10,
+        "damageText": "+",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 20
+          }
+        },
+        "text": "Flip a coin: on heads, this attack does 20 additional damage."
+      },
+      {
+        "name": "Water Gun",
+        "cost": "WWC",
+        "damage": 30,
+        "damageText": "+",
+        "effect": {
+          "type": "energyDamage",
+          "source": "self",
+          "energyType": "Water",
+          "extraAbove": 2,
+          "maxCount": 2,
+          "amount": 10
+        },
+        "text": "Deal 10 more damage for each extra Water Energy beyond the two required, maximum 20 extra."
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-28",
+    "setId": "base2",
+    "number": "28",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Rare"
+  },
+  {
+    "name": "Venomoth",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 0,
+    "subtype": "Grass",
+    "types": [
+      "Grass"
+    ],
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Venonat",
+    "attacks": [
+      {
+        "name": "Venom Powder",
+        "cost": "GG",
+        "damage": 10,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "sequence",
+            "effects": [
+              {
+                "type": "status",
+                "target": "opponentActive",
+                "status": "confusion"
+              },
+              {
+                "type": "status",
+                "target": "opponentActive",
+                "status": "poison"
+              }
+            ]
+          }
+        },
+        "text": "Flip a coin: on heads, the Defending Pokémon becomes both Confused and Poisoned."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Shift",
+        "type": "activated",
+        "oncePerTurn": true,
+        "disabledByStatus": true,
+        "effect": {
+          "type": "chooseTypeOverride",
+          "target": "self",
+          "stat": "type",
+          "energyTypes": [
+            "Grass",
+            "Fire",
+            "Water",
+            "Lightning",
+            "Psychic",
+            "Fighting"
+          ]
+        },
+        "text": "Once per turn, choose a non-Colorless type of another Pokémon in play; Venomoth becomes that type until your next turn."
+      }
+    ],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-29",
+    "setId": "base2",
+    "number": "29",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Rare"
+  },
+  {
+    "name": "Victreebel",
+    "stage": "Stage 2",
+    "hp": 80,
+    "retreat": 2,
+    "subtype": "Grass",
+    "types": [
+      "Grass"
+    ],
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Weepinbell",
+    "attacks": [
+      {
+        "name": "Lure",
+        "cost": "G",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "switch",
+          "side": "opponent"
+        },
+        "text": "Choose an opponent’s Benched Pokémon to replace their Active Pokémon."
+      },
+      {
+        "name": "Acid",
+        "cost": "GG",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "lock",
+            "action": "retreat",
+            "target": "opponentActive",
+            "duration": "opponentTurn"
+          }
+        },
+        "text": "Flip a coin; on heads, the Defending Pokémon cannot retreat next turn."
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-30",
+    "setId": "base2",
+    "number": "30",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Rare"
+  },
+  {
+    "name": "Vileplume",
+    "stage": "Stage 2",
+    "hp": 80,
+    "retreat": 2,
+    "subtype": "Grass",
+    "types": [
+      "Grass"
+    ],
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Gloom",
+    "attacks": [
+      {
+        "name": "Petal Dance",
+        "cost": "GGG",
+        "damage": 0,
+        "damageText": "×",
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "coinDamage",
+              "coins": 3,
+              "amount": 40,
+              "mode": "replace"
+            },
+            {
+              "type": "status",
+              "target": "self",
+              "status": "confusion"
+            }
+          ]
+        },
+        "text": "Flip three coins and deal 40 damage per heads. Afterwards Vileplume becomes Confused."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Heal",
+        "type": "activated",
+        "oncePerTurn": true,
+        "disabledByStatus": true,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "heal",
+            "target": "selfPokemon",
+            "amount": 10
+          }
+        },
+        "text": "Once per turn, flip a coin. On heads, remove one damage counter from one of your Pokémon."
+      }
+    ],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-31",
+    "setId": "base2",
+    "number": "31",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Rare"
+  },
+  {
+    "name": "Wigglytuff",
+    "stage": "Stage 1",
+    "hp": 80,
+    "retreat": 2,
+    "subtype": "Colorless",
+    "types": [
+      "Colorless"
+    ],
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Jigglypuff",
+    "attacks": [
+      {
+        "name": "Lullaby",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "sleep"
+        },
+        "text": "The Defending Pokémon becomes Asleep."
+      },
+      {
+        "name": "Do the Wave",
+        "cost": "CCC",
+        "damage": 10,
+        "damageText": "+",
+        "effect": {
+          "type": "benchCountDamage",
+          "side": "self",
+          "amount": 10
+        },
+        "text": "Deal 10 extra damage for each Pokémon on your Bench."
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-32",
+    "setId": "base2",
+    "number": "32",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Rare"
+  },
+  {
+    "name": "Butterfree",
+    "stage": "Stage 2",
+    "hp": 70,
+    "retreat": 0,
+    "subtype": "Grass",
+    "types": [
+      "Grass"
+    ],
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Metapod",
+    "attacks": [
+      {
+        "name": "Whirlwind",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "forceOpponentSwitch"
+        },
+        "text": "After damage, your opponent chooses a Benched Pokémon to switch into Active."
+      },
+      {
+        "name": "Mega Drain",
+        "cost": "GGGG",
+        "damage": 40,
+        "damageText": null,
+        "effect": {
+          "type": "drain",
+          "fraction": 0.5
+        },
+        "text": "Heal half the damage dealt, rounded up to the nearest damage counter."
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-33",
+    "setId": "base2",
+    "number": "33",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Uncommon"
+  },
+  {
+    "name": "Dodrio",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 0,
+    "subtype": "Colorless",
+    "types": [
+      "Colorless"
+    ],
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Doduo",
+    "attacks": [
+      {
+        "name": "Rage",
+        "cost": "CCC",
+        "damage": 10,
+        "damageText": "+",
+        "effect": {
+          "type": "damageFromDamage",
+          "source": "self",
+          "amount": 1
+        },
+        "text": "Deal 10 more damage for each damage counter on this Pokémon."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Retreat Aid",
+        "type": "passive",
+        "benchOnly": true,
+        "effect": {
+          "type": "modifier",
+          "stat": "retreatCost",
+          "amount": -1,
+          "duration": "whileInPlay",
+          "scope": "team"
+        },
+        "text": "While Dodrio is on your Bench, your Active Pokémon pays one fewer Colorless Energy to retreat."
+      }
+    ],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-34",
+    "setId": "base2",
+    "number": "34",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Uncommon"
+  },
+  {
+    "name": "Exeggutor",
+    "stage": "Stage 1",
+    "hp": 80,
+    "retreat": 3,
+    "subtype": "Grass",
+    "types": [
+      "Grass"
+    ],
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Exeggcute",
+    "attacks": [
+      {
+        "name": "Teleport",
+        "cost": "P",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "switch",
+          "side": "self"
+        },
+        "text": "Switch Exeggutor with one of your Benched Pokémon."
+      },
+      {
+        "name": "Big Eggsplosion",
+        "cost": "C",
+        "damage": 0,
+        "damageText": "×",
+        "effect": {
+          "type": "coinDamageByEnergy",
+          "amount": 20,
+          "mode": "replace",
+          "countCards": true
+        },
+        "text": "Flip a coin for each Energy attached; deal 20 damage per heads."
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-35",
+    "setId": "base2",
+    "number": "35",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Uncommon"
+  },
+  {
+    "name": "Fearow",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 0,
+    "subtype": "Colorless",
+    "types": [
+      "Colorless"
+    ],
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Spearow",
+    "attacks": [
+      {
+        "name": "Agility",
+        "cost": "CCC",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "preventDamage",
+            "target": "self",
+            "duration": "opponentTurn",
+            "effects": true
+          }
+        },
+        "text": "Flip a coin; on heads, prevent all effects of attacks on this Pokémon during the opponent’s next turn."
+      },
+      {
+        "name": "Drill Peck",
+        "cost": "CCCC",
+        "damage": 40,
+        "damageText": null,
+        "effect": null,
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-36",
+    "setId": "base2",
+    "number": "36",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Uncommon"
+  },
+  {
+    "name": "Gloom",
+    "stage": "Stage 1",
+    "hp": 60,
+    "retreat": 1,
+    "subtype": "Grass",
+    "types": [
+      "Grass"
+    ],
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Oddish",
+    "attacks": [
+      {
+        "name": "Poisonpowder",
+        "cost": "G",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "poison"
+        },
+        "text": "The Defending Pokémon becomes Poisoned."
+      },
+      {
+        "name": "Foul Odor",
+        "cost": "GG",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "status",
+              "target": "opponentActive",
+              "status": "confusion"
+            },
+            {
+              "type": "status",
+              "target": "self",
+              "status": "confusion"
+            }
+          ]
+        },
+        "text": "Both this Pokémon and the Defending Pokémon become Confused."
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-37",
+    "setId": "base2",
+    "number": "37",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Uncommon"
+  },
+  {
+    "name": "Lickitung",
+    "stage": "Basic",
+    "hp": 90,
+    "retreat": 3,
+    "subtype": "Colorless",
+    "types": [
+      "Colorless"
+    ],
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Tongue Wrap",
+        "cost": "C",
+        "damage": 10,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          }
+        },
+        "text": "Flip a coin: on heads, the Defending Pokémon is Paralyzed."
+      },
+      {
+        "name": "Supersonic",
+        "cost": "CC",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "confusion"
+          }
+        },
+        "text": "Flip a coin: on heads, the Defending Pokémon is Confused."
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-38",
+    "setId": "base2",
+    "number": "38",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Uncommon"
+  },
+  {
+    "name": "Marowak",
+    "stage": "Stage 1",
+    "hp": 60,
+    "retreat": 1,
+    "subtype": "Fighting",
+    "types": [
+      "Fighting"
+    ],
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": "Lightning",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Cubone",
+    "attacks": [
+      {
+        "name": "Bonemerang",
+        "cost": "FF",
+        "damage": 0,
+        "damageText": "×",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 2,
+          "amount": 30,
+          "mode": "replace"
+        },
+        "text": "Flip two coins; deal 30 damage per heads."
+      },
+      {
+        "name": "Call for Friend",
+        "cost": "FFC",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "benchFromDeck",
+          "amount": 1,
+          "filter": {
+            "kind": "pokemon",
+            "stage": "Basic",
+            "subtype": "Fighting"
+          }
+        },
+        "text": "Search your deck for a Basic Fighting Pokémon and put it on your Bench, then shuffle."
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-39",
+    "setId": "base2",
+    "number": "39",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Uncommon"
+  },
+  {
+    "name": "Nidorina",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 1,
+    "subtype": "Grass",
+    "types": [
+      "Grass"
+    ],
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Nidoran ♀",
+    "attacks": [
+      {
+        "name": "Supersonic",
+        "cost": "G",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "confusion"
+          }
+        },
+        "text": "Flip a coin: on heads, the Defending Pokémon is Confused."
+      },
+      {
+        "name": "Double Kick",
+        "cost": "GCC",
+        "damage": 0,
+        "damageText": "×",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 2,
+          "amount": 30,
+          "mode": "replace"
+        },
+        "text": "Flip two coins; deal 30 damage per heads."
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-40",
+    "setId": "base2",
+    "number": "40",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Uncommon"
+  },
+  {
+    "name": "Parasect",
+    "stage": "Stage 1",
+    "hp": 60,
+    "retreat": 1,
+    "subtype": "Grass",
+    "types": [
+      "Grass"
+    ],
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Paras",
+    "attacks": [
+      {
+        "name": "Spore",
+        "cost": "GG",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "sleep"
+        },
+        "text": "The Defending Pokémon becomes Asleep."
+      },
+      {
+        "name": "Slash",
+        "cost": "CCC",
+        "damage": 30,
+        "damageText": null,
+        "effect": null,
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-41",
+    "setId": "base2",
+    "number": "41",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Uncommon"
+  },
+  {
+    "name": "Persian",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 0,
+    "subtype": "Colorless",
+    "types": [
+      "Colorless"
+    ],
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Meowth",
+    "attacks": [
+      {
+        "name": "Scratch",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": null,
+        "effect": null,
+        "text": ""
+      },
+      {
+        "name": "Pounce",
+        "cost": "CCC",
+        "damage": 30,
+        "damageText": null,
+        "effect": {
+          "type": "modifier",
+          "stat": "damageReduction",
+          "amount": 10,
+          "duration": "opponentTurn",
+          "scope": "self"
+        },
+        "text": "If the Defending Pokémon attacks Persian next turn, reduce its damage by 10 while both stay Active."
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-42",
+    "setId": "base2",
+    "number": "42",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Uncommon"
+  },
+  {
+    "name": "Primeape",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 1,
+    "subtype": "Fighting",
+    "types": [
+      "Fighting"
+    ],
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Mankey",
+    "attacks": [
+      {
+        "name": "Fury Swipes",
+        "cost": "FF",
+        "damage": 0,
+        "damageText": "×",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 3,
+          "amount": 20,
+          "mode": "replace"
+        },
+        "text": "Flip three coins; deal 20 damage per heads."
+      },
+      {
+        "name": "Tantrum",
+        "cost": "FFC",
+        "damage": 50,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "tails": {
+            "type": "status",
+            "target": "self",
+            "status": "confusion"
+          }
+        },
+        "text": "Flip a coin; on tails, this Pokémon becomes Confused."
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-43",
+    "setId": "base2",
+    "number": "43",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Uncommon"
+  },
+  {
+    "name": "Rapidash",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 0,
+    "subtype": "Fire",
+    "types": [
+      "Fire"
+    ],
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Ponyta",
+    "attacks": [
+      {
+        "name": "Stomp",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "+",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 10
+          }
+        },
+        "text": "Flip a coin: on heads, do 10 additional damage."
+      },
+      {
+        "name": "Agility",
+        "cost": "RRC",
+        "damage": 30,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "preventDamage",
+            "target": "self",
+            "duration": "opponentTurn",
+            "effects": true
+          }
+        },
+        "text": "Flip a coin; on heads, prevent all effects of attacks on this Pokémon during the opponent’s next turn."
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-44",
+    "setId": "base2",
+    "number": "44",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Uncommon"
+  },
+  {
+    "name": "Rhydon",
+    "stage": "Stage 1",
+    "hp": 100,
+    "retreat": 3,
+    "subtype": "Fighting",
+    "types": [
+      "Fighting"
+    ],
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": "Lightning",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Rhyhorn",
+    "attacks": [
+      {
+        "name": "Horn Attack",
+        "cost": "FCC",
+        "damage": 30,
+        "damageText": null,
+        "effect": null,
+        "text": ""
+      },
+      {
+        "name": "Ram",
+        "cost": "FFFF",
+        "damage": 50,
+        "damageText": null,
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "selfDamage",
+              "amount": 20
+            },
+            {
+              "type": "forceOpponentSwitch"
+            }
+          ]
+        },
+        "text": "Deal 20 damage to Rhydon itself; after dealing damage, the opponent switches their Active Pokémon."
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-45",
+    "setId": "base2",
+    "number": "45",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Uncommon"
+  },
+  {
+    "name": "Seaking",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 1,
+    "subtype": "Water",
+    "types": [
+      "Water"
+    ],
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Goldeen",
+    "attacks": [
+      {
+        "name": "Horn Attack",
+        "cost": "W",
+        "damage": 10,
+        "damageText": null,
+        "effect": null,
+        "text": ""
+      },
+      {
+        "name": "Waterfall",
+        "cost": "WC",
+        "damage": 30,
+        "damageText": null,
+        "effect": null,
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-46",
+    "setId": "base2",
+    "number": "46",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Uncommon"
+  },
+  {
+    "name": "Tauros",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 2,
+    "subtype": "Colorless",
+    "types": [
+      "Colorless"
+    ],
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Stomp",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "+",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 10
+          }
+        },
+        "text": "Flip a coin: on heads, do 10 additional damage."
+      },
+      {
+        "name": "Rampage",
+        "cost": "CCC",
+        "damage": 20,
+        "damageText": "+",
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "damageFromDamage",
+              "source": "self",
+              "amount": 1
+            },
+            {
+              "type": "coinFlip",
+              "tails": {
+                "type": "status",
+                "target": "self",
+                "status": "confusion"
+              }
+            }
+          ]
+        },
+        "text": "Deal 10 more damage per damage counter on Tauros; flip a coin and Confuse Tauros on tails."
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-47",
+    "setId": "base2",
+    "number": "47",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Uncommon"
+  },
+  {
+    "name": "Weepinbell",
+    "stage": "Stage 1",
+    "hp": 70,
+    "retreat": 1,
+    "subtype": "Grass",
+    "types": [
+      "Grass"
+    ],
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Bellsprout",
+    "attacks": [
+      {
+        "name": "Poisonpowder",
+        "cost": "G",
+        "damage": 10,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "poison"
+          }
+        },
+        "text": "Flip a coin: on heads, the Defending Pokémon is Poisoned."
+      },
+      {
+        "name": "Razor Leaf",
+        "cost": "GG",
+        "damage": 30,
+        "damageText": null,
+        "effect": null,
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-48",
+    "setId": "base2",
+    "number": "48",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Uncommon"
+  },
+  {
+    "name": "Bellsprout",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "subtype": "Grass",
+    "types": [
+      "Grass"
+    ],
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Vine Whip",
+        "cost": "G",
+        "damage": 10,
+        "damageText": null,
+        "effect": null,
+        "text": ""
+      },
+      {
+        "name": "Call for Family",
+        "cost": "G",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "benchFromDeck",
+          "amount": 1,
+          "filter": {
+            "kind": "pokemon",
+            "stage": "Basic",
+            "name": "Bellsprout"
+          }
+        },
+        "text": "Search your deck for a Basic Bellsprout and put it on your Bench, then shuffle."
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-49",
+    "setId": "base2",
+    "number": "49",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Common"
+  },
+  {
+    "name": "Cubone",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "subtype": "Fighting",
+    "types": [
+      "Fighting"
+    ],
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": "Lightning",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Snivel",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "modifier",
+          "stat": "damageReduction",
+          "amount": 20,
+          "duration": "opponentTurn",
+          "scope": "self"
+        },
+        "text": "Reduce attack damage to Cubone by 20 during the opponent’s next turn while both stay Active."
+      },
+      {
+        "name": "Rage",
+        "cost": "FF",
+        "damage": 10,
+        "damageText": "+",
+        "effect": {
+          "type": "damageFromDamage",
+          "source": "self",
+          "amount": 1
+        },
+        "text": "Deal 10 more damage for each damage counter on this Pokémon."
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-50",
+    "setId": "base2",
+    "number": "50",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Common"
+  },
+  {
+    "name": "Eevee",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "subtype": "Colorless",
+    "types": [
+      "Colorless"
+    ],
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Tail Wag",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "lock",
+            "action": "attack",
+            "target": "opponentActive",
+            "duration": "opponentTurn"
+          }
+        },
+        "text": "Flip a coin; on heads, the Defending Pokémon cannot attack this Pokémon next turn while both stay Active."
+      },
+      {
+        "name": "Quick Attack",
+        "cost": "CC",
+        "damage": 10,
+        "damageText": "+",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 20
+          }
+        },
+        "text": "Flip a coin: on heads, this attack does 20 additional damage."
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-51",
+    "setId": "base2",
+    "number": "51",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Common"
+  },
+  {
+    "name": "Exeggcute",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "subtype": "Grass",
+    "types": [
+      "Grass"
+    ],
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Hypnosis",
+        "cost": "P",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "sleep"
+        },
+        "text": "The Defending Pokémon becomes Asleep."
+      },
+      {
+        "name": "Leech Seed",
+        "cost": "GG",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "drain",
+          "amount": 10
+        },
+        "text": "If damage is dealt, remove one damage counter from this Pokémon."
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-52",
+    "setId": "base2",
+    "number": "52",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Common"
+  },
+  {
+    "name": "Goldeen",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 0,
+    "subtype": "Water",
+    "types": [
+      "Water"
+    ],
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Horn Attack",
+        "cost": "W",
+        "damage": 10,
+        "damageText": null,
+        "effect": null,
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-53",
+    "setId": "base2",
+    "number": "53",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Common"
+  },
+  {
+    "name": "Jigglypuff",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "subtype": "Colorless",
+    "types": [
+      "Colorless"
+    ],
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Lullaby",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "sleep"
+        },
+        "text": "The Defending Pokémon becomes Asleep."
+      },
+      {
+        "name": "Pound",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": null,
+        "effect": null,
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-54",
+    "setId": "base2",
+    "number": "54",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Common"
+  },
+  {
+    "name": "Mankey",
+    "stage": "Basic",
+    "hp": 30,
+    "retreat": 0,
+    "subtype": "Fighting",
+    "types": [
+      "Fighting"
+    ],
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Scratch",
+        "cost": "C",
+        "damage": 10,
+        "damageText": null,
+        "effect": null,
+        "text": ""
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Peek",
+        "type": "activated",
+        "oncePerTurn": true,
+        "disabledByStatus": true,
+        "effect": {
+          "type": "peek"
+        },
+        "text": "Once per turn, look at the top card of either deck, a random card in the opponent’s hand, or one Prize card."
+      }
+    ],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-55",
+    "setId": "base2",
+    "number": "55",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Common"
+  },
+  {
+    "name": "Meowth",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "subtype": "Colorless",
+    "types": [
+      "Colorless"
+    ],
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Pay Day",
+        "cost": "CC",
+        "damage": 10,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "draw",
+            "side": "self",
+            "amount": 1
+          }
+        },
+        "text": "Flip a coin; draw one card if heads."
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-56",
+    "setId": "base2",
+    "number": "56",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Common"
+  },
+  {
+    "name": "Nidoran ♀",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "subtype": "Grass",
+    "types": [
+      "Grass"
+    ],
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Fury Swipes",
+        "cost": "G",
+        "damage": 0,
+        "damageText": "×",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 3,
+          "amount": 10,
+          "mode": "replace"
+        },
+        "text": "Flip three coins; deal 10 damage per heads."
+      },
+      {
+        "name": "Call for Family",
+        "cost": "GG",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "benchFromDeck",
+          "amount": 1,
+          "filter": {
+            "kind": "pokemon",
+            "stage": "Basic",
+            "name": [
+              "Nidoran ♀",
+              "Nidoran♂"
+            ]
+          }
+        },
+        "text": "Search for a Basic Nidoran♂ or Nidoran♀, put it on your Bench, then shuffle."
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-57",
+    "setId": "base2",
+    "number": "57",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Common"
+  },
+  {
+    "name": "Oddish",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "subtype": "Grass",
+    "types": [
+      "Grass"
+    ],
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Stun Spore",
+        "cost": "G",
+        "damage": 10,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          }
+        },
+        "text": "Flip a coin: on heads, the Defending Pokémon is Paralyzed."
+      },
+      {
+        "name": "Sprout",
+        "cost": "GG",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "benchFromDeck",
+          "amount": 1,
+          "filter": {
+            "kind": "pokemon",
+            "stage": "Basic",
+            "name": "Oddish"
+          }
+        },
+        "text": "Search your deck for a Basic Oddish and put it on your Bench, then shuffle."
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-58",
+    "setId": "base2",
+    "number": "58",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Common"
+  },
+  {
+    "name": "Paras",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "subtype": "Grass",
+    "types": [
+      "Grass"
+    ],
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Scratch",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": null,
+        "effect": null,
+        "text": ""
+      },
+      {
+        "name": "Spore",
+        "cost": "GG",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "sleep"
+        },
+        "text": "The Defending Pokémon becomes Asleep."
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-59",
+    "setId": "base2",
+    "number": "59",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Common"
+  },
+  {
+    "name": "Pikachu",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 1,
+    "subtype": "Lightning",
+    "types": [
+      "Lightning"
+    ],
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Spark",
+        "cost": "LL",
+        "damage": 20,
+        "damageText": null,
+        "effect": {
+          "type": "benchDamage",
+          "side": "opponent",
+          "amount": 10
+        },
+        "text": "Deal 10 damage to one of the opponent’s Benched Pokémon, ignoring Weakness and Resistance."
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-60",
+    "setId": "base2",
+    "number": "60",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Common"
+  },
+  {
+    "name": "Rhyhorn",
+    "stage": "Basic",
+    "hp": 70,
+    "retreat": 3,
+    "subtype": "Fighting",
+    "types": [
+      "Fighting"
+    ],
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": "Lightning",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Leer",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "lock",
+            "action": "attack",
+            "target": "opponentActive",
+            "duration": "opponentTurn"
+          }
+        },
+        "text": "Flip a coin; on heads, the Defending Pokémon cannot attack this Pokémon next turn while both stay Active."
+      },
+      {
+        "name": "Horn Attack",
+        "cost": "FCC",
+        "damage": 30,
+        "damageText": null,
+        "effect": null,
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-61",
+    "setId": "base2",
+    "number": "61",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Common"
+  },
+  {
+    "name": "Spearow",
+    "stage": "Basic",
+    "hp": 50,
+    "retreat": 0,
+    "subtype": "Colorless",
+    "types": [
+      "Colorless"
+    ],
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Peck",
+        "cost": "C",
+        "damage": 10,
+        "damageText": null,
+        "effect": null,
+        "text": ""
+      },
+      {
+        "name": "Mirror Move",
+        "cost": "CCC",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "mirrorLastAttackResult"
+        },
+        "text": "If this Pokémon was attacked last turn, copy the resulting damage and effects to the Defending Pokémon."
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-62",
+    "setId": "base2",
+    "number": "62",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Common"
+  },
+  {
+    "name": "Venonat",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "subtype": "Grass",
+    "types": [
+      "Grass"
+    ],
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Stun Spore",
+        "cost": "G",
+        "damage": 10,
+        "damageText": null,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          }
+        },
+        "text": "Flip a coin: on heads, the Defending Pokémon is Paralyzed."
+      },
+      {
+        "name": "Leech Life",
+        "cost": "GC",
+        "damage": 10,
+        "damageText": null,
+        "effect": {
+          "type": "drain"
+        },
+        "text": "Heal this Pokémon for the damage actually dealt."
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "base2-63",
+    "setId": "base2",
+    "number": "63",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Common"
+  },
+  {
+    "id": "base2-64",
+    "name": "Poké Ball",
+    "setId": "base2",
+    "number": "64",
+    "kind": "trainer",
+    "trainerType": "Item",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "text": "Flip a coin. If heads, search your deck for a Pokémon, add it to your hand, and shuffle your deck.",
+    "effect": {
+      "type": "coinFlip",
+      "heads": {
+        "type": "searchChosen",
+        "source": "deck",
+        "amount": 1,
+        "filter": {
+          "kind": "pokemon"
+        }
+      }
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  }
+]

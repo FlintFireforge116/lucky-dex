@@ -1,0 +1,4176 @@
+[
+  {
+    "id": "SNAPFOUNJA-001",
+    "name": "Illumina Venusaur",
+    "number": "1",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 160,
+    "retreat": 3,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Lightning",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Leaf Assault",
+        "cost": "GGGC",
+        "damage": 140,
+        "text": "Deal 140 damage."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Illumina Glow",
+        "text": "Once during your turn (before you attack), remove 2 damage counters from this Pokémon.",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 20
+        }
+      },
+      {
+        "name": "Jungle Guardian",
+        "text": "Prevent all damage from and effects of attacks from your opponent's Pokémon done to your Benched Pokémon.",
+        "type": "passive",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-002",
+    "name": "Venusaur V",
+    "number": "2",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Ultra Rare",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 220,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Body Slam",
+        "cost": "C",
+        "damage": 60,
+        "text": "Deal 60 damage."
+      },
+      {
+        "name": "Flower Glide",
+        "cost": "GGC",
+        "damage": 120,
+        "text": "Flip a coin. If heads, during your opponent's next turn, prevent all damage from and effects of attacks done to this Pokémon.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "preventDamage",
+            "target": "self",
+            "duration": "opponentTurn"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 2,
+    "isEx": true,
+    "prizeCards": 2,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-003",
+    "name": "Metapod",
+    "number": "3",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 80,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Solid Slam",
+        "cost": "GC",
+        "damage": 30,
+        "text": "During your opponent's next turn, any damage done to this Pokémon by attacks is reduced by 20 (after applying Weakness and Resistance).",
+        "effect": {
+          "type": "modifier",
+          "target": "self",
+          "stat": "damageReduction",
+          "amount": 20,
+          "duration": "opponentTurn"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Swing Back",
+        "text": "If an attack damages Metapod during your opponent's next turn (even if Metapod is Knocked Out), flip a coin. If heads, put 2 damage counters on the Defending Pokémon.",
+        "type": "passive",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-004",
+    "name": "Metapod",
+    "number": "4",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 90,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Triple Horn",
+        "cost": "G",
+        "damage": 0,
+        "text": "Flip 3 coins. This attack does 10 damage for each heads.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 3,
+          "amount": 10,
+          "mode": "replace"
+        },
+        "damageText": "10×"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Strength in Numbers",
+        "text": "This Pokémon takes 10 less damage from attacks for each Metapod on your Bench (after applying Weakness and Resistance).",
+        "type": "passive",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-005",
+    "name": "Metapod",
+    "number": "5",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 90,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Iron Shell",
+        "cost": "GC",
+        "damage": 10,
+        "text": "For each Psychic Energy attached to this Pokémon, this attack does 10 more damage and during your opponent's next turn damage from attacks to it is reduced by 10.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:ironShell"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-006",
+    "name": "Ariados",
+    "number": "6",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 100,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Toxic Thread",
+        "cost": "GC",
+        "damage": 40,
+        "text": "Your opponent's Active Pokémon is now Poisoned.",
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "poison"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-007",
+    "name": "Ariados",
+    "number": "7",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 110,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Pincer Grip",
+        "cost": "GGC",
+        "damage": 60,
+        "text": "Flip a coin. If heads, discard an Energy from your opponent's Active Pokémon.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "discardEnergyCard",
+            "target": "opponentActive",
+            "amount": 1
+          }
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Sticky Web",
+        "text": "As long as this Pokémon is in the Active Spot, your opponent's Active Pokémon can't retreat.",
+        "type": "passive",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-008",
+    "name": "Ledian",
+    "number": "8",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 80,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Comet Flurry",
+        "cost": "GC",
+        "damage": 40,
+        "text": "This attack does 10 damage to each opposing Benched Pokémon for each extra Energy attached to this Pokémon (in addition to its attack cost).",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:cometFlurry"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Energy Conservation",
+        "text": "Energy attached to your Pokémon can't be put into your hand, deck, or discard pile by an effect of your opponent's Item or Supporter cards.",
+        "type": "passive",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-009",
+    "name": "Illumina Ledian",
+    "number": "9",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 100,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Starlight Shower",
+        "cost": "GCC",
+        "damage": 80,
+        "text": "Flip a coin. If heads, your opponent's Pokémon can't be healed during their next turn.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:starlightShower"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Illumina Glow",
+        "text": "Once during your turn (before you attack), remove 1 damage counter from this Pokémon.",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 10
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-010",
+    "name": "Illumina Ledian ex",
+    "number": "10",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Ultra Rare",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 230,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Swoop",
+        "cost": "G",
+        "damage": 30,
+        "text": "Deal 30 damage."
+      },
+      {
+        "name": "Spore Storm",
+        "cost": "GGC",
+        "damage": 40,
+        "text": "Flip a coin for each Energy attached to your opponent's Pokémon. This attack does 40 damage for each heads.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:sporeStorm"
+        },
+        "damageText": "40+"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Illumina Glow",
+        "text": "Once during your turn (before you attack), remove 3 damage counters from this Pokémon.",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 30
+        }
+      }
+    ],
+    "points": 2,
+    "isEx": true,
+    "prizeCards": 2,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-011",
+    "name": "Beautifly",
+    "number": "11",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 110,
+    "retreat": 3,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Nectar Drain",
+        "cost": "GGCC",
+        "damage": 140,
+        "text": "Heal 30 damage from this Pokémon.",
+        "effect": {
+          "type": "healSelf",
+          "amount": 30
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Sweet Antenna",
+        "text": "Once during your turn (before you attack), you may search your deck for a Basic Pokémon and put it onto your Bench. Then, shuffle your deck.",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:sweetAntenna"
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-012",
+    "name": "Beautifly",
+    "number": "12",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 120,
+    "retreat": 3,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Compound Eyes",
+        "cost": "C",
+        "damage": 0,
+        "text": "Look at the top 2 cards of your deck and put 1 into your hand. Put the other on the bottom of your deck.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:compoundEyes"
+        }
+      },
+      {
+        "name": "Coil Stab",
+        "cost": "GGC",
+        "damage": 60,
+        "text": "Deal 60 damage."
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-013",
+    "name": "Yanmega",
+    "number": "13",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 120,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Nest",
+        "cost": "G",
+        "damage": 0,
+        "text": "Heal 40 damage from this Pokémon.",
+        "effect": {
+          "type": "healSelf",
+          "amount": 40
+        }
+      },
+      {
+        "name": "Sonic Wingbeat",
+        "cost": "GC",
+        "damage": 0,
+        "text": "Flip 4 coins. This attack does 20 damage per heads. If it does no damage, discard an Energy from your opponent's Pokémon.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:sonicWingbeat"
+        },
+        "damageText": "20×"
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-014",
+    "name": "Illumina Yanmega V",
+    "number": "14",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Ultra Rare",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 210,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Sonic Break",
+        "cost": "GC",
+        "damage": 0,
+        "text": "Deal 60 damage to one of your opponent's Pokémon. Do not apply Weakness or Resistance for Benched Pokémon.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:sonicBreak"
+        },
+        "damageText": "60"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Illumina Glow",
+        "text": "Once during your turn (before you attack), remove 2 damage counters from this Pokémon.",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 20
+        }
+      }
+    ],
+    "points": 2,
+    "isEx": true,
+    "prizeCards": 2,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-015",
+    "name": "Leafeon",
+    "number": "15",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 110,
+    "retreat": 3,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Aroma",
+        "cost": "G",
+        "damage": 0,
+        "text": "Heal all damage from 1 of your Benched Pokémon.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:aroma"
+        }
+      },
+      {
+        "name": "Spore Cloud",
+        "cost": "GGC",
+        "damage": 60,
+        "text": "Flip a coin. If heads, the opponent's Active Pokémon is Paralyzed.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-016",
+    "name": "Leafeon V",
+    "number": "16",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Ultra Rare",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 220,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Solar Slam",
+        "cost": "GGC",
+        "damage": 230,
+        "text": "Discard all Energy from this Pokémon.",
+        "effect": {
+          "type": "discardEnergyCard",
+          "target": "self",
+          "amount": "all"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Nature Guard",
+        "text": "During your opponent's next turn, damage done to this Pokémon by attacks is reduced by 40 (after Weakness and Resistance).",
+        "type": "passive",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "points": 2,
+    "isEx": true,
+    "prizeCards": 2,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-017",
+    "name": "Leafeon&Bounsweet GX",
+    "number": "17",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Ultra Rare",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 250,
+    "retreat": 3,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Berry Blast",
+        "cost": "GC",
+        "damage": 60,
+        "text": "If your opponent's Active Pokémon already has damage counters, do 20 less damage and discard 2 Energy from that Pokémon.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:berryBlast"
+        }
+      },
+      {
+        "name": "Nature's Bounty GX",
+        "cost": "GC",
+        "damage": 0,
+        "text": "Heal all damage and remove all Special Conditions from this Pokémon.",
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "healSelf",
+              "amount": 9999
+            },
+            {
+              "type": "removeStatus",
+              "target": "self"
+            }
+          ]
+        },
+        "gx": true
+      }
+    ],
+    "abilities": [],
+    "points": 3,
+    "isEx": true,
+    "prizeCards": 3,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-018",
+    "name": "Vivillon",
+    "number": "18",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 120,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Wing Blade",
+        "cost": "GC",
+        "damage": 60,
+        "text": "Deal 60 damage."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "River Pattern",
+        "text": "While this Pokémon has Water Energy attached, it has no Retreat Cost.",
+        "type": "passive",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-019",
+    "name": "Vivillon",
+    "number": "19",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 110,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Flutter Swarm",
+        "cost": "GCC",
+        "damage": 30,
+        "text": "This attack does 30 more damage for each Vivillon in play.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:flutterSwarm"
+        },
+        "damageText": "30+"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Gentle Glide",
+        "text": "Once during your turn, you may search your discard pile for a card and shuffle it back into your deck.",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:gentleGlide"
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-020",
+    "name": "Morelull",
+    "number": "20",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 50,
+    "retreat": 0,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Swing",
+        "cost": "G",
+        "damage": 10,
+        "text": "Deal 10 damage."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Fever Spore",
+        "text": "If this Pokémon is damaged by an attack from the opponent's Active Pokémon, flip a coin. If heads, both Active Pokémon become Asleep.",
+        "type": "passive",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-021",
+    "name": "Morelull",
+    "number": "21",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 60,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Scatter",
+        "cost": "C",
+        "damage": 0,
+        "text": "Search your discard pile for an Energy card and attach it to one of your Benched Pokémon.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:scatter"
+        }
+      },
+      {
+        "name": "Spore Bomb",
+        "cost": "GC",
+        "damage": 30,
+        "text": "Deal 30 damage."
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-022",
+    "name": "Bounsweet",
+    "number": "22",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Roll Away",
+        "cost": "GC",
+        "damage": 20,
+        "text": "Switch this Pokémon with 1 of your Benched Pokémon.",
+        "effect": {
+          "type": "switch",
+          "side": "self"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-023",
+    "name": "Illumina Bounsweet",
+    "number": "23",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Water",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Charge Spin",
+        "cost": "GCC",
+        "damage": 50,
+        "text": "If this Pokémon has any damage counters, this attack does 30 less damage.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:chargeSpin"
+        },
+        "damageText": "50−"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Illumina Glow",
+        "text": "Once during your turn (before you attack), remove 1 damage counter from this Pokémon.",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 10
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-024",
+    "name": "Illumina Bounsweet",
+    "number": "24",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 60,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Water",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Leaf Spin",
+        "cost": "G",
+        "damage": 0,
+        "text": "Flip 3 coins. This attack does 10 damage for each heads.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 3,
+          "amount": 10,
+          "mode": "replace"
+        },
+        "damageText": "10×"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Illumina Glow",
+        "text": "Once during your turn (before you attack), remove 2 damage counters from this Pokémon.",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 20
+        }
+      },
+      {
+        "name": "Berry Juice",
+        "text": "Once during your turn, flip a coin. If heads, heal 20 damage from one of your Pokémon.",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:berryJuice"
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-025",
+    "name": "Magikarp",
+    "number": "25",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [
+      "Water"
+    ],
+    "stage": "Basic",
+    "subtype": "Water",
+    "hp": 30,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Gasp",
+        "cost": "W",
+        "damage": 10,
+        "text": "Look at the top card of your deck. If it is a Water Energy card, put it into your hand; otherwise put it on the bottom of your deck.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:gasp"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-026",
+    "name": "Illumina Magikarp",
+    "number": "26",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "types": [
+      "Water"
+    ],
+    "stage": "Basic",
+    "subtype": "Water",
+    "hp": 40,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fire",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Magic Splash",
+        "cost": "WC",
+        "damage": 20,
+        "text": "You may move an Energy from one of your opponent's Pokémon to another. If you do, this attack does no damage.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:magicSplash"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Illumina Glow",
+        "text": "Once during your turn (before you attack), remove 1 damage counter from this Pokémon.",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 10
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-027",
+    "name": "Illumina Magikarp",
+    "number": "27",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "types": [
+      "Water"
+    ],
+    "stage": "Basic",
+    "subtype": "Water",
+    "hp": 40,
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fire",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Waterfall Climb",
+        "cost": "WWC",
+        "damage": 30,
+        "text": "If this attack Knocks Out the opponent's Active Pokémon, you may search your deck for Gyarados and evolve this Magikarp. Shuffle your deck.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:waterfallClimb"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Illumina Glow",
+        "text": "Once during your turn (before you attack), remove 1 damage counter from this Pokémon.",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 10
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-028",
+    "name": "Wooper",
+    "number": "28",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [
+      "Water"
+    ],
+    "stage": "Basic",
+    "subtype": "Water",
+    "hp": 60,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Yawn",
+        "cost": "C",
+        "damage": 0,
+        "text": "Your opponent's Active Pokémon is now Asleep.",
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "sleep"
+        }
+      },
+      {
+        "name": "Headbutt",
+        "cost": "WC",
+        "damage": 30,
+        "text": "Deal 30 damage."
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-029",
+    "name": "Wooper",
+    "number": "29",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [
+      "Water"
+    ],
+    "stage": "Basic",
+    "subtype": "Water",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Tail Wave",
+        "cost": "WC",
+        "damage": 20,
+        "text": "Deal 20 damage."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "River Rider",
+        "text": "Once during your turn, you may draw a card.",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "draw",
+          "side": "self",
+          "amount": 1
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-030",
+    "name": "Quagsire",
+    "number": "30",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [
+      "Water"
+    ],
+    "stage": "Stage 1",
+    "subtype": "Water",
+    "hp": 120,
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Wooper",
+    "attacks": [
+      {
+        "name": "Wet Slap",
+        "cost": "CC",
+        "damage": 0,
+        "text": "This attack does 30 damage for each Water Energy attached to this Pokémon.",
+        "effect": {
+          "type": "energyDamage",
+          "source": "self",
+          "energyType": "Water",
+          "amount": 30,
+          "mode": "replace"
+        },
+        "damageText": "30×"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Oblivious",
+        "text": "Prevent all effects of attacks, excluding damage, done to this Quagsire.",
+        "type": "passive",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-031",
+    "name": "Quagsire",
+    "number": "31",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [
+      "Water"
+    ],
+    "stage": "Stage 1",
+    "subtype": "Water",
+    "hp": 120,
+    "retreat": 3,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Wooper",
+    "attacks": [
+      {
+        "name": "Big Splash",
+        "cost": "W",
+        "damage": 0,
+        "text": "Look at the top 5 cards of your deck and attach any Water Energy cards to your Pokémon in any way you like. Shuffle the others back.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:bigSplash"
+        }
+      },
+      {
+        "name": "Dive",
+        "cost": "WWC",
+        "damage": 80,
+        "text": "During your opponent's next turn, damage done to this Pokémon by attacks is reduced by 30.",
+        "effect": {
+          "type": "modifier",
+          "target": "self",
+          "stat": "damageReduction",
+          "amount": 30,
+          "duration": "opponentTurn"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-032",
+    "name": "Quagsire&Aipom GX",
+    "number": "32",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Ultra Rare",
+    "types": [
+      "Water"
+    ],
+    "stage": "Basic",
+    "subtype": "Water",
+    "hp": 250,
+    "retreat": 3,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Tail Slam",
+        "cost": "WC",
+        "damage": 60,
+        "text": "Deal 60 damage."
+      },
+      {
+        "name": "Jump and Slam GX",
+        "cost": "W",
+        "damage": 250,
+        "text": "Your opponent discards a card from hand for each extra Water Energy attached beyond this attack's cost. If they discard their entire hand this way, Knock Out this Pokémon.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:jumpSlamGX"
+        },
+        "gx": true
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Leap Frog",
+        "text": "May attack either an opposing Active or Benched Pokémon. Attacking a Benched Pokémon costs 1 extra Colorless Energy. Ignore Weakness and Resistance on the Bench.",
+        "type": "passive",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "points": 3,
+    "isEx": true,
+    "prizeCards": 3,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-033",
+    "name": "Swampert",
+    "number": "33",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [
+      "Water"
+    ],
+    "stage": "Basic",
+    "subtype": "Water",
+    "hp": 130,
+    "retreat": 3,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Washout",
+        "cost": "WWC",
+        "damage": 140,
+        "text": "Discard 1 Water Energy from this Pokémon.",
+        "effect": {
+          "type": "discardEnergyCard",
+          "target": "self",
+          "energyType": "Water",
+          "amount": 1
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Lookout",
+        "text": "Once during your opponent's turn, if this Pokémon is Active when they draw a card, they reveal it and put it at the bottom of their deck.",
+        "type": "passive",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-034",
+    "name": "Swampert V",
+    "number": "34",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Ultra Rare",
+    "types": [
+      "Water"
+    ],
+    "stage": "Basic",
+    "subtype": "Water",
+    "hp": 220,
+    "retreat": 3,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Pounce",
+        "cost": "C",
+        "damage": 30,
+        "text": "Deal 30 damage."
+      },
+      {
+        "name": "Geyser Burst",
+        "cost": "WC",
+        "damage": 0,
+        "text": "This attack does 40 damage for each Water Energy attached to this Pokémon.",
+        "effect": {
+          "type": "energyDamage",
+          "source": "self",
+          "energyType": "Water",
+          "amount": 40,
+          "mode": "replace"
+        },
+        "damageText": "40×"
+      }
+    ],
+    "abilities": [],
+    "points": 2,
+    "isEx": true,
+    "prizeCards": 2,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-035",
+    "name": "Sobble",
+    "number": "35",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [
+      "Water"
+    ],
+    "stage": "Basic",
+    "subtype": "Water",
+    "hp": 40,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Water Fountain",
+        "cost": "W",
+        "damage": 10,
+        "text": "You may move 1 Water Energy from this Pokémon to 1 of your Benched Pokémon.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:waterFountain"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-036",
+    "name": "Sobble",
+    "number": "36",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [
+      "Water"
+    ],
+    "stage": "Basic",
+    "subtype": "Water",
+    "hp": 40,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Shower",
+        "cost": "WC",
+        "damage": 30,
+        "text": "Deal 30 damage."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Crying Outburst",
+        "text": "Your Pokémon's attacks do 20 more damage to your opponent's Active Pokémon. You can't apply more than 1 Crying Outburst at a time.",
+        "type": "passive",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-037",
+    "name": "Mew",
+    "number": "37",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [
+      "Psychic"
+    ],
+    "stage": "Basic",
+    "subtype": "Psychic",
+    "hp": 60,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Psyshine",
+        "cost": "PPC",
+        "damage": 80,
+        "text": "Discard a Psychic Energy from this Pokémon.",
+        "effect": {
+          "type": "discardEnergyCard",
+          "target": "self",
+          "energyType": "Psychic",
+          "amount": 1
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Fateful Encounter",
+        "text": "When you play this Pokémon from hand onto your Bench, search your deck for up to 2 Basic Psychic Energy and attach them to it, then shuffle your deck.",
+        "type": "triggered",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:fatefulEncounter"
+        },
+        "event": "benched",
+        "fromHandOnly": true
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-038",
+    "name": "Mew",
+    "number": "38",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "types": [
+      "Psychic"
+    ],
+    "stage": "Basic",
+    "subtype": "Psychic",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Kenesis",
+        "cost": "PC",
+        "damage": 40,
+        "text": "Draw a card.",
+        "effect": {
+          "type": "draw",
+          "side": "self",
+          "amount": 1
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Conservation",
+        "text": "Once during your turn, when you play an Item, you may shuffle it into your deck instead of discarding it. Only 1 Conservation may be applied at a time.",
+        "type": "passive",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-039",
+    "name": "Illumina Mew",
+    "number": "39",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [
+      "Psychic"
+    ],
+    "stage": "Basic",
+    "subtype": "Psychic",
+    "hp": 70,
+    "retreat": 0,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Spiral Scatter",
+        "cost": "P",
+        "damage": 30,
+        "text": "Attach a Basic Energy card from your discard pile to each of your Basic Benched Psychic Pokémon.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:spiralScatter"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Illumina Glow",
+        "text": "Once during your turn (before you attack), remove 1 damage counter from this Pokémon.",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 10
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "prismStar": true,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-040",
+    "name": "Mew ex",
+    "number": "40",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Ultra Rare",
+    "types": [
+      "Psychic"
+    ],
+    "stage": "Basic",
+    "subtype": "Psychic",
+    "hp": 190,
+    "retreat": 2,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Investigate",
+        "cost": "C",
+        "damage": 0,
+        "text": "Turn 1 Prize card face up. You may switch it with the top card of your deck, placing that deck card face down.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:investigate"
+        }
+      },
+      {
+        "name": "Nature Power",
+        "cost": "PC",
+        "damage": 0,
+        "text": "This attack does 50 damage for each of your Benched Illumina Pokémon.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:naturePower"
+        },
+        "damageText": "50×"
+      }
+    ],
+    "abilities": [],
+    "points": 2,
+    "isEx": true,
+    "prizeCards": 2,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-041",
+    "name": "Morelull",
+    "number": "41",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [
+      "Psychic"
+    ],
+    "stage": "Basic",
+    "subtype": "Psychic",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Soporific Spore",
+        "cost": "PC",
+        "damage": 20,
+        "text": "Both Active Pokémon are now Asleep.",
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "status",
+              "target": "self",
+              "status": "sleep"
+            },
+            {
+              "type": "status",
+              "target": "opponentActive",
+              "status": "sleep"
+            }
+          ]
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Lull",
+        "text": "If this Pokémon is Asleep, your opponent flips 2 coins for their Pokémon to recover from a Special Condition; both must be heads.",
+        "type": "passive",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-042",
+    "name": "Wooper",
+    "number": "42",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [
+      "Fighting"
+    ],
+    "stage": "Basic",
+    "subtype": "Fighting",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Mud Splash",
+        "cost": "FC",
+        "damage": 20,
+        "text": "Deal 20 damage."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Parental Protection",
+        "text": "This Pokémon takes 10 less damage from attacks for each Quagsire on your Bench, up to 4.",
+        "type": "passive",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-043",
+    "name": "Wooper",
+    "number": "43",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "types": [
+      "Fighting"
+    ],
+    "stage": "Basic",
+    "subtype": "Fighting",
+    "hp": 60,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Mud Bath",
+        "cost": "F",
+        "damage": 0,
+        "text": "Move any number of attached Fighting Energy to the bottom of your deck. For each, add 2 cards from your discard pile to your hand.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:mudBath"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-044",
+    "name": "Quagsire",
+    "number": "44",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [
+      "Fighting"
+    ],
+    "stage": "Stage 1",
+    "subtype": "Fighting",
+    "hp": 120,
+    "retreat": 3,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Wooper",
+    "attacks": [
+      {
+        "name": "Slap",
+        "cost": "C",
+        "damage": 30,
+        "text": "Deal 30 damage."
+      },
+      {
+        "name": "Bog Torrent",
+        "cost": "FFC",
+        "damage": 80,
+        "text": "You may discard an Energy from this Pokémon. If you do, the opponent's Active Pokémon is Poisoned.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:bogTorrent"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-045",
+    "name": "Illumina Quagsire",
+    "number": "45",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [
+      "Fighting"
+    ],
+    "stage": "Stage 1",
+    "subtype": "Fighting",
+    "hp": 120,
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": "Lightning",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Wooper",
+    "attacks": [
+      {
+        "name": "Sit-up Snooze",
+        "cost": "FC",
+        "damage": 0,
+        "text": "Your opponent reveals their hand. Put 2 damage counters on their Active Pokémon for each Basic Pokémon in their hand. This Pokémon is now Asleep.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:sitUpSnooze"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Illumina Glow",
+        "text": "Once during your turn (before you attack), remove 2 damage counters from this Pokémon.",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 20
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-046",
+    "name": "Illumina Swampert",
+    "number": "46",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [
+      "Fighting"
+    ],
+    "stage": "Basic",
+    "subtype": "Fighting",
+    "hp": 150,
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": "Lightning",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Swamp Splash",
+        "cost": "WFC",
+        "damage": 120,
+        "text": "You may attach a Water or Fighting Energy card from your hand to 1 of your Pokémon.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:swampSplash"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Illumina Glow",
+        "text": "Once during your turn (before you attack), remove 2 damage counters from this Pokémon.",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 20
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-047",
+    "name": "Swampert ex",
+    "number": "47",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Ultra Rare",
+    "types": [
+      "Fighting"
+    ],
+    "stage": "Basic",
+    "subtype": "Fighting",
+    "hp": 280,
+    "retreat": 3,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Submerge",
+        "cost": "F",
+        "damage": 0,
+        "text": "During your opponent's next turn, prevent all damage and effects of attacks from their evolved Pokémon done to this Pokémon.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:submerge"
+        }
+      },
+      {
+        "name": "Muddy Water",
+        "cost": "FCC",
+        "damage": 100,
+        "text": "Discard the top card of the opponent's deck for each Water Energy attached to this Pokémon.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:muddyWater"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 2,
+    "isEx": true,
+    "prizeCards": 2,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-048",
+    "name": "Illumina Venusaur",
+    "number": "48",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "types": [
+      "Darkness"
+    ],
+    "stage": "Basic",
+    "subtype": "Darkness",
+    "hp": 170,
+    "retreat": 3,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Fever Sting",
+        "cost": "DDCC",
+        "damage": 100,
+        "text": "Your opponent's Active Pokémon is now Poisoned and Paralyzed.",
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "status",
+              "target": "opponentActive",
+              "status": "poison"
+            },
+            {
+              "type": "status",
+              "target": "opponentActive",
+              "status": "paralysis"
+            }
+          ]
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Illumina Glow",
+        "text": "Once during your turn (before you attack), remove 2 damage counters from this Pokémon.",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 20
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-049",
+    "name": "Arbok",
+    "number": "49",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "types": [
+      "Darkness"
+    ],
+    "stage": "Basic",
+    "subtype": "Darkness",
+    "hp": 90,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Hiss",
+        "cost": "D",
+        "damage": 0,
+        "text": "Switch 1 opponent's Benched Pokémon to the Active Spot. The new Active is Paralyzed.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:hiss"
+        }
+      },
+      {
+        "name": "Serpent Coil",
+        "cost": "DC",
+        "damage": 50,
+        "text": "Deal 50 damage."
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-050",
+    "name": "Arbok",
+    "number": "50",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "types": [
+      "Darkness"
+    ],
+    "stage": "Basic",
+    "subtype": "Darkness",
+    "hp": 110,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Venom Punishment",
+        "cost": "DDC",
+        "damage": 0,
+        "text": "Your opponent's Active Pokémon is Poisoned; put 1 damage counter on it for every card in their hand.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:venomPunishment"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-051",
+    "name": "Illumina Ariados",
+    "number": "51",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "types": [
+      "Darkness"
+    ],
+    "stage": "Basic",
+    "subtype": "Darkness",
+    "hp": 100,
+    "retreat": 2,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Nasty Web",
+        "cost": "DDC",
+        "damage": 40,
+        "text": "Prevent your opponent from playing any cards from their hand during their next turn.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:nastyWeb"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Illumina Glow",
+        "text": "Once during your turn (before you attack), remove 2 damage counters from this Pokémon.",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 20
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-052",
+    "name": "Ariados ex",
+    "number": "52",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Ultra Rare",
+    "types": [
+      "Darkness"
+    ],
+    "stage": "Basic",
+    "subtype": "Darkness",
+    "hp": 210,
+    "retreat": 3,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Wait for Prey",
+        "cost": "DC",
+        "damage": 0,
+        "text": "If damaged by an opponent's attack on their next turn (even if Knocked Out), discard all Energy from the attacker.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:waitForPrey"
+        }
+      },
+      {
+        "name": "Horn Swing",
+        "cost": "DCC",
+        "damage": 130,
+        "text": "Deal 130 damage."
+      }
+    ],
+    "abilities": [],
+    "points": 2,
+    "isEx": true,
+    "prizeCards": 2,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-053",
+    "name": "Liepard",
+    "number": "53",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "types": [
+      "Darkness"
+    ],
+    "stage": "Basic",
+    "subtype": "Darkness",
+    "hp": 100,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Swipe",
+        "cost": "C",
+        "damage": 0,
+        "text": "Discard the top 2 cards of your opponent's deck.",
+        "effect": {
+          "type": "discardTop",
+          "side": "opponent",
+          "amount": 2
+        }
+      },
+      {
+        "name": "Night Claw",
+        "cost": "DDC",
+        "damage": 100,
+        "text": "Deal 100 damage."
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-054",
+    "name": "Illumina Liepard",
+    "number": "54",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [
+      "Darkness"
+    ],
+    "stage": "Basic",
+    "subtype": "Darkness",
+    "hp": 110,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Tail Scythe",
+        "cost": "DC",
+        "damage": 60,
+        "text": "This attack also does 10 damage to each opposing Benched Pokémon.",
+        "effect": {
+          "type": "benchDamage",
+          "side": "opponent",
+          "all": true,
+          "amount": 10
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Illumina Glow",
+        "text": "Once during your turn (before you attack), remove 2 damage counters from this Pokémon.",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 20
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-055",
+    "name": "Liepard",
+    "number": "55",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "types": [
+      "Darkness"
+    ],
+    "stage": "Basic",
+    "subtype": "Darkness",
+    "hp": 100,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Moonbathe",
+        "cost": "DC",
+        "damage": 0,
+        "text": "Heal 60 damage from this Pokémon.",
+        "effect": {
+          "type": "healSelf",
+          "amount": 60
+        }
+      },
+      {
+        "name": "Deceive",
+        "cost": "DDC",
+        "damage": 0,
+        "text": "Put damage counters on an opposing Pokémon equal to Liepard's remaining HP.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:deceive"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-056",
+    "name": "Ledian",
+    "number": "56",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 90,
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Falling Star",
+        "cost": "CC",
+        "damage": 30,
+        "text": "If this Pokémon has a Tool attached, you may discard it; if you do, deal 70 more damage.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:fallingStar"
+        },
+        "damageText": "30+"
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-057",
+    "name": "Aipom",
+    "number": "57",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 60,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Reckless Slap",
+        "cost": "CC",
+        "damage": 40,
+        "text": "Flip a coin. On tails, Aipom does 20 damage to itself.",
+        "effect": {
+          "type": "coinFlip",
+          "tails": {
+            "type": "selfDamage",
+            "amount": 20
+          }
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Tricky Tail",
+        "text": "If an attack would damage this Pokémon, flip a coin. On heads prevent that damage.",
+        "type": "passive",
+        "effect": {
+          "type": "coinDamageGuard",
+          "preventAll": true
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-058",
+    "name": "Aipom",
+    "number": "58",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 60,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Top Slice",
+        "cost": "",
+        "damage": 0,
+        "text": "Discard the top card of your opponent's deck.",
+        "effect": {
+          "type": "discardTop",
+          "side": "opponent",
+          "amount": 1
+        }
+      },
+      {
+        "name": "Harvester",
+        "cost": "C",
+        "damage": 30,
+        "text": "If the opponent's Active is Grass, attach up to 3 Basic Energy from your discard pile among your Benched Pokémon.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:harvester"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-059",
+    "name": "Aipom",
+    "number": "59",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 70,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Monkey Swing",
+        "cost": "CC",
+        "damage": 50,
+        "text": "During your next turn, Aipom may retreat for free. If it does, this attack does 30 less damage.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:monkeySwing"
+        },
+        "damageText": "50−"
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-060",
+    "name": "Beautifly",
+    "number": "60",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 110,
+    "retreat": 0,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Whirlwind",
+        "cost": "C",
+        "damage": 50,
+        "text": "Your opponent chooses a Benched Pokémon to become Active.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:whirlwind"
+        }
+      },
+      {
+        "name": "Butterfly Swoop",
+        "cost": "CCC",
+        "damage": 0,
+        "text": "Discard 1 Energy from each of your opponent's Benched Pokémon.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:butterflySwoop"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-061",
+    "name": "Slaking",
+    "number": "61",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 180,
+    "retreat": 3,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Devastating Slam",
+        "cost": "CCCC",
+        "damage": 220,
+        "text": "Discard 2 Energy cards from this Pokémon.",
+        "effect": {
+          "type": "discardEnergyCard",
+          "target": "self",
+          "amount": 2
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Afternoon Nap",
+        "text": "If Slaking uses an attack, it is Asleep at the end of your turn.",
+        "type": "passive",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-062",
+    "name": "Slaking",
+    "number": "62",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 180,
+    "retreat": 4,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Insatiable Hunger",
+        "cost": "C",
+        "damage": 0,
+        "text": "You may discard any number of Item cards from your hand. Heal 40 damage from this Pokémon for each discarded Item.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:insatiableHunger"
+        }
+      },
+      {
+        "name": "Ravenous Forage",
+        "cost": "CCC",
+        "damage": 120,
+        "text": "Search your discard pile for a card and add it to your hand.",
+        "effect": {
+          "type": "searchChosen",
+          "source": "discard",
+          "amount": 1
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-063",
+    "name": "Slaking V",
+    "number": "63",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Ultra Rare",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 230,
+    "retreat": 4,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Jungle Call",
+        "cost": "C",
+        "damage": 0,
+        "text": "Search your deck for up to 3 Basic Energy and attach them among your Pokémon in any way. Shuffle your deck.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:jungleCall"
+        }
+      },
+      {
+        "name": "Mighty Whack",
+        "cost": "CCC",
+        "damage": 160,
+        "text": "Flip a coin. If heads, your opponent shuffles their hand into their deck and draws 4 cards.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:mightyWhack"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 2,
+    "isEx": true,
+    "prizeCards": 2,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-064",
+    "name": "Slaking VSTAR",
+    "number": "64",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Ultra Rare",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Stage 1",
+    "subtype": "Colorless",
+    "hp": 280,
+    "retreat": 4,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Slaking V",
+    "attacks": [
+      {
+        "name": "Fury Fist",
+        "cost": "CCCC",
+        "damage": 0,
+        "text": "Flip 3 coins. This attack does 100 damage for each heads.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 3,
+          "amount": 100,
+          "mode": "replace"
+        },
+        "damageText": "100×"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Echo Beat",
+        "text": "VSTAR Power: Once per game, search your deck for a Basic Pokémon and put it onto your Bench; then search for its evolution and evolve it.",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:echoBeat"
+        }
+      }
+    ],
+    "points": 2,
+    "isEx": true,
+    "prizeCards": 2,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-065",
+    "name": "Yanmega",
+    "number": "65",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 120,
+    "retreat": 3,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Mach Dart",
+        "cost": "C",
+        "damage": 60,
+        "text": "Only usable if this Pokémon moved from your Bench to Active this turn.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:machDart"
+        }
+      },
+      {
+        "name": "Flight Path",
+        "cost": "CC",
+        "damage": 0,
+        "text": "Choose and use an attack from one of your Benched Pokémon costing no more Energy than Flight Path, then switch Yanmega with it.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:flightPath"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-066",
+    "name": "Yanmega",
+    "number": "66",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 130,
+    "retreat": 3,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Razor Bladewing",
+        "cost": "CC",
+        "damage": 50,
+        "text": "Flip a coin. Heads deals 70 more damage.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 70
+          }
+        },
+        "damageText": "50+"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Chitin Coil",
+        "text": "This Pokémon takes 30 less damage from attacks, after Weakness and Resistance.",
+        "type": "passive",
+        "effect": {
+          "type": "modifier",
+          "target": "self",
+          "stat": "damageReduction",
+          "amount": 30,
+          "duration": "whileInPlay"
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-067",
+    "name": "Vivillon",
+    "number": "67",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 110,
+    "retreat": 3,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Twister Barrage",
+        "cost": "CCC",
+        "damage": 0,
+        "text": "Flip a coin until tails. This attack does 50 damage for each heads.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": "untilTails",
+          "amount": 50,
+          "mode": "replace"
+        },
+        "damageText": "50×"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Silver Wings",
+        "text": "While this Pokémon has Fairy Energy attached, damage done to it by attacks is reduced by 40.",
+        "type": "passive",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-068",
+    "name": "Pikipek",
+    "number": "68",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 60,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Flap",
+        "cost": "C",
+        "damage": 10,
+        "text": "Deal 10 damage."
+      },
+      {
+        "name": "Fruit Fling",
+        "cost": "CC",
+        "damage": 30,
+        "text": "If this Pokémon has a Tool attached, deal 30 more damage.",
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 30,
+          "condition": {
+            "type": "selfHasTool"
+          }
+        },
+        "damageText": "30+"
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-069",
+    "name": "Pikipek",
+    "number": "69",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 60,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Squark",
+        "cost": "C",
+        "damage": 20,
+        "text": "Deal 20 damage."
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Nest Defender",
+        "text": "If an attack would damage one of your Benched Pokémon, flip a coin; heads prevents that damage.",
+        "type": "passive",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-070",
+    "name": "Pikipek",
+    "number": "70",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 60,
+    "retreat": 0,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Furious Peck",
+        "cost": "CC",
+        "damage": 0,
+        "text": "This attack does 10 damage for each Basic Energy attached to this Pokémon.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:furiousPeck"
+        },
+        "damageText": "10×"
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-071",
+    "name": "Toucannon",
+    "number": "71",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 150,
+    "retreat": 0,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Talon Scrape",
+        "cost": "C",
+        "damage": 40,
+        "text": "Discard an Energy from 1 of your opponent’s Benched Pokémon.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:talonScrape"
+        }
+      },
+      {
+        "name": "Swift Beak",
+        "cost": "CCC",
+        "damage": 40,
+        "text": "If this Pokémon moved from your Bench to Active this turn, deal 80 more damage.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:swiftBeak"
+        },
+        "damageText": "40+"
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-072",
+    "name": "Illumina Toucannon",
+    "number": "72",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 150,
+    "retreat": 3,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Devastation Beak",
+        "cost": "CC",
+        "damage": 140,
+        "text": "During your next turn, this Pokémon can't attack.",
+        "effect": {
+          "type": "lock",
+          "target": "self",
+          "action": "attack",
+          "duration": "nextOwnTurn"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Illumina Glow",
+        "text": "Once during your turn (before you attack), remove 2 damage counters from this Pokémon.",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 20
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-073",
+    "name": "Illumina Toucannon ex",
+    "number": "73",
+    "setId": "SNAPFOUNJA",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Ultra Rare",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 270,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Beak Charge",
+        "cost": "C",
+        "damage": 40,
+        "text": "Deal 40 damage."
+      },
+      {
+        "name": "Dazzle Majesty",
+        "cost": "CCC",
+        "damage": 0,
+        "text": "Switch 1 of your opponent's Benched Pokémon to Active. If successful, deal 100 damage to it and Confuse it.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "founja:dazzleMajesty"
+        },
+        "damageText": "100"
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Illumina Glow",
+        "text": "Once during your turn (before you attack), remove 4 damage counters from this Pokémon.",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 40
+        }
+      }
+    ],
+    "points": 2,
+    "isEx": true,
+    "prizeCards": 2,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-074",
+    "name": "Spider Web",
+    "number": "74",
+    "setId": "SNAPFOUNJA",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "types": [],
+    "trainerType": "Item",
+    "effect": {
+      "type": "lock",
+      "target": "opponentActive",
+      "action": "retreat",
+      "duration": "opponentTurn"
+    },
+    "printedRules": "During your opponent's next turn, the Defending Pokémon can't retreat.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-075",
+    "name": "Water Lily",
+    "number": "75",
+    "setId": "SNAPFOUNJA",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [],
+    "trainerType": "Item",
+    "effect": {
+      "type": "searchChosen",
+      "source": "deck",
+      "amount": 3,
+      "filter": {
+        "kind": "energy",
+        "basicEnergy": true,
+        "subtype": "Water"
+      },
+      "optional": true
+    },
+    "printedRules": "Search your deck for up to 3 Basic Water Energy cards, reveal and put them into your hand; shuffle your deck.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-076",
+    "name": "Founja Ruins",
+    "number": "76",
+    "setId": "SNAPFOUNJA",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [],
+    "trainerType": "Stadium",
+    "effect": {
+      "type": "noop"
+    },
+    "printedRules": "Each Grass and Psychic Pokémon's attacks (both yours and your opponent's) cost 1 Colorless Energy less.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-077",
+    "name": "Crystalbloom",
+    "number": "77",
+    "setId": "SNAPFOUNJA",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [],
+    "trainerType": "Item",
+    "effect": {
+      "type": "searchChosen",
+      "source": "deck",
+      "filter": {
+        "nameContains": "Illumina"
+      },
+      "amount": 1
+    },
+    "printedRules": "Search your deck for a card with Illumina in its name, reveal it, put it into your hand and shuffle your deck.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-078",
+    "name": "Founja Waterfall",
+    "number": "78",
+    "setId": "SNAPFOUNJA",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "types": [],
+    "trainerType": "Stadium",
+    "effect": {
+      "type": "noop"
+    },
+    "printedRules": "All Pokémon that have any Water Energy attached (yours and your opponent’s) have no Retreat Cost.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-079",
+    "name": "Liepard & Morelull's Overlook",
+    "number": "79",
+    "setId": "SNAPFOUNJA",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [],
+    "trainerType": "Supporter",
+    "effect": {
+      "type": "lentalRule",
+      "rule": "founja:overlook"
+    },
+    "printedRules": "Look at your opponent's hand. You may discard another card from your hand; if you do, discard 3 cards from your opponent's hand.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-080",
+    "name": "Founja Jungle",
+    "number": "80",
+    "setId": "SNAPFOUNJA",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [],
+    "trainerType": "Stadium",
+    "effect": {
+      "type": "noop"
+    },
+    "printedRules": "Each Basic Energy attached to your Grass and Darkness Pokémon provides 2 Energy.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-081",
+    "name": "Illumina Tree",
+    "number": "81",
+    "setId": "SNAPFOUNJA",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "types": [],
+    "trainerType": "Stadium",
+    "effect": {
+      "type": "noop"
+    },
+    "printedRules": "During Pokémon Checkup, each player may heal 20 damage from their Active Illumina Pokémon.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-082",
+    "name": "Muddy Pond",
+    "number": "82",
+    "setId": "SNAPFOUNJA",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [],
+    "trainerType": "Stadium",
+    "effect": {
+      "type": "noop"
+    },
+    "printedRules": "If the Active Pokémon attempts an attack against a Water or Fighting Defending Pokémon, flip 2 coins. If both are tails, that attack doesn't happen.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-083",
+    "name": "Jungle Mountain",
+    "number": "83",
+    "setId": "SNAPFOUNJA",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "types": [],
+    "trainerType": "Stadium",
+    "effect": {
+      "type": "noop"
+    },
+    "printedRules": "Prevent all effects of opponent attacks, including damage, done to Benched Pokémon (both sides).",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-084",
+    "name": "Teleport Point",
+    "number": "84",
+    "setId": "SNAPFOUNJA",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [],
+    "trainerType": "Tool",
+    "effect": {
+      "type": "noop"
+    },
+    "printedRules": "If the attached Pokémon is Knocked Out by an opponent's attack, return that Pokémon and all attached cards to your hand instead of discarding them. Opponent still takes Prizes.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-085",
+    "name": "Energy Flower",
+    "number": "85",
+    "setId": "SNAPFOUNJA",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [],
+    "trainerType": "Item",
+    "effect": {
+      "type": "lentalRule",
+      "rule": "founja:energyFlower"
+    },
+    "printedRules": "Remove 1 Special Condition from your Active Pokémon. If any removed, flip a coin. On heads, search your discard for an Energy card matching that Pokémon’s type and add it to your hand.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFOUNJA-086",
+    "name": "Mew's Getaway",
+    "number": "86",
+    "setId": "SNAPFOUNJA",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [],
+    "trainerType": "Supporter",
+    "effect": {
+      "type": "lentalRule",
+      "rule": "founja:mewsGetaway"
+    },
+    "printedRules": "Switch your Active Pokémon with 1 of your Benched Pokémon. If you do, attacks by your Active Pokémon do 20 more damage this turn.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  }
+]

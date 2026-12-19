@@ -1,0 +1,5 @@
+19f8dfffd9bac28fe0c21741d1c4410734ef026596239fe8fce0d89199947a12  source/docs/LUCKYDEX_MASTER_RULES.txt
+57d31fadd61bdd7463a6541d59e33ddf0e4c7061024c50f237d190306884fc23  source/docs/LUCKYDEX_ACTIVE_ROADMAP.md
+9917d98ab7769d3a896c038f52baf11341a72744bfbc2137bdc6301245a89b88  source/app/src/main/assets/tcgp-battle-core.js
+796c15be9dbfae78a6c51c294370bd87e8ba83a1e74c7f9a62fbffd2725ed955  source/app/src/main/assets/tcg-classic-battle-data.js
+e14ea0ac770d6b83dba6bed4c2b0b1ee2c1ba6dc6640c53e9223330bb712b284  source/app/src/main/assets/tcgp-battle-data.js

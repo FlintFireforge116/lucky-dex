@@ -1,0 +1,5996 @@
+[
+  {
+    "id": "SNAPFLORIO-001",
+    "name": "Caterpie",
+    "number": "1",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 40,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Leaf Slice",
+        "cost": "G",
+        "damage": 10
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-002",
+    "name": "Caterpie",
+    "number": "2",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 40,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Headbutt",
+        "cost": "GC",
+        "damage": 20
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Crawl Away",
+        "type": "passive",
+        "activeOnly": true,
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-003",
+    "name": "Caterpie",
+    "number": "3",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Group Together",
+        "cost": "C",
+        "damage": 0,
+        "effect": {
+          "type": "searchChosen",
+          "source": "deck",
+          "filter": {
+            "name": "Caterpie"
+          },
+          "amount": 1
+        }
+      },
+      {
+        "name": "Surprise Attack",
+        "cost": "C",
+        "damage": 20,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "surpriseAttack"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-004",
+    "name": "Illumina Caterpie",
+    "number": "4",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "String Shower",
+        "cost": "GC",
+        "damage": 20,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "lock",
+            "target": "opponentActive",
+            "action": "attack",
+            "duration": "opponentTurn"
+          }
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Illumina Glow",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 10
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-005",
+    "name": "Pinsir",
+    "number": "5",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 110,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Head Charge",
+        "cost": "GCC",
+        "damage": 100,
+        "effect": {
+          "type": "selfDamage",
+          "amount": 20
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Wait",
+        "type": "passive",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-006",
+    "name": "Illumina Pinsir",
+    "number": "6",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 120,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Bug Slam",
+        "cost": "G",
+        "damage": 30
+      },
+      {
+        "name": "Crushing Grip",
+        "cost": "GGC",
+        "damage": 80,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          }
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Illumina Glow",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 20
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-007",
+    "name": "Pinsir V",
+    "number": "7",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Ultra Rare",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 190,
+    "retreat": 3,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Thorned Horns",
+        "cost": "G",
+        "damage": 40,
+        "effect": {
+          "type": "energyDamage",
+          "source": "self",
+          "amount": 20,
+          "extraAbove": 1
+        }
+      },
+      {
+        "name": "Guillotine",
+        "cost": "GGGG",
+        "damage": 0,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "guillotine"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 2,
+    "isEx": true,
+    "prizeCards": 2,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-008",
+    "name": "Pinsir&Heracross GX",
+    "number": "8",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Ultra Rare",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 270,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Horn Swipe",
+        "cost": "GC",
+        "damage": 60
+      },
+      {
+        "name": "Vice Pincers GX",
+        "cost": "GGC",
+        "damage": 300,
+        "gxAttack": true,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "vicePincers114"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 3,
+    "isEx": true,
+    "prizeCards": 3,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-009",
+    "name": "Meganium V",
+    "number": "9",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Ultra Rare",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 210,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Nature Whip",
+        "cost": "GGC",
+        "damage": 160
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Petal Glow",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "petalGlow114"
+        }
+      }
+    ],
+    "points": 2,
+    "isEx": true,
+    "prizeCards": 2,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-010",
+    "name": "Illumina Meganium VMax",
+    "number": "10",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Ultra Rare",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Stage 1",
+    "subtype": "Grass",
+    "hp": 320,
+    "retreat": 3,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Meganium V",
+    "attacks": [
+      {
+        "name": "Floral Surge",
+        "cost": "GC",
+        "damage": 70,
+        "effect": {
+          "type": "healSelf",
+          "amount": 40
+        }
+      },
+      {
+        "name": "Max Bioluminescence",
+        "cost": "GGC",
+        "damage": 180,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "faceUpPrize114"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Illumina Glow",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 50
+        }
+      }
+    ],
+    "points": 3,
+    "isEx": true,
+    "prizeCards": 3,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-011",
+    "name": "Heracross",
+    "number": "11",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 130,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Ramming Horn",
+        "cost": "GGC",
+        "damage": 110
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Warding Glare",
+        "type": "passive",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-012",
+    "name": "Heracross ex",
+    "number": "12",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Ultra Rare",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 240,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Unhinge Horn",
+        "cost": "GC",
+        "damage": 40,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "unhingeHorn"
+        }
+      },
+      {
+        "name": "Hercules Glide",
+        "cost": "GGCC",
+        "damage": 200,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "herculesGlide"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 2,
+    "isEx": true,
+    "prizeCards": 2,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-013",
+    "name": "Wurmple",
+    "number": "13",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 40,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Startle",
+        "cost": "C",
+        "damage": 30,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "wurmpleStartle"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-014",
+    "name": "Wurmple",
+    "number": "14",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 40,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Quick March",
+        "cost": "C",
+        "damage": 10,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "optionalQuickMarch"
+        }
+      },
+      {
+        "name": "Tipped Horn",
+        "cost": "GC",
+        "damage": 20,
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "poison"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-015",
+    "name": "Wurmple",
+    "number": "15",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Call for Backup",
+        "cost": "C",
+        "damage": 0,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "grassBackup",
+          "amount": 3
+        }
+      },
+      {
+        "name": "Triple Thread",
+        "cost": "GC",
+        "damage": 0,
+        "damageText": "10×",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 3,
+          "amount": 10,
+          "mode": "replace"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-016",
+    "name": "Illumina Wurmple",
+    "number": "16",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Poison Spray",
+        "cost": "GC",
+        "damage": 20,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "poisonSpray113"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Illumina Glow",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 10
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-017",
+    "name": "Shroomish",
+    "number": "17",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 60,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Fungal Fever",
+        "cost": "GC",
+        "damage": 10,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "fungalFever"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-018",
+    "name": "Shroomish",
+    "number": "18",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 60,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Seed Drain",
+        "cost": "G",
+        "damage": 20,
+        "effect": {
+          "type": "healSelf",
+          "amount": 10
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-019",
+    "name": "Shroomish",
+    "number": "19",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Spore",
+        "cost": "G",
+        "damage": 0,
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "sleep"
+        }
+      },
+      {
+        "name": "Headbutt",
+        "cost": "GC",
+        "damage": 40,
+        "effect": {
+          "type": "discardEnergyCard",
+          "target": "self",
+          "amount": 1
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-020",
+    "name": "Torterra",
+    "number": "20",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 170,
+    "retreat": 4,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Jungle Shell",
+        "cost": "GC",
+        "damage": 40,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "modifier",
+            "target": "self",
+            "scope": "active",
+            "stat": "damageReduction",
+            "amount": 30,
+            "duration": "opponentTurn"
+          }
+        }
+      },
+      {
+        "name": "Forest March",
+        "cost": "GGGC",
+        "damage": 120,
+        "effect": {
+          "type": "benchCountDamage",
+          "side": "self",
+          "pokemonType": "Grass",
+          "amount": 20
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-021",
+    "name": "Torterra",
+    "number": "21",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 180,
+    "retreat": 3,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Land Crush",
+        "cost": "GGCC",
+        "damage": 180,
+        "effect": {
+          "type": "discardEnergyCard",
+          "target": "self",
+          "energyType": "Grass",
+          "amount": 2,
+          "useCost": true
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Hibernate",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "attachEnergyFromDiscard",
+          "target": "self",
+          "amount": 1
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-022",
+    "name": "Combee",
+    "number": "22",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Honey Gather",
+        "cost": "G",
+        "damage": 0,
+        "effect": {
+          "type": "searchChosen",
+          "source": "deck",
+          "filter": {
+            "kind": "trainer",
+            "trainerType": "Item"
+          },
+          "amount": 1
+        }
+      },
+      {
+        "name": "Buzzy Buzz",
+        "cost": "C",
+        "damage": 20
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-023",
+    "name": "Illumina Combee",
+    "number": "23",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 60,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Metal",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Nectar Order",
+        "cost": "GC",
+        "damage": 20,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "nectarOrder114"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Illumina Glow",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 10
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-024",
+    "name": "Vespiquen",
+    "number": "24",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Stage 1",
+    "subtype": "Grass",
+    "hp": 100,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Combee",
+    "attacks": [
+      {
+        "name": "Anger Scent",
+        "cost": "G",
+        "damage": 0,
+        "effect": {
+          "type": "nextAttackBonus",
+          "attackName": "Conduct Assault",
+          "amount": 80
+        }
+      },
+      {
+        "name": "Conduct Assault",
+        "cost": "GC",
+        "damage": 40,
+        "effect": {
+          "type": "fieldCountDamage",
+          "side": "self",
+          "filter": {
+            "name": "Combee"
+          },
+          "amount": 20
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-025",
+    "name": "Illumina Vespiquen V",
+    "number": "25",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Ultra Rare",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 200,
+    "retreat": 3,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Honey Soak",
+        "cost": "G",
+        "damage": 30
+      },
+      {
+        "name": "Majesty Waltz",
+        "cost": "GGC",
+        "damage": 120,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "majestyWaltz113"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Illumina Glow",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 30
+        }
+      }
+    ],
+    "points": 2,
+    "isEx": true,
+    "prizeCards": 2,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-026",
+    "name": "Tangrowth",
+    "number": "26",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 180,
+    "retreat": 3,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Wrap Up",
+        "cost": "C",
+        "damage": 30,
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "lock",
+              "target": "opponentActive",
+              "action": "retreat",
+              "duration": "opponentTurn"
+            },
+            {
+              "type": "nextAttackBonus",
+              "attackName": "Wrap Up",
+              "amount": 30
+            }
+          ]
+        }
+      },
+      {
+        "name": "Impact Vines",
+        "cost": "GGGG",
+        "damage": 150,
+        "effect": {
+          "type": "lock",
+          "target": "self",
+          "action": "attack",
+          "attackName": "Impact Vines",
+          "duration": "nextOwnTurn"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-027",
+    "name": "Tangrowth ex",
+    "number": "27",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Ultra Rare",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 300,
+    "retreat": 4,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Tangled Fruit",
+        "cost": "G",
+        "damage": 0,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "tangledFruit114"
+        }
+      },
+      {
+        "name": "Energy Thrash",
+        "cost": "GGC",
+        "damage": 40,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "energyThrash114"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 2,
+    "isEx": true,
+    "prizeCards": 2,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-028",
+    "name": "Illumina Shaymin",
+    "number": "28",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 80,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Lightning",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Herbal Shower",
+        "cost": "GC",
+        "damage": 50,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "herbalShower114"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Illumina Glow",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 20
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-029",
+    "name": "Shaymin Prism Star",
+    "number": "29",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 100,
+    "retreat": 3,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Garden Flourish",
+        "cost": "GGGC",
+        "damage": 130
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "prismStar": true,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-030",
+    "name": "Illumina Shaymin&Meganium Tag Team",
+    "number": "30",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Ultra Rare",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 270,
+    "retreat": 4,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Petal Blade",
+        "cost": "GG",
+        "damage": 140
+      },
+      {
+        "name": "Fertilize GX",
+        "cost": "GGGGC",
+        "damage": 100,
+        "gxAttack": true,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "fertilize114"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Illumina Glow",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 50
+        }
+      }
+    ],
+    "points": 3,
+    "isEx": true,
+    "prizeCards": 3,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-031",
+    "name": "Foongus",
+    "number": "31",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Fever",
+        "cost": "G",
+        "damage": 30
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Fungal Shield",
+        "type": "passive",
+        "benchOnly": true,
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-032",
+    "name": "Illumina Foongus",
+    "number": "32",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 60,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Water",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Jungle Dance",
+        "cost": "GC",
+        "damage": 0,
+        "damageText": "10×",
+        "effect": {
+          "type": "energyDamage",
+          "source": "self",
+          "energyType": "Grass",
+          "amount": 10,
+          "mode": "replace"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Illumina Glow",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 10
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-033",
+    "name": "Vivillon",
+    "number": "33",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 120,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Dizzy Dust",
+        "cost": "G",
+        "damage": 0,
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "confusion"
+        }
+      },
+      {
+        "name": "Sap Drink",
+        "cost": "GC",
+        "damage": 40,
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 60,
+          "condition": {
+            "type": "opponentMatches",
+            "filter": {
+              "subtype": "Grass"
+            }
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-034",
+    "name": "Illumina Vivillon V",
+    "number": "34",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Ultra Rare",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 190,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Metal",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Flutter Dust",
+        "cost": "G",
+        "damage": 30
+      },
+      {
+        "name": "Wild Pollen",
+        "cost": "GGC",
+        "damage": 80,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "wildPollen112"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Illumina Glow",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 30
+        }
+      }
+    ],
+    "points": 2,
+    "isEx": true,
+    "prizeCards": 2,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-035",
+    "name": "Grookey",
+    "number": "35",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Whack",
+        "cost": "GC",
+        "damage": 30
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-036",
+    "name": "Grookey",
+    "number": "36",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Leap",
+        "cost": "",
+        "damage": 10
+      },
+      {
+        "name": "Monkey Dance",
+        "cost": "GC",
+        "damage": 20,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "healSelf",
+            "amount": 20
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-037",
+    "name": "Illumina Grookey",
+    "number": "37",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "types": [
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Grass",
+    "hp": 60,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Metal",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Acrobatic Grace",
+        "cost": "GC",
+        "damage": 30,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "toolDiscardBonus114"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Illumina Glow",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 10
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-038",
+    "name": "Scorbunny",
+    "number": "38",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [
+      "Fire"
+    ],
+    "stage": "Basic",
+    "subtype": "Fire",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Flame Dash",
+        "cost": "R",
+        "damage": 20,
+        "effect": {
+          "type": "switch",
+          "side": "self"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-039",
+    "name": "Illumina Scorbunny",
+    "number": "39",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [
+      "Fire"
+    ],
+    "stage": "Basic",
+    "subtype": "Fire",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Fun with Friends",
+        "cost": "CC",
+        "damage": 0,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "friendsFireRecovery111"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Illumina Glow",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 10
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-040",
+    "name": "Illumina Scorbunny",
+    "number": "40",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "types": [
+      "Fire"
+    ],
+    "stage": "Basic",
+    "subtype": "Fire",
+    "hp": 60,
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Azure Kick",
+        "cost": "RC",
+        "damage": 10,
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "energyDamage",
+              "source": "self",
+              "energyType": "Fire",
+              "extraAbove": 1,
+              "amount": 10
+            },
+            {
+              "type": "status",
+              "target": "opponentActive",
+              "status": "burn"
+            }
+          ]
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Illumina Glow",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 10
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-041",
+    "name": "Magikarp",
+    "number": "41",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [
+      "Water"
+    ],
+    "stage": "Basic",
+    "subtype": "Water",
+    "hp": 40,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Shallow Splash",
+        "cost": "W",
+        "damage": 10,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "shallowSplash"
+        }
+      },
+      {
+        "name": "Soak",
+        "cost": "WC",
+        "damage": 0,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "magikarpSoak"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-042",
+    "name": "Magikarp",
+    "number": "42",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "types": [
+      "Water"
+    ],
+    "stage": "Basic",
+    "subtype": "Water",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Splash Assist",
+        "cost": "WC",
+        "damage": 10,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "lentalRule",
+            "rule": "splashAssist112"
+          }
+        }
+      },
+      {
+        "name": "Majestic Leap",
+        "cost": "WWC",
+        "damage": 0,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "majesticLeap112"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-043",
+    "name": "Ducklett",
+    "number": "43",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [
+      "Water"
+    ],
+    "stage": "Basic",
+    "subtype": "Water",
+    "hp": 60,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Cry",
+        "cost": "C",
+        "damage": 0,
+        "effect": {
+          "type": "searchChosen",
+          "source": "deck",
+          "filter": {
+            "kind": "pokemon",
+            "evolvesFrom": "Ducklett"
+          },
+          "amount": 1
+        }
+      },
+      {
+        "name": "Water Wings",
+        "cost": "WC",
+        "damage": 30
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-044",
+    "name": "Ducklett",
+    "number": "44",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [
+      "Water"
+    ],
+    "stage": "Basic",
+    "subtype": "Water",
+    "hp": 60,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Dribble Beak",
+        "cost": "WC",
+        "damage": 20
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Water Fountain",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "waterFountain111"
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-045",
+    "name": "Swanna",
+    "number": "45",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "types": [
+      "Water"
+    ],
+    "stage": "Stage 1",
+    "subtype": "Water",
+    "hp": 110,
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Ducklett",
+    "attacks": [
+      {
+        "name": "Mother Bird",
+        "cost": "C",
+        "damage": 0,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "motherBird",
+          "amount": 2
+        }
+      },
+      {
+        "name": "River Rush",
+        "cost": "WWC",
+        "damage": 120,
+        "effect": {
+          "type": "discardEnergy",
+          "target": "self",
+          "energyType": "Water",
+          "amount": 1
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-046",
+    "name": "Swanna ex",
+    "number": "46",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Ultra Rare",
+    "types": [
+      "Water"
+    ],
+    "stage": "Stage 1",
+    "subtype": "Water",
+    "hp": 230,
+    "retreat": 3,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Ducklett",
+    "attacks": [
+      {
+        "name": "Wing Wave",
+        "cost": "W",
+        "damage": 50
+      },
+      {
+        "name": "Torrent Corkscrew",
+        "cost": "WCC",
+        "damage": 120,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "torrentSpread"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 2,
+    "isEx": true,
+    "prizeCards": 2,
+    "retreatZeroWithWater": true,
+    "retreatWaterMinimum": 2,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-047",
+    "name": "Pichu",
+    "number": "47",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [
+      "Lightning"
+    ],
+    "stage": "Basic",
+    "subtype": "Lightning",
+    "hp": 30,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Jolt",
+        "cost": "L",
+        "damage": 0,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "jolt114"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Baby Evolution",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "babyEvolution114"
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-048",
+    "name": "Illumina Pichu",
+    "number": "48",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "types": [
+      "Lightning"
+    ],
+    "stage": "Basic",
+    "subtype": "Lightning",
+    "hp": 40,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Metal",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Surprise Spark",
+        "cost": "LC",
+        "damage": 30
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Illumina Glow",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 10
+        }
+      },
+      {
+        "name": "Floral Crown",
+        "type": "passive",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-049",
+    "name": "Pichu&Grookey GX",
+    "number": "49",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Ultra Rare",
+    "types": [
+      "Lightning",
+      "Grass"
+    ],
+    "stage": "Basic",
+    "subtype": "Lightning",
+    "hp": 180,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Stick Shock",
+        "cost": "LC",
+        "damage": 50,
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "paralysis"
+        }
+      },
+      {
+        "name": "Friendship Surge GX",
+        "cost": "GL",
+        "damage": 100,
+        "gxAttack": true,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "friendshipSurge114"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Double Type",
+        "type": "passive",
+        "printedPowerType": "ability",
+        "effect": {
+          "type": "additionalType",
+          "types": [
+            "Grass"
+          ]
+        }
+      }
+    ],
+    "points": 3,
+    "isEx": true,
+    "prizeCards": 3,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-050",
+    "name": "Pikachu",
+    "number": "50",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [
+      "Lightning"
+    ],
+    "stage": "Basic",
+    "subtype": "Lightning",
+    "hp": 60,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Charge",
+        "cost": "L",
+        "damage": 0,
+        "effect": {
+          "type": "attachEnergy",
+          "source": "hand",
+          "target": "self",
+          "energyType": "Lightning",
+          "amount": 1
+        }
+      },
+      {
+        "name": "Ion Tackle",
+        "cost": "LLC",
+        "damage": 60,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "discardAllBasicLightning"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-051",
+    "name": "Emolga",
+    "number": "51",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "types": [
+      "Lightning"
+    ],
+    "stage": "Basic",
+    "subtype": "Lightning",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Jump for Joy",
+        "cost": "C",
+        "damage": 0,
+        "effect": {
+          "type": "reorderTop",
+          "count": 5
+        }
+      },
+      {
+        "name": "Short Circuit",
+        "cost": "LLC",
+        "damage": 40,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "shortCircuit112"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-052",
+    "name": "Emolga",
+    "number": "52",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "types": [
+      "Lightning"
+    ],
+    "stage": "Basic",
+    "subtype": "Lightning",
+    "hp": 80,
+    "retreat": 3,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Forage",
+        "cost": "C",
+        "damage": 0,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "forage114"
+        }
+      },
+      {
+        "name": "Charged Roast",
+        "cost": "LC",
+        "damage": 90,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "chargedRoast114"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-053",
+    "name": "Florges",
+    "number": "53",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [
+      "Psychic"
+    ],
+    "stage": "Basic",
+    "subtype": "Psychic",
+    "hp": 130,
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Healing Circle",
+        "cost": "PCC",
+        "damage": 0,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "florgesHealing113"
+        }
+      },
+      {
+        "name": "Petal Shower",
+        "cost": "PPPC",
+        "damage": 130
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-054",
+    "name": "Florges V",
+    "number": "54",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Ultra Rare",
+    "types": [
+      "Psychic"
+    ],
+    "stage": "Basic",
+    "subtype": "Psychic",
+    "hp": 210,
+    "retreat": 3,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Pollen Burst",
+        "cost": "PPC",
+        "damage": 140,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "lentalRule",
+            "rule": "healBench113",
+            "amount": 50
+          }
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Energy Transfer",
+        "type": "activated",
+        "oncePerTurn": false,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "florgesTransfer113"
+        }
+      }
+    ],
+    "points": 2,
+    "isEx": true,
+    "prizeCards": 2,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-055",
+    "name": "Illumina Florges VSTAR",
+    "number": "55",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Ultra Rare",
+    "types": [
+      "Psychic"
+    ],
+    "stage": "Stage 1",
+    "subtype": "Psychic",
+    "hp": 280,
+    "retreat": 4,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": "Darkness",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Florges V",
+    "attacks": [
+      {
+        "name": "Garden Flourish",
+        "cost": "PC",
+        "damage": 120,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "florgesGarden114"
+        }
+      },
+      {
+        "name": "Nature Storm",
+        "cost": "GPC",
+        "damage": 0,
+        "vstarPower": true,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "natureStorm114"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Illumina Glow",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 50
+        }
+      }
+    ],
+    "points": 2,
+    "isEx": true,
+    "prizeCards": 2,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-056",
+    "name": "Comfey",
+    "number": "56",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [
+      "Psychic"
+    ],
+    "stage": "Basic",
+    "subtype": "Psychic",
+    "hp": 70,
+    "retreat": 2,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Combat Dance",
+        "cost": "",
+        "damage": 0,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "combatDance112"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Daisy Chain",
+        "type": "passive",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-057",
+    "name": "Illumina Comfey",
+    "number": "57",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "types": [
+      "Psychic"
+    ],
+    "stage": "Basic",
+    "subtype": "Psychic",
+    "hp": 80,
+    "retreat": 1,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": "Darkness",
+    "resistanceValue": "-20",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Super Spin",
+        "cost": "C",
+        "damage": 20
+      },
+      {
+        "name": "Rejuvenate",
+        "cost": "PC",
+        "damage": 0,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "rejuvenate"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Illumina Glow",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 10
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-058",
+    "name": "Sylveon",
+    "number": "58",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [
+      "Psychic"
+    ],
+    "stage": "Basic",
+    "subtype": "Psychic",
+    "hp": 110,
+    "retreat": 3,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Moonlight",
+        "cost": "PC",
+        "damage": 0,
+        "effect": {
+          "type": "healSelf",
+          "amount": 30
+        }
+      },
+      {
+        "name": "Magical Meadow",
+        "cost": "PPC",
+        "damage": 80,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "extraEnergyDraw",
+          "attackEnergyCost": 3
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-059",
+    "name": "Illumina Sylveon",
+    "number": "59",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Ultra Rare",
+    "types": [
+      "Psychic"
+    ],
+    "stage": "Basic",
+    "subtype": "Psychic",
+    "hp": 210,
+    "retreat": 3,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Ribbon Whip",
+        "cost": "C",
+        "damage": 40
+      },
+      {
+        "name": "Miracle Sight",
+        "cost": "PPPC",
+        "damage": 150,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "lentalRule",
+            "rule": "miracleSight112"
+          }
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Illumina Glow",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 30
+        }
+      }
+    ],
+    "points": 2,
+    "isEx": true,
+    "prizeCards": 2,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-060",
+    "name": "Illumina Heracross",
+    "number": "60",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [
+      "Fighting"
+    ],
+    "stage": "Basic",
+    "subtype": "Fighting",
+    "hp": 120,
+    "retreat": 3,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": "Water",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Shovel Flip",
+        "cost": "FC",
+        "damage": 30,
+        "effect": {
+          "type": "switch",
+          "side": "opponent"
+        }
+      },
+      {
+        "name": "Giga Horn",
+        "cost": "FFFC",
+        "damage": 160,
+        "effect": {
+          "type": "lock",
+          "target": "self",
+          "action": "attack",
+          "duration": "nextOwnTurn"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Illumina Glow",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 10
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-061",
+    "name": "Heracross V",
+    "number": "61",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Ultra Rare",
+    "types": [
+      "Fighting"
+    ],
+    "stage": "Basic",
+    "subtype": "Fighting",
+    "hp": 220,
+    "retreat": 3,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Submission Press",
+        "cost": "FFC",
+        "damage": 200,
+        "effect": {
+          "type": "selfDamage",
+          "amount": 30
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Counter Strike",
+        "type": "passive",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "points": 2,
+    "isEx": true,
+    "prizeCards": 2,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-062",
+    "name": "Torterra",
+    "number": "62",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [
+      "Fighting"
+    ],
+    "stage": "Basic",
+    "subtype": "Fighting",
+    "hp": 180,
+    "retreat": 4,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Natural Guardian",
+        "cost": "FC",
+        "damage": 40,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "lentalRule",
+            "rule": "naturalGuardian"
+          }
+        }
+      },
+      {
+        "name": "Crushing Landmass",
+        "cost": "FFFF",
+        "damage": 180,
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "benchDamage",
+              "side": "self",
+              "all": true,
+              "amount": 20
+            },
+            {
+              "type": "benchDamage",
+              "side": "opponent",
+              "all": true,
+              "amount": 20
+            }
+          ]
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-063",
+    "name": "Torterra V",
+    "number": "63",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Ultra Rare",
+    "types": [
+      "Fighting"
+    ],
+    "stage": "Basic",
+    "subtype": "Fighting",
+    "hp": 240,
+    "retreat": 3,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Mountain Dance",
+        "cost": "FC",
+        "damage": 50,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "mountainDance"
+        }
+      },
+      {
+        "name": "Terrain Stomp",
+        "cost": "FFCC",
+        "damage": 130,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "terrainStomp"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 2,
+    "isEx": true,
+    "prizeCards": 2,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-064",
+    "name": "Torterra VSTAR",
+    "number": "64",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Ultra Rare",
+    "types": [
+      "Fighting"
+    ],
+    "stage": "Stage 1",
+    "subtype": "Fighting",
+    "hp": 300,
+    "retreat": 4,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Torterra V",
+    "attacks": [
+      {
+        "name": "Break Through",
+        "cost": "FC",
+        "damage": 180,
+        "effect": {
+          "type": "damageRule",
+          "ignoreWeakness": true,
+          "ignoreResistance": true
+        }
+      },
+      {
+        "name": "Chasm Crash",
+        "cost": "FFFC",
+        "damage": 250,
+        "vstarPower": true,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "chasmCrash113"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 2,
+    "isEx": true,
+    "prizeCards": 2,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-065",
+    "name": "Murkrow",
+    "number": "65",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [
+      "Darkness"
+    ],
+    "stage": "Basic",
+    "subtype": "Darkness",
+    "hp": 60,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Double Peck",
+        "cost": "D",
+        "damage": 0,
+        "damageText": "10×",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 2,
+          "amount": 10,
+          "mode": "replace"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Scavenge",
+        "type": "activated",
+        "oncePerTurn": true,
+        "lentalSharedOnce": "scavenge",
+        "effect": {
+          "type": "searchChosen",
+          "source": "discard",
+          "filter": {
+            "kind": "trainer",
+            "trainerType": "Item"
+          },
+          "amount": 1
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-066",
+    "name": "Murkrow",
+    "number": "66",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "types": [
+      "Darkness"
+    ],
+    "stage": "Basic",
+    "subtype": "Darkness",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Shadow Peck",
+        "cost": "DC",
+        "damage": 30,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "shadowPeck112"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Dark Disdain",
+        "type": "passive",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-067",
+    "name": "Foongus",
+    "number": "67",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [
+      "Darkness"
+    ],
+    "stage": "Basic",
+    "subtype": "Darkness",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Cap Slap",
+        "cost": "DC",
+        "damage": 30
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Stun Shock",
+        "type": "passive",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-068",
+    "name": "Foongus",
+    "number": "68",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "types": [
+      "Darkness"
+    ],
+    "stage": "Basic",
+    "subtype": "Darkness",
+    "hp": 60,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Scatter Spore",
+        "cost": "DC",
+        "damage": 0,
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "status",
+              "target": "opponentActive",
+              "status": "paralysis"
+            },
+            {
+              "type": "status",
+              "target": "opponentActive",
+              "status": "poison"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Fungal Parachute",
+        "cost": "CC",
+        "damage": 20,
+        "effect": {
+          "type": "switch",
+          "side": "self"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-069",
+    "name": "Pidgeot",
+    "number": "69",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 120,
+    "retreat": 3,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Wing Beat",
+        "cost": "C",
+        "damage": 30
+      },
+      {
+        "name": "Downward Draft",
+        "cost": "CCC",
+        "damage": 120,
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "actionLock",
+              "side": "opponent",
+              "cardType": "Trainer",
+              "duration": "opponentTurn"
+            },
+            {
+              "type": "lock",
+              "target": "self",
+              "action": "attack",
+              "attackName": "Downward Draft",
+              "duration": "nextOwnTurn"
+            }
+          ]
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-070",
+    "name": "Illumina Pidgeot",
+    "number": "70",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 110,
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Captivate",
+        "cost": "CC",
+        "damage": 0,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "captivate114"
+        }
+      },
+      {
+        "name": "Mega Peck",
+        "cost": "CCC",
+        "damage": 130
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Illumina Glow",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 10
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-071",
+    "name": "Illumina Pidgeot V",
+    "number": "71",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Ultra Rare",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 190,
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Spread Wings",
+        "cost": "C",
+        "damage": 40,
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "actionLock",
+              "side": "opponent",
+              "cardType": "Tool",
+              "duration": "opponentTurn"
+            },
+            {
+              "type": "actionLock",
+              "side": "opponent",
+              "cardType": "SpecialEnergy",
+              "duration": "opponentTurn"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Echoing Call",
+        "cost": "C",
+        "damage": 100,
+        "effect": {
+          "type": "nextAttackBonus",
+          "attackName": "Echoing Call",
+          "amount": 100
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Illumina Glow",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 30
+        }
+      }
+    ],
+    "points": 2,
+    "isEx": true,
+    "prizeCards": 2,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-072",
+    "name": "Pidgeot&Magikarp GX",
+    "number": "72",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Ultra Rare",
+    "types": [
+      "Colorless",
+      "Water"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 250,
+    "retreat": 3,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Piercing Talons",
+        "cost": "CC",
+        "damage": 160
+      },
+      {
+        "name": "Predator Plunge GX",
+        "cost": "CCC",
+        "damage": 0,
+        "gxAttack": true,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "predatorPlunge114"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Double Type",
+        "type": "passive",
+        "printedPowerType": "ability",
+        "effect": {
+          "type": "additionalType",
+          "types": [
+            "Water"
+          ]
+        }
+      },
+      {
+        "name": "Dinner Time",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "dinnerTime114"
+        }
+      }
+    ],
+    "points": 3,
+    "isEx": true,
+    "prizeCards": 3,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-073",
+    "name": "Dodrio",
+    "number": "73",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 120,
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Massive Kick",
+        "cost": "CCC",
+        "damage": 120,
+        "effect": {
+          "type": "discardEnergyCard",
+          "target": "self",
+          "amount": 1,
+          "useCost": true
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Desperate Dash",
+        "type": "passive",
+        "activeOnly": true,
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-074",
+    "name": "Dodrio",
+    "number": "74",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 110,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Scavenge",
+        "cost": "CC",
+        "damage": 0,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "scavengeItems111"
+        }
+      },
+      {
+        "name": "Furious Jab",
+        "cost": "CCC",
+        "damage": 0,
+        "damageText": "20×",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "furiousJab111"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-075",
+    "name": "Illumina Dodrio V",
+    "number": "75",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Ultra Rare",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 190,
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Metal",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Body Slam",
+        "cost": "C",
+        "damage": 60
+      },
+      {
+        "name": "Endeavorous Flight",
+        "cost": "CC",
+        "damage": 10,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "endeavorousFlight112"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Illumina Glow",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 20
+        }
+      }
+    ],
+    "points": 2,
+    "isEx": true,
+    "prizeCards": 2,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-076",
+    "name": "Dodrio ex",
+    "number": "76",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Ultra Rare",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 230,
+    "retreat": 3,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Unfair Fight",
+        "cost": "CC",
+        "damage": 50,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "unfairFight112"
+        }
+      },
+      {
+        "name": "Beak Invasion",
+        "cost": "CCC",
+        "damage": 200,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "beakInvasion112"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 2,
+    "isEx": true,
+    "prizeCards": 2,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-077",
+    "name": "Eevee",
+    "number": "77",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 60,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Good Dreams",
+        "cost": "CC",
+        "damage": 0,
+        "allowAsleep": true,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "goodDreams114"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Slumber Time",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "slumberTime114"
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-078",
+    "name": "Snorlax",
+    "number": "78",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 180,
+    "retreat": 3,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Tremendous Yawn",
+        "cost": "C",
+        "damage": 0,
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "status",
+              "target": "opponentActive",
+              "status": "sleep"
+            },
+            {
+              "type": "status",
+              "target": "self",
+              "status": "sleep"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Startling Snore",
+        "cost": "CCCC",
+        "damage": 100,
+        "allowAsleep": true,
+        "requiresAsleep": true,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "startlingSnore113"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-079",
+    "name": "Snorlax",
+    "number": "79",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 160,
+    "retreat": 4,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Belly Bounce",
+        "cost": "CCCC",
+        "damage": 130
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Slumber Party",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "slumberParty111"
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-080",
+    "name": "Illumina Snorlax V",
+    "number": "80",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Ultra Rare",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 230,
+    "retreat": 4,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Food Rush",
+        "cost": "CC",
+        "damage": 0,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "foodRush113"
+        }
+      },
+      {
+        "name": "Stampede",
+        "cost": "CCCC",
+        "damage": 150,
+        "effect": {
+          "type": "benchDamage",
+          "side": "opponent",
+          "all": true,
+          "amount": 30
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Illumina Glow",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 40
+        }
+      }
+    ],
+    "points": 2,
+    "isEx": true,
+    "prizeCards": 2,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-081",
+    "name": "Hoothoot",
+    "number": "81",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Startle",
+        "cost": "C",
+        "damage": 20
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Nocturnal",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "retrieveDarkEnergy"
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-082",
+    "name": "Hoothoot",
+    "number": "82",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Gentle Glide",
+        "cost": "",
+        "damage": 10
+      },
+      {
+        "name": "Night Wing",
+        "cost": "CC",
+        "damage": 20,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "confusion"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-083",
+    "name": "Hoothoot",
+    "number": "83",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 60,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Tumble Down",
+        "cost": "CC",
+        "damage": 20,
+        "effect": {
+          "type": "damageFromDamage",
+          "source": "self",
+          "amount": 1
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Mind's Eye",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "mindsEye111"
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-084",
+    "name": "Murkrow",
+    "number": "84",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Lead the Way",
+        "cost": "C",
+        "damage": 0,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "leadTheWay"
+        }
+      },
+      {
+        "name": "Crooked Peck",
+        "cost": "DC",
+        "damage": 30,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "lentalRule",
+            "rule": "basicEnergyPeck"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-085",
+    "name": "Illumina Murkrow",
+    "number": "85",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Wicked Flock",
+        "cost": "DC",
+        "damage": 0,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "wickedFlock111"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Illumina Glow",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 10
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-086",
+    "name": "Taillow",
+    "number": "86",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 60,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Take Off",
+        "cost": "",
+        "damage": 0,
+        "effect": {
+          "type": "draw",
+          "side": "self",
+          "amount": 1
+        }
+      },
+      {
+        "name": "Swooping Tackle",
+        "cost": "CC",
+        "damage": 30
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-087",
+    "name": "Taillow",
+    "number": "87",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 60,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Songbird",
+        "cost": "C",
+        "damage": 0,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "sleep"
+          }
+        }
+      },
+      {
+        "name": "Clumsy Peck",
+        "cost": "CC",
+        "damage": 40,
+        "effect": {
+          "type": "selfDamage",
+          "amount": 10
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-088",
+    "name": "Taillow",
+    "number": "88",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 60,
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Reckless Flight",
+        "cost": "CC",
+        "damage": 20,
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "damageFromDamage",
+              "source": "self",
+              "amount": 1
+            },
+            {
+              "type": "status",
+              "target": "self",
+              "status": "confusion"
+            }
+          ]
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-089",
+    "name": "Bidoof",
+    "number": "89",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 50,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Gnaw",
+        "cost": "CC",
+        "damage": 20,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "bidoofGnaw111"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Oblivious",
+        "type": "passive",
+        "activeOnly": true,
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-090",
+    "name": "Bidoof",
+    "number": "90",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Twin Twig",
+        "cost": "CC",
+        "damage": 20,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "bonusDamage",
+            "amount": 20
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "retreatZeroWithWater": true,
+    "retreatWaterMinimum": 1,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-091",
+    "name": "Illumina Bidoof",
+    "number": "91",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare Holo",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 60,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Hibernate",
+        "cost": "C",
+        "damage": 30,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "hibernate114"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Illumina Glow",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 10
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-092",
+    "name": "Combee",
+    "number": "92",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 40,
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Busy Buzz",
+        "cost": "CC",
+        "damage": 20,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "exactSixPrizes113"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-093",
+    "name": "Vespiquen",
+    "number": "93",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Stage 1",
+    "subtype": "Colorless",
+    "hp": 110,
+    "retreat": 3,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Combee",
+    "attacks": [
+      {
+        "name": "Hive Buzz",
+        "cost": "C",
+        "damage": 40,
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "burn",
+          "condition": {
+            "type": "selfEnergyAtLeast",
+            "energyType": "Fire",
+            "amount": 1
+          }
+        }
+      },
+      {
+        "name": "Scold",
+        "cost": "CCC",
+        "damage": 100,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "lock",
+            "target": "opponentActive",
+            "action": "attack",
+            "duration": "opponentTurn"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-094",
+    "name": "Illumina Vespiquen V",
+    "number": "94",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Ultra Rare",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 200,
+    "retreat": 3,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Bug Bomb",
+        "cost": "GC",
+        "damage": 60,
+        "effect": {
+          "type": "benchDamage",
+          "side": "opponent",
+          "all": true,
+          "amount": 20,
+          "filter": {
+            "damaged": true
+          }
+        }
+      },
+      {
+        "name": "Attack Order",
+        "cost": "GGCC",
+        "damage": 180,
+        "effect": {
+          "type": "lock",
+          "target": "self",
+          "action": "attack",
+          "attackName": "Attack Order",
+          "duration": "nextOwnTurn"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Illumina Glow",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 20
+        }
+      }
+    ],
+    "points": 2,
+    "isEx": true,
+    "prizeCards": 2,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-095",
+    "name": "Ducklett",
+    "number": "95",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Fly Off",
+        "cost": "C",
+        "damage": 0,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "flyOff114"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-096",
+    "name": "Swanna",
+    "number": "96",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Stage 1",
+    "subtype": "Colorless",
+    "hp": 110,
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Ducklett",
+    "attacks": [
+      {
+        "name": "Wind Storm",
+        "cost": "CCCC",
+        "damage": 140,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "windStorm114"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Circle Soar",
+        "type": "passive",
+        "activeOnly": true,
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-097",
+    "name": "Illumina Emolga V",
+    "number": "97",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Ultra Rare",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 180,
+    "retreat": 3,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Glide",
+        "cost": "C",
+        "damage": 30
+      },
+      {
+        "name": "Volt Switch",
+        "cost": "CCC",
+        "damage": 140,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "voltSwitch112"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Illumina Glow",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 30
+        }
+      }
+    ],
+    "points": 2,
+    "isEx": true,
+    "prizeCards": 2,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-098",
+    "name": "Bouffalant",
+    "number": "98",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 120,
+    "retreat": 3,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Herding",
+        "cost": "CCC",
+        "damage": 0,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "herding114"
+        }
+      },
+      {
+        "name": "Dynamic Horn",
+        "cost": "CCCC",
+        "damage": 130
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-099",
+    "name": "Illumina Bouffalant",
+    "number": "99",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 130,
+    "retreat": 3,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Crash Impact",
+        "cost": "CCC",
+        "damage": 40,
+        "effect": {
+          "type": "damageFromDamage",
+          "source": "self",
+          "amount": 1
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Illumina Glow",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 10
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-100",
+    "name": "Illumina Bouffalant V",
+    "number": "100",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Ultra Rare",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 220,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Rear Up",
+        "cost": "C",
+        "damage": 0,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "rearUp113"
+        }
+      },
+      {
+        "name": "Heavy Hooves",
+        "cost": "CCC",
+        "damage": 160
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Illumina Glow",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "healSelf",
+          "amount": 30
+        }
+      }
+    ],
+    "points": 2,
+    "isEx": true,
+    "prizeCards": 2,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-101",
+    "name": "Vivillon",
+    "number": "101",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 110,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Powder Wings",
+        "cost": "C",
+        "damage": 0,
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "poison",
+          "amount": 30
+        }
+      },
+      {
+        "name": "Hurricane",
+        "cost": "CCCC",
+        "damage": 120,
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "discardTop",
+              "side": "self",
+              "amount": 1
+            },
+            {
+              "type": "discardTop",
+              "side": "opponent",
+              "amount": 1
+            }
+          ]
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-102",
+    "name": "Vivillon",
+    "number": "102",
+    "setId": "SNAPFLORIO",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [
+      "Colorless"
+    ],
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "hp": 120,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Garden Flutter",
+        "cost": "CCC",
+        "damage": 30,
+        "effect": {
+          "type": "benchCountDamage",
+          "side": "self",
+          "pokemonType": "Grass",
+          "amount": 30
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Compound Eyes",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "compoundEyesTrainer"
+        }
+      }
+    ],
+    "points": 1,
+    "isEx": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-103",
+    "name": "Battle Stick",
+    "number": "103",
+    "setId": "SNAPFLORIO",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [],
+    "trainerType": "Tool",
+    "effect": {
+      "type": "noop"
+    },
+    "printedRules": "The attacks of the Bidoof this Tool is attached to do 20 more damage before Weakness and Resistance.",
+    "onAttach": {
+      "type": "noop"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-104",
+    "name": "Florio Blossom Tree",
+    "number": "104",
+    "setId": "SNAPFLORIO",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [],
+    "trainerType": "Stadium",
+    "effect": {
+      "type": "noop"
+    },
+    "printedRules": "Grass and Psychic Pokémon in play cannot be affected by Special Conditions; remove existing Special Conditions when this Stadium enters play.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-105",
+    "name": "Pasture Fields",
+    "number": "105",
+    "setId": "SNAPFLORIO",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "types": [],
+    "trainerType": "Stadium",
+    "effect": {
+      "type": "stadiumAction",
+      "effect": {
+        "type": "lentalRule",
+        "rule": "pastureFields"
+      }
+    },
+    "printedRules": "Once each player turn, search for a Basic Energy and attach it to one of your Pokémon. Classic30 uses the separate Energy supply.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-106",
+    "name": "Burrow Mound",
+    "number": "106",
+    "setId": "SNAPFLORIO",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [],
+    "trainerType": "Stadium",
+    "effect": {
+      "type": "noop"
+    },
+    "printedRules": "Whenever a Basic Pokémon is put from the hand onto a Bench, put 2 damage counters on it.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-107",
+    "name": "Crystalbloom",
+    "number": "107",
+    "setId": "SNAPFLORIO",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [],
+    "trainerType": "Item",
+    "effect": {
+      "type": "searchChosen",
+      "source": "deck",
+      "filter": {
+        "nameContains": "Illumina"
+      },
+      "amount": 1
+    },
+    "printedRules": "Search your deck for a card with Illumina in its name, reveal it, and put it into your hand. Then, shuffle your deck.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-108",
+    "name": "Florio Dam",
+    "number": "108",
+    "setId": "SNAPFLORIO",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [],
+    "trainerType": "Stadium",
+    "effect": {
+      "type": "noop"
+    },
+    "printedRules": "Florio Dam expands both Benches to five in LuckyDex Classic30. Excess Pokémon must be discarded when it leaves play.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-109",
+    "name": "Dream Garden",
+    "number": "109",
+    "setId": "SNAPFLORIO",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [],
+    "trainerType": "Stadium",
+    "effect": {
+      "type": "noop"
+    },
+    "printedRules": "If a Pokémon is Asleep, its owner flips 2 coins instead of 1 for this Special Condition between turns. If either of them is tails, that Pokémon is still Asleep.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-110",
+    "name": "Fallen Berries",
+    "number": "110",
+    "setId": "SNAPFLORIO",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [],
+    "trainerType": "Item",
+    "effect": {
+      "type": "lentalRule",
+      "rule": "fallenBerries"
+    },
+    "printedRules": "Heal 10 damage each from up to 3 of your Benched Pokémon.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-111",
+    "name": "Florio Park Night",
+    "number": "111",
+    "setId": "SNAPFLORIO",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "types": [],
+    "trainerType": "Stadium",
+    "effect": {
+      "type": "noop"
+    },
+    "printedRules": "Each Basic Pokémon in play has its Retreat Cost reduced by 1.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-112",
+    "name": "Florio Nature Park",
+    "number": "112",
+    "setId": "SNAPFLORIO",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "types": [],
+    "trainerType": "Stadium",
+    "effect": {
+      "type": "noop"
+    },
+    "printedRules": "Prevent all damage and effects of attacks done to Benched Pokémon on both sides.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-113",
+    "name": "Flower Garden",
+    "number": "113",
+    "setId": "SNAPFLORIO",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "types": [],
+    "trainerType": "Stadium",
+    "effect": {
+      "type": "stadiumAction",
+      "effect": {
+        "type": "heal",
+        "target": "selfAll",
+        "filter": {
+          "subtype": [
+            "Grass",
+            "Psychic"
+          ]
+        },
+        "amount": 30
+      }
+    },
+    "printedRules": "Once each turn, a player may heal 30 from each of their Grass and Psychic Pokémon.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-114",
+    "name": "Fluffruit",
+    "number": "114",
+    "setId": "SNAPFLORIO",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [],
+    "trainerType": "Item",
+    "effect": {
+      "type": "heal",
+      "target": "selfPokemon",
+      "amount": 20
+    },
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-115",
+    "name": "Hanging Fruit",
+    "number": "115",
+    "setId": "SNAPFLORIO",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "types": [],
+    "trainerType": "Tool",
+    "effect": {
+      "type": "noop"
+    },
+    "printedRules": "If the Active Pokémon this Tool is attached to would be damaged by an opponent Pokémon attack, prevent the damage and discard this Tool.",
+    "onAttach": {
+      "type": "noop"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-116",
+    "name": "Medicinal Mushrooms",
+    "number": "116",
+    "setId": "SNAPFLORIO",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "types": [],
+    "trainerType": "Item",
+    "effect": {
+      "type": "removeStatus",
+      "target": "selfActive"
+    },
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-117",
+    "name": "Park Sign",
+    "number": "117",
+    "setId": "SNAPFLORIO",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "types": [],
+    "trainerType": "Item",
+    "effect": {
+      "type": "searchChosen",
+      "source": "deck",
+      "filter": {
+        "kind": "trainer",
+        "trainerType": "Supporter"
+      },
+      "amount": 1
+    },
+    "printedRules": "",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-118",
+    "name": "Standoff Battleground",
+    "number": "118",
+    "setId": "SNAPFLORIO",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [],
+    "trainerType": "Stadium",
+    "effect": {
+      "type": "stadiumAction",
+      "effect": {
+        "type": "lentalRule",
+        "rule": "standoffRevised"
+      }
+    },
+    "printedRules": "During each player turn with all 8 normal Classic positions occupied, that player may flip a coin: heads puts 1 damage counter on each opposing Benched Pokémon; tails on each of their own Benched Pokémon.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-119",
+    "name": "Pichu & Scorbunny's Surprise!",
+    "number": "119",
+    "setId": "SNAPFLORIO",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "types": [],
+    "trainerType": "Supporter",
+    "effect": {
+      "type": "lentalRule",
+      "rule": "surprise114"
+    },
+    "printedRules": "Each player puts a Basic Energy card from their hand onto their Active Pokémon.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-120",
+    "name": "Florio Ruins",
+    "number": "120",
+    "setId": "SNAPFLORIO",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [],
+    "trainerType": "Stadium",
+    "effect": {
+      "type": "noop"
+    },
+    "printedRules": "All Grass and Colorless Pokémon attacks cost one Colorless Energy less.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-121",
+    "name": "NEO-ONE Shrink Function",
+    "number": "121",
+    "setId": "SNAPFLORIO",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "types": [],
+    "trainerType": "Tool",
+    "effect": {
+      "type": "noop"
+    },
+    "printedRules": "Attached Pokémon takes 30 less damage from attacks by Rule Box Pokémon, after Weakness and Resistance.",
+    "onAttach": {
+      "type": "noop"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-122",
+    "name": "Teleport Point",
+    "number": "122",
+    "setId": "SNAPFLORIO",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "types": [],
+    "trainerType": "Tool",
+    "effect": {
+      "type": "noop"
+    },
+    "printedRules": "If the attached Pokémon is KO’d by damage from an opponent’s attack, return it and all attached cards to hand; discard Teleport Point. Opponent still takes Prizes.",
+    "onAttach": {
+      "type": "noop"
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "SNAPFLORIO-123",
+    "name": "Zapped Fluffruit",
+    "number": "123",
+    "setId": "SNAPFLORIO",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "types": [],
+    "trainerType": "Item",
+    "effect": {
+      "type": "lentalRule",
+      "rule": "zappedFluffruit"
+    },
+    "printedRules": "Heal 20 damage from one of your Pokémon, or 60 if that Pokémon is Lightning type.",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  }
+]

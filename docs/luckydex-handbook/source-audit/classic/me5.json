@@ -1,0 +1,8325 @@
+[
+  {
+    "id": "me5-1",
+    "setId": "me5",
+    "number": "1",
+    "name": "Tropius",
+    "rarity": "Common",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 110,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Fruity Aroma",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Look at the top 6 cards of your deck, and you may reveal any number of Pokémon you find there and put them into your hand. Shuffle the other cards back into your deck.",
+        "effect": {
+          "type": "sm7Rule",
+          "rule": "sm9TopPick",
+          "count": 6,
+          "amount": 6,
+          "filter": {
+            "kind": "pokemon"
+          },
+          "destination": "hand",
+          "rest": "shuffle",
+          "optional": true
+        }
+      },
+      {
+        "name": "Solar Beam",
+        "cost": "GC",
+        "damage": 60,
+        "damageText": "60",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-2",
+    "setId": "me5",
+    "number": "2",
+    "name": "Grubbin",
+    "rarity": "Common",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 70,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "String Shot",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-3",
+    "setId": "me5",
+    "number": "3",
+    "name": "Fomantis",
+    "rarity": "Common",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 70,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Reckless Charge",
+        "cost": "G",
+        "damage": 30,
+        "damageText": "30",
+        "text": "This Pokémon also does 10 damage to itself.",
+        "effect": {
+          "type": "selfDamage",
+          "amount": 10
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-4",
+    "setId": "me5",
+    "number": "4",
+    "name": "Lurantis ex",
+    "rarity": "Double Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 260,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": "Fomantis",
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Lively Cutter",
+        "cost": "G",
+        "damage": 60,
+        "damageText": "60+",
+        "text": "If this Pokémon was healed during this turn, this attack does 200 more damage.",
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 200,
+          "condition": {
+            "type": "xy8HealedThisTurn"
+          }
+        }
+      },
+      {
+        "name": "Leaf Guard",
+        "cost": "GC",
+        "damage": 140,
+        "damageText": "140",
+        "text": "During your opponent's next turn, this Pokémon takes 50 less damage from attacks (after applying Weakness and Resistance).",
+        "effect": {
+          "type": "modifier",
+          "stat": "damageReduction",
+          "amount": 50,
+          "duration": "opponentTurn",
+          "target": "self"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": true,
+    "pokemonEx": true,
+    "ruleBox": true,
+    "tera": false,
+    "points": 2,
+    "prizeCards": 2,
+    "deckMeta": {
+      "roles": [
+        "healing"
+      ],
+      "synergy": [
+        "healing"
+      ],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Fomantis"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-5",
+    "setId": "me5",
+    "number": "5",
+    "name": "Poltchageist",
+    "rarity": "Common",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 30,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": null,
+    "retreat": 0,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Furtive Drop",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Place 1 damage counter on your opponent's Active Pokémon.",
+        "effect": {
+          "type": "placeDamageCounters",
+          "target": "opponentActive",
+          "amount": 10
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Hide 'n' Sneak",
+        "text": "Prevent all effects of your opponent's Pokémon's attacks and Abilities done to this Pokémon. (Damage is not an effect.)",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "passive",
+        "effect": {
+          "type": "preventEffects",
+          "duration": "whileInPlay",
+          "me5Hide": true
+        }
+      }
+    ],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-6",
+    "setId": "me5",
+    "number": "6",
+    "name": "Sinistcha",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 60,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": "Poltchageist",
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Matcha Spin",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "If you have 6 or more Pokémon that have the Hide 'n' Sneak Ability in your discard pile, place 4 damage counters on each of your opponent's Pokémon.",
+        "effect": {
+          "type": "placeDamageCounters",
+          "target": "opponentAll",
+          "amount": 40,
+          "condition": {
+            "type": "me5HideDiscard",
+            "amount": 6
+          }
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Hide 'n' Sneak",
+        "text": "Prevent all effects of your opponent's Pokémon's attacks and Abilities done to this Pokémon. (Damage is not an effect.)",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "passive",
+        "effect": {
+          "type": "preventEffects",
+          "duration": "whileInPlay",
+          "me5Hide": true
+        }
+      }
+    ],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Poltchageist"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-7",
+    "setId": "me5",
+    "number": "7",
+    "name": "Heatran",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 140,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "evolvesFrom": null,
+    "retreat": 4,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Singe",
+        "cost": "R",
+        "damage": 0,
+        "damageText": null,
+        "text": "Your opponent's Active Pokémon is now Burned.",
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "burn"
+        }
+      },
+      {
+        "name": "Lava Wall",
+        "cost": "RRC",
+        "damage": 120,
+        "damageText": "120",
+        "text": "During your opponent's next turn, prevent all damage done to this Pokémon by attacks from Burned Pokémon.",
+        "effect": {
+          "type": "preventDamage",
+          "target": "self",
+          "duration": "opponentTurn",
+          "attackerStatus": "burn"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Fire"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-8",
+    "setId": "me5",
+    "number": "8",
+    "name": "Mega Delphox ex",
+    "rarity": "Double Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 2",
+    "hp": 350,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "evolvesFrom": "Braixen",
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Trick Portal",
+        "cost": "R",
+        "damage": 0,
+        "damageText": null,
+        "text": "Look at the top 9 cards of your deck, and you may put any number of Pokémon you find there onto your Bench. Shuffle the other cards back into your deck.",
+        "effect": {
+          "type": "sm7Rule",
+          "rule": "sm9TopPick",
+          "count": 9,
+          "amount": 9,
+          "filter": {
+            "kind": "pokemon",
+            "battleEnabled": true
+          },
+          "destination": "bench",
+          "rest": "shuffle",
+          "optional": true
+        }
+      },
+      {
+        "name": "Eerie Glow",
+        "cost": "RCC",
+        "damage": 200,
+        "damageText": "200",
+        "text": "Your opponent's Active Pokémon is now Burned and Confused.",
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "status",
+              "target": "opponentActive",
+              "status": "burn"
+            },
+            {
+              "type": "status",
+              "target": "opponentActive",
+              "status": "confusion"
+            }
+          ]
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": true,
+    "pokemonEx": true,
+    "ruleBox": true,
+    "tera": false,
+    "points": 3,
+    "prizeCards": 3,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Fire"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Braixen"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "megaEvolution": true,
+    "megaEvolutionEx": true
+  },
+  {
+    "id": "me5-9",
+    "setId": "me5",
+    "number": "9",
+    "name": "Sizzlipede",
+    "rarity": "Common",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 80,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Controlled Burn",
+        "cost": "R",
+        "damage": 0,
+        "damageText": null,
+        "text": "Discard the top card of your opponent's deck.",
+        "effect": {
+          "type": "discardTop",
+          "side": "opponent",
+          "amount": 1
+        }
+      },
+      {
+        "name": "Bug Out",
+        "cost": "CCC",
+        "damage": 0,
+        "damageText": "50×",
+        "text": "Reveal the bottom 7 cards of your deck, and this attack does 50 damage for each Pokémon you find there that has the Bug Out attack. Then, shuffle any revealed Pokémon back into your deck. Discard the other cards.",
+        "effect": {
+          "type": "sm7Rule",
+          "rule": "me5BugOut"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Fire"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-10",
+    "setId": "me5",
+    "number": "10",
+    "name": "Centiskorch",
+    "rarity": "Common",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 140,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "evolvesFrom": "Sizzlipede",
+    "retreat": 3,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Controlled Burn",
+        "cost": "R",
+        "damage": 0,
+        "damageText": null,
+        "text": "Discard the top 2 cards of your opponent's deck.",
+        "effect": {
+          "type": "discardTop",
+          "side": "opponent",
+          "amount": 2
+        }
+      },
+      {
+        "name": "Heat Tackle",
+        "cost": "RCCC",
+        "damage": 160,
+        "damageText": "160",
+        "text": "This Pokémon also does 30 damage to itself.",
+        "effect": {
+          "type": "selfDamage",
+          "amount": 30
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Fire"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Sizzlipede"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-11",
+    "setId": "me5",
+    "number": "11",
+    "name": "Charcadet",
+    "rarity": "Common",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 80,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Best Punch",
+        "cost": "R",
+        "damage": 40,
+        "damageText": "40",
+        "text": "Flip a coin. If tails, this attack does nothing.",
+        "effect": {
+          "type": "coinAttackGate",
+          "heads": {
+            "type": "noop"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Fire"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-12",
+    "setId": "me5",
+    "number": "12",
+    "name": "Armarouge",
+    "rarity": "Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 140,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "evolvesFrom": "Charcadet",
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Flame Legion",
+        "cost": "R",
+        "damage": 40,
+        "damageText": "40+",
+        "text": "This attack does 40 more damage for each of your Benched Pokémon that has any Fire Energy attached.",
+        "effect": {
+          "type": "fieldCountDamage",
+          "benchOnly": true,
+          "filter": {
+            "hasEnergyType": "Fire"
+          },
+          "amount": 40,
+          "mode": "add"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Fire"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Charcadet"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-13",
+    "setId": "me5",
+    "number": "13",
+    "name": "Goldeen",
+    "rarity": "Common",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 70,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Pierce",
+        "cost": "CC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-14",
+    "setId": "me5",
+    "number": "14",
+    "name": "Seaking",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 110,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "evolvesFrom": "Goldeen",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Hydro Jet",
+        "cost": "CCC",
+        "damage": 0,
+        "damageText": null,
+        "text": "This attack does 30 damage to 1 of your opponent's Pokémon for each Water Energy attached to this Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)",
+        "effect": {
+          "type": "selectedEnergyDamage",
+          "target": "opponentPokemon",
+          "source": "self",
+          "amount": 30,
+          "energyType": "Water",
+          "countProvidedType": true
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Goldeen"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-15",
+    "setId": "me5",
+    "number": "15",
+    "name": "Wailmer",
+    "rarity": "Common",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 130,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "evolvesFrom": null,
+    "retreat": 4,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Water Gun",
+        "cost": "WW",
+        "damage": 40,
+        "damageText": "40",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Wave Splash",
+        "cost": "WWW",
+        "damage": 80,
+        "damageText": "80",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-16",
+    "setId": "me5",
+    "number": "16",
+    "name": "Wailord ex",
+    "rarity": "Double Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 380,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "evolvesFrom": "Wailmer",
+    "retreat": 4,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Surf",
+        "cost": "WWW",
+        "damage": 120,
+        "damageText": "120",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Falling Down",
+        "cost": "WWWWW",
+        "damage": 270,
+        "damageText": "270",
+        "text": "This Pokémon is now Asleep.",
+        "effect": {
+          "type": "status",
+          "target": "self",
+          "status": "sleep"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": true,
+    "pokemonEx": true,
+    "ruleBox": true,
+    "tera": false,
+    "points": 2,
+    "prizeCards": 2,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Wailmer"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-17",
+    "setId": "me5",
+    "number": "17",
+    "name": "Relicanth",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 100,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Fossil Beatdown",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "This attack does 30 more damage for each of your Benched Pokémon that has \"Antique\" in its name.",
+        "effect": {
+          "type": "benchCountDamage",
+          "side": "self",
+          "filter": {
+            "nameContains": "Antique"
+          },
+          "amount": 30,
+          "mode": "add"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-18",
+    "setId": "me5",
+    "number": "18",
+    "name": "Popplio",
+    "rarity": "Common",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 70,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Pound",
+        "cost": "W",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-19",
+    "setId": "me5",
+    "number": "19",
+    "name": "Brionne",
+    "rarity": "Common",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 90,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "evolvesFrom": "Popplio",
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Hyper Voice",
+        "cost": "W",
+        "damage": 40,
+        "damageText": "40",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Popplio"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-20",
+    "setId": "me5",
+    "number": "20",
+    "name": "Primarina",
+    "rarity": "Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 2",
+    "hp": 150,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "evolvesFrom": "Brionne",
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Aqua Return",
+        "cost": "WC",
+        "damage": 120,
+        "damageText": "120",
+        "text": "Shuffle this Pokémon and all attached cards into your deck.",
+        "effect": {
+          "type": "shuffleIntoDeck",
+          "target": "self",
+          "includeAttached": true
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Enriching Melody",
+        "text": "Once during your turn, when you play this Pokémon from your hand to evolve 1 of your Pokémon, you may use this Ability. Heal all damage from 1 of your Pokémon.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "triggered",
+        "event": "evolved",
+        "fromHandOnly": true,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "sv1:enrichingOil"
+        }
+      }
+    ],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Brionne"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-21",
+    "setId": "me5",
+    "number": "21",
+    "name": "Finizen",
+    "rarity": "Common",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 80,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Draining Fin",
+        "cost": "WW",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Heal 20 damage from this Pokémon.",
+        "effect": {
+          "type": "healSelf",
+          "amount": 20
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [
+        "healing"
+      ],
+      "synergy": [
+        "healing"
+      ],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-22",
+    "setId": "me5",
+    "number": "22",
+    "name": "Palafin",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 150,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "evolvesFrom": "Finizen",
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Knuckle Justice",
+        "cost": "WW",
+        "damage": 80,
+        "damageText": "80+",
+        "text": "If your opponent has exactly 1 Prize card remaining, this attack does 200 more damage.",
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 200,
+          "condition": {
+            "type": "opponentPrizesRemaining",
+            "amount": 1
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Finizen"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-23",
+    "setId": "me5",
+    "number": "23",
+    "name": "Electrike",
+    "rarity": "Common",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 70,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Collect",
+        "cost": "L",
+        "damage": 0,
+        "damageText": null,
+        "text": "Draw a card.",
+        "effect": {
+          "type": "draw",
+          "amount": 1
+        }
+      },
+      {
+        "name": "Tackle",
+        "cost": "LL",
+        "damage": 30,
+        "damageText": "30",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [
+        "draw"
+      ],
+      "synergy": [
+        "draw"
+      ],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-24",
+    "setId": "me5",
+    "number": "24",
+    "name": "Manectric",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 120,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "evolvesFrom": "Electrike",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Flashing Barrier",
+        "cost": "LL",
+        "damage": 50,
+        "damageText": "50",
+        "text": "During your opponent's next turn, prevent all damage done to this Pokémon by attacks from Evolution Pokémon.",
+        "effect": {
+          "type": "preventDamage",
+          "target": "self",
+          "duration": "opponentTurn",
+          "attackerFilter": {
+            "evolved": true
+          }
+        }
+      },
+      {
+        "name": "Sonic Edge",
+        "cost": "LLL",
+        "damage": 110,
+        "damageText": "110",
+        "text": "This attack's damage isn't affected by any effects on your opponent's Active Pokémon.",
+        "effect": {
+          "type": "damageRule",
+          "ignoreEffects": true
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Electrike"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-25",
+    "setId": "me5",
+    "number": "25",
+    "name": "Charjabug",
+    "rarity": "Common",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 100,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "evolvesFrom": "Grubbin",
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Vise Grip",
+        "cost": "L",
+        "damage": 30,
+        "damageText": "30",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Ram",
+        "cost": "LL",
+        "damage": 50,
+        "damageText": "50",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Grubbin"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-26",
+    "setId": "me5",
+    "number": "26",
+    "name": "Vikavolt",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 2",
+    "hp": 160,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "evolvesFrom": "Charjabug",
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Quick Dive",
+        "cost": "L",
+        "damage": 0,
+        "damageText": null,
+        "text": "This attack does 50 damage to 1 of your opponent's Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)",
+        "effect": {
+          "type": "selectedDamage",
+          "target": "opponentPokemon",
+          "amount": 50
+        }
+      },
+      {
+        "name": "Giga Railgun",
+        "cost": "LL",
+        "damage": 260,
+        "damageText": "260",
+        "text": "If this Pokémon has no Voltaic Lightning Energy attached, this attack does nothing.",
+        "effect": {
+          "type": "attackDamageGate",
+          "condition": {
+            "type": "me5NamedEnergy",
+            "cardId": "me5-84"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Charjabug"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-27",
+    "setId": "me5",
+    "number": "27",
+    "name": "Mega Zeraora ex",
+    "rarity": "Double Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 270,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Thunderous Fist",
+        "cost": "L",
+        "damage": 0,
+        "damageText": "60×",
+        "text": "This attack does 60 damage for each Lightning Energy attached to this Pokémon.",
+        "effect": {
+          "type": "energyDamage",
+          "source": "self",
+          "energyType": "Lightning",
+          "countProvidedType": true,
+          "amount": 60,
+          "mode": "replace"
+        }
+      },
+      {
+        "name": "Zepto Turn",
+        "cost": "LLL",
+        "damage": 150,
+        "damageText": "150",
+        "text": "Switch this Pokémon with 1 of your Benched Pokémon.",
+        "effect": {
+          "type": "switch",
+          "side": "self"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": true,
+    "pokemonEx": true,
+    "ruleBox": true,
+    "tera": false,
+    "points": 3,
+    "prizeCards": 3,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "megaEvolution": true,
+    "megaEvolutionEx": true
+  },
+  {
+    "id": "me5-28",
+    "setId": "me5",
+    "number": "28",
+    "name": "Miraidon",
+    "rarity": "Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 120,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Thunder",
+        "cost": "LL",
+        "damage": 90,
+        "damageText": "90",
+        "text": "This Pokémon also does 30 damage to itself.",
+        "effect": {
+          "type": "selfDamage",
+          "amount": 30
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Photon Cord",
+        "text": "If this Pokémon is in the Active Spot and is Knocked Out by damage from an attack from your opponent's Pokémon, move up to 2 Basic Lightning Energy cards from this Pokémon to 1 of your Benched Pokémon.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "passive",
+        "effect": {
+          "type": "sm7Rule",
+          "rule": "me5PhotonCord"
+        }
+      }
+    ],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-29",
+    "setId": "me5",
+    "number": "29",
+    "name": "Slowpoke",
+    "rarity": "Common",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 70,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "All-You-Can-Yeet",
+        "cost": "P",
+        "damage": 0,
+        "damageText": null,
+        "text": "You may discard any number of cards from your hand.",
+        "effect": {
+          "type": "sm7Rule",
+          "rule": "sm9ParadiseDraw",
+          "discardOnly": true
+        }
+      },
+      {
+        "name": "Headbutt",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-30",
+    "setId": "me5",
+    "number": "30",
+    "name": "Slowbro",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 130,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": "Slowpoke",
+    "retreat": 3,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "All Out",
+        "cost": "P",
+        "damage": 50,
+        "damageText": "50+",
+        "text": "If you have no cards in your hand, this attack does 160 more damage.",
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 160,
+          "condition": {
+            "type": "handSizeOneOf",
+            "values": [
+              0
+            ]
+          }
+        }
+      },
+      {
+        "name": "Zen Headbutt",
+        "cost": "CCC",
+        "damage": 110,
+        "damageText": "110",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Slowpoke"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-31",
+    "setId": "me5",
+    "number": "31",
+    "name": "Mega Slowbro ex",
+    "rarity": "Double Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 330,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": "Slowpoke",
+    "retreat": 3,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Shellnado Spin",
+        "cost": "PPP",
+        "damage": 180,
+        "damageText": "180",
+        "text": "During your opponent's next turn, if this Pokémon is damaged by an attack (even if this Pokémon is Knocked Out), place 12 damage counters on the Attacking Pokémon.",
+        "effect": {
+          "type": "retaliateDamage",
+          "amount": 120,
+          "duration": "opponentTurn",
+          "target": "self",
+          "sm10Counters": true
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": true,
+    "pokemonEx": true,
+    "ruleBox": true,
+    "tera": false,
+    "points": 3,
+    "prizeCards": 3,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Slowpoke"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "megaEvolution": true,
+    "megaEvolutionEx": true
+  },
+  {
+    "id": "me5-32",
+    "setId": "me5",
+    "number": "32",
+    "name": "Jynx",
+    "rarity": "Common",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 100,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Intense Kiss",
+        "cost": "P",
+        "damage": 0,
+        "damageText": null,
+        "text": "At the end of your opponent's next turn, discard the Defending Pokémon and all attached cards.",
+        "effect": {
+          "type": "scheduleDelayed",
+          "event": "endOpponentNextTurn",
+          "targetMode": "defender",
+          "respectProtection": true,
+          "effect": {
+            "type": "discardPokemon",
+            "target": "eventPokemon"
+          }
+        }
+      },
+      {
+        "name": "Psy Bolt",
+        "cost": "PC",
+        "damage": 50,
+        "damageText": "50",
+        "text": "Flip a coin. If heads, your opponent's Active Pokémon is now Paralyzed.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "status",
+            "target": "opponentActive",
+            "status": "paralysis"
+          },
+          "tails": {
+            "type": "noop"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-33",
+    "setId": "me5",
+    "number": "33",
+    "name": "Shuppet",
+    "rarity": "Common",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 50,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Hang Down",
+        "cost": "P",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Hide 'n' Sneak",
+        "text": "Prevent all effects of your opponent's Pokémon's attacks and Abilities done to this Pokémon. (Damage is not an effect.)",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "passive",
+        "effect": {
+          "type": "preventEffects",
+          "duration": "whileInPlay",
+          "me5Hide": true
+        }
+      }
+    ],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-34",
+    "setId": "me5",
+    "number": "34",
+    "name": "Banette",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 80,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": "Shuppet",
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Puppet Pull",
+        "cost": "P",
+        "damage": 80,
+        "damageText": "80",
+        "text": "You may search your deck for a card and put it into your hand. Then, shuffle your deck.",
+        "effect": {
+          "type": "searchChosen",
+          "source": "deck",
+          "amount": 1,
+          "filter": {},
+          "optional": true
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Hide 'n' Sneak",
+        "text": "Prevent all effects of your opponent's Pokémon's attacks and Abilities done to this Pokémon. (Damage is not an effect.)",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "passive",
+        "effect": {
+          "type": "preventEffects",
+          "duration": "whileInPlay",
+          "me5Hide": true
+        }
+      }
+    ],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [
+        "search"
+      ],
+      "synergy": [
+        "search"
+      ],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Shuppet"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-35",
+    "setId": "me5",
+    "number": "35",
+    "name": "Spiritomb",
+    "rarity": "Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 60,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Spiritual End",
+        "cost": "P",
+        "damage": 0,
+        "damageText": null,
+        "text": "If you have 13 or more Pokémon that have the Hide 'n' Sneak Ability in your discard pile, choose 2 of your opponent's Pokémon and quadruple the number of damage counters on each of them.",
+        "effect": {
+          "type": "sm7Rule",
+          "rule": "me5SpiritualEnd",
+          "condition": {
+            "type": "me5HideDiscard",
+            "amount": 13
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-36",
+    "setId": "me5",
+    "number": "36",
+    "name": "Litwick",
+    "rarity": "Common",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 70,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Will-O-Wisp",
+        "cost": "P",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-37",
+    "setId": "me5",
+    "number": "37",
+    "name": "Lampent",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 90,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": "Litwick",
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Spreading Light",
+        "cost": "P",
+        "damage": 0,
+        "damageText": null,
+        "text": "Search your deck for up to 3 Lampent and put them onto your Bench. Then, shuffle your deck.",
+        "effect": {
+          "type": "benchFromDeck",
+          "amount": 3,
+          "filter": {
+            "kind": "pokemon",
+            "name": "Lampent",
+            "battleEnabled": true
+          },
+          "choose": true,
+          "optional": true
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [
+        "search"
+      ],
+      "synergy": [
+        "search"
+      ],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Litwick"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-38",
+    "setId": "me5",
+    "number": "38",
+    "name": "Mega Chandelure ex",
+    "rarity": "Double Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 2",
+    "hp": 350,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": "Lampent",
+    "retreat": 2,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Phantom Maze",
+        "cost": "PP",
+        "damage": 130,
+        "damageText": "130+",
+        "text": "This attack does 50 more damage for each Colorless in your opponent's Active Pokémon's Retreat Cost.",
+        "effect": {
+          "type": "retreatCostDamage",
+          "amount": 50,
+          "mode": "add"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Binding Flame",
+        "text": "Your opponent's Active Pokémon's Retreat Cost is Colorless more.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "passive",
+        "effect": {
+          "type": "modifier",
+          "stat": "retreatCost",
+          "amount": 1,
+          "scope": "opponentActive",
+          "duration": "whileInPlay"
+        }
+      }
+    ],
+    "isEx": true,
+    "pokemonEx": true,
+    "ruleBox": true,
+    "tera": false,
+    "points": 3,
+    "prizeCards": 3,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Lampent"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "megaEvolution": true,
+    "megaEvolutionEx": true
+  },
+  {
+    "id": "me5-39",
+    "setId": "me5",
+    "number": "39",
+    "name": "Dhelmise",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 140,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Vengeful Anchor",
+        "cost": "P",
+        "damage": 30,
+        "damageText": "30+",
+        "text": "If you have 4 or more Pokémon that have the Hide 'n' Sneak Ability in your discard pile, this attack does 140 more damage.",
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 140,
+          "condition": {
+            "type": "me5HideDiscard",
+            "amount": 4
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-40",
+    "setId": "me5",
+    "number": "40",
+    "name": "Marshadow",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 90,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Shadowy Knot",
+        "cost": "P",
+        "damage": 0,
+        "damageText": "30×",
+        "text": "This attack does 30 damage for each Colorless in your opponent's Active Pokémon's Retreat Cost.",
+        "effect": {
+          "type": "retreatCostDamage",
+          "amount": 30,
+          "mode": "replace"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-41",
+    "setId": "me5",
+    "number": "41",
+    "name": "Annihilape",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 2",
+    "hp": 150,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": "Primeape",
+    "retreat": 2,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Ghostly Blow",
+        "cost": "PP",
+        "damage": 100,
+        "damageText": "100",
+        "text": "Place 5 damage counters on 1 of your opponent's Benched Pokémon.",
+        "effect": {
+          "type": "placeDamageCounters",
+          "target": "opponentBench",
+          "amount": 50
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Durable Body",
+        "text": "If this Pokémon would be Knocked Out by damage from an attack, flip a coin. If heads, this Pokémon is not Knocked Out, and its remaining HP becomes 10.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "passive",
+        "effect": {
+          "type": "koGuard",
+          "mode": "surviveCoin",
+          "remainingHp": 10,
+          "attackOnly": true,
+          "attackDamageKoOnly": true
+        }
+      }
+    ],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Primeape"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-42",
+    "setId": "me5",
+    "number": "42",
+    "name": "Mankey",
+    "rarity": "Common",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 50,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Low Kick",
+        "cost": "C",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-43",
+    "setId": "me5",
+    "number": "43",
+    "name": "Primeape",
+    "rarity": "Common",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 110,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "evolvesFrom": "Mankey",
+    "retreat": 2,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Corkscrew Punch",
+        "cost": "CC",
+        "damage": 50,
+        "damageText": "50",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Mankey"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-44",
+    "setId": "me5",
+    "number": "44",
+    "name": "Cranidos",
+    "rarity": "Common",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 100,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "evolvesFrom": "Antique Skull Fossil",
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Push Down",
+        "cost": "FF",
+        "damage": 70,
+        "damageText": "70",
+        "text": "Switch out your opponent's Active Pokémon to the Bench. (Your opponent chooses the new Active Pokémon.)",
+        "effect": {
+          "type": "forceOpponentSwitch",
+          "chooseBy": "defender"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "preferredEnergyTypes": [
+        "Fighting"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Antique Skull Fossil"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-45",
+    "setId": "me5",
+    "number": "45",
+    "name": "Rampardos ex",
+    "rarity": "Double Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 2",
+    "hp": 330,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "evolvesFrom": "Cranidos",
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Rowdy Hammer",
+        "cost": "FF",
+        "damage": 150,
+        "damageText": "150",
+        "text": "During your next turn, attacks used by this Pokémon do 150 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance).",
+        "effect": {
+          "type": "nextAttackBonus",
+          "attackName": "*",
+          "amount": 150
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Destructive Headbutting",
+        "text": "Once during your turn, if this Pokémon is in the Active Spot, you may use this Ability. Flip a coin. If heads, discard an Energy from your opponent's Active Pokémon.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "activated",
+        "oncePerTurn": true,
+        "activeOnly": true,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "discardEnergyCard",
+            "target": "opponentActive",
+            "amount": 1
+          },
+          "tails": {
+            "type": "noop"
+          }
+        }
+      }
+    ],
+    "isEx": true,
+    "pokemonEx": true,
+    "ruleBox": true,
+    "tera": false,
+    "points": 2,
+    "prizeCards": 2,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "preferredEnergyTypes": [
+        "Fighting"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Cranidos"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-46",
+    "setId": "me5",
+    "number": "46",
+    "name": "Drilbur",
+    "rarity": "Common",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 70,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Call for Family",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Search your deck for up to 2 Basic Pokémon and put them onto your Bench. Then, shuffle your deck.",
+        "effect": {
+          "type": "benchFromDeck",
+          "amount": 2,
+          "filter": {
+            "kind": "pokemon",
+            "stage": "Basic"
+          },
+          "choose": true,
+          "optional": true
+        }
+      },
+      {
+        "name": "Dig Claws",
+        "cost": "CCC",
+        "damage": 50,
+        "damageText": "50",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [
+        "search"
+      ],
+      "synergy": [
+        "search"
+      ],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-47",
+    "setId": "me5",
+    "number": "47",
+    "name": "Koraidon",
+    "rarity": "Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 130,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Battle Claw",
+        "cost": "F",
+        "damage": 30,
+        "damageText": "30+",
+        "text": "If your opponent's Active Pokémon is an Evolution Pokémon, this attack does 30 more damage.",
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 30,
+          "condition": {
+            "type": "opponentMatches",
+            "filter": {
+              "evolved": true
+            }
+          }
+        }
+      },
+      {
+        "name": "Gaia Impact",
+        "cost": "FFC",
+        "damage": 190,
+        "damageText": "190",
+        "text": "Discard all Energy from this Pokémon.",
+        "effect": {
+          "type": "discardEnergyCard",
+          "target": "self",
+          "amount": "all"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "preferredEnergyTypes": [
+        "Fighting"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-48",
+    "setId": "me5",
+    "number": "48",
+    "name": "Mega Darkrai ex",
+    "rarity": "Double Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 280,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Dusk Raid",
+        "cost": "DD",
+        "damage": 110,
+        "damageText": "110+",
+        "text": "If your Benched Pokémon have any damage counters on them, this attack does 110 more damage.",
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 110,
+          "condition": {
+            "type": "selfBenchDamaged"
+          }
+        }
+      },
+      {
+        "name": "Abyss Eye",
+        "cost": "DDD",
+        "damage": 0,
+        "damageText": null,
+        "text": "If your opponent's Active Pokémon is affected by a Special Condition, it is Knocked Out.",
+        "effect": {
+          "type": "knockOut",
+          "target": "opponentActive",
+          "condition": {
+            "type": "opponentStatus"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": true,
+    "pokemonEx": true,
+    "ruleBox": true,
+    "tera": false,
+    "points": 3,
+    "prizeCards": 3,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredEnergyTypes": [
+        "Darkness"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "megaEvolution": true,
+    "megaEvolutionEx": true
+  },
+  {
+    "id": "me5-49",
+    "setId": "me5",
+    "number": "49",
+    "name": "Vullaby",
+    "rarity": "Common",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 70,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Flap",
+        "cost": "D",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Gust",
+        "cost": "DC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredEnergyTypes": [
+        "Darkness"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-50",
+    "setId": "me5",
+    "number": "50",
+    "name": "Mandibuzz",
+    "rarity": "Common",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 120,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "evolvesFrom": "Vullaby",
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Bone Sniper",
+        "cost": "D",
+        "damage": 0,
+        "damageText": null,
+        "text": "This attack does 70 damage to 1 of your opponent's Pokémon that has any Special Energy attached. (Don't apply Weakness and Resistance for Benched Pokémon.)",
+        "effect": {
+          "type": "selectedDamage",
+          "target": "opponentPokemon",
+          "amount": 70,
+          "filter": {
+            "hasSpecialEnergy": true
+          }
+        }
+      },
+      {
+        "name": "Blasting Wind",
+        "cost": "DDC",
+        "damage": 120,
+        "damageText": "120",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredEnergyTypes": [
+        "Darkness"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Vullaby"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-51",
+    "setId": "me5",
+    "number": "51",
+    "name": "Inkay",
+    "rarity": "Common",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 60,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Procurement",
+        "cost": "D",
+        "damage": 0,
+        "damageText": null,
+        "text": "Search your deck for an Item card, reveal it, and put it into your hand. Then, shuffle your deck.",
+        "effect": {
+          "type": "searchChosen",
+          "source": "deck",
+          "amount": 1,
+          "filter": {
+            "kind": "trainer",
+            "trainerType": "Item"
+          },
+          "optional": true
+        }
+      },
+      {
+        "name": "Spinning Attack",
+        "cost": "DD",
+        "damage": 30,
+        "damageText": "30",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [
+        "search"
+      ],
+      "synergy": [
+        "search"
+      ],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredEnergyTypes": [
+        "Darkness"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-52",
+    "setId": "me5",
+    "number": "52",
+    "name": "Malamar",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 120,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "evolvesFrom": "Inkay",
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Perplex",
+        "cost": "D",
+        "damage": 0,
+        "damageText": null,
+        "text": "Your opponent's Active Pokémon is now Confused.",
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "confusion"
+        }
+      },
+      {
+        "name": "Brain Crush",
+        "cost": "D",
+        "damage": 130,
+        "damageText": "130",
+        "text": "If your opponent's Active Pokémon isn't Confused, this attack does nothing.",
+        "effect": {
+          "type": "attackDamageGate",
+          "condition": {
+            "type": "opponentStatus",
+            "status": "confusion"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredEnergyTypes": [
+        "Darkness"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Inkay"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-53",
+    "setId": "me5",
+    "number": "53",
+    "name": "Nickit",
+    "rarity": "Common",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 70,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Gnaw",
+        "cost": "D",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Rear Kick",
+        "cost": "DC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredEnergyTypes": [
+        "Darkness"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-54",
+    "setId": "me5",
+    "number": "54",
+    "name": "Thievul",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 100,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "evolvesFrom": "Nickit",
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Skill Thief",
+        "cost": "CC",
+        "damage": 0,
+        "damageText": null,
+        "text": "If you have no cards in your hand, choose an attack from 1 of your opponent's Pokémon in play and use it as this attack.",
+        "effect": {
+          "type": "copyAttack",
+          "source": "opponentPokemon",
+          "sm12Copy": true,
+          "condition": {
+            "type": "handSizeOneOf",
+            "values": [
+              0
+            ]
+          }
+        }
+      },
+      {
+        "name": "Sharp Fang",
+        "cost": "DCC",
+        "damage": 80,
+        "damageText": "80",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredEnergyTypes": [
+        "Darkness"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Nickit"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-55",
+    "setId": "me5",
+    "number": "55",
+    "name": "Morpeko ex",
+    "rarity": "Double Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 180,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Wheely Draw",
+        "cost": "D",
+        "damage": 0,
+        "damageText": null,
+        "text": "Shuffle your hand into your deck. Then, draw 6 cards.",
+        "effect": {
+          "type": "handShuffle",
+          "side": "self",
+          "draw": 6
+        }
+      },
+      {
+        "name": "Hangry Blaster",
+        "cost": "DD",
+        "damage": 40,
+        "damageText": "40+",
+        "text": "This attack does 40 more damage for each damage counter on this Pokémon.",
+        "effect": {
+          "type": "damageFromDamage",
+          "source": "self",
+          "amount": 4,
+          "mode": "add"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": true,
+    "pokemonEx": true,
+    "ruleBox": true,
+    "tera": false,
+    "points": 2,
+    "prizeCards": 2,
+    "deckMeta": {
+      "roles": [
+        "draw"
+      ],
+      "synergy": [
+        "draw"
+      ],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredEnergyTypes": [
+        "Darkness"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-56",
+    "setId": "me5",
+    "number": "56",
+    "name": "Zarude",
+    "rarity": "Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 130,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Overhead Throw",
+        "cost": "D",
+        "damage": 30,
+        "damageText": "30",
+        "text": "This attack also does 30 damage to 1 of your Benched Pokémon. (Don't apply Weakness and Resistance for Benched Pokémon.)",
+        "effect": {
+          "type": "selectedSelfBenchDamage",
+          "amount": 30
+        }
+      },
+      {
+        "name": "Shadowy Whip",
+        "cost": "DDD",
+        "damage": 100,
+        "damageText": "100+",
+        "text": "If your Benched Pokémon have any Shadowy Darkness Energy attached, this attack does 70 more damage.",
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 70,
+          "condition": {
+            "type": "me5NamedEnergy",
+            "cardId": "me5-83",
+            "benchOnly": true
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredEnergyTypes": [
+        "Darkness"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-57",
+    "setId": "me5",
+    "number": "57",
+    "name": "Maschiff",
+    "rarity": "Common",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 70,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Bite",
+        "cost": "DD",
+        "damage": 40,
+        "damageText": "40",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredEnergyTypes": [
+        "Darkness"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-58",
+    "setId": "me5",
+    "number": "58",
+    "name": "Mabosstiff",
+    "rarity": "Common",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 140,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "evolvesFrom": "Maschiff",
+    "retreat": 3,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Bite",
+        "cost": "DD",
+        "damage": 60,
+        "damageText": "60",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Plunging Headbutt",
+        "cost": "DDD",
+        "damage": 210,
+        "damageText": "210",
+        "text": "During your opponent's next turn, this Pokémon takes 100 more damage from attacks (after applying Weakness and Resistance).",
+        "effect": {
+          "type": "modifier",
+          "stat": "damageReduction",
+          "target": "self",
+          "scope": "self",
+          "amount": -100,
+          "duration": "opponentTurn"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredEnergyTypes": [
+        "Darkness"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Maschiff"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-59",
+    "setId": "me5",
+    "number": "59",
+    "name": "Chi-Yu",
+    "rarity": "Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 90,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Whirling Envy",
+        "cost": "D",
+        "damage": 20,
+        "damageText": "20+",
+        "text": "If this Pokémon has 2 or more damage counters on it, this attack does 90 more damage. This attack's damage isn't affected by Weakness.",
+        "effect": {
+          "type": "sequence",
+          "effects": [
+            {
+              "type": "bonusDamage",
+              "amount": 90,
+              "condition": {
+                "type": "selfDamageAtLeast",
+                "amount": 20
+              }
+            },
+            {
+              "type": "damageRule",
+              "ignoreWeakness": true
+            }
+          ]
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredEnergyTypes": [
+        "Darkness"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-60",
+    "setId": "me5",
+    "number": "60",
+    "name": "Skarmory",
+    "rarity": "Common",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 120,
+    "types": [
+      "Metal"
+    ],
+    "subtype": "Metal",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Steel Cutter",
+        "cost": "M",
+        "damage": 0,
+        "damageText": "40×",
+        "text": "Discard up to 2 Basic Metal Energy cards from your hand, and this attack does 40 damage for each card you discarded in this way.",
+        "effect": {
+          "type": "chooseDiscardForBonus",
+          "zone": "hand",
+          "max": 2,
+          "amount": 40,
+          "filter": {
+            "kind": "energy",
+            "basicEnergy": true,
+            "subtype": "Metal"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Metal"
+      ],
+      "preferredEnergyTypes": [
+        "Metal"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-61",
+    "setId": "me5",
+    "number": "61",
+    "name": "Shieldon",
+    "rarity": "Common",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 100,
+    "types": [
+      "Metal"
+    ],
+    "subtype": "Metal",
+    "evolvesFrom": "Antique Armor Fossil",
+    "retreat": 3,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Smithereen Smash",
+        "cost": "MC",
+        "damage": 50,
+        "damageText": "50",
+        "text": "Discard an Energy from your opponent's Active Pokémon.",
+        "effect": {
+          "type": "discardEnergyCard",
+          "target": "opponentActive",
+          "amount": 1
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Metal"
+      ],
+      "preferredEnergyTypes": [
+        "Metal"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Antique Armor Fossil"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-62",
+    "setId": "me5",
+    "number": "62",
+    "name": "Bastiodon",
+    "rarity": "Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 2",
+    "hp": 160,
+    "types": [
+      "Metal"
+    ],
+    "subtype": "Metal",
+    "evolvesFrom": "Shieldon",
+    "retreat": 4,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Hammer In",
+        "cost": "MMC",
+        "damage": 160,
+        "damageText": "160",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Ancient Bulwark",
+        "text": "As long as this Pokémon is on your Bench, prevent all damage done to each of your Pokémon by attacks from your opponent's Pokémon that have 2 or less Energy attached.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "passive",
+        "benchOnly": true,
+        "effect": {
+          "type": "preventDamage",
+          "target": "self",
+          "duration": "whileInPlay",
+          "me5AncientBulwark": true
+        }
+      }
+    ],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Metal"
+      ],
+      "preferredEnergyTypes": [
+        "Metal"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Shieldon"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-63",
+    "setId": "me5",
+    "number": "63",
+    "name": "Bronzor",
+    "rarity": "Common",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 80,
+    "types": [
+      "Metal"
+    ],
+    "subtype": "Metal",
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Mirror Attack",
+        "cost": "M",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "If your opponent's Active Pokémon is a Metal Pokémon, this attack does 30 more damage.",
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 30,
+          "condition": {
+            "type": "opponentMatches",
+            "filter": {
+              "subtype": "Metal"
+            }
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Metal"
+      ],
+      "preferredEnergyTypes": [
+        "Metal"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-64",
+    "setId": "me5",
+    "number": "64",
+    "name": "Bronzong",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 130,
+    "types": [
+      "Metal"
+    ],
+    "subtype": "Metal",
+    "evolvesFrom": "Bronzor",
+    "retreat": 3,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Gentle Slap",
+        "cost": "M",
+        "damage": 40,
+        "damageText": "40",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Metal Block",
+        "cost": "MMC",
+        "damage": 120,
+        "damageText": "120",
+        "text": "During your opponent's next turn, this Pokémon takes 100 less damage from attacks from Evolution Pokémon (after applying Weakness and Resistance).",
+        "effect": {
+          "type": "modifier",
+          "stat": "damageReduction",
+          "amount": 100,
+          "duration": "opponentTurn",
+          "target": "self",
+          "opponentFilter": {
+            "evolved": true
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Metal"
+      ],
+      "preferredEnergyTypes": [
+        "Metal"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Bronzor"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-65",
+    "setId": "me5",
+    "number": "65",
+    "name": "Mega Excadrill ex",
+    "rarity": "Double Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 340,
+    "types": [
+      "Metal"
+    ],
+    "subtype": "Metal",
+    "evolvesFrom": "Drilbur",
+    "retreat": 4,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Undermine",
+        "cost": "MM",
+        "damage": 90,
+        "damageText": "90",
+        "text": "Discard the top 2 cards of your opponent's deck.",
+        "effect": {
+          "type": "discardTop",
+          "side": "opponent",
+          "amount": 2
+        }
+      },
+      {
+        "name": "Maximum Drilling",
+        "cost": "MMM",
+        "damage": 200,
+        "damageText": "200+",
+        "text": "If this Pokémon has at least 2 extra Energy attached (in addition to this attack's cost), this attack does 130 more damage.",
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 130,
+          "condition": {
+            "type": "sm9ExtraEnergy",
+            "cost": "MMMCC"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": true,
+    "pokemonEx": true,
+    "ruleBox": true,
+    "tera": false,
+    "points": 3,
+    "prizeCards": 3,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Metal"
+      ],
+      "preferredEnergyTypes": [
+        "Metal"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Drilbur"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "megaEvolution": true,
+    "megaEvolutionEx": true
+  },
+  {
+    "id": "me5-66",
+    "setId": "me5",
+    "number": "66",
+    "name": "Pikipek",
+    "rarity": "Common",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 70,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Double Stab",
+        "cost": "C",
+        "damage": 0,
+        "damageText": "10×",
+        "text": "Flip 2 coins. This attack does 10 damage for each heads.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 2,
+          "amount": 10,
+          "mode": "replace"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-67",
+    "setId": "me5",
+    "number": "67",
+    "name": "Trumbeak",
+    "rarity": "Common",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 90,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "evolvesFrom": "Pikipek",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Fly",
+        "cost": "C",
+        "damage": 30,
+        "damageText": "30",
+        "text": "Flip a coin. If tails, this attack does nothing. If heads, during your opponent's next turn, prevent all damage from and effects of attacks done to this Pokémon.",
+        "effect": {
+          "type": "coinAttackGate",
+          "heads": {
+            "type": "preventDamage",
+            "target": "self",
+            "duration": "opponentTurn",
+            "effects": true,
+            "preventEffects": true
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Pikipek"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-68",
+    "setId": "me5",
+    "number": "68",
+    "name": "Toucannon",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 2",
+    "hp": 150,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "evolvesFrom": "Trumbeak",
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Feather Rondo",
+        "cost": "C",
+        "damage": 60,
+        "damageText": "60+",
+        "text": "This attack does 20 more damage for each Benched Pokémon (both yours and your opponent's).",
+        "effect": {
+          "type": "benchCountDamage",
+          "side": "both",
+          "amount": 20,
+          "mode": "add"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Aerial Draw",
+        "text": "Once during your turn, you may use this Ability. Draw a card.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "draw",
+          "amount": 1
+        }
+      }
+    ],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Trumbeak"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-69",
+    "setId": "me5",
+    "number": "69",
+    "name": "Type: Null",
+    "rarity": "Common",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 110,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Power Edge",
+        "cost": "CC",
+        "damage": 40,
+        "damageText": "40",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-70",
+    "setId": "me5",
+    "number": "70",
+    "name": "Silvally",
+    "rarity": "Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 140,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "evolvesFrom": "Type: Null",
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Air Slash",
+        "cost": "CCC",
+        "damage": 130,
+        "damageText": "130",
+        "text": "Discard an Energy from this Pokémon.",
+        "effect": {
+          "type": "discardEnergyCard",
+          "target": "self",
+          "amount": 1
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Call a Buddy",
+        "text": "Once during your turn, if you have no cards in your hand, you may use this Ability. Search your deck for a Supporter card, reveal it, and put it into your hand. Then, shuffle your deck.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "searchChosen",
+          "source": "deck",
+          "amount": 1,
+          "filter": {
+            "kind": "trainer",
+            "trainerType": "Supporter"
+          },
+          "optional": true,
+          "condition": {
+            "type": "handSizeOneOf",
+            "values": [
+              0
+            ]
+          }
+        }
+      }
+    ],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Type: Null"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-71",
+    "setId": "me5",
+    "number": "71",
+    "name": "Bombirdier",
+    "rarity": "Common",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 100,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Challenging Delivery",
+        "cost": "CC",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip 2 coins. If both of them are heads, search your deck for a Pokémon and put it onto your Bench. Then, shuffle your deck.",
+        "effect": {
+          "type": "allHeadsEffect",
+          "coins": 2,
+          "heads": {
+            "type": "benchFromDeck",
+            "amount": 1,
+            "filter": {
+              "kind": "pokemon",
+              "battleEnabled": true
+            },
+            "choose": true
+          }
+        }
+      },
+      {
+        "name": "Speed Wing",
+        "cost": "CCC",
+        "damage": 100,
+        "damageText": "100",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [
+        "search"
+      ],
+      "synergy": [
+        "search"
+      ],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-72",
+    "setId": "me5",
+    "number": "72",
+    "name": "Antique Armor Fossil",
+    "rarity": "Common",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "trainer",
+    "trainerType": "Item",
+    "text": "Play this card as if it were a 60-HP Basic Colorless Pokémon. This card can't be affected by any Special Conditions and can't retreat.\n \nAt any time during your turn, you may discard this card from play.",
+    "effect": {
+      "type": "playFossil",
+      "hp": 60,
+      "subtype": "Colorless",
+      "canRetreat": false,
+      "statusImmune": true,
+      "countsAsKnockout": true
+    },
+    "aceSpec": false,
+    "tags": [],
+    "attacks": [],
+    "abilities": [
+      {
+        "name": "Protective Armor",
+        "text": "As long as this Pokémon is in the Active Spot, all of your Pokémon take 10 less damage from attacks from your opponent's Pokémon (after applying Weakness and Resistance).",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "activeOnly": true,
+        "type": "passive",
+        "effect": {
+          "type": "modifier",
+          "stat": "damageReduction",
+          "scope": "team",
+          "duration": "whileActive",
+          "amount": 10
+        }
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "hp": 60,
+    "stage": "Basic",
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "retreat": 0,
+    "prizeCards": 1
+  },
+  {
+    "id": "me5-73",
+    "setId": "me5",
+    "number": "73",
+    "name": "Antique Skull Fossil",
+    "rarity": "Common",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "trainer",
+    "trainerType": "Item",
+    "text": "Play this card as if it were a 60-HP Basic Colorless Pokémon. This card can't be affected by any Special Conditions and can't retreat.\n \nAt any time during your turn, you may discard this card from play.",
+    "effect": {
+      "type": "playFossil",
+      "hp": 60,
+      "subtype": "Colorless",
+      "canRetreat": false,
+      "statusImmune": true,
+      "countsAsKnockout": true
+    },
+    "aceSpec": false,
+    "tags": [],
+    "attacks": [],
+    "abilities": [
+      {
+        "name": "Spiny Skull",
+        "text": "If this Pokémon is in the Active Spot and is damaged by an attack from your opponent's Pokémon (even if this Pokémon is Knocked Out), place 3 damage counters on the Attacking Pokémon.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "activeOnly": true,
+        "type": "triggered",
+        "event": "damagedByAttack",
+        "opponentAttackOnly": true,
+        "effect": {
+          "type": "placeDamageCounters",
+          "target": "opponentActive",
+          "amount": 30
+        }
+      }
+    ],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "hp": 60,
+    "stage": "Basic",
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "retreat": 0,
+    "prizeCards": 1
+  },
+  {
+    "id": "me5-74",
+    "setId": "me5",
+    "number": "74",
+    "name": "Backtrack Badge",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "trainer",
+    "trainerType": "Tool",
+    "text": "Once during your turn, after you flip any coins for an attack of the Colorless Pokémon this card is attached to, you may ignore all results of those coin flips and begin flipping those coins again.",
+    "effect": {
+      "type": "coinReroll",
+      "scope": "attack",
+      "filter": {
+        "subtype": "Colorless"
+      }
+    },
+    "aceSpec": false,
+    "tags": [],
+    "attacks": [],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-75",
+    "setId": "me5",
+    "number": "75",
+    "name": "Dark Bell",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "trainer",
+    "trainerType": "Item",
+    "text": "Both Active non-Darkness Pokémon are now Confused.",
+    "effect": {
+      "type": "sequence",
+      "anyChildLegal": true,
+      "effects": [
+        {
+          "type": "status",
+          "target": "selfActive",
+          "status": "confusion",
+          "condition": {
+            "type": "me5NonDarknessActive"
+          }
+        },
+        {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "confusion",
+          "condition": {
+            "type": "me5NonDarknessActive",
+            "opponent": true
+          }
+        }
+      ]
+    },
+    "aceSpec": false,
+    "tags": [],
+    "attacks": [],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-76",
+    "setId": "me5",
+    "number": "76",
+    "name": "Fossil Quarry",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "trainer",
+    "trainerType": "Stadium",
+    "text": "Once during each player's turn, that player may search their deck for up to 2 Item cards that have \"Antique\" in their name and put them onto their Bench. Then, that player shuffles their deck.",
+    "effect": {
+      "type": "stadiumAction",
+      "effect": {
+        "type": "benchFromDeck",
+        "filter": {
+          "kind": "trainer",
+          "trainerType": "Item",
+          "nameContains": "Antique"
+        },
+        "amount": 2,
+        "choose": true,
+        "requiresBenchSpace": true,
+        "me5FossilQuarry": true
+      }
+    },
+    "aceSpec": false,
+    "tags": [],
+    "attacks": [],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-77",
+    "setId": "me5",
+    "number": "77",
+    "name": "Gladion's Final Battle",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "trainer",
+    "trainerType": "Supporter",
+    "text": "You can use this card only when it is the last card in your hand.\nDuring this turn, attacks used by your Pokémon that don't have a Rule Box do 80 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance). (Pokémon ex, Pokémon V_atk, etc. have Rule Boxes.)",
+    "effect": {
+      "type": "modifier",
+      "stat": "attackDamageActiveOnly",
+      "scope": "team",
+      "duration": "turn",
+      "amount": 80,
+      "filter": {
+        "hasRuleBox": false
+      },
+      "condition": {
+        "type": "me5LastHandCard"
+      }
+    },
+    "aceSpec": false,
+    "tags": [],
+    "attacks": [],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-78",
+    "setId": "me5",
+    "number": "78",
+    "name": "Gwynn",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "trainer",
+    "trainerType": "Supporter",
+    "text": "Discard up to 2 Pokémon that don't have a Rule Box from your hand, and draw 3 cards for each card you discarded in this way. (Pokémon ex, Pokémon V_atk, etc. have Rule Boxes.)",
+    "effect": {
+      "type": "xy10VeilOfDarkness",
+      "filter": {
+        "kind": "pokemon",
+        "hasRuleBox": false
+      },
+      "maxDiscard": 2,
+      "drawPerDiscard": 3
+    },
+    "aceSpec": false,
+    "tags": [],
+    "attacks": [],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-79",
+    "setId": "me5",
+    "number": "79",
+    "name": "Jett",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "trainer",
+    "trainerType": "Supporter",
+    "text": "Draw a card for each of your opponent's Mega Evolution Pokémon ex in play.",
+    "effect": {
+      "type": "fieldCountDraw",
+      "side": "opponent",
+      "filter": {
+        "megaEvolutionEx": true
+      },
+      "amount": 1
+    },
+    "aceSpec": false,
+    "tags": [],
+    "attacks": [],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-80",
+    "setId": "me5",
+    "number": "80",
+    "name": "Misty's Vitality",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "trainer",
+    "trainerType": "Supporter",
+    "text": "Search your deck for up to 4 Basic Water Energy cards and attach them to 1 of your Pokémon. Then, shuffle your deck. Your turn ends.",
+    "effect": {
+      "type": "sequence",
+      "effects": [
+        {
+          "type": "sm7Rule",
+          "rule": "sm9SearchAttach",
+          "amount": 4,
+          "energyTypes": [
+            "Water"
+          ],
+          "sameTarget": true,
+          "optional": true
+        },
+        {
+          "type": "endTurn"
+        }
+      ]
+    },
+    "aceSpec": false,
+    "tags": [],
+    "attacks": [],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-81",
+    "setId": "me5",
+    "number": "81",
+    "name": "Rust Syndicate Grunt",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "trainer",
+    "trainerType": "Supporter",
+    "text": "You can use this card only if any of your Pokémon were Knocked Out during your opponent's last turn.\n\nDiscard an Energy from 1 of your opponent's Pokémon.",
+    "effect": {
+      "type": "chooseTarget",
+      "target": "opponentPokemon",
+      "chooser": "owner",
+      "filter": {
+        "hasAnyEnergy": true
+      },
+      "condition": {
+        "type": "koLastOpponentTurn"
+      },
+      "effect": {
+        "type": "discardEnergyCard",
+        "target": "opponentPokemon",
+        "amount": 1
+      }
+    },
+    "aceSpec": false,
+    "tags": [],
+    "attacks": [],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-82",
+    "setId": "me5",
+    "number": "82",
+    "name": "Tremendous Bomb",
+    "rarity": "Uncommon",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "trainer",
+    "trainerType": "Tool",
+    "text": "If the Pokémon this card is attached to isn't a Mega Evolution Pokémon ex, is in the Active Spot, and takes 240 or more damage from an attack from your opponent's Mega Evolution Pokémon ex (even if this Pokémon is Knocked Out), place 12 damage counters on the Attacking Pokémon. If you placed any damage counters in this way, discard this card.",
+    "effect": {
+      "type": "triggeredEffect",
+      "event": "damagedByAttack",
+      "activeOnly": true,
+      "opponentAttackOnly": true,
+      "me5TremendousBomb": true,
+      "effect": {
+        "type": "placeDamageCounters",
+        "target": "eventPokemon",
+        "amount": 120
+      }
+    },
+    "aceSpec": false,
+    "tags": [],
+    "attacks": [],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-83",
+    "setId": "me5",
+    "number": "83",
+    "name": "Shadowy Darkness Energy",
+    "rarity": "Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "energy",
+    "effect": {
+      "type": "specialEnergy",
+      "provides": {
+        "Darkness": 1
+      }
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "basicEnergy": false,
+    "specialEnergy": true,
+    "energyType": "Darkness",
+    "subtype": "Darkness",
+    "text": "As long as this card is attached to a Pokémon, it provides Darkness Energy.\n \nAs long as the Darkness Pokémon this card is attached to is on your Bench, prevent all damage done to it by attacks from your opponent's Pokémon.",
+    "attacks": [],
+    "abilities": []
+  },
+  {
+    "id": "me5-84",
+    "setId": "me5",
+    "number": "84",
+    "name": "Voltaic Lightning Energy",
+    "rarity": "Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "energy",
+    "effect": {
+      "type": "specialEnergy",
+      "provides": {
+        "Lightning": 1
+      }
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "basicEnergy": false,
+    "specialEnergy": true,
+    "energyType": "Lightning",
+    "subtype": "Lightning",
+    "text": "As long as this card is attached to a Pokémon, it provides Lightning Energy.\n \nAttacks used by the Lightning Pokémon this card is attached to do 20 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance).",
+    "attacks": [],
+    "abilities": []
+  },
+  {
+    "id": "me5-85",
+    "setId": "me5",
+    "number": "85",
+    "name": "Fomantis",
+    "rarity": "Illustration Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 70,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Reckless Charge",
+        "cost": "G",
+        "damage": 30,
+        "damageText": "30",
+        "text": "This Pokémon also does 10 damage to itself.",
+        "effect": {
+          "type": "selfDamage",
+          "amount": 10
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-86",
+    "setId": "me5",
+    "number": "86",
+    "name": "Armarouge",
+    "rarity": "Illustration Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 140,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "evolvesFrom": "Charcadet",
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Flame Legion",
+        "cost": "R",
+        "damage": 40,
+        "damageText": "40+",
+        "text": "This attack does 40 more damage for each of your Benched Pokémon that has any Fire Energy attached.",
+        "effect": {
+          "type": "fieldCountDamage",
+          "benchOnly": true,
+          "filter": {
+            "hasEnergyType": "Fire"
+          },
+          "amount": 40,
+          "mode": "add"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Fire"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Charcadet"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-87",
+    "setId": "me5",
+    "number": "87",
+    "name": "Goldeen",
+    "rarity": "Illustration Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 70,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Pierce",
+        "cost": "CC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-88",
+    "setId": "me5",
+    "number": "88",
+    "name": "Primarina",
+    "rarity": "Illustration Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 2",
+    "hp": 150,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "evolvesFrom": "Brionne",
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Aqua Return",
+        "cost": "WC",
+        "damage": 120,
+        "damageText": "120",
+        "text": "Shuffle this Pokémon and all attached cards into your deck.",
+        "effect": {
+          "type": "shuffleIntoDeck",
+          "target": "self",
+          "includeAttached": true
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Enriching Melody",
+        "text": "Once during your turn, when you play this Pokémon from your hand to evolve 1 of your Pokémon, you may use this Ability. Heal all damage from 1 of your Pokémon.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "triggered",
+        "event": "evolved",
+        "fromHandOnly": true,
+        "effect": {
+          "type": "lentalRule",
+          "rule": "sv1:enrichingOil"
+        }
+      }
+    ],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Brionne"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-89",
+    "setId": "me5",
+    "number": "89",
+    "name": "Manectric",
+    "rarity": "Illustration Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 120,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "evolvesFrom": "Electrike",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Flashing Barrier",
+        "cost": "LL",
+        "damage": 50,
+        "damageText": "50",
+        "text": "During your opponent's next turn, prevent all damage done to this Pokémon by attacks from Evolution Pokémon.",
+        "effect": {
+          "type": "preventDamage",
+          "target": "self",
+          "duration": "opponentTurn",
+          "attackerFilter": {
+            "evolved": true
+          }
+        }
+      },
+      {
+        "name": "Sonic Edge",
+        "cost": "LLL",
+        "damage": 110,
+        "damageText": "110",
+        "text": "This attack's damage isn't affected by any effects on your opponent's Active Pokémon.",
+        "effect": {
+          "type": "damageRule",
+          "ignoreEffects": true
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Electrike"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-90",
+    "setId": "me5",
+    "number": "90",
+    "name": "Slowbro",
+    "rarity": "Illustration Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 130,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": "Slowpoke",
+    "retreat": 3,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "All Out",
+        "cost": "P",
+        "damage": 50,
+        "damageText": "50+",
+        "text": "If you have no cards in your hand, this attack does 160 more damage.",
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 160,
+          "condition": {
+            "type": "handSizeOneOf",
+            "values": [
+              0
+            ]
+          }
+        }
+      },
+      {
+        "name": "Zen Headbutt",
+        "cost": "CCC",
+        "damage": 110,
+        "damageText": "110",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Slowpoke"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-91",
+    "setId": "me5",
+    "number": "91",
+    "name": "Dhelmise",
+    "rarity": "Illustration Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 140,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": null,
+    "retreat": 3,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Vengeful Anchor",
+        "cost": "P",
+        "damage": 30,
+        "damageText": "30+",
+        "text": "If you have 4 or more Pokémon that have the Hide 'n' Sneak Ability in your discard pile, this attack does 140 more damage.",
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 140,
+          "condition": {
+            "type": "me5HideDiscard",
+            "amount": 4
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-92",
+    "setId": "me5",
+    "number": "92",
+    "name": "Thievul",
+    "rarity": "Illustration Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 100,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "evolvesFrom": "Nickit",
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Skill Thief",
+        "cost": "CC",
+        "damage": 0,
+        "damageText": null,
+        "text": "If you have no cards in your hand, choose an attack from 1 of your opponent's Pokémon in play and use it as this attack.",
+        "effect": {
+          "type": "copyAttack",
+          "source": "opponentPokemon",
+          "sm12Copy": true,
+          "condition": {
+            "type": "handSizeOneOf",
+            "values": [
+              0
+            ]
+          }
+        }
+      },
+      {
+        "name": "Sharp Fang",
+        "cost": "DCC",
+        "damage": 80,
+        "damageText": "80",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredEnergyTypes": [
+        "Darkness"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Nickit"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-93",
+    "setId": "me5",
+    "number": "93",
+    "name": "Bastiodon",
+    "rarity": "Illustration Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 2",
+    "hp": 160,
+    "types": [
+      "Metal"
+    ],
+    "subtype": "Metal",
+    "evolvesFrom": "Shieldon",
+    "retreat": 4,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Hammer In",
+        "cost": "MMC",
+        "damage": 160,
+        "damageText": "160",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Ancient Bulwark",
+        "text": "As long as this Pokémon is on your Bench, prevent all damage done to each of your Pokémon by attacks from your opponent's Pokémon that have 2 or less Energy attached.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "passive",
+        "benchOnly": true,
+        "effect": {
+          "type": "preventDamage",
+          "target": "self",
+          "duration": "whileInPlay",
+          "me5AncientBulwark": true
+        }
+      }
+    ],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Metal"
+      ],
+      "preferredEnergyTypes": [
+        "Metal"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Shieldon"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-94",
+    "setId": "me5",
+    "number": "94",
+    "name": "Toucannon",
+    "rarity": "Illustration Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 2",
+    "hp": 150,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "evolvesFrom": "Trumbeak",
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Feather Rondo",
+        "cost": "C",
+        "damage": 60,
+        "damageText": "60+",
+        "text": "This attack does 20 more damage for each Benched Pokémon (both yours and your opponent's).",
+        "effect": {
+          "type": "benchCountDamage",
+          "side": "both",
+          "amount": 20,
+          "mode": "add"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Aerial Draw",
+        "text": "Once during your turn, you may use this Ability. Draw a card.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "draw",
+          "amount": 1
+        }
+      }
+    ],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Trumbeak"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-95",
+    "setId": "me5",
+    "number": "95",
+    "name": "Silvally",
+    "rarity": "Illustration Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 140,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "evolvesFrom": "Type: Null",
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Air Slash",
+        "cost": "CCC",
+        "damage": 130,
+        "damageText": "130",
+        "text": "Discard an Energy from this Pokémon.",
+        "effect": {
+          "type": "discardEnergyCard",
+          "target": "self",
+          "amount": 1
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Call a Buddy",
+        "text": "Once during your turn, if you have no cards in your hand, you may use this Ability. Search your deck for a Supporter card, reveal it, and put it into your hand. Then, shuffle your deck.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "searchChosen",
+          "source": "deck",
+          "amount": 1,
+          "filter": {
+            "kind": "trainer",
+            "trainerType": "Supporter"
+          },
+          "optional": true,
+          "condition": {
+            "type": "handSizeOneOf",
+            "values": [
+              0
+            ]
+          }
+        }
+      }
+    ],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Type: Null"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-96",
+    "setId": "me5",
+    "number": "96",
+    "name": "Lurantis ex",
+    "rarity": "Ultra Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 260,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": "Fomantis",
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Lively Cutter",
+        "cost": "G",
+        "damage": 60,
+        "damageText": "60+",
+        "text": "If this Pokémon was healed during this turn, this attack does 200 more damage.",
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 200,
+          "condition": {
+            "type": "xy8HealedThisTurn"
+          }
+        }
+      },
+      {
+        "name": "Leaf Guard",
+        "cost": "GC",
+        "damage": 140,
+        "damageText": "140",
+        "text": "During your opponent's next turn, this Pokémon takes 50 less damage from attacks (after applying Weakness and Resistance).",
+        "effect": {
+          "type": "modifier",
+          "stat": "damageReduction",
+          "amount": 50,
+          "duration": "opponentTurn",
+          "target": "self"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": true,
+    "pokemonEx": true,
+    "ruleBox": true,
+    "tera": false,
+    "points": 2,
+    "prizeCards": 2,
+    "deckMeta": {
+      "roles": [
+        "healing"
+      ],
+      "synergy": [
+        "healing"
+      ],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Fomantis"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-97",
+    "setId": "me5",
+    "number": "97",
+    "name": "Wailord ex",
+    "rarity": "Ultra Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 380,
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "evolvesFrom": "Wailmer",
+    "retreat": 4,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Surf",
+        "cost": "WWW",
+        "damage": 120,
+        "damageText": "120",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Falling Down",
+        "cost": "WWWWW",
+        "damage": 270,
+        "damageText": "270",
+        "text": "This Pokémon is now Asleep.",
+        "effect": {
+          "type": "status",
+          "target": "self",
+          "status": "sleep"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": true,
+    "pokemonEx": true,
+    "ruleBox": true,
+    "tera": false,
+    "points": 2,
+    "prizeCards": 2,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Wailmer"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-98",
+    "setId": "me5",
+    "number": "98",
+    "name": "Mega Zeraora ex",
+    "rarity": "Ultra Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 270,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Thunderous Fist",
+        "cost": "L",
+        "damage": 0,
+        "damageText": "60×",
+        "text": "This attack does 60 damage for each Lightning Energy attached to this Pokémon.",
+        "effect": {
+          "type": "energyDamage",
+          "source": "self",
+          "energyType": "Lightning",
+          "countProvidedType": true,
+          "amount": 60,
+          "mode": "replace"
+        }
+      },
+      {
+        "name": "Zepto Turn",
+        "cost": "LLL",
+        "damage": 150,
+        "damageText": "150",
+        "text": "Switch this Pokémon with 1 of your Benched Pokémon.",
+        "effect": {
+          "type": "switch",
+          "side": "self"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": true,
+    "pokemonEx": true,
+    "ruleBox": true,
+    "tera": false,
+    "points": 3,
+    "prizeCards": 3,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "megaEvolution": true,
+    "megaEvolutionEx": true
+  },
+  {
+    "id": "me5-99",
+    "setId": "me5",
+    "number": "99",
+    "name": "Mega Chandelure ex",
+    "rarity": "Ultra Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 2",
+    "hp": 350,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": "Lampent",
+    "retreat": 2,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Phantom Maze",
+        "cost": "PP",
+        "damage": 130,
+        "damageText": "130+",
+        "text": "This attack does 50 more damage for each Colorless in your opponent's Active Pokémon's Retreat Cost.",
+        "effect": {
+          "type": "retreatCostDamage",
+          "amount": 50,
+          "mode": "add"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Binding Flame",
+        "text": "Your opponent's Active Pokémon's Retreat Cost is Colorless more.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "passive",
+        "effect": {
+          "type": "modifier",
+          "stat": "retreatCost",
+          "amount": 1,
+          "scope": "opponentActive",
+          "duration": "whileInPlay"
+        }
+      }
+    ],
+    "isEx": true,
+    "pokemonEx": true,
+    "ruleBox": true,
+    "tera": false,
+    "points": 3,
+    "prizeCards": 3,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Lampent"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "megaEvolution": true,
+    "megaEvolutionEx": true
+  },
+  {
+    "id": "me5-100",
+    "setId": "me5",
+    "number": "100",
+    "name": "Rampardos ex",
+    "rarity": "Ultra Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 2",
+    "hp": 330,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "evolvesFrom": "Cranidos",
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Rowdy Hammer",
+        "cost": "FF",
+        "damage": 150,
+        "damageText": "150",
+        "text": "During your next turn, attacks used by this Pokémon do 150 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance).",
+        "effect": {
+          "type": "nextAttackBonus",
+          "attackName": "*",
+          "amount": 150
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Destructive Headbutting",
+        "text": "Once during your turn, if this Pokémon is in the Active Spot, you may use this Ability. Flip a coin. If heads, discard an Energy from your opponent's Active Pokémon.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "activated",
+        "oncePerTurn": true,
+        "activeOnly": true,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "discardEnergyCard",
+            "target": "opponentActive",
+            "amount": 1
+          },
+          "tails": {
+            "type": "noop"
+          }
+        }
+      }
+    ],
+    "isEx": true,
+    "pokemonEx": true,
+    "ruleBox": true,
+    "tera": false,
+    "points": 2,
+    "prizeCards": 2,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "preferredEnergyTypes": [
+        "Fighting"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Cranidos"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-101",
+    "setId": "me5",
+    "number": "101",
+    "name": "Mega Darkrai ex",
+    "rarity": "Ultra Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 280,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Dusk Raid",
+        "cost": "DD",
+        "damage": 110,
+        "damageText": "110+",
+        "text": "If your Benched Pokémon have any damage counters on them, this attack does 110 more damage.",
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 110,
+          "condition": {
+            "type": "selfBenchDamaged"
+          }
+        }
+      },
+      {
+        "name": "Abyss Eye",
+        "cost": "DDD",
+        "damage": 0,
+        "damageText": null,
+        "text": "If your opponent's Active Pokémon is affected by a Special Condition, it is Knocked Out.",
+        "effect": {
+          "type": "knockOut",
+          "target": "opponentActive",
+          "condition": {
+            "type": "opponentStatus"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": true,
+    "pokemonEx": true,
+    "ruleBox": true,
+    "tera": false,
+    "points": 3,
+    "prizeCards": 3,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredEnergyTypes": [
+        "Darkness"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "megaEvolution": true,
+    "megaEvolutionEx": true
+  },
+  {
+    "id": "me5-102",
+    "setId": "me5",
+    "number": "102",
+    "name": "Morpeko ex",
+    "rarity": "Ultra Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 180,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Wheely Draw",
+        "cost": "D",
+        "damage": 0,
+        "damageText": null,
+        "text": "Shuffle your hand into your deck. Then, draw 6 cards.",
+        "effect": {
+          "type": "handShuffle",
+          "side": "self",
+          "draw": 6
+        }
+      },
+      {
+        "name": "Hangry Blaster",
+        "cost": "DD",
+        "damage": 40,
+        "damageText": "40+",
+        "text": "This attack does 40 more damage for each damage counter on this Pokémon.",
+        "effect": {
+          "type": "damageFromDamage",
+          "source": "self",
+          "amount": 4,
+          "mode": "add"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": true,
+    "pokemonEx": true,
+    "ruleBox": true,
+    "tera": false,
+    "points": 2,
+    "prizeCards": 2,
+    "deckMeta": {
+      "roles": [
+        "draw"
+      ],
+      "synergy": [
+        "draw"
+      ],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredEnergyTypes": [
+        "Darkness"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-103",
+    "setId": "me5",
+    "number": "103",
+    "name": "Mega Excadrill ex",
+    "rarity": "Ultra Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 1",
+    "hp": 340,
+    "types": [
+      "Metal"
+    ],
+    "subtype": "Metal",
+    "evolvesFrom": "Drilbur",
+    "retreat": 4,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Grass",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Undermine",
+        "cost": "MM",
+        "damage": 90,
+        "damageText": "90",
+        "text": "Discard the top 2 cards of your opponent's deck.",
+        "effect": {
+          "type": "discardTop",
+          "side": "opponent",
+          "amount": 2
+        }
+      },
+      {
+        "name": "Maximum Drilling",
+        "cost": "MMM",
+        "damage": 200,
+        "damageText": "200+",
+        "text": "If this Pokémon has at least 2 extra Energy attached (in addition to this attack's cost), this attack does 130 more damage.",
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 130,
+          "condition": {
+            "type": "sm9ExtraEnergy",
+            "cost": "MMMCC"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": true,
+    "pokemonEx": true,
+    "ruleBox": true,
+    "tera": false,
+    "points": 3,
+    "prizeCards": 3,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Metal"
+      ],
+      "preferredEnergyTypes": [
+        "Metal"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Drilbur"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "megaEvolution": true,
+    "megaEvolutionEx": true
+  },
+  {
+    "id": "me5-104",
+    "setId": "me5",
+    "number": "104",
+    "name": "Brave Bangle",
+    "rarity": "Ultra Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "trainer",
+    "trainerType": "Tool",
+    "text": "If the Pokémon this card is attached to doesn't have a Rule Box, the attacks it uses do 30 more damage to your opponent's Active Pokémon ex (before applying Weakness and Resistance). (Pokémon ex, Pokémon V_atk, etc. have Rule Boxes.)",
+    "effect": {
+      "type": "modifier",
+      "stat": "attackDamageActiveOnly",
+      "amount": 30,
+      "scope": "self",
+      "filter": {
+        "hasRuleBox": false
+      },
+      "opponentFilter": {
+        "nameContains": " ex"
+      },
+      "duration": "whileInPlay"
+    },
+    "aceSpec": false,
+    "tags": [],
+    "attacks": [],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-105",
+    "setId": "me5",
+    "number": "105",
+    "name": "Crushing Hammer",
+    "rarity": "Ultra Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "trainer",
+    "trainerType": "Item",
+    "text": "Flip a coin. If heads, discard an Energy from 1 of your opponent's Pokémon.",
+    "effect": {
+      "type": "coinFlip",
+      "heads": {
+        "type": "chooseTarget",
+        "target": "opponentPokemon",
+        "chooser": "owner",
+        "filter": {
+          "hasAnyEnergy": true
+        },
+        "effect": {
+          "type": "discardEnergyCard",
+          "target": "opponentPokemon",
+          "amount": 1
+        }
+      },
+      "tails": {
+        "type": "noop"
+      }
+    },
+    "aceSpec": false,
+    "tags": [],
+    "attacks": [],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-106",
+    "setId": "me5",
+    "number": "106",
+    "name": "Dark Bell",
+    "rarity": "Ultra Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "trainer",
+    "trainerType": "Item",
+    "text": "Both Active non-Darkness Pokémon are now Confused.",
+    "effect": {
+      "type": "sequence",
+      "anyChildLegal": true,
+      "effects": [
+        {
+          "type": "status",
+          "target": "selfActive",
+          "status": "confusion",
+          "condition": {
+            "type": "me5NonDarknessActive"
+          }
+        },
+        {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "confusion",
+          "condition": {
+            "type": "me5NonDarknessActive",
+            "opponent": true
+          }
+        }
+      ]
+    },
+    "aceSpec": false,
+    "tags": [],
+    "attacks": [],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-107",
+    "setId": "me5",
+    "number": "107",
+    "name": "Energy Switch",
+    "rarity": "Ultra Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "trainer",
+    "trainerType": "Item",
+    "text": "Move a Basic Energy from 1 of your Pokémon to another of your Pokémon.",
+    "effect": {
+      "type": "sm1Rule",
+      "rule": "energySwitch"
+    },
+    "aceSpec": false,
+    "tags": [],
+    "attacks": [],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-108",
+    "setId": "me5",
+    "number": "108",
+    "name": "Gladion's Final Battle",
+    "rarity": "Ultra Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "trainer",
+    "trainerType": "Supporter",
+    "text": "You can use this card only when it is the last card in your hand.\nDuring this turn, attacks used by your Pokémon that don't have a Rule Box do 80 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance). (Pokémon ex, Pokémon V_atk, etc. have Rule Boxes.)",
+    "effect": {
+      "type": "modifier",
+      "stat": "attackDamageActiveOnly",
+      "scope": "team",
+      "duration": "turn",
+      "amount": 80,
+      "filter": {
+        "hasRuleBox": false
+      },
+      "condition": {
+        "type": "me5LastHandCard"
+      }
+    },
+    "aceSpec": false,
+    "tags": [],
+    "attacks": [],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-109",
+    "setId": "me5",
+    "number": "109",
+    "name": "Gwynn",
+    "rarity": "Ultra Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "trainer",
+    "trainerType": "Supporter",
+    "text": "Discard up to 2 Pokémon that don't have a Rule Box from your hand, and draw 3 cards for each card you discarded in this way. (Pokémon ex, Pokémon V_atk, etc. have Rule Boxes.)",
+    "effect": {
+      "type": "xy10VeilOfDarkness",
+      "filter": {
+        "kind": "pokemon",
+        "hasRuleBox": false
+      },
+      "maxDiscard": 2,
+      "drawPerDiscard": 3
+    },
+    "aceSpec": false,
+    "tags": [],
+    "attacks": [],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-110",
+    "setId": "me5",
+    "number": "110",
+    "name": "Iron Defender",
+    "rarity": "Ultra Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "trainer",
+    "trainerType": "Item",
+    "text": "During your opponent's next turn, all of your Metal Pokémon take 30 less damage from attacks from your opponent's Pokémon (after applying Weakness and Resistance). (This includes new Pokémon that come into play.)",
+    "effect": {
+      "type": "modifier",
+      "stat": "damageReduction",
+      "scope": "team",
+      "duration": "opponentTurn",
+      "filter": {
+        "subtype": "Metal"
+      },
+      "amount": 30
+    },
+    "aceSpec": false,
+    "tags": [],
+    "attacks": [],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-111",
+    "setId": "me5",
+    "number": "111",
+    "name": "Misty's Vitality",
+    "rarity": "Ultra Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "trainer",
+    "trainerType": "Supporter",
+    "text": "Search your deck for up to 4 Basic Water Energy cards and attach them to 1 of your Pokémon. Then, shuffle your deck. Your turn ends.",
+    "effect": {
+      "type": "sequence",
+      "effects": [
+        {
+          "type": "sm7Rule",
+          "rule": "sm9SearchAttach",
+          "amount": 4,
+          "energyTypes": [
+            "Water"
+          ],
+          "sameTarget": true,
+          "optional": true
+        },
+        {
+          "type": "endTurn"
+        }
+      ]
+    },
+    "aceSpec": false,
+    "tags": [],
+    "attacks": [],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-112",
+    "setId": "me5",
+    "number": "112",
+    "name": "Rust Syndicate Grunt",
+    "rarity": "Ultra Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "trainer",
+    "trainerType": "Supporter",
+    "text": "You can use this card only if any of your Pokémon were Knocked Out during your opponent's last turn.\n\nDiscard an Energy from 1 of your opponent's Pokémon.",
+    "effect": {
+      "type": "chooseTarget",
+      "target": "opponentPokemon",
+      "chooser": "owner",
+      "filter": {
+        "hasAnyEnergy": true
+      },
+      "condition": {
+        "type": "koLastOpponentTurn"
+      },
+      "effect": {
+        "type": "discardEnergyCard",
+        "target": "opponentPokemon",
+        "amount": 1
+      }
+    },
+    "aceSpec": false,
+    "tags": [],
+    "attacks": [],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-113",
+    "setId": "me5",
+    "number": "113",
+    "name": "Tremendous Bomb",
+    "rarity": "Ultra Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "trainer",
+    "trainerType": "Tool",
+    "text": "If the Pokémon this card is attached to isn't a Mega Evolution Pokémon ex, is in the Active Spot, and takes 240 or more damage from an attack from your opponent's Mega Evolution Pokémon ex (even if this Pokémon is Knocked Out), place 12 damage counters on the Attacking Pokémon. If you placed any damage counters in this way, discard this card.",
+    "effect": {
+      "type": "triggeredEffect",
+      "event": "damagedByAttack",
+      "activeOnly": true,
+      "opponentAttackOnly": true,
+      "me5TremendousBomb": true,
+      "effect": {
+        "type": "placeDamageCounters",
+        "target": "eventPokemon",
+        "amount": 120
+      }
+    },
+    "aceSpec": false,
+    "tags": [],
+    "attacks": [],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-114",
+    "setId": "me5",
+    "number": "114",
+    "name": "Mega Zeraora ex",
+    "rarity": "Special Illustration Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 270,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Thunderous Fist",
+        "cost": "L",
+        "damage": 0,
+        "damageText": "60×",
+        "text": "This attack does 60 damage for each Lightning Energy attached to this Pokémon.",
+        "effect": {
+          "type": "energyDamage",
+          "source": "self",
+          "energyType": "Lightning",
+          "countProvidedType": true,
+          "amount": 60,
+          "mode": "replace"
+        }
+      },
+      {
+        "name": "Zepto Turn",
+        "cost": "LLL",
+        "damage": 150,
+        "damageText": "150",
+        "text": "Switch this Pokémon with 1 of your Benched Pokémon.",
+        "effect": {
+          "type": "switch",
+          "side": "self"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": true,
+    "pokemonEx": true,
+    "ruleBox": true,
+    "tera": false,
+    "points": 3,
+    "prizeCards": 3,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "megaEvolution": true,
+    "megaEvolutionEx": true
+  },
+  {
+    "id": "me5-115",
+    "setId": "me5",
+    "number": "115",
+    "name": "Mega Chandelure ex",
+    "rarity": "Special Illustration Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Stage 2",
+    "hp": 350,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": "Lampent",
+    "retreat": 2,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Phantom Maze",
+        "cost": "PP",
+        "damage": 130,
+        "damageText": "130+",
+        "text": "This attack does 50 more damage for each Colorless in your opponent's Active Pokémon's Retreat Cost.",
+        "effect": {
+          "type": "retreatCostDamage",
+          "amount": 50,
+          "mode": "add"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Binding Flame",
+        "text": "Your opponent's Active Pokémon's Retreat Cost is Colorless more.",
+        "printedPowerType": "ability",
+        "disabledByStatus": false,
+        "type": "passive",
+        "effect": {
+          "type": "modifier",
+          "stat": "retreatCost",
+          "amount": 1,
+          "scope": "opponentActive",
+          "duration": "whileInPlay"
+        }
+      }
+    ],
+    "isEx": true,
+    "pokemonEx": true,
+    "ruleBox": true,
+    "tera": false,
+    "points": 3,
+    "prizeCards": 3,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Lampent"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "megaEvolution": true,
+    "megaEvolutionEx": true
+  },
+  {
+    "id": "me5-116",
+    "setId": "me5",
+    "number": "116",
+    "name": "Mega Darkrai ex",
+    "rarity": "Special Illustration Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 280,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Dusk Raid",
+        "cost": "DD",
+        "damage": 110,
+        "damageText": "110+",
+        "text": "If your Benched Pokémon have any damage counters on them, this attack does 110 more damage.",
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 110,
+          "condition": {
+            "type": "selfBenchDamaged"
+          }
+        }
+      },
+      {
+        "name": "Abyss Eye",
+        "cost": "DDD",
+        "damage": 0,
+        "damageText": null,
+        "text": "If your opponent's Active Pokémon is affected by a Special Condition, it is Knocked Out.",
+        "effect": {
+          "type": "knockOut",
+          "target": "opponentActive",
+          "condition": {
+            "type": "opponentStatus"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": true,
+    "pokemonEx": true,
+    "ruleBox": true,
+    "tera": false,
+    "points": 3,
+    "prizeCards": 3,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredEnergyTypes": [
+        "Darkness"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "megaEvolution": true,
+    "megaEvolutionEx": true
+  },
+  {
+    "id": "me5-117",
+    "setId": "me5",
+    "number": "117",
+    "name": "Morpeko ex",
+    "rarity": "Special Illustration Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 180,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Wheely Draw",
+        "cost": "D",
+        "damage": 0,
+        "damageText": null,
+        "text": "Shuffle your hand into your deck. Then, draw 6 cards.",
+        "effect": {
+          "type": "handShuffle",
+          "side": "self",
+          "draw": 6
+        }
+      },
+      {
+        "name": "Hangry Blaster",
+        "cost": "DD",
+        "damage": 40,
+        "damageText": "40+",
+        "text": "This attack does 40 more damage for each damage counter on this Pokémon.",
+        "effect": {
+          "type": "damageFromDamage",
+          "source": "self",
+          "amount": 4,
+          "mode": "add"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": true,
+    "pokemonEx": true,
+    "ruleBox": true,
+    "tera": false,
+    "points": 2,
+    "prizeCards": 2,
+    "deckMeta": {
+      "roles": [
+        "draw"
+      ],
+      "synergy": [
+        "draw"
+      ],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredEnergyTypes": [
+        "Darkness"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-118",
+    "setId": "me5",
+    "number": "118",
+    "name": "Gladion's Final Battle",
+    "rarity": "Special Illustration Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "trainer",
+    "trainerType": "Supporter",
+    "text": "You can use this card only when it is the last card in your hand.\nDuring this turn, attacks used by your Pokémon that don't have a Rule Box do 80 more damage to your opponent's Active Pokémon (before applying Weakness and Resistance). (Pokémon ex, Pokémon V_atk, etc. have Rule Boxes.)",
+    "effect": {
+      "type": "modifier",
+      "stat": "attackDamageActiveOnly",
+      "scope": "team",
+      "duration": "turn",
+      "amount": 80,
+      "filter": {
+        "hasRuleBox": false
+      },
+      "condition": {
+        "type": "me5LastHandCard"
+      }
+    },
+    "aceSpec": false,
+    "tags": [],
+    "attacks": [],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-119",
+    "setId": "me5",
+    "number": "119",
+    "name": "Gwynn",
+    "rarity": "Special Illustration Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "trainer",
+    "trainerType": "Supporter",
+    "text": "Discard up to 2 Pokémon that don't have a Rule Box from your hand, and draw 3 cards for each card you discarded in this way. (Pokémon ex, Pokémon V_atk, etc. have Rule Boxes.)",
+    "effect": {
+      "type": "xy10VeilOfDarkness",
+      "filter": {
+        "kind": "pokemon",
+        "hasRuleBox": false
+      },
+      "maxDiscard": 2,
+      "drawPerDiscard": 3
+    },
+    "aceSpec": false,
+    "tags": [],
+    "attacks": [],
+    "abilities": [],
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "me5-120",
+    "setId": "me5",
+    "number": "120",
+    "name": "Mega Darkrai ex",
+    "rarity": "Mega Hyper Rare",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 280,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Dusk Raid",
+        "cost": "DD",
+        "damage": 110,
+        "damageText": "110+",
+        "text": "If your Benched Pokémon have any damage counters on them, this attack does 110 more damage.",
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 110,
+          "condition": {
+            "type": "selfBenchDamaged"
+          }
+        }
+      },
+      {
+        "name": "Abyss Eye",
+        "cost": "DDD",
+        "damage": 0,
+        "damageText": null,
+        "text": "If your opponent's Active Pokémon is affected by a Special Condition, it is Knocked Out.",
+        "effect": {
+          "type": "knockOut",
+          "target": "opponentActive",
+          "condition": {
+            "type": "opponentStatus"
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": true,
+    "pokemonEx": true,
+    "ruleBox": true,
+    "tera": false,
+    "points": 3,
+    "prizeCards": 3,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredEnergyTypes": [
+        "Darkness"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "megaEvolution": true,
+    "megaEvolutionEx": true
+  }
+]

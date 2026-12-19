@@ -1,0 +1,1229 @@
+[
+  {
+    "id": "pop5-1",
+    "setId": "pop5",
+    "number": "1",
+    "name": "Ho-Oh",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "stage": "Basic",
+    "hp": 80,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknesses": [
+      {
+        "type": "Water",
+        "value": "×2"
+      }
+    ],
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistances": [],
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "pokemonStar": false,
+    "isPokemonStar": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Fire Wing",
+        "cost": "RC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Fire Blast",
+        "cost": "RRRC",
+        "damage": 60,
+        "damageText": "60",
+        "text": "Discard one attached Fire Energy.",
+        "effect": {
+          "type": "discardEnergyCard",
+          "target": "self",
+          "amount": 1,
+          "energyType": "Fire",
+          "strictEnergyType": true
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop5-2",
+    "setId": "pop5",
+    "number": "2",
+    "name": "Lugia",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "stage": "Basic",
+    "hp": 80,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "retreat": 2,
+    "weakness": "Psychic",
+    "weaknesses": [
+      {
+        "type": "Psychic",
+        "value": "×2"
+      }
+    ],
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistances": [],
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "pokemonStar": false,
+    "isPokemonStar": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Super Psy Bolt",
+        "cost": "PC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Aerowing",
+        "cost": "PCC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "You may flip a coin instead: 60 on heads, nothing on tails.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "pop5:aerowing"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop5-3",
+    "setId": "pop5",
+    "number": "3",
+    "name": "Mew δ",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "stage": "Basic",
+    "hp": 60,
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknesses": [
+      {
+        "type": "Psychic",
+        "value": "×2"
+      }
+    ],
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistances": [],
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "pokemonStar": false,
+    "isPokemonStar": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Copy",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Copy an opposing Active attack; pay its cost.",
+        "effect": {
+          "type": "copyAttack",
+          "source": "opponentActive",
+          "requiresCopiedCost": true
+        }
+      },
+      {
+        "name": "Extra Draw",
+        "cost": "R",
+        "damage": 0,
+        "damageText": null,
+        "text": "If the opponent has a historical Pokémon-ex in play, search for up to two Basic Energy and attach them to Mew.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "pop5:extraDraw"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "attacker",
+        "delta-species"
+      ],
+      "synergy": [
+        "delta-species"
+      ],
+      "energyTypes": [
+        "Fire"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deltaSpecies": true
+  },
+  {
+    "id": "pop5-4",
+    "setId": "pop5",
+    "number": "4",
+    "name": "Double Rainbow Energy",
+    "kind": "energy",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Rare",
+    "specialEnergy": true,
+    "basicEnergy": false,
+    "subtype": "Colorless",
+    "types": [
+      "Colorless"
+    ],
+    "text": "Double Rainbow Energy can be attached only to an Evolved Pokémon (excluding Pokémon-ex). While in play, Double Rainbow Energy provides every type of Energy but provides 2 Energy at a time. (Has no effect other than providing Energy.) Damage done to your opponent's Pokémon by the Pokémon Double Rainbow Energy is attached to is reduced by 10 (before applying Weakness and Resistance). When the Pokémon Double Rainbow Energy is attached to is no longer an Evolved Pokémon, discard Double Rainbow Energy.",
+    "effect": {
+      "type": "specialEnergy",
+      "provides": {
+        "Colorless": 2
+      }
+    },
+    "energyRestriction": {
+      "stage": [
+        "Stage 1",
+        "Stage 2"
+      ],
+      "excludePokemonEx": true
+    },
+    "deckMeta": {
+      "roles": [
+        "energy",
+        "double-rainbow"
+      ],
+      "synergy": [
+        "special-energy"
+      ],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "conditionalTypes": [],
+      "requiresEnergyCards": [],
+      "requiresTools": [],
+      "physicalDeckEnergyPayoffs": [],
+      "triggerDependencies": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop5-5",
+    "setId": "pop5",
+    "number": "5",
+    "name": "Charmeleon δ",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "stage": "Stage 1",
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Charmander",
+    "deltaSpecies": true,
+    "pokemonEx": false,
+    "isEx": false,
+    "pokemonStar": false,
+    "isPokemonStar": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Slash",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "Deals 20 damage.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex14:30:0"
+        }
+      },
+      {
+        "name": "Thunder Jolt",
+        "cost": "LCC",
+        "damage": 50,
+        "damageText": "50",
+        "text": "Flip a coin. If tails, Charmeleon does 10 damage to itself.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex14:30:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "delta-species"
+      ],
+      "synergy": [
+        "delta-species"
+      ],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "conditionalTypes": [],
+      "requiresEnergyCards": [],
+      "requiresTools": [],
+      "physicalDeckEnergyPayoffs": [],
+      "triggerDependencies": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop5-6",
+    "setId": "pop5",
+    "number": "6",
+    "name": "Bill's Maintenance",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "trainerType": "Supporter",
+    "text": "You can play only one Supporter card each turn. When you play this card, put it next to your Active Pokémon. When your turn ends, discard this card. If you have any cards in your hand, shuffle 1 of them into your deck, then draw 3 cards.",
+    "effect": {
+      "type": "neoRule",
+      "rule": "ex14:71:trainer"
+    },
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "supporter"
+      ],
+      "synergy": [
+        "draw"
+      ],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": [],
+      "conditionalAttackEnergyTypes": [],
+      "conditionalTypes": [],
+      "requiresEnergyCards": [],
+      "requiresTools": [],
+      "physicalDeckEnergyPayoffs": [],
+      "triggerDependencies": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop5-7",
+    "setId": "pop5",
+    "number": "7",
+    "name": "Rare Candy",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "trainerType": "Item",
+    "attacks": [],
+    "text": "Choose 1 of your Basic Pokémon in play. If you have a Stage 1 or Stage 2 card that evolves from that Pokémon in your hand, put that card on the Basic Pokémon. (This counts as evolving that Pokémon.)",
+    "effect": {
+      "type": "neoRule",
+      "rule": "ex9:trainer:83"
+    },
+    "deckMeta": {
+      "roles": [
+        "item"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "requiredStages": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop5-8",
+    "setId": "pop5",
+    "number": "8",
+    "name": "Boost Energy",
+    "kind": "energy",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "subtype": "Colorless",
+    "types": [
+      "Colorless"
+    ],
+    "specialEnergy": true,
+    "basicEnergy": false,
+    "effect": {
+      "type": "specialEnergy",
+      "provides": {
+        "Colorless": 3
+      }
+    },
+    "text": "Boost Energy can be attached only to an Evolved Pokémon. Discard Boost Energy at the end of the turn it was attached. Boost Energy provides ColorlessColorlessColorless Energy. The Pokémon Boost Energy is attached to can't retreat. If the Pokémon Boost Energy is attached to isn't an Evolved Pokémon, discard Boost Energy.",
+    "deckMeta": {
+      "roles": [
+        "energy",
+        "stall"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "requiredStages": [
+        "Stage 1",
+        "Stage 2"
+      ],
+      "preferredEnergyTypes": [],
+      "synergy": [
+        "stall"
+      ]
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop5-9",
+    "setId": "pop5",
+    "number": "9",
+    "name": "δ Rainbow Energy",
+    "kind": "energy",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Uncommon",
+    "specialEnergy": true,
+    "basicEnergy": false,
+    "subtype": "Colorless",
+    "types": [
+      "Colorless"
+    ],
+    "text": "δ Rainbow Energy provides Colorless Energy. While attached to a Pokémon that has δ on its card, δ Rainbow Energy provides every type of Energy but provides only 1 Energy at a time. (Has no effect other than providing Energy.)",
+    "effect": {
+      "type": "specialEnergy",
+      "provides": {
+        "Colorless": 1
+      }
+    },
+    "deckMeta": {
+      "roles": [
+        "delta-rainbow-payoff",
+        "special-energy",
+        "energy"
+      ],
+      "synergy": [
+        "delta-rainbow",
+        "special-energy"
+      ],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "inflicts": [],
+      "payoffs": [],
+      "specialEnergyPayoffs": [],
+      "requiresEnergyCards": [
+        "δ Rainbow Energy"
+      ],
+      "requiredEnergyTypes": [],
+      "holonStadiumPayoff": false,
+      "preferredPartners": [],
+      "alternateFormCardIds": [],
+      "conditionalAttackEnergyTypes": [],
+      "conditionalAttackPayoffs": [],
+      "stages": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop5-10",
+    "setId": "pop5",
+    "number": "10",
+    "name": "Charmander δ",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "hp": 50,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "retreat": 1,
+    "weakness": "Water",
+    "weaknesses": [
+      {
+        "type": "Water",
+        "value": "×2"
+      }
+    ],
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistances": [],
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "pokemonStar": false,
+    "isPokemonStar": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Scratch",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Bite",
+        "cost": "LC",
+        "damage": 20,
+        "damageText": "20",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "attacker",
+        "delta-species"
+      ],
+      "synergy": [
+        "delta-species"
+      ],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deltaSpecies": true
+  },
+  {
+    "id": "pop5-11",
+    "setId": "pop5",
+    "number": "11",
+    "name": "Meowth δ",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "hp": 40,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistances": [],
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "pokemonStar": false,
+    "isPokemonStar": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Feint Attack",
+        "cost": "D",
+        "damage": 0,
+        "damageText": null,
+        "text": "Deal 10 to any opposing Pokémon, ignoring defensive effects.",
+        "effect": {
+          "type": "selectedDamage",
+          "target": "opponentPokemon",
+          "amount": 10,
+          "ignoreWeakness": true,
+          "ignoreResistance": true,
+          "ignoreEffects": true
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "attacker",
+        "delta-species"
+      ],
+      "synergy": [
+        "delta-species"
+      ],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deltaSpecies": true
+  },
+  {
+    "id": "pop5-12",
+    "setId": "pop5",
+    "number": "12",
+    "name": "Pikachu",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "hp": 50,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistances": [],
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "pokemonStar": false,
+    "isPokemonStar": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Lightning Ball",
+        "cost": "L",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Thunderbolt",
+        "cost": "LCC",
+        "damage": 50,
+        "damageText": "50",
+        "text": "Discard all attached Energy.",
+        "effect": {
+          "type": "discardEnergyCard",
+          "target": "self",
+          "amount": "all"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "pop5-13",
+    "setId": "pop5",
+    "number": "13",
+    "name": "Pikachu δ",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "hp": 40,
+    "types": [
+      "Metal"
+    ],
+    "subtype": "Metal",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistances": [],
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "pokemonStar": false,
+    "isPokemonStar": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Electric Punch",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Heavy Metal",
+        "cost": "CC",
+        "damage": 10,
+        "damageText": "10+",
+        "text": "Flip once per attached Metal Energy; +20 per heads.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "pop5:heavyMetal"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "attacker",
+        "delta-species"
+      ],
+      "synergy": [
+        "delta-species"
+      ],
+      "energyTypes": [
+        "Metal"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deltaSpecies": true
+  },
+  {
+    "id": "pop5-14",
+    "setId": "pop5",
+    "number": "14",
+    "name": "Pelipper δ",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Stage 1",
+    "hp": 70,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "retreat": 0,
+    "weakness": "Lightning",
+    "weaknesses": [
+      {
+        "type": "Lightning",
+        "value": "×2"
+      }
+    ],
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistances": [
+      {
+        "type": "Fighting",
+        "value": "-30"
+      }
+    ],
+    "resistanceValue": "-30",
+    "evolvesFrom": "Wingull",
+    "pokemonEx": false,
+    "isEx": false,
+    "pokemonStar": false,
+    "isPokemonStar": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Lightning Wing",
+        "cost": "LCC",
+        "damage": 50,
+        "damageText": "50",
+        "text": "Deal 10 to one of your Benched Pokémon.",
+        "effect": {
+          "type": "benchDamage",
+          "side": "self",
+          "amount": 10
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Mist",
+        "type": "passive",
+        "printedPowerType": "body",
+        "text": "Reduce damage from Stage 2 Pokémon attacks by 30 after matchup.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "pop5:mist"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "attacker",
+        "delta-species"
+      ],
+      "synergy": [
+        "delta-species"
+      ],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deltaSpecies": true
+  },
+  {
+    "id": "pop5-15",
+    "setId": "pop5",
+    "number": "15",
+    "name": "Zangoose δ",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Common",
+    "stage": "Basic",
+    "hp": 70,
+    "types": [
+      "Metal"
+    ],
+    "subtype": "Metal",
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistances": [],
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "pokemonStar": false,
+    "isPokemonStar": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Detect",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Heads: prevent all opposing attack effects and damage next turn.",
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "preventDamage",
+            "target": "self",
+            "duration": "opponentTurn",
+            "preventEffects": true
+          }
+        }
+      },
+      {
+        "name": "Metal Claw",
+        "cost": "MCC",
+        "damage": 40,
+        "damageText": "40",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "attacker",
+        "delta-species"
+      ],
+      "synergy": [
+        "delta-species"
+      ],
+      "energyTypes": [
+        "Metal"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "preferredPartners": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "deltaSpecies": true
+  },
+  {
+    "id": "pop5-16",
+    "name": "Espeon ★",
+    "setId": "pop5",
+    "number": "16",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "printedRules": "You can't have more than 1 Pokémon Star in your deck.",
+    "reprintOf": null,
+    "stage": "Basic",
+    "hp": 70,
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Psychic",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "ancientTrait": null,
+    "megaEvolution": false,
+    "pokemonEX": false,
+    "pokemonEx": false,
+    "isEx": false,
+    "pokemonGX": false,
+    "isPokemonGX": false,
+    "pokemonStar": true,
+    "isPokemonStar": true,
+    "isLevelX": false,
+    "isPokemonSP": false,
+    "baby": false,
+    "prizeCards": 1,
+    "maxDeckCopies": 1,
+    "tags": [
+      "pokemon-star"
+    ],
+    "attacks": [
+      {
+        "name": "Psychic Boom",
+        "cost": "PPC",
+        "damage": 30,
+        "damageText": "30+",
+        "text": "Add 10 per Energy attached to the Defending Pokémon.",
+        "effect": {
+          "type": "energyDamage",
+          "source": "opponent",
+          "amount": 10
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Purple Ray",
+        "text": "When benched from hand, you may Confuse both Active Pokémon.",
+        "printedPowerType": "power",
+        "type": "triggered",
+        "event": "benched",
+        "fromHandOnly": true,
+        "disabledByStatus": true,
+        "effect": {
+          "type": "neoRule",
+          "rule": "pop5:purpleRay"
+        }
+      }
+    ],
+    "deckMeta": {
+      "roles": [
+        "attacker"
+      ],
+      "synergy": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredPartners": []
+    }
+  },
+  {
+    "id": "pop5-17",
+    "name": "Umbreon ★",
+    "setId": "pop5",
+    "number": "17",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Rare",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "printedRules": "You can't have more than 1 Pokémon Star in your deck.",
+    "reprintOf": null,
+    "stage": "Basic",
+    "hp": 70,
+    "types": [
+      "Darkness"
+    ],
+    "subtype": "Darkness",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "resistances": [
+      {
+        "type": "Psychic",
+        "value": "-30"
+      }
+    ],
+    "ancientTrait": null,
+    "megaEvolution": false,
+    "pokemonEX": false,
+    "pokemonEx": false,
+    "isEx": false,
+    "pokemonGX": false,
+    "isPokemonGX": false,
+    "pokemonStar": true,
+    "isPokemonStar": true,
+    "isLevelX": false,
+    "isPokemonSP": false,
+    "baby": false,
+    "prizeCards": 1,
+    "maxDeckCopies": 1,
+    "tags": [
+      "pokemon-star"
+    ],
+    "attacks": [
+      {
+        "name": "Feint Attack",
+        "cost": "DD",
+        "damage": 0,
+        "damageText": null,
+        "text": "Choose 1 of your opponent's Pokémon. This attack does 30 damage to that Pokémon. This attack's damage isn't affected by Weakness, Resistance, Poké-Powers, Poké-Bodies, or any other effects on that Pokémon.",
+        "gxAttack": false,
+        "effect": {
+          "type": "selectedDamage",
+          "target": "opponentPokemon",
+          "amount": 30,
+          "ignoreWeakness": true,
+          "ignoreResistance": true,
+          "ignoreEffects": true
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Dark Ray",
+        "text": "Once during your turn, when you put Umbreon Star from your hand onto your Bench, you may choose 1 card from your opponent's hand without looking and discard it.",
+        "printedPowerType": "power",
+        "effect": {
+          "type": "neoRule",
+          "rule": "cel25c:darkRay"
+        },
+        "type": "triggered",
+        "event": "benched",
+        "fromHandOnly": true,
+        "disabledByStatus": true
+      }
+    ],
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Darkness"
+      ],
+      "preferredPartners": []
+    }
+  }
+]

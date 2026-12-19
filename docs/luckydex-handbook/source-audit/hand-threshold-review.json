@@ -1,0 +1,209 @@
+[
+  {
+    "format": "classic",
+    "id": "ex5-32",
+    "name": "Corsola",
+    "effect": "Coral Glow",
+    "text": "Draw a number of cards up to the number of your opponent's Basic Pokémon in play. (You can't have more than 10 cards in your hand in this way.)",
+    "threshold": 10,
+    "status": "REVIEW: draw target or condition; not automatically a bug"
+  },
+  {
+    "format": "classic",
+    "id": "sm8-91",
+    "name": "Unown",
+    "effect": "HAND",
+    "text": "Once during your turn (before your attack), if this Pokémon is your Active Pokémon, and if you have 35 or more cards in your hand, you may use this Ability. If you do, you win this game.",
+    "threshold": 35,
+    "status": "REVIEW: draw target or condition; not automatically a bug"
+  },
+  {
+    "format": "classic",
+    "id": "sm9-120",
+    "name": "Eevee & Snorlax-GX",
+    "effect": "Megaton Friends-GX",
+    "text": "If this Pokémon has at least 1 extra Energy attached to it (in addition to this attack's cost), draw cards until you have 10 cards in your hand. (You can't use more than 1 GX attack in a game.)",
+    "threshold": 10,
+    "status": "REVIEW: draw target or condition; not automatically a bug"
+  },
+  {
+    "format": "classic",
+    "id": "sm9-171",
+    "name": "Eevee & Snorlax-GX",
+    "effect": "Megaton Friends-GX",
+    "text": "If this Pokémon has at least 1 extra Energy attached to it (in addition to this attack's cost), draw cards until you have 10 cards in your hand. (You can't use more than 1 GX attack in a game.)",
+    "threshold": 10,
+    "status": "REVIEW: draw target or condition; not automatically a bug"
+  },
+  {
+    "format": "classic",
+    "id": "sm9-191",
+    "name": "Eevee & Snorlax-GX",
+    "effect": "Megaton Friends-GX",
+    "text": "If this Pokémon has at least 1 extra Energy attached to it (in addition to this attack's cost), draw cards until you have 10 cards in your hand. (You can't use more than 1 GX attack in a game.)",
+    "threshold": 10,
+    "status": "REVIEW: draw target or condition; not automatically a bug"
+  },
+  {
+    "format": "classic",
+    "id": "sm11-152",
+    "name": "Dragonite-GX",
+    "effect": "Mach Delivery-GX",
+    "text": "You may discard any number of cards from your hand until you have 9 or fewer. Draw cards until you have 10 cards in your hand. (You can't use more than 1 GX attack in a game.)",
+    "threshold": 10,
+    "status": "REVIEW: draw target or condition; not automatically a bug"
+  },
+  {
+    "format": "classic",
+    "id": "sm11-229",
+    "name": "Dragonite-GX",
+    "effect": "Mach Delivery-GX",
+    "text": "You may discard any number of cards from your hand until you have 9 or fewer. Draw cards until you have 10 cards in your hand. (You can't use more than 1 GX attack in a game.)",
+    "threshold": 10,
+    "status": "REVIEW: draw target or condition; not automatically a bug"
+  },
+  {
+    "format": "classic",
+    "id": "sm11-248",
+    "name": "Dragonite-GX",
+    "effect": "Mach Delivery-GX",
+    "text": "You may discard any number of cards from your hand until you have 9 or fewer. Draw cards until you have 10 cards in your hand. (You can't use more than 1 GX attack in a game.)",
+    "threshold": 10,
+    "status": "REVIEW: draw target or condition; not automatically a bug"
+  },
+  {
+    "format": "classic",
+    "id": "sv9-142",
+    "name": "Billy & O'Nare",
+    "effect": "text",
+    "text": "Draw 2 cards. Then, if you have 10 or more cards in your hand, draw 2 more cards.",
+    "threshold": 10,
+    "status": "REVIEW: draw target or condition; not automatically a bug"
+  },
+  {
+    "format": "classic",
+    "id": "me55-108",
+    "name": "Gholdengo",
+    "effect": "Celebration",
+    "text": "if you have exactly 30 cards in your hand, take 2 Prize cards. If you do, shuffle your hand into your deck.",
+    "threshold": 30,
+    "status": "REVIEW: draw target or condition; not automatically a bug"
+  },
+  {
+    "format": "classic",
+    "id": "me55-142",
+    "name": "Gholdengo",
+    "effect": "Celebration",
+    "text": "if you have exactly 30 cards in your hand, take 2 Prize cards. If you do, shuffle your hand into your deck.",
+    "threshold": 30,
+    "status": "REVIEW: draw target or condition; not automatically a bug"
+  },
+  {
+    "format": "classic",
+    "id": "me6-47",
+    "name": "Mega Golurk ex",
+    "effect": "Restricted Activation",
+    "text": "This Pokémon can't use attacks unless you have 10 or more cards in your hand. (LuckyDex Classic: 8 cards instead of 10.)",
+    "threshold": 10,
+    "status": "REVIEW: draw target or condition; not automatically a bug"
+  },
+  {
+    "format": "classic",
+    "id": "me6-122",
+    "name": "Mega Golurk ex",
+    "effect": "Restricted Activation",
+    "text": "This Pokémon can't use attacks unless you have 10 or more cards in your hand. (LuckyDex Classic: 8 cards instead of 10.)",
+    "threshold": 10,
+    "status": "REVIEW: draw target or condition; not automatically a bug"
+  },
+  {
+    "format": "classic",
+    "id": "me6-137",
+    "name": "Mega Golurk ex",
+    "effect": "Restricted Activation",
+    "text": "This Pokémon can't use attacks unless you have 10 or more cards in your hand. (LuckyDex Classic: 8 cards instead of 10.)",
+    "threshold": 10,
+    "status": "REVIEW: draw target or condition; not automatically a bug"
+  },
+  {
+    "format": "classic",
+    "id": "smp-SM169",
+    "name": "Eevee & Snorlax-GX",
+    "effect": "Megaton Friends-GX",
+    "text": "If this Pokémon has at least 1 extra Energy attached to it (in addition to this attack's cost), draw cards until you have 10 cards in your hand. (You can't use more than 1 GX attack in a game.)",
+    "threshold": 10,
+    "status": "REVIEW: draw target or condition; not automatically a bug"
+  },
+  {
+    "format": "classic",
+    "id": "swshp-SWSH215",
+    "name": "Morpeko V-UNION",
+    "effect": "All You Can Eat",
+    "text": "Draw cards until you have 10 cards in your hand.",
+    "threshold": 10,
+    "status": "REVIEW: draw target or condition; not automatically a bug"
+  },
+  {
+    "format": "classic",
+    "id": "swshp-SWSH216",
+    "name": "Morpeko V-UNION",
+    "effect": "All You Can Eat",
+    "text": "Draw cards until you have 10 cards in your hand.",
+    "threshold": 10,
+    "status": "REVIEW: draw target or condition; not automatically a bug"
+  },
+  {
+    "format": "classic",
+    "id": "swshp-SWSH217",
+    "name": "Morpeko V-UNION",
+    "effect": "All You Can Eat",
+    "text": "Draw cards until you have 10 cards in your hand.",
+    "threshold": 10,
+    "status": "REVIEW: draw target or condition; not automatically a bug"
+  },
+  {
+    "format": "classic",
+    "id": "swshp-SWSH218",
+    "name": "Morpeko V-UNION",
+    "effect": "All You Can Eat",
+    "text": "Draw cards until you have 10 cards in your hand.",
+    "threshold": 10,
+    "status": "REVIEW: draw target or condition; not automatically a bug"
+  },
+  {
+    "format": "classic",
+    "id": "swshp-SWSH287",
+    "name": "Morpeko V-UNION",
+    "effect": "All You Can Eat",
+    "text": "Draw cards until you have 10 cards in your hand.",
+    "threshold": 10,
+    "status": "REVIEW: draw target or condition; not automatically a bug"
+  },
+  {
+    "format": "classic",
+    "id": "swshp-SWSH288",
+    "name": "Morpeko V-UNION",
+    "effect": "All You Can Eat",
+    "text": "Draw cards until you have 10 cards in your hand.",
+    "threshold": 10,
+    "status": "REVIEW: draw target or condition; not automatically a bug"
+  },
+  {
+    "format": "classic",
+    "id": "swshp-SWSH289",
+    "name": "Morpeko V-UNION",
+    "effect": "All You Can Eat",
+    "text": "Draw cards until you have 10 cards in your hand.",
+    "threshold": 10,
+    "status": "REVIEW: draw target or condition; not automatically a bug"
+  },
+  {
+    "format": "classic",
+    "id": "swshp-SWSH290",
+    "name": "Morpeko V-UNION",
+    "effect": "All You Can Eat",
+    "text": "Draw cards until you have 10 cards in your hand.",
+    "threshold": 10,
+    "status": "REVIEW: draw target or condition; not automatically a bug"
+  }
+]

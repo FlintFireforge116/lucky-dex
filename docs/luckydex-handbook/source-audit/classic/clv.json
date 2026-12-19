@@ -1,0 +1,1892 @@
+[
+  {
+    "id": "clv-1",
+    "name": "Bulbasaur",
+    "setId": "clv",
+    "number": "1",
+    "kind": "pokemon",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "battleEnabled": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "subtype": "Grass",
+    "types": [
+      "Grass"
+    ],
+    "hp": 40,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Leech Seed",
+        "cost": "GG",
+        "damage": 20,
+        "effect": {
+          "type": "heal",
+          "target": "self",
+          "amount": 10
+        },
+        "text": "Heal 10 damage from this Pokémon."
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "deckEligible": true,
+    "rarity": "Promo",
+    "reprintOf": "base1-44",
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredPartners": []
+    }
+  },
+  {
+    "id": "clv-2",
+    "name": "Ivysaur",
+    "setId": "clv",
+    "number": "2",
+    "kind": "pokemon",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "battleEnabled": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Stage 1",
+    "subtype": "Grass",
+    "types": [
+      "Grass"
+    ],
+    "hp": 60,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Bulbasaur",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Vine Whip",
+        "cost": "GCC",
+        "damage": 30,
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Poisonpowder",
+        "cost": "GGG",
+        "damage": 20,
+        "effect": {
+          "type": "status",
+          "target": "opponentActive",
+          "status": "poison"
+        },
+        "text": "The Defending Pokémon becomes Poisoned."
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "deckEligible": true,
+    "rarity": "Promo",
+    "reprintOf": "base1-30",
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredPartners": []
+    }
+  },
+  {
+    "id": "clv-3",
+    "name": "Venusaur",
+    "setId": "clv",
+    "number": "3",
+    "kind": "pokemon",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "battleEnabled": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Stage 2",
+    "subtype": "Grass",
+    "types": [
+      "Grass"
+    ],
+    "hp": 100,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Ivysaur",
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Solar Beam",
+        "cost": "GGGG",
+        "damage": 60,
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Energy Trans",
+        "type": "activated",
+        "oncePerTurn": false,
+        "disabledByStatus": true,
+        "effect": {
+          "type": "redistributeEnergy",
+          "amount": 1,
+          "allowedEnergyTypes": [
+            "Grass"
+          ]
+        },
+        "text": "During your turn, move Grass Energy between your Pokémon as often as you like. This power is unavailable while Venusaur has a Special Condition."
+      }
+    ],
+    "ability": null,
+    "deckEligible": true,
+    "rarity": "Promo",
+    "reprintOf": "base1-15",
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredPartners": []
+    }
+  },
+  {
+    "id": "clv-4",
+    "setId": "clv",
+    "number": "4",
+    "name": "Paras",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "stage": "Basic",
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "hp": 50,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "pokemonEx": false,
+    "isEx": false,
+    "prizeCards": 1,
+    "attacks": [
+      {
+        "name": "Call for Family",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Search your deck for up to 2 Basic Pokémon and put them onto your Bench. Shuffle your deck afterward.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex6:72:0"
+        }
+      },
+      {
+        "name": "Toxic Spore",
+        "cost": "G",
+        "damage": 10,
+        "damageText": "10",
+        "text": "Flip a coin. If heads, the Defending Pokémon is now Poisoned.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "ex6:72:1"
+        }
+      }
+    ],
+    "abilities": [],
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "search",
+        "disruption"
+      ],
+      "inflicts": [
+        "poison"
+      ],
+      "payoffs": [],
+      "energyTypes": [
+        "Grass"
+      ],
+      "stages": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "ex6-72"
+  },
+  {
+    "id": "clv-5",
+    "setId": "clv",
+    "number": "5",
+    "name": "Parasect",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Stage 1",
+    "hp": 80,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": "Paras",
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "+20",
+    "weaknesses": [
+      {
+        "type": "Fire",
+        "value": "+20"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Nutritional Support",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Search your deck for up to 2 Grass Energy cards and attach them to any of your Pokémon in any way you like. Shuffle your deck afterward.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "pl3:38:nutritionalSupport"
+        }
+      },
+      {
+        "name": "Hibernation Spore",
+        "cost": "GGC",
+        "damage": 40,
+        "damageText": "40",
+        "text": "The Defending Pokémon is now Asleep. Flip 2 coins instead of 1 between turns. If either of them is tails, the Defending Pokémon is still Asleep.",
+        "effect": {
+          "type": "neoRule",
+          "rule": "pl3:38:hibernationSpore"
+        }
+      }
+    ],
+    "abilities": [],
+    "isLevelX": false,
+    "isPokemonSP": false,
+    "tags": [],
+    "levelUpFrom": null,
+    "deckMeta": {
+      "roles": [
+        "search",
+        "status",
+        "ramp"
+      ],
+      "synergy": [
+        "search",
+        "status",
+        "ramp"
+      ],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "pl3-38"
+  },
+  {
+    "name": "Scyther",
+    "stage": "Basic",
+    "hp": 70,
+    "retreat": 0,
+    "subtype": "Grass",
+    "types": [
+      "Grass"
+    ],
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Swords Dance",
+        "cost": "G",
+        "damage": 0,
+        "damageText": null,
+        "effect": {
+          "type": "nextAttackBonus",
+          "attackName": "Slash",
+          "amount": 30
+        },
+        "text": "During your next turn, Slash deals 60 damage rather than 30."
+      },
+      {
+        "name": "Slash",
+        "cost": "CCC",
+        "damage": 30,
+        "damageText": null,
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "kind": "pokemon",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "id": "clv-6",
+    "setId": "clv",
+    "number": "6",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "rarity": "Promo",
+    "reprintOf": "base2-10",
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredPartners": []
+    }
+  },
+  {
+    "id": "clv-7",
+    "setId": "clv",
+    "number": "7",
+    "name": "Pinsir",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "teamPlasma": false,
+    "stage": "Basic",
+    "hp": 110,
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fire",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Roof Fling",
+        "cost": "CC",
+        "damage": 0,
+        "damageText": null,
+        "text": "Flip a coin. If heads, put your opponent's Active Pokémon and all cards attached to it into your opponent's hand.",
+        "gxAttack": false,
+        "effect": {
+          "type": "sm1Rule",
+          "rule": "roofFling"
+        }
+      },
+      {
+        "name": "Guillotine",
+        "cost": "GG",
+        "damage": 50,
+        "damageText": "50",
+        "text": "",
+        "gxAttack": false,
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "ancientTrait": null,
+    "prizeCards": 1,
+    "pokemonGX": false,
+    "isPokemonGX": false,
+    "pokemonEX": false,
+    "pokemonEx": false,
+    "megaEvolution": false,
+    "breakEvolution": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "sm1-6"
+  },
+  {
+    "id": "clv-8",
+    "setId": "clv",
+    "number": "8",
+    "name": "Sandshrew",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "stage": "Basic",
+    "hp": 70,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Grass",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Collect",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Draw a card.",
+        "gxAttack": false,
+        "effect": {
+          "type": "draw",
+          "amount": 1
+        }
+      },
+      {
+        "name": "Rolling Tackle",
+        "cost": "FCC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "",
+        "gxAttack": false,
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "ancientTrait": null,
+    "prizeCards": 1,
+    "tagTeam": false,
+    "pokemonGX": false,
+    "isPokemonGX": false,
+    "pokemonEX": false,
+    "pokemonEx": false,
+    "megaEvolution": false,
+    "breakEvolution": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "draw"
+      ],
+      "synergy": [
+        "draw"
+      ],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "preferredEnergyTypes": [
+        "Fighting"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "sm10-83"
+  },
+  {
+    "id": "clv-9",
+    "setId": "clv",
+    "number": "9",
+    "name": "Sandslash",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "stage": "Stage 1",
+    "hp": 110,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "evolvesFrom": "Sandshrew",
+    "retreat": 1,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Grass",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Continuous Scratch",
+        "cost": "C",
+        "damage": 0,
+        "damageText": "30×",
+        "text": "Flip 4 coins. This attack does 30 damage for each heads.",
+        "gxAttack": false,
+        "effect": {
+          "type": "coinDamage",
+          "coins": 4,
+          "amount": 30,
+          "mode": "replace"
+        }
+      },
+      {
+        "name": "Sand Tomb",
+        "cost": "FCC",
+        "damage": 90,
+        "damageText": "90",
+        "text": "The Defending Pokémon can't retreat during your opponent's next turn.",
+        "gxAttack": false,
+        "effect": {
+          "type": "lock",
+          "action": "retreat",
+          "target": "opponentActive",
+          "duration": "opponentTurn"
+        }
+      }
+    ],
+    "abilities": [],
+    "ancientTrait": null,
+    "prizeCards": 1,
+    "tagTeam": false,
+    "pokemonGX": false,
+    "isPokemonGX": false,
+    "pokemonEX": false,
+    "pokemonEx": false,
+    "megaEvolution": false,
+    "breakEvolution": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "preferredEnergyTypes": [
+        "Fighting"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Sandshrew"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "sm10-84"
+  },
+  {
+    "id": "clv-10",
+    "setId": "clv",
+    "number": "10",
+    "name": "Onix",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "stage": "Basic",
+    "hp": 120,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "evolvesFrom": null,
+    "retreat": 4,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Grass",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Land Crush",
+        "cost": "CCCC",
+        "damage": 120,
+        "damageText": "120",
+        "text": "",
+        "gxAttack": false,
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "ancientTrait": null,
+    "prizeCards": 1,
+    "pokemonGX": false,
+    "isPokemonGX": false,
+    "pokemonEX": false,
+    "pokemonEx": false,
+    "megaEvolution": false,
+    "breakEvolution": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "sm8-109"
+  },
+  {
+    "id": "clv-11",
+    "setId": "clv",
+    "number": "11",
+    "name": "Hitmonlee",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "stage": "Basic",
+    "hp": 120,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Psychic",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Low Sweep",
+        "cost": "CC",
+        "damage": 40,
+        "damageText": "40",
+        "text": "",
+        "gxAttack": false,
+        "effect": {
+          "type": "noop"
+        }
+      },
+      {
+        "name": "Coordinated Strike",
+        "cost": "FFC",
+        "damage": 80,
+        "damageText": "80+",
+        "text": "If Hitmonchan is on your Bench, this attack does 80 more damage.",
+        "gxAttack": false,
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 80,
+          "condition": {
+            "type": "pokemonPresent",
+            "side": "self",
+            "zone": "bench",
+            "filter": {
+              "name": "Hitmonchan"
+            }
+          }
+        }
+      }
+    ],
+    "abilities": [],
+    "ancientTrait": null,
+    "prizeCards": 1,
+    "tagTeam": false,
+    "pokemonGX": false,
+    "isPokemonGX": false,
+    "pokemonV": false,
+    "pokemonVMAX": false,
+    "ruleBox": false,
+    "pokemonEX": false,
+    "pokemonEx": false,
+    "megaEvolution": false,
+    "breakEvolution": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "preferredEnergyTypes": [
+        "Fighting"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "swsh1-94"
+  },
+  {
+    "id": "clv-12",
+    "setId": "clv",
+    "number": "12",
+    "name": "Hitmonchan",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "stage": "Basic",
+    "hp": 120,
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Psychic",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Psychic",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Coordinated Beatdown",
+        "cost": "F",
+        "damage": 20,
+        "damageText": "20+",
+        "text": "If Hitmonlee is on your Bench, this attack does 20 more damage.",
+        "gxAttack": false,
+        "effect": {
+          "type": "bonusDamage",
+          "amount": 20,
+          "condition": {
+            "type": "pokemonPresent",
+            "side": "self",
+            "zone": "bench",
+            "filter": {
+              "name": "Hitmonlee"
+            }
+          }
+        }
+      },
+      {
+        "name": "Mach Cross",
+        "cost": "FF",
+        "damage": 60,
+        "damageText": "60",
+        "text": "",
+        "gxAttack": false,
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "ancientTrait": null,
+    "prizeCards": 1,
+    "tagTeam": false,
+    "pokemonGX": false,
+    "isPokemonGX": false,
+    "pokemonV": false,
+    "pokemonVMAX": false,
+    "ruleBox": false,
+    "pokemonEX": false,
+    "pokemonEx": false,
+    "megaEvolution": false,
+    "breakEvolution": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "preferredEnergyTypes": [
+        "Fighting"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "swsh1-95"
+  },
+  {
+    "id": "clv-13",
+    "setId": "clv",
+    "number": "13",
+    "name": "Doduo",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "teamPlasma": false,
+    "stage": "Basic",
+    "hp": 60,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Lightning",
+        "value": "×2"
+      }
+    ],
+    "resistance": "Fighting",
+    "resistanceValue": "-20",
+    "resistances": [
+      {
+        "type": "Fighting",
+        "value": "-20"
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Double Stab",
+        "cost": "C",
+        "damage": 0,
+        "damageText": "10×",
+        "text": "Flip 2 coins. This attack does 10 damage times the number of heads.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 2,
+          "amount": 10,
+          "mode": "replace"
+        }
+      },
+      {
+        "name": "Doduo Delivery",
+        "cost": "CC",
+        "damage": 0,
+        "damageText": null,
+        "text": "Draw 2 cards.",
+        "effect": {
+          "type": "draw",
+          "amount": 2
+        }
+      }
+    ],
+    "abilities": [],
+    "ancientTrait": null,
+    "prizeCards": 1,
+    "pokemonEX": false,
+    "megaEvolution": false,
+    "breakEvolution": false,
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "upgradeInheritance": null,
+    "deckMeta": {
+      "roles": [
+        "draw"
+      ],
+      "synergy": [
+        "draw"
+      ],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "g1-55"
+  },
+  {
+    "id": "clv-14",
+    "setId": "clv",
+    "number": "14",
+    "name": "Dodrio",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Stage 1",
+    "hp": 80,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "evolvesFrom": "Doduo",
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Lightning",
+        "value": "×2"
+      }
+    ],
+    "resistance": "Fighting",
+    "resistanceValue": "-20",
+    "resistances": [
+      {
+        "type": "Fighting",
+        "value": "-20"
+      }
+    ],
+    "attacks": [
+      {
+        "name": "Incessant Peck",
+        "cost": "CC",
+        "damage": 20,
+        "damageText": "20+",
+        "text": "Flip a coin until you get tails. This attack does 20 damage plus 20 more damage for each heads.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": "untilTails",
+          "amount": 20,
+          "mode": "add"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Retreat Aid",
+        "text": "As long as Dodrio is on your Bench, your Active Pokémon's Retreat Cost is ColorlessColorless less.",
+        "type": "passive",
+        "printedPowerType": "body",
+        "disabledByStatus": false,
+        "effect": {
+          "type": "modifier",
+          "stat": "retreatCost",
+          "amount": -2,
+          "scope": "active",
+          "duration": "whileInPlay",
+          "condition": {
+            "type": "selfOnBench"
+          }
+        }
+      }
+    ],
+    "isPokemonSP": false,
+    "isLevelX": false,
+    "tags": [],
+    "legendHalf": false,
+    "legendPair": null,
+    "prizeCards": 1,
+    "deckMeta": {
+      "roles": [
+        "control"
+      ],
+      "synergy": [
+        "control"
+      ],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "preferredPartners": [
+        "Doduo"
+      ],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "hgss3-11"
+  },
+  {
+    "id": "clv-15",
+    "name": "Chansey",
+    "setId": "clv",
+    "number": "15",
+    "kind": "pokemon",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "battleEnabled": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "subtype": "Colorless",
+    "types": [
+      "Colorless"
+    ],
+    "hp": 120,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": "Psychic",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "points": 1,
+    "attacks": [
+      {
+        "name": "Scrunch",
+        "cost": "CC",
+        "damage": 0,
+        "effect": {
+          "type": "coinFlip",
+          "heads": {
+            "type": "preventDamage",
+            "target": "self",
+            "duration": "opponentTurn"
+          }
+        },
+        "text": "Flip a coin. On heads, Chansey takes no attack damage during your opponent’s next turn, although other attack effects still apply."
+      },
+      {
+        "name": "Double-edge",
+        "cost": "CCCC",
+        "damage": 80,
+        "effect": {
+          "type": "selfDamage",
+          "amount": 80
+        },
+        "text": "Chansey also deals 80 damage to itself."
+      }
+    ],
+    "abilities": [],
+    "ability": null,
+    "deckEligible": true,
+    "rarity": "Promo",
+    "reprintOf": "base1-3",
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredPartners": []
+    }
+  },
+  {
+    "id": "clv-16",
+    "setId": "clv",
+    "number": "16",
+    "name": "Snorlax",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "stage": "Basic",
+    "hp": 150,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "evolvesFrom": null,
+    "retreat": 4,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "weaknesses": [
+      {
+        "type": "Fighting",
+        "value": "×2"
+      }
+    ],
+    "resistance": null,
+    "resistanceValue": null,
+    "resistances": [],
+    "attacks": [
+      {
+        "name": "Collect",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "Draw 2 cards.",
+        "gxAttack": false,
+        "effect": {
+          "type": "draw",
+          "amount": 2
+        }
+      },
+      {
+        "name": "Collapse",
+        "cost": "CCC",
+        "damage": 120,
+        "damageText": "120",
+        "text": "This Pokémon is now Asleep.",
+        "gxAttack": false,
+        "effect": {
+          "type": "status",
+          "target": "self",
+          "status": "sleep"
+        }
+      }
+    ],
+    "abilities": [],
+    "ancientTrait": null,
+    "prizeCards": 1,
+    "tagTeam": false,
+    "pokemonGX": false,
+    "isPokemonGX": false,
+    "pokemonV": false,
+    "pokemonVMAX": false,
+    "ruleBox": false,
+    "pokemonEX": false,
+    "pokemonEx": false,
+    "megaEvolution": false,
+    "breakEvolution": false,
+    "isLevelX": false,
+    "deckMeta": {
+      "roles": [
+        "draw"
+      ],
+      "synergy": [
+        "draw"
+      ],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "reprintOf": "swsh2-141"
+  },
+  {
+    "id": "clv-17",
+    "setId": "clv",
+    "number": "17",
+    "name": "Lugia ex",
+    "rarity": "Promo",
+    "source": "tcg",
+    "ancient": false,
+    "future": false,
+    "battleFormat": "classic",
+    "maxDeckCopies": 4,
+    "kind": "pokemon",
+    "stage": "Basic",
+    "hp": 230,
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "evolvesFrom": null,
+    "retreat": 2,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "attacks": [
+      {
+        "name": "Rising Wind",
+        "cost": "CC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "Search your deck for a Basic Energy card and attach it to this Pokémon. Then, shuffle your deck.",
+        "effect": {
+          "type": "sm2Rule",
+          "rule": "amass"
+        }
+      },
+      {
+        "name": "Aero Break",
+        "cost": "CCCC",
+        "damage": 200,
+        "damageText": "200",
+        "text": "This Pokémon also does 30 damage to itself.",
+        "effect": {
+          "type": "selfDamage",
+          "amount": 30
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": true,
+    "pokemonEx": true,
+    "ruleBox": true,
+    "tera": false,
+    "points": 2,
+    "prizeCards": 2,
+    "deckMeta": {
+      "roles": [
+        "energy-acceleration"
+      ],
+      "synergy": [
+        "energy-acceleration"
+      ],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    }
+  },
+  {
+    "id": "clv-18",
+    "setId": "clv",
+    "number": "18",
+    "name": "Bill",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "trainerType": "Supporter",
+    "text": "You can play only one Supporter card each turn. When you play this card, put it next to your Active Pokémon. When your turn ends, discard this card.\nDraw 2 cards.",
+    "printedAbilities": [],
+    "effect": {
+      "type": "draw",
+      "amount": 2
+    },
+    "reprintOf": "hgss1-89"
+  },
+  {
+    "id": "clv-19",
+    "setId": "clv",
+    "number": "19",
+    "name": "Boss's Orders",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "trainerType": "Supporter",
+    "attacks": [],
+    "text": "Switch 1 of your opponent's Benched Pokémon with their Active Pokémon.\nYou may play only 1 Supporter card during your turn.",
+    "effect": {
+      "type": "forceOpponentSwitch",
+      "chooseBy": "attacker"
+    },
+    "aceSpec": false,
+    "reprintOf": "swsh2-154"
+  },
+  {
+    "id": "clv-20",
+    "name": "Computer Search",
+    "setId": "clv",
+    "number": "20",
+    "kind": "trainer",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "battleEnabled": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "trainerType": "Item",
+    "effect": {
+      "type": "sequence",
+      "effects": [
+        {
+          "type": "discardChosenHand",
+          "side": "self",
+          "amount": 2,
+          "required": true
+        },
+        {
+          "type": "searchChosen",
+          "source": "deck",
+          "amount": 1,
+          "filter": {}
+        }
+      ]
+    },
+    "onAttach": null,
+    "expires": null,
+    "deckEligible": true,
+    "text": "Discard 2 other cards from your hand, then search your deck for any 1 card and put it into your hand.",
+    "rarity": "Promo",
+    "reprintOf": "base1-71"
+  },
+  {
+    "id": "clv-21",
+    "setId": "clv",
+    "number": "21",
+    "name": "Poké Ball",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "teamPlasma": false,
+    "trainerType": "Item",
+    "text": "Flip a coin. If heads, search your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.\nYou may play as many Item cards as you like during your turn (before your attack).",
+    "effect": {
+      "type": "coinFlip",
+      "heads": {
+        "type": "searchChosen",
+        "source": "deck",
+        "amount": 1,
+        "filter": {
+          "kind": "pokemon"
+        }
+      }
+    },
+    "aceSpec": false,
+    "maxDeckCopies": 4,
+    "reprintOf": "sm1-125"
+  },
+  {
+    "id": "clv-22",
+    "setId": "clv",
+    "number": "22",
+    "name": "Pokémon Fan Club",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "trainerType": "Supporter",
+    "text": "Search your deck for up to 2 Basic Pokémon, reveal them, and put them into your hand. Then, shuffle your deck.\nYou may play only 1 Supporter card during your turn (before your attack).",
+    "effect": {
+      "type": "searchChosen",
+      "amount": 2,
+      "filter": {
+        "kind": "pokemon",
+        "stage": "Basic"
+      }
+    },
+    "aceSpec": false,
+    "reprintOf": "sm5-133"
+  },
+  {
+    "id": "clv-23",
+    "setId": "clv",
+    "number": "23",
+    "name": "Pokémon Nurse",
+    "rarity": "Promo",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "trainerType": "Supporter",
+    "text": "Heal all damage from 1 of your Pokémon. If you healed any damage in this way, discard all Energy from that Pokémon.",
+    "effect": {
+      "type": "neoRule",
+      "rule": "expedition:pokemonNurse",
+      "clvConditionalPayment": true
+    },
+    "technicalMachine": false,
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "ecard1-145"
+  },
+  {
+    "id": "clv-24",
+    "name": "Professor Oak",
+    "setId": "clv",
+    "number": "24",
+    "kind": "trainer",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "battleEnabled": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "trainerType": "Supporter",
+    "effect": {
+      "type": "sequence",
+      "effects": [
+        {
+          "type": "discardHand",
+          "side": "self",
+          "amount": 999
+        },
+        {
+          "type": "draw",
+          "side": "self",
+          "amount": 7
+        }
+      ]
+    },
+    "onAttach": null,
+    "expires": null,
+    "deckEligible": true,
+    "text": "Discard your hand and draw 7 cards. You may play only 1 Supporter card during your turn.",
+    "rarity": "Promo",
+    "reprintOf": "base1-88"
+  },
+  {
+    "id": "clv-25",
+    "setId": "clv",
+    "number": "25",
+    "name": "Rare Candy",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "teamPlasma": false,
+    "trainerType": "Item",
+    "text": "Choose 1 of your Basic Pokémon in play. If you have a Stage 2 card in your hand that evolves from that Pokémon, put that card onto the Basic Pokémon to evolve it. You can't use this card during your first turn or on a Basic Pokémon that was put into play this turn.\nYou may play as many Item cards as you like during your turn (before your attack).",
+    "effect": {
+      "type": "rareCandy"
+    },
+    "aceSpec": false,
+    "maxDeckCopies": 4,
+    "reprintOf": "sm1-129"
+  },
+  {
+    "id": "clv-26",
+    "setId": "clv",
+    "number": "26",
+    "name": "Rocket's Admin.",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "trainerType": "Supporter",
+    "technicalMachine": false,
+    "attacks": [],
+    "text": "You can play only one Supporter card each turn. When you play this card, put it next to your Active Pokémon. When your turn ends, discard this card. § Each player shuffles his or her hand into his or her deck. Then, each player counts his or her Prize cards left and draws up to that many cards. (You draw your cards first.)",
+    "effect": {
+      "type": "neoRule",
+      "rule": "ex7:trainer:86"
+    },
+    "deckMeta": {
+      "roles": [
+        "draw",
+        "disruption",
+        "rocket",
+        "support"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "energyTypes": [],
+      "stages": [],
+      "requiredTeams": [],
+      "preferredTeams": [],
+      "preferredEnergyTypes": [],
+      "synergy": []
+    },
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "reprintOf": "ex7-86"
+  },
+  {
+    "id": "clv-27",
+    "setId": "clv",
+    "number": "27",
+    "name": "Sun Seed",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "singleStrike": false,
+    "rapidStrike": false,
+    "fusionStrike": false,
+    "trainerType": "Tool",
+    "attacks": [],
+    "text": "The attacks used by the Venusaur this card is attached to do 100 more damage to your opponent’s Active Pokémon (before applying Weakness and Resistance).",
+    "effect": {
+      "type": "modifier",
+      "stat": "attackDamageActiveOnly",
+      "amount": 100,
+      "scope": "self",
+      "duration": "whileInPlay",
+      "filter": {
+        "name": "Venusaur"
+      }
+    },
+    "aceSpec": false
+  },
+  {
+    "id": "clv-28",
+    "setId": "clv",
+    "number": "28",
+    "name": "Super Rod",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "trainerType": "Item",
+    "text": "Shuffle 3 in any combination of Pokémon and basic Energy cards from your discard pile back into your deck.\nYou may play as many Item cards as you like during your turn (before your attack).",
+    "effect": {
+      "type": "neoRule",
+      "rule": "bw3:superRod"
+    },
+    "tags": [],
+    "reprintOf": "bw3-95"
+  },
+  {
+    "id": "clv-29",
+    "name": "Switch",
+    "number": "29",
+    "setId": "clv",
+    "kind": "trainer",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "trainerType": "Item",
+    "effect": {
+      "type": "switch",
+      "side": "self"
+    },
+    "reprintOf": "sv1-194"
+  },
+  {
+    "id": "clv-30",
+    "setId": "clv",
+    "number": "30",
+    "name": "Ultra Ball",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "tags": [],
+    "ultraBeast": false,
+    "teamPlasma": false,
+    "prismStar": false,
+    "maxDeckCopies": 4,
+    "singleStrike": false,
+    "rapidStrike": false,
+    "fusionStrike": false,
+    "trainerType": "Item",
+    "attacks": [],
+    "text": "You can use this card only if you discard 2 other cards from your hand. Search your deck for a Pokémon, reveal it, and put it into your hand. Then, shuffle your deck.\nYou may play any number of Item cards during your turn.",
+    "effect": {
+      "type": "sm7Rule",
+      "rule": "sm10Pay",
+      "amount": 2,
+      "filter": {},
+      "after": {
+        "type": "searchChosen",
+        "amount": 1,
+        "filter": {
+          "kind": "pokemon"
+        }
+      },
+      "trainer": true
+    },
+    "aceSpec": false,
+    "reprintOf": "swsh9-150"
+  },
+  {
+    "id": "clv-31",
+    "setId": "clv",
+    "number": "31",
+    "name": "VS Seeker",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "trainer",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "trainerType": "Item",
+    "text": "Search your discard pile for a Supporter card, show it to your opponent, and put it into your hand.",
+    "effect": {
+      "type": "searchChosen",
+      "source": "discard",
+      "amount": 1,
+      "filter": {
+        "kind": "trainer",
+        "trainerType": "Supporter"
+      },
+      "excludePlayedTrainer": true
+    },
+    "reprintOf": "pl3-140"
+  },
+  {
+    "id": "clv-32",
+    "name": "Double Colorless Energy",
+    "setId": "clv",
+    "number": "32",
+    "kind": "energy",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "battleEnabled": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "subtype": "Colorless",
+    "specialEnergy": true,
+    "deckEligible": true,
+    "effect": {
+      "type": "specialEnergy",
+      "provides": {
+        "Colorless": 2
+      }
+    },
+    "text": "Provides 2 Colorless Energy while attached to a Pokémon. In LuckyDex Classic, this card attaches separately from the once-per-turn Basic Energy Zone placement.",
+    "rarity": "Promo",
+    "reprintOf": "base1-96"
+  },
+  {
+    "id": "clv-33",
+    "name": "Grass Energy",
+    "setId": "clv",
+    "number": "33",
+    "kind": "energy",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "battleEnabled": false,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "subtype": "Grass",
+    "basicEnergy": true,
+    "deckEligible": false,
+    "text": "Provides 1 Grass Energy. LuckyDex Classic supplies Basic Energy through the Energy Zone rather than as deck cards.",
+    "rarity": "Promo",
+    "reprintOf": "base1-99"
+  },
+  {
+    "id": "clv-34",
+    "name": "Fighting Energy",
+    "setId": "clv",
+    "number": "34",
+    "kind": "energy",
+    "battleFormat": "classic",
+    "source": "tcg",
+    "battleEnabled": false,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "subtype": "Fighting",
+    "basicEnergy": true,
+    "deckEligible": false,
+    "text": "Provides 1 Fighting Energy. LuckyDex Classic supplies Basic Energy through the Energy Zone rather than as deck cards.",
+    "rarity": "Promo",
+    "reprintOf": "base1-97"
+  }
+]

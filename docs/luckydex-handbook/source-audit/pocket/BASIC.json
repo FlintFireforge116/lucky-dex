@@ -1,0 +1,15 @@
+[
+  {
+    "id": "BASIC-POKE-BALL",
+    "name": "Poke Ball",
+    "setId": "BASIC",
+    "kind": "trainer",
+    "trainerType": "Item",
+    "battleEnabled": true,
+    "loaner": true,
+    "effect": {
+      "type": "searchRandomBasic",
+      "amount": 1
+    }
+  }
+]

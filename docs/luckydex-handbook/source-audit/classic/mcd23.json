@@ -1,0 +1,1068 @@
+[
+  {
+    "id": "mcd23-1",
+    "name": "Sprigatito",
+    "number": "1",
+    "setId": "mcd23",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "types": [
+      "Grass"
+    ],
+    "subtype": "Grass",
+    "stage": "Basic",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Fire",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Scratch",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "description": "Deal 10 damage.",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      },
+      {
+        "name": "Leafage",
+        "cost": "GC",
+        "damage": 20,
+        "damageText": "20",
+        "description": "Deal 20 damage.",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "prizeCards": 1,
+    "isEx": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Grass"
+      ],
+      "preferredEnergyTypes": [
+        "Grass"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": [],
+      "requiresTools": []
+    }
+  },
+  {
+    "id": "mcd23-2",
+    "name": "Fuecoco",
+    "number": "2",
+    "setId": "mcd23",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "types": [
+      "Fire"
+    ],
+    "subtype": "Fire",
+    "stage": "Basic",
+    "hp": 80,
+    "retreat": 2,
+    "weakness": "Water",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Gnaw",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "description": "Deal 10 damage.",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      },
+      {
+        "name": "Combustion",
+        "cost": "RRC",
+        "damage": 50,
+        "damageText": "50",
+        "description": "Deal 50 damage.",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "prizeCards": 1,
+    "isEx": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fire"
+      ],
+      "preferredEnergyTypes": [
+        "Fire"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": [],
+      "requiresTools": []
+    }
+  },
+  {
+    "id": "mcd23-3",
+    "name": "Quaxly",
+    "number": "3",
+    "setId": "mcd23",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "stage": "Basic",
+    "hp": 70,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Pound",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "description": "Deal 10 damage.",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      },
+      {
+        "name": "Kick",
+        "cost": "WC",
+        "damage": 20,
+        "damageText": "20",
+        "description": "Deal 20 damage.",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "prizeCards": 1,
+    "isEx": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": [],
+      "requiresTools": []
+    }
+  },
+  {
+    "id": "mcd23-4",
+    "name": "Cetoddle",
+    "number": "4",
+    "setId": "mcd23",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "stage": "Basic",
+    "hp": 100,
+    "retreat": 3,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Icicle",
+        "cost": "W",
+        "damage": 10,
+        "damageText": "10",
+        "description": "Deal 10 damage.",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      },
+      {
+        "name": "Sharp Fin",
+        "cost": "WCC",
+        "damage": 60,
+        "damageText": "60",
+        "description": "Deal 60 damage.",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "prizeCards": 1,
+    "isEx": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": [],
+      "requiresTools": []
+    }
+  },
+  {
+    "id": "mcd23-5",
+    "name": "Cetitan",
+    "number": "5",
+    "setId": "mcd23",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "types": [
+      "Water"
+    ],
+    "subtype": "Water",
+    "stage": "Stage 1",
+    "hp": 180,
+    "retreat": 3,
+    "weakness": "Metal",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Cetoddle",
+    "attacks": [
+      {
+        "name": "Hammer In",
+        "cost": "CC",
+        "damage": 50,
+        "damageText": "50",
+        "description": "Deal 50 damage.",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      },
+      {
+        "name": "Sweeping Tackle",
+        "cost": "WCC",
+        "damage": 200,
+        "damageText": "200-",
+        "description": "200 damage minus 20 per damage counter on Cetitan.",
+        "effect": {
+          "type": "selfDamagePenalty",
+          "amount": 2,
+          "mode": "add"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "prizeCards": 1,
+    "isEx": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Water"
+      ],
+      "preferredEnergyTypes": [
+        "Water"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Cetoddle"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "requiresTools": []
+    }
+  },
+  {
+    "id": "mcd23-6",
+    "setId": "mcd23",
+    "number": "6",
+    "name": "Pikachu",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "kind": "pokemon",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "stage": "Basic",
+    "hp": 70,
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "evolvesFrom": null,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "attacks": [
+      {
+        "name": "Growl",
+        "cost": "C",
+        "damage": 0,
+        "damageText": null,
+        "text": "During your opponent's next turn, the Defending Pokémon's attacks do 20 less damage (before applying Weakness and Resistance).",
+        "effect": {
+          "type": "modifier",
+          "stat": "attackDamage",
+          "amount": -20,
+          "scope": "opponentActive",
+          "duration": "opponentTurn"
+        }
+      },
+      {
+        "name": "Pika Bolt",
+        "cost": "LC",
+        "damage": 30,
+        "damageText": "30",
+        "text": "",
+        "effect": {
+          "type": "noop"
+        }
+      }
+    ],
+    "abilities": [],
+    "isEx": false,
+    "pokemonEx": false,
+    "ruleBox": false,
+    "tera": false,
+    "points": 1,
+    "prizeCards": 1,
+    "maxDeckCopies": 4,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": []
+    }
+  },
+  {
+    "id": "mcd23-7",
+    "name": "Pawmi",
+    "number": "7",
+    "setId": "mcd23",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "stage": "Basic",
+    "hp": 60,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Light Punch",
+        "cost": "C",
+        "damage": 10,
+        "damageText": "10",
+        "description": "Deal 10 damage.",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      },
+      {
+        "name": "Zap Kick",
+        "cost": "LC",
+        "damage": 20,
+        "damageText": "20",
+        "description": "Deal 20 damage.",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "prizeCards": 1,
+    "isEx": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": [],
+      "requiresTools": []
+    }
+  },
+  {
+    "id": "mcd23-8",
+    "name": "Kilowattrel",
+    "number": "8",
+    "setId": "mcd23",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "types": [
+      "Lightning"
+    ],
+    "subtype": "Lightning",
+    "stage": "Stage 1",
+    "hp": 120,
+    "retreat": 1,
+    "weakness": "Lightning",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Wattrel",
+    "attacks": [
+      {
+        "name": "Skill Dive",
+        "cost": "CC",
+        "damage": 0,
+        "damageText": "",
+        "description": "Deal 50 damage to one opposing Pokémon.",
+        "effect": {
+          "type": "selectedDamage",
+          "target": "opponentPokemon",
+          "amount": 50
+        }
+      },
+      {
+        "name": "Thunder Blast",
+        "cost": "LCC",
+        "damage": 140,
+        "damageText": "140",
+        "description": "140 damage and discard an attached Lightning Energy.",
+        "effect": {
+          "type": "discardEnergyCard",
+          "target": "self",
+          "amount": 1,
+          "energyType": "Lightning"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "prizeCards": 1,
+    "isEx": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Lightning"
+      ],
+      "preferredEnergyTypes": [
+        "Lightning"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Wattrel"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "requiresTools": []
+    }
+  },
+  {
+    "id": "mcd23-9",
+    "name": "Flittle",
+    "number": "9",
+    "setId": "mcd23",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "stage": "Basic",
+    "hp": 30,
+    "retreat": 0,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Ram",
+        "cost": "P",
+        "damage": 10,
+        "damageText": "10",
+        "description": "Deal 10 damage.",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "prizeCards": 1,
+    "isEx": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": [],
+      "requiresTools": []
+    }
+  },
+  {
+    "id": "mcd23-10",
+    "name": "Sandaconda",
+    "number": "10",
+    "setId": "mcd23",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "stage": "Stage 1",
+    "hp": 140,
+    "retreat": 3,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Silicobra",
+    "attacks": [
+      {
+        "name": "Skull Bash",
+        "cost": "FFC",
+        "damage": 120,
+        "damageText": "120",
+        "description": "Deal 120 damage.",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      },
+      {
+        "name": "Sandstorm Spray",
+        "cost": "FFFC",
+        "damage": 0,
+        "damageText": "",
+        "description": "Discard two Energy from Sandaconda, then shuffle the opponent’s Active and attachments into deck.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "sv1:sandstormSpray"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "prizeCards": 1,
+    "isEx": false,
+    "deckMeta": {
+      "roles": [
+        "disruption"
+      ],
+      "synergy": [
+        "disruption"
+      ],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "preferredEnergyTypes": [
+        "Fighting"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Silicobra"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "requiresTools": []
+    }
+  },
+  {
+    "id": "mcd23-11",
+    "name": "Klawf",
+    "number": "11",
+    "setId": "mcd23",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "types": [
+      "Fighting"
+    ],
+    "subtype": "Fighting",
+    "stage": "Basic",
+    "hp": 130,
+    "retreat": 3,
+    "weakness": "Grass",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Vise Grip",
+        "cost": "FF",
+        "damage": 50,
+        "damageText": "50",
+        "description": "Deal 50 damage.",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      },
+      {
+        "name": "Adrenaline Hammer",
+        "cost": "FFF",
+        "damage": 130,
+        "damageText": "130",
+        "description": "130 damage; Klawf becomes Confused.",
+        "effect": {
+          "type": "status",
+          "target": "self",
+          "status": "confusion"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "prizeCards": 1,
+    "isEx": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Fighting"
+      ],
+      "preferredEnergyTypes": [
+        "Fighting"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": [],
+      "requiresTools": []
+    }
+  },
+  {
+    "id": "mcd23-12",
+    "name": "Blissey",
+    "number": "12",
+    "setId": "mcd23",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "stage": "Stage 1",
+    "hp": 150,
+    "retreat": 2,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": "Chansey",
+    "attacks": [
+      {
+        "name": "Happy Cyclone",
+        "cost": "CCC",
+        "damage": 150,
+        "damageText": "150",
+        "description": "150 damage; move all Energy from Blissey to a Benched Pokémon.",
+        "effect": {
+          "type": "lentalRule",
+          "rule": "sv1:happyCyclone"
+        }
+      }
+    ],
+    "abilities": [
+      {
+        "name": "Busybody Nurse",
+        "type": "activated",
+        "oncePerTurn": true,
+        "effect": {
+          "type": "removeStatus",
+          "target": "selfActive"
+        }
+      }
+    ],
+    "points": 1,
+    "prizeCards": 1,
+    "isEx": false,
+    "deckMeta": {
+      "roles": [
+        "energy"
+      ],
+      "synergy": [
+        "energy"
+      ],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Chansey"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "requiresTools": []
+    }
+  },
+  {
+    "id": "mcd23-13",
+    "name": "Tandemaus",
+    "number": "13",
+    "setId": "mcd23",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "stage": "Basic",
+    "hp": 40,
+    "retreat": 1,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Double Hit",
+        "cost": "CC",
+        "damage": 30,
+        "damageText": "30×",
+        "description": "Flip coins for damage in multiples of 30.",
+        "effect": {
+          "type": "coinDamage",
+          "coins": 2,
+          "amount": 30,
+          "mode": "replace"
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "prizeCards": 1,
+    "isEx": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": [],
+      "requiresTools": []
+    }
+  },
+  {
+    "id": "mcd23-14",
+    "name": "Cyclizar",
+    "number": "14",
+    "setId": "mcd23",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "types": [
+      "Colorless"
+    ],
+    "subtype": "Colorless",
+    "stage": "Basic",
+    "hp": 110,
+    "retreat": 0,
+    "weakness": "Fighting",
+    "weaknessValue": "×2",
+    "resistance": null,
+    "resistanceValue": null,
+    "evolvesFrom": null,
+    "attacks": [
+      {
+        "name": "Touring",
+        "cost": "C",
+        "damage": 0,
+        "damageText": "",
+        "description": "Draw two cards.",
+        "effect": {
+          "type": "draw",
+          "side": "self",
+          "amount": 2
+        }
+      },
+      {
+        "name": "Speed Attack",
+        "cost": "CCC",
+        "damage": 100,
+        "damageText": "100",
+        "description": "Deal 100 damage.",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "prizeCards": 1,
+    "isEx": false,
+    "deckMeta": {
+      "roles": [
+        "draw"
+      ],
+      "synergy": [
+        "draw"
+      ],
+      "energyTypes": [],
+      "preferredEnergyTypes": [],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [],
+      "inflicts": [],
+      "payoffs": [],
+      "requiresTools": []
+    }
+  },
+  {
+    "id": "mcd23-15",
+    "name": "Kirlia",
+    "number": "15",
+    "setId": "mcd23",
+    "kind": "pokemon",
+    "source": "tcg",
+    "battleFormat": "classic",
+    "rarity": "Promo",
+    "battleEnabled": true,
+    "deckEligible": true,
+    "support": {
+      "status": "FULL",
+      "reasons": []
+    },
+    "types": [
+      "Psychic"
+    ],
+    "subtype": "Psychic",
+    "stage": "Stage 1",
+    "hp": 90,
+    "retreat": 1,
+    "weakness": "Darkness",
+    "weaknessValue": "×2",
+    "resistance": "Fighting",
+    "resistanceValue": "-30",
+    "evolvesFrom": "Ralts",
+    "attacks": [
+      {
+        "name": "Magical Shot",
+        "cost": "PC",
+        "damage": 30,
+        "damageText": "30",
+        "description": "Deal 30 damage.",
+        "effect": {
+          "type": "noop"
+        },
+        "text": ""
+      },
+      {
+        "name": "Psychic",
+        "cost": "PPC",
+        "damage": 60,
+        "damageText": "60+",
+        "description": "Damage varies with the described Energy or board condition.",
+        "effect": {
+          "type": "energyDamage",
+          "source": "opponent",
+          "amount": 20
+        }
+      }
+    ],
+    "abilities": [],
+    "points": 1,
+    "prizeCards": 1,
+    "isEx": false,
+    "deckMeta": {
+      "roles": [],
+      "synergy": [],
+      "energyTypes": [
+        "Psychic"
+      ],
+      "preferredEnergyTypes": [
+        "Psychic"
+      ],
+      "conditionalAttackEnergyTypes": [],
+      "preferredPartners": [
+        "Ralts"
+      ],
+      "inflicts": [],
+      "payoffs": [],
+      "requiresTools": []
+    }
+  }
+]
