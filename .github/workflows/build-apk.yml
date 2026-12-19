@@ -42,6 +42,9 @@ jobs:
       - name: Verify pack card actions and CPU turn recovery
         run: node --test source/tests/v08214lg-pack-card-cpu-recovery.test.cjs source/tests/v08214hz-post-pack-deck.test.cjs
 
+      - name: Verify ticket pull card menu compatibility
+        run: node --test --test-name-pattern="post-pack card menu" source/tests/v08214it-ticket-pull-targets.test.cjs
+
       - name: Verify final Pokémon Island print registry and artwork
         run: node --test source/tests/v08214jo-snap99-final-prints.test.cjs
 
