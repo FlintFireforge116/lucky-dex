@@ -1769,7 +1769,7 @@ async function renderSealedPack(){
 }
 
 
-async function openCardModal(card){
+async function openCardModal(card,options={}){
   if(!card)return;
   const stored=state.cards[card.id]||card,identityV0533=window.LuckyDexCardArtIdentityV0533,merged={...stored,...card};
   const candidates=[card.image,stored.image].filter(Boolean);let base=candidates.find(value=>!identityV0533||identityV0533.isTrusted(merged,value))||'';
@@ -1783,7 +1783,7 @@ async function openCardModal(card){
   }
   const live={...stored,...card,...merged,image:base||''},img=document.getElementById('cardDialogImage');img.onerror=null;img.removeAttribute('src');img.parentElement.classList.toggle('broken',!base);img.dataset.cardBase=normalizeCardBase(base);img.dataset.cardId=live.id||'';img.dataset.fallbackStep='0';img.dataset.altTried='0';img.dataset.pocketFallback='0';img.dataset.physicalFallback='0';img._luckyCard=live;if(base)img.src=cardImage(base,'high','webp');img.onerror=()=>cardImageFallback(img);
   document.getElementById('cardDialogName').textContent=live.name||'Card';document.getElementById('cardDialogMeta').textContent=[cardDisplayRarityV03515(live),humanCardText(cardSetName(live),'Unknown set')].filter(Boolean).join(' · ');
-  const badges=[];if(stored.count)badges.push(`Owned ×${stored.count}`);if(live.localId)badges.push(`#${live.localId}`);if(live._foil)badges.push(live._foil);const classified=cardClassify(live);const t=classified.tier;if(t>=3)badges.push(cardRarityLabel(live));document.getElementById('cardDialogBadges').innerHTML=badges.map(x=>`<span>${escapeHtml(x)}</span>`).join('');window.LuckyDexWishlistUI?.setCard(live);document.getElementById('cardDialog').showModal();
+  const badges=[];if(stored.count)badges.push(`Owned ×${stored.count}`);if(live.localId)badges.push(`#${live.localId}`);if(live._foil)badges.push(live._foil);const classified=cardClassify(live);const t=classified.tier;if(t>=3)badges.push(cardRarityLabel(live));document.getElementById('cardDialogBadges').innerHTML=badges.map(x=>`<span>${escapeHtml(x)}</span>`).join('');window.LuckyDexWishlistUI?.setCard(live);wirePackCardDeckV1214lg(card,options.pullPack);document.getElementById('cardDialog').showModal();
 }
 
 /* Back handling + startup wiring */
@@ -2128,7 +2128,7 @@ renderCollection=function(){const grid=document.getElementById('collectionGrid')
    the frozen starter, Wild Search/Expedition stalls and permanent Loading sets.
 */
 window.__LUCKYDEX_BUILD='0.69.1214';
-window.__LUCKYDEX_PATCH='lf';
+window.__LUCKYDEX_PATCH='lg';
 window.addEventListener('error',event=>{
   try{localStorage.setItem('luckyDexLastRuntimeError',JSON.stringify({build:window.__LUCKYDEX_BUILD+(window.__LUCKYDEX_PATCH||''),message:String(event?.message||'Unknown error'),source:String(event?.filename||''),line:Number(event?.lineno||0),at:Date.now()}));}catch(_){ }
 });

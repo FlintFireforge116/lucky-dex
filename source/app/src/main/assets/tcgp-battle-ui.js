@@ -2052,7 +2052,9 @@
   }
   function maybeCpu(resumeCount=0){
     if(!cpuOwnsNextAction()||cpuPending||battlePresentationBusy||battleOverlay==='evaluation')return;
-    cpuActions=Number.isInteger(resumeCount)?resumeCount:0;cpuPending=true;renderBattle();clearTimeout(cpuTimer);cpuTimer=setTimeout(cpuStep,480);
+    cpuActions=Number.isInteger(resumeCount)?resumeCount:0;cpuPending=true;
+    try{renderBattle();clearTimeout(cpuTimer);cpuTimer=setTimeout(cpuStep,480);}
+    catch(error){pauseCpuAfterFailure(currentBattle,error,'schedule');}
   }
   // A failed AI search must not maroon an otherwise legal match on CPU TURN.
   // The fallback only uses actions legal in the *actual* position; the search
@@ -2072,7 +2074,44 @@
     }
     return legal[0];
   }
+  // The worker has its own deadline, but the entire session promise also
+  // needs a bound (including startup/adapter failure). Keep the normal AI
+  // tier on fallback and never apply a late proposal.
+  async function boundedCpuProposal(session,battle,worker,count){
+    let deadline;
+    try{return await Promise.race([
+      session.chooseAsync(battle,core.legalActions(battle,'opponent'),count,worker.search),
+      new Promise(resolve=>{deadline=setTimeout(()=>{try{worker.close();}catch(_){}console.warn('[TCGP Battle] CPU planner deadline; using live policy');resolve(null);},25000);})
+    ]);}finally{clearTimeout(deadline);}
+  }
+  // Rendering, performance hooks and delayed callbacks lie outside the
+  // engine action's rollback boundary. The action may already be committed:
+  // unlock the controller and offer Resume CPU rather than replaying it.
+  function pauseCpuAfterFailure(battle,error,stage){
+    if(currentBattle!==battle||screen!=='battle')return;
+    console.error('[TCGP Battle] CPU turn interrupted ('+stage+')',error);
+    clearTimeout(cpuTimer);cpuTimer=null;cpuPending=false;battlePrizePresentationHeld=false;
+    try{finishBattlePresentation(false);}catch(_){battlePresentationBusy=false;}
+    const message=cpuOwnsNextAction()?'CPU interrupted · tap Resume CPU':'Battle interrupted · check the board';
+    try{setBattleEvent(message,'opponent');}catch(_){}
+    try{if(currentBattle?.phase==='finished')finishBattle();else renderBattle();}
+    catch(renderError){
+      console.error('[TCGP Battle] CPU recovery render failed',renderError);
+      // Preserve the previous board and provide a retry even if repainting
+      // fails. The delegated handler still consults the actual legal state.
+      const controls=el('tcgpBattleContent')?.querySelector('.tcgp-live-mid-controls');
+      if(cpuOwnsNextAction()&&controls&&!controls.querySelector('[data-tcgp-action="resume-cpu"]')){
+        const button=root.document.createElement('button');button.type='button';button.className='tcgp-live-end-turn';button.dataset.tcgpAction='resume-cpu';button.textContent='RESUME CPU';controls.appendChild(button);
+      }
+      toast(message);
+    }
+  }
   async function cpuStep(){
+    const battle=currentBattle;
+    try{await cpuStepBody();}
+    catch(error){pauseCpuAfterFailure(battle,error,'step');}
+  }
+  async function cpuStepBody(){
     if(battleOverlay==='evaluation'){cpuPending=false;return;}
     if(!currentBattle||!cpuOwnsNextAction()){cpuPending=false;renderBattle();return;}
     let chosen=null,anchors=null,before=currentBattle.log.length;const started=Date.now();
@@ -2085,8 +2124,9 @@
       // No synchronous tactical search on a failed worker. The normal policy
       // retains its own loop guard and legal menu validation on the UI thread.
       const perf=root?.LuckyDexPerformance,measurement=perf?.begin('cpu:'+tacticalTier);
-      try{if(worker)proposal=await session.chooseAsync(battle,core.legalActions(battle,'opponent'),count,worker.search);}catch(_){/* Use selected legacy tier. */}finally{perf?.end(measurement);}
-      if(currentBattle!==battle||plannerSession!==session||plannerWorker!==worker||screen!=='battle')return;
+      try{if(worker)proposal=await boundedCpuProposal(session,battle,worker,count);}catch(_){/* Use selected legacy tier. */}finally{perf?.end(measurement);}
+      if(currentBattle!==battle||screen!=='battle')return;
+      if(plannerSession!==session||plannerWorker!==worker){cpuPending=false;renderBattle();maybeCpu(count);return;}
       if(battle.turnNumber!==turn||battle.phase!==phase||battle.log.length!==before||cpuActions!==count||!cpuOwnsNextAction()||battleOverlay==='evaluation'){cpuPending=false;renderBattle();if(battleOverlay!=='evaluation')maybeCpu();return;}
       policy=(_state,legal)=>root.LuckyDexTCGPBattlePlanning.mapLiveRoot(proposal,legal);
       Object.defineProperties(policy,{tacticalDifficulty:{value:tacticalTier},tacticalViewer:{value:'opponent'}});
@@ -2121,11 +2161,16 @@
     saveBattleAction();recordTournamentTerminal();
     cpuActions+=1;const added=currentBattle.log.slice(before);setBattleEvent(eventForAction(chosen,'opponent',before),'opponent',chosen,added);
     const finished=currentBattle?.phase==='finished',again=!finished&&cpuOwnsNextAction();cpuPending=again;battlePrizePresentationHeld=shouldHoldPrizePresentation(currentBattle,added);renderBattle();
+    const resolvedBattle=currentBattle;let continued=false;
     const continueCpu=()=>{
-      releasePrizePresentation();
-      if(openEvaluationFromLogs(added))return;
-      if(currentBattle?.phase==='finished'){cpuPending=false;finishBattle();return;}
-      if(again){clearTimeout(cpuTimer);cpuTimer=setTimeout(cpuStep,cpuRemainingDwellMs(chosen,added,Date.now()-started));}
+      if(continued||currentBattle!==resolvedBattle||screen!=='battle')return;
+      continued=true;
+      try{
+        releasePrizePresentation();
+        if(openEvaluationFromLogs(added))return;
+        if(currentBattle?.phase==='finished'){cpuPending=false;finishBattle();return;}
+        if(again&&cpuOwnsNextAction()){clearTimeout(cpuTimer);cpuTimer=setTimeout(cpuStep,cpuRemainingDwellMs(chosen,added,Date.now()-started));}
+      }catch(error){pauseCpuAfterFailure(resolvedBattle,error,'presentation');}
     };
     try{playBattlePresentation(chosen,'opponent',anchors,added,continueCpu);}
     catch(error){console.warn('[TCGP Battle] CPU presentation failed; continuing turn',error);finishBattlePresentation(false);continueCpu();}

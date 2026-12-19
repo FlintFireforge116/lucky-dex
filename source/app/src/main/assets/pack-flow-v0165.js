@@ -1162,19 +1162,22 @@ function packSummaryLabelV03515(card,set){
 
 // A completed pack can seed a NEW owned Classic draft; never mutate a saved deck here.
 function packDeckChoicesV1214hz(pack){
-  if(!pack?.committed||pack.debug||pack.source!=='tcg')return [];
-  const data=window.LuckyDexClassicTCGBattleData,seen=new Map();if(!data?.projectOwnedCards)return [];
-  for(const pull of pack.cards||[]){
-    const stored=state.cards?.[pull._ownedStorageIdV1214hz||pull.id];
-    if(!stored||!(Number(stored.count)>0))continue;
-    const rows=data.projectOwnedCards([stored]);
-    for(const row of rows){
-      const card=row.card;if(!row.battleEnabled||!card?.battleEnabled||card.deckEligible===false||card.kind!=='pokemon'||!(row.quantity>0))continue;
-      const old=seen.get(row.gameplayId);if(old){old.isNew ||= !!pull._wasNew;continue;}
-      seen.set(row.gameplayId,{id:row.gameplayId,name:card.name,stage:card.stage||'',setName:stored.setName||card.setId||'',number:String(card.number||stored.localId||''),isNew:!!pull._wasNew,image:pull._packArtwork||pull.image||stored.image||card.image||''});
-    }
+  const seen=new Map();
+  for(const pull of pack?.cards||[]){
+    const row=packDeckCardV1214lg(pack,pull);if(!row)continue;
+    const old=seen.get(row.id);if(old){old.isNew ||= row.isNew;continue;}
+    seen.set(row.id,row);
   }
   return [...seen.values()].sort((a,b)=>Number(b.isNew)-Number(a.isNew));
+}
+function packDeckCardV1214lg(pack,pull){
+  if(!pack?.committed||pack.debug||pack.source!=='tcg'||!pull)return null;
+  const key=pull._ownedStorageIdV1214hz||pull.id;
+  if(!pack.cards?.some(c=>c.id===pull.id&&(c._ownedStorageIdV1214hz||c.id)===key))return null;
+  const stored=state.cards?.[key],data=window.LuckyDexClassicTCGBattleData;
+  if(!stored||!(Number(stored.count)>0)||!data?.projectOwnedCards)return null;
+  const row=data.projectOwnedCards([stored]).find(r=>r.battleEnabled&&r.card?.battleEnabled&&r.card.deckEligible!==false&&r.card.kind==='pokemon'&&r.quantity>0);
+  return row?{id:row.gameplayId,name:row.card.name,stage:row.card.stage||'',setName:stored.setName||row.card.setId||'',number:String(row.card.number||stored.localId||''),isNew:!!pull._wasNew,image:pull._packArtwork||pull.image||stored.image||row.card.image||''}:null;
 }
 function canOpenPackDeckV1214hz(){
   if(window.LuckyDexTCGPBattleUI?.canOpenPulledClassicDraft?.()!==true)return false;
@@ -1190,16 +1193,25 @@ function openPackDeckV1214hz(pack,id){
   if(window.LuckyDexTCGPBattleUI?.openPulledClassicDraft?.(id,choices)!==true)return false;
   return true;
 }
-function packDeckMarkupV1214hz(pack){
-  if(!pack?.committed||pack.debug||pack.source!=='tcg'||!canOpenPackDeckV1214hz())return '';
-  const choices=packDeckChoicesV1214hz(pack);if(!choices.length)return '';
-  return `<section class="pack-pull-deck"><b>PUT YOUR PULLS TO PLAY</b><p>Tap a Pokémon card to select it. Your saved decks stay unchanged until you choose to save.</p><div id="packPullDeckCard" class="pack-pull-card-grid" role="group" aria-label="Choose a Pokémon">${choices.map((row,i)=>`<button type="button" class="pack-pull-card" data-pull-choice="${escapeHtml(row.id)}" aria-pressed="${i===0}" aria-label="${escapeHtml(row.name+' · '+row.setName+' #'+row.number)}"><span class="pack-pull-art">${row.image?`<img src="${escapeHtml(row.image)}" alt="${escapeHtml(row.name)}" loading="lazy" onerror="this.hidden=true">`:''}${row.isNew?'<span class="pack-pull-new">NEW</span>':''}</span><b>${escapeHtml(row.name)}</b><small>${escapeHtml(row.stage||'Pokémon')} · #${escapeHtml(row.number)}</small></button>`).join('')}</div><button type="button" class="secondary full" id="packPullDeckBtn">BUILD AROUND THIS POKÉMON</button></section>`;
+// The results grid is already the card picker. Only the selected card's
+// details offer this action; other eligible pulls remain available for retry
+// in the existing draft recovery flow.
+function openPackSummaryCardV1214lg(pack,card){
+  if(card&&pack===preparedPack)openCardModal({...card,image:card._packArtwork||card.image},{pullPack:pack});
 }
-function wirePackDeckV1214hz(pack){
-  const btn=document.getElementById('packPullDeckBtn'),grid=document.getElementById('packPullDeckCard');if(!btn||!grid)return;
-  const tiles=[...grid.querySelectorAll('[data-pull-choice]')];let selected=tiles[0]?.dataset.pullChoice||'';
-  for(const tile of tiles)tile.onclick=()=>{selected=tile.dataset.pullChoice;for(const other of tiles)other.setAttribute('aria-pressed',String(other===tile));};
-  btn.onclick=()=>{if(btn.disabled||!selected)return;btn.disabled=true;try{if(!openPackDeckV1214hz(pack,selected))showToast('That deck shortcut is no longer available.');}finally{btn.disabled=false;}};
+function wirePackCardDeckV1214lg(card,pack){
+  const button=document.getElementById('cardBuildAroundBtn');if(!button)return;
+  button.hidden=true;button.onclick=null;
+  if(!pack||pack!==preparedPack||!canOpenPackDeckV1214hz())return;
+  const row=packDeckCardV1214lg(pack,card);if(!row)return;
+  button.hidden=false;
+  button.onclick=()=>{
+    if(button.disabled)return;
+    button.disabled=true;
+    try{
+      if(packDeckCardV1214lg(pack,card)?.id!==row.id||!openPackDeckV1214hz(pack,row.id))showToast('That deck shortcut is no longer available.');
+    }finally{button.disabled=false;}
+  };
 }
 
 // Optional read-only next step. Normal market generation and confirmation still apply.
@@ -1232,11 +1244,10 @@ function renderPocketTenPackSummary(){
     const cardsMarkup=(group.cards||[]).map(card=>{const cardIndex=flatIndex++;return `<button class="v13-summary-card level-${LuckyDexPack.profileFor(card).level}${card._wasNew?' is-new':''}" data-batch-summary-card="${cardIndex}"><div class="card-art-wrap">${card._wasNew?'<span class="pack-summary-new">NEW</span>':''}<img src="${escapeHtml(card._packArtwork||card.image||LuckyDexPack.placeholder(card.name))}" alt="${escapeHtml(card.name)}"></div><b>${escapeHtml(card.name)}</b><span>${escapeHtml(packSummaryLabelV03515(card,pack.set))}</span></button>`;}).join('');
     return `<section class="pocket-ten-pack-group${eventClass}"><div class="pocket-ten-pack-head"><b>PACK ${index+1}</b>${eventLabel?`<span>${eventLabel}</span>`:''}</div><div class="v13-summary-grid pocket-ten-pack-grid">${cardsMarkup}</div></section>`;
   }).join('');
-  stage.innerHTML=`<button class="pack-exit" id="packExitBtn">‹ SHOP</button><div class="v13-summary pocket-ten-pack-summary"><div class="screen-title"><div><div class="eyebrow">${groups.length} PACKS COMPLETE</div><h2>${escapeHtml(pack.set.name)}</h2></div><span class="pill">${pack.cards.length} cards</span></div><div class="pocket-ten-pack-groups">${groupMarkup}</div>${packDeckMarkupV1214hz(pack)}${packTradeMarkupV1214ia(pack)}<button class="primary full v13-back-shop" id="shopAnotherPackBtn">BACK TO PACK SHOP</button></div>`;
+  stage.innerHTML=`<button class="pack-exit" id="packExitBtn">‹ SHOP</button><div class="v13-summary pocket-ten-pack-summary"><div class="screen-title"><div><div class="eyebrow">${groups.length} PACKS COMPLETE</div><h2>${escapeHtml(pack.set.name)}</h2></div><span class="pill">${pack.cards.length} cards</span></div><div class="pocket-ten-pack-groups">${groupMarkup}</div>${packTradeMarkupV1214ia(pack)}<button class="primary full v13-back-shop" id="shopAnotherPackBtn">BACK TO PACK SHOP</button></div>`;
   document.getElementById('packExitBtn').onclick=document.getElementById('shopAnotherPackBtn').onclick=()=>closePackOpening();
-  wirePackDeckV1214hz(pack);
   wirePackTradesV1214ia(pack);
-  stage.querySelectorAll('[data-batch-summary-card]').forEach(button=>button.onclick=()=>{const card=pack.cards[Number(button.dataset.batchSummaryCard)];if(card)openCardModal({...card,image:card._packArtwork||card.image});});
+  stage.querySelectorAll('[data-batch-summary-card]').forEach(button=>button.onclick=()=>{const card=pack.cards[Number(button.dataset.batchSummaryCard)];openPackSummaryCardV1214lg(pack,card);});
 }
 
 function renderPackSummary() {
@@ -1247,11 +1258,10 @@ function renderPackSummary() {
   const physicalLuckyTicket=pack.source==='tcg'&&pack.luckyPack&&pack.entitlement?.mode==='rare-ticket';
   const earnedRareTicket=pack.entitlement?.mode==='rare-ticket';
   const completeLabel=pack.godPack?'GOD PACK COMPLETE':pocketRare?'RARE PACK COMPLETE':physicalLuckyTicket?'RARE PACK COMPLETE':fixedHalfDeck?'HALF DECK COMPLETE':'PACK COMPLETE',summaryClass=pack.godPack?'v13-summary god-pack-summary':pocketRare?'v13-summary rare-pack-summary':'v13-summary';let summaryCount=pack.godPack?`${pack.cards.length} hits`:fixedHalfDeck?'30-card Half Deck':`${pack.cards.length} cards`;if(pocketRare)summaryCount='UPLIFTED · GREAT HIT';if(earnedRareTicket)summaryCount=`${pack.cards.length} rare+ cards`;const specialBadge=pack.godPack?'GOD PACK':pocketRare?'RARE PACK · UPLIFT':physicalLuckyTicket?'RARE PACK · TICKET':'';const badgeClass=pack.godPack?'god-pack-running-badge':'rare-pack-running-badge';
-  stage.innerHTML=`<button class="pack-exit" id="packExitBtn">${pack.rewardHooks?'‹ BACK':'‹ SHOP'}</button>${specialBadge&&!earnedRareTicket?`<div class="${badgeClass}">${specialBadge}</div>`:''}<div class="${summaryClass}"><div class="screen-title"><div><div class="eyebrow">${completeLabel}</div><h2>${escapeHtml(pack.set.name)}</h2></div><span class="pill">${summaryCount}</span></div><div class="v13-summary-grid">${pack.cards.map(c=>`<button class="v13-summary-card level-${LuckyDexPack.profileFor(c).level}${c._wasNew?' is-new':''}" data-summary-card="${escapeHtml(c.id)}"><div class="card-art-wrap">${c._wasNew?'<span class="pack-summary-new">NEW</span>':''}<img src="${escapeHtml(c._packArtwork||LuckyDexPack.placeholder(c.name))}" alt="${escapeHtml(c.name)}"></div><b>${escapeHtml(c.name)}</b><span>${escapeHtml(packSummaryLabelV03515(c,pack.set))}</span></button>`).join('')}</div>${packDeckMarkupV1214hz(pack)}${packTradeMarkupV1214ia(pack)}<button class="primary full v13-back-shop" id="shopAnotherPackBtn">${pack.rewardHooks?'DONE':'BACK TO PACK SHOP'}</button></div>`;
+  stage.innerHTML=`<button class="pack-exit" id="packExitBtn">${pack.rewardHooks?'‹ BACK':'‹ SHOP'}</button>${specialBadge&&!earnedRareTicket?`<div class="${badgeClass}">${specialBadge}</div>`:''}<div class="${summaryClass}"><div class="screen-title"><div><div class="eyebrow">${completeLabel}</div><h2>${escapeHtml(pack.set.name)}</h2></div><span class="pill">${summaryCount}</span></div><div class="v13-summary-grid">${pack.cards.map((c,index)=>`<button class="v13-summary-card level-${LuckyDexPack.profileFor(c).level}${c._wasNew?' is-new':''}" data-summary-card="${index}"><div class="card-art-wrap">${c._wasNew?'<span class="pack-summary-new">NEW</span>':''}<img src="${escapeHtml(c._packArtwork||LuckyDexPack.placeholder(c.name))}" alt="${escapeHtml(c.name)}"></div><b>${escapeHtml(c.name)}</b><span>${escapeHtml(packSummaryLabelV03515(c,pack.set))}</span></button>`).join('')}</div>${packTradeMarkupV1214ia(pack)}<button class="primary full v13-back-shop" id="shopAnotherPackBtn">${pack.rewardHooks?'DONE':'BACK TO PACK SHOP'}</button></div>`;
   document.getElementById('packExitBtn').onclick=document.getElementById('shopAnotherPackBtn').onclick=()=>closePackOpening();
-  wirePackDeckV1214hz(pack);
   wirePackTradesV1214ia(pack);
-  stage.querySelectorAll('[data-summary-card]').forEach(button=>button.onclick=()=>{const c=pack.cards.find(c=>c.id===button.dataset.summaryCard);openCardModal({...c,image:c._packArtwork});});
+  stage.querySelectorAll('[data-summary-card]').forEach(button=>button.onclick=()=>{openPackSummaryCardV1214lg(pack,pack.cards[Number(button.dataset.summaryCard)]);});
 }
 function closePackOpening(force=false) {
   const stage=document.getElementById('packStage');if(!stage)return;
