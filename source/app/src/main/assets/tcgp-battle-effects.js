@@ -32029,7 +32029,8 @@ if(ctx.isAbility){const targetSide=pokemonOn(own(ctx)).includes(s)?ctx.side:ctx.
         if(key==='47:0')damageRules={...damageRules,ignoreWeakness:true,ignoreResistance:true};
         if(key==='1:0')damage=10+20*foe.discard.filter(ref=>get(ref)?.specialEnergy).length;
         if(key==='2:0')damage=10*(totalEnergy(a?.energy||{})+totalEnergy(d?.energy||{}));
-        if(key==='6:2'||key==='17:0'||key==='23:0'||key==='25:0'||key==='26:0'||key==='27:0'||key==='30:0'||key==='32:0'||key==='40:0'||key==='43:1'||key==='45:0'||key==='50:0'||key==='54:0'||key==='61:1'||key==='65:1'||key==='71:0'||key==='80:0'||key==='81:1'||key==='83:1'||key==='84:0'||key==='85:0'||key==='86:0'||key==='96:0')damage=0;
+        // Printed damage is preserved for Thunderous Roar (6:2) and Amnesia (50:0).
+        if(key==='17:0'||key==='23:0'||key==='25:0'||key==='26:0'||key==='27:0'||key==='30:0'||key==='32:0'||key==='40:0'||key==='43:1'||key==='45:0'||key==='54:0'||key==='61:1'||key==='65:1'||key==='71:0'||key==='80:0'||key==='81:1'||key==='83:1'||key==='84:0'||key==='85:0'||key==='86:0'||key==='96:0')damage=0;
         if(key==='5:1'&&a?.specialEnergy?.length){damage=0;attackDoesNothing=true;return;}
         if(key==='9:1')damage=60+30*roll(1);
         if(key==='10:0')damage=20+Number(d?.damage||0);

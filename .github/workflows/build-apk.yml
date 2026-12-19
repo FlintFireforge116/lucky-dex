@@ -36,6 +36,15 @@ jobs:
       - name: Verify patch version markers
         run: node source/scripts/verify-patch-version.cjs
 
+      - name: Verify Hidden Legends attack damage and secondary effects
+        run: node --test source/tests/v08214lk-hidden-legends-damage.test.cjs
+
+      - name: Verify CPU worker stale-result guards before APK build
+        run: node --test --test-name-pattern="worker bootstrap tracks exact Classic script registration order" source/tests/v08153-cpu-worker.test.cjs
+
+      - name: Verify Full Flame Burn-source deck synergy
+        run: node --test source/tests/v08214lj-full-flame-synergy.test.cjs
+
       - name: Verify Classic Cup scope, categories and rewards
         run: node --test source/tests/v08214lh-cup-presentation-rewards.test.cjs
 

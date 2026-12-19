@@ -414,6 +414,11 @@
   const e=card.effect||{};
   if(e.type==='snap99Discovery')return {distinctSnap99Signs:2};
   if(card.trainerType==='Stadium'){
+   // Full Flame amplifies Burn for BOTH players. A type match, a Poison
+   // attacker, or an unknown opponent's Burn attack is not a deck synergy.
+   // Magby's Colorless Ignite deliberately qualifies: Full Flame itself
+   // enables that attack to inflict Burn.
+   if(card.id==='ex12-74')return {opponentStatusSource:'burn'};
    // Area Zero's executable bench rule is keyed by print in battle-core.
    if(['sv7-131','sv7-174','sv8pt5-94'].includes(card.id)&&e.type==='noop')return {filter:{tera:true}};
    // Battle-core heals the Active on either side only when its printed
@@ -442,6 +447,11 @@
  }
  function boardRequirementMet(card,ctx){
   const req=boardRequirement(card);if(!req)return true;
+  if(req.opponentStatusSource){
+   const status=req.opponentStatusSource;
+   return ctx.statusInflict.has(status)||(ctx.selectedTrainers||[]).some(t=>
+     t.id!==card.id&&t.trainerType!=='Stadium'&&metadata(t).inflicts.includes(status));
+  }
   const fx=root?.LuckyDexTCGPBattleEffects||(typeof module==='object'&&module.exports?require('./tcgp-battle-effects.js'):null);
   if(!fx)return false;
   const mons=ctx.pokemon,trainers=ctx.selectedTrainers||[];
