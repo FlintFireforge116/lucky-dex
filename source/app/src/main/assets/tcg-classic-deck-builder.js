@@ -1329,12 +1329,23 @@ function sleepRecoveryRank(card){
 const hasSleepRecovery=ids=>ids.some(id=>sleepRecoveryRank(classic.cardById(id))>0);
 const missingSleepRecovery=ids=>ids.includes(DEEP_SLEEP_SNORLAX)&&!hasSleepRecovery(ids);
 const sleepFailure=()=>fail('SNAP99 Snorlax needs an owned, legal sleep recovery card (Poké Flute, Full Heal or another immediate cure) in the generated deck.');
+// Player auto-build quality policy, not a deck legality rule.
+function compositionRosterConflict(r){return (r.maxPokemon??30)<8||(r.minTrainers??0)+(r.minSpecialEnergy??0)>22;}
+function restrictedRosterPolicy(options){
+ return !compositionRosterConflict(options._compositionRules||{})&&!options.opponentDeckDifficulty&&!options.focusCardId&&!options.cards?.length&&!options.basicOnly&&(!options.theme||options.theme==='any')&&(!options.rarityFocus||options.rarityFocus==='any')&&(options._restrictedRoster===true||(options.sets?.length>1&&options.sets.length<SET_IDS.length));
+}
+function restrictedRosterIssue(ids){
+ const mons=ids.map(classic.cardById).filter(c=>c?.kind==='pokemon');
+ const basics=mons.filter(openingBasic).length;
+ return mons.length<8||basics<4?`Restricted auto-build needs at least 8 Pokémon and 4 opening Basics for a reliable roster (found ${mons.length} / ${basics}). Try another type or obtain more eligible Pokémon.`:null;
+}
 function buildDeck(rows,options={}){
  if(options.ruleset!==undefined){
    const rules=typeof module==='object'&&module.exports?require('./tcg-classic-rulesets.js'):globalThis.LuckyDexClassicTCGRulesets;
    if(!rules)return fail('Classic ruleset module unavailable.');
    let normalized;try{normalized=rules.normalize(options.ruleset);}catch(e){return fail(e.message);}
    const filtered=rules.filterRows(rows,normalized),opts={...options};delete opts.ruleset;
+   if(normalized.allowedSets?.length>1&&!compositionRosterConflict(normalized))opts._restrictedRoster=true;
    const poolErrors=rules.poolIssues(filtered,normalized);if(poolErrors.length)return {...fail(poolErrors[0]),errors:poolErrors};
    const composition=['Pokemon','Trainers','SpecialEnergy'].some(k=>(normalized['min'+k]??0)>0||(normalized['max'+k]??30)<30);
    const constrained=Object.keys(normalized).length>1;
@@ -1387,6 +1398,7 @@ function buildDeck(rows,options={}){
      const gated=mons.filter(latePrizeGate);
      if(gated.length&&!mons.some(c=>earlyBackupAttack(c,result.energyTypes||[])))result=fail(`Missing compatible early attacker for ${[...new Set(gated.map(c=>c.name))].join(', ')}; its attack is gated by opposing Prizes.`);
    }
+   if(result?.ok&&restrictedRosterPolicy(options)){const issue=restrictedRosterIssue(result.cards);if(issue)result=fail(issue);}
    if(result?.ok&&missingSleepRecovery(result.cards))result=sleepFailure();
    if(result?.ok&&options.cards?.includes(DEEP_SLEEP_SNORLAX)&&options.cards.some(id=>result.cards.filter(x=>x===id).length<options.cards.filter(x=>x===id).length))result=fail('Cannot retain the existing draft and reserve sleep recovery for SNAP99 Snorlax. Free a slot or select a compatible recovery card.');
    if(result?.ok&&options.focusCardId===DEEP_SLEEP_SNORLAX&&!result.cards.includes(DEEP_SLEEP_SNORLAX))result=sleepFailure();
@@ -3308,6 +3320,21 @@ function buildDeckInternal(rows,options={},attempt={}){
      const backup=pokemonPool.filter(c=>openingBasic(c)&&c.name!==main.name&&room(c)>0&&canFitEnergy(c)&&!babyEvolutionTargets(c).length&&
        effectiveTypes(c).some(t=>mainEffectiveTypes.includes(t))&&earlyBackupAttack(c,plannedEnergy)).sort((a,b)=>standaloneScore(b)-standaloneScore(a)||a.id.localeCompare(b.id));
      let reserved=0;for(const c of backup){if(reserved>=2||basics().length>=6||cards.length>=30)break;reserved+=add(c,Math.min(2-reserved,6-basics().length,room(c)));}
+   }
+ }
+ // Reserve a real roster before generic Trainer filler consumes every slot.
+ if(restrictedRosterPolicy(options)){
+   const basics=()=>cards.map(classic.cardById).filter(openingBasic).length;
+   const families=[mainLine,...endpoints.filter(c=>canFitEnergy(c)).map(c=>familyLine(c,evolutionPool))];
+   for(const line of families){
+     if(pokemonCount()>=10&&basics()>=5)break;
+     if(!line.length||line.some(c=>c.kind!=='pokemon'||!canFitEnergy(c)||room(c)<1)||cards.length+line.length>26||pokemonCount()+line.length>14)continue;
+     if(line.length===1&&!earlyBackupAttack(line[0],plannedEnergy))continue;
+     addLine(line,1);
+   }
+   const backups=pokemonPool.filter(c=>openingBasic(c)&&canFitEnergy(c)&&!babyEvolutionTargets(c).length&&earlyBackupAttack(c,plannedEnergy)).sort((a,b)=>standaloneScore(b)-standaloneScore(a)||a.id.localeCompare(b.id));
+   while((pokemonCount()<10||basics()<5)&&cards.length<26&&pokemonCount()<14){
+     if(!backups.some(c=>room(c)>0&&addLine([c],1)))break;
    }
  }
  // Count playable Trainer names, not print variants or Fossil prerequisites.
