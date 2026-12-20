@@ -1,0 +1,22 @@
+{
+  "catalogueCards": 20203,
+  "cardsWithAuditRows": 15631,
+  "cardsWithoutAuditRows": 4572,
+  "auditRowCounts": {
+    "hand": 23,
+    "bench-prize": 4832,
+    "energy": 6524,
+    "evolution": 1493,
+    "damage-condition": 9907,
+    "trainer-power": 6955
+  },
+  "auditFiles": {
+    "hand": "hand-exceptions.json",
+    "bench-prize": "bench-prize-candidates.json",
+    "energy": "energy-candidates.json",
+    "evolution": "evolution-candidates.json",
+    "damage-condition": "damage-condition-candidates.json",
+    "trainer-power": "trainer-power-candidates.json"
+  },
+  "rowIndexBase": 0
+}
