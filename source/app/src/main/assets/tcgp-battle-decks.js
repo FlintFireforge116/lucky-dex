@@ -161,12 +161,20 @@
   function validateDeck(cards, ownedRows, energyTypes){ const legal=validateCore(cards,ownedRows,true);return energyTypes==null?legal:{...legal,...analyzeDeck(cards,energyTypes)}; }
   function validateLoanerDeck(cards,energyTypes){ const legal=validateCore(cards,[],false);return energyTypes==null?legal:{...legal,...analyzeDeck(cards,energyTypes)}; }
 
+  // Scope gameplay identities by their canonical expansion; artwork selection is separate.
+  function compileExpansionFilters(filters={}){
+    if(!filters||typeof filters!=='object'||Array.isArray(filters))throw new TypeError('Expected expansion filter object');
+    const scope=value=>{if(value==null)return null;if(!Array.isArray(value)||value.some(id=>typeof id!=='string'||!id.trim()))throw new TypeError('Expected expansion IDs');return new Set(value);};
+    const pokemon=scope(filters.pokemon),trainer=scope(filters.trainer);
+    return card=>{if(!card)return false;const selected=card.kind==='pokemon'?pokemon:card.kind==='trainer'?trainer:null;return selected===null||selected.has(card.setId);};
+  }
   function* deckCandidates(ownedRows,options){
     const opts=options||{},theme=synergy.THEMES.some(t=>t.id===opts.theme)?opts.theme:'any',requestedTypes=[...new Set((Array.isArray(opts.types)?opts.types:opts.type?[opts.type]:[]).filter(t=>ENERGY_TYPES.includes(t)))].slice(0,2),style=opts.style==='random'?'random':'competitive',rarityFocus=Math.max(0,Math.min(4,Number(opts.rarityFocus)||0)),basicOnly=opts.basicOnly===true,maxRarityRank=Math.max(0,Number(opts.maxRarityRank)||0);
     // Generated CPU decks compare a small, seeded set of viable anchor families.
     // Leave player random and competitive builds on their existing paths.
     const opponentAnchorLimit=style==='random'&&opts.mode!=='existing'&&!opts.cardId?Math.max(0,Math.min(8,Math.floor(Number(opts.opponentAnchorLimit)||0))):0;
-    const eligibleRows=(ownedRows||[]).map(row=>({...row,quantity:eligibleOwnedQuantity(row,maxRarityRank)})).filter(row=>row.quantity>0);
+    const expansionAllows=compileExpansionFilters(opts.expansionFilters);
+    const eligibleRows=(ownedRows||[]).filter(row=>expansionAllows(data.cardById(row.gameplayId))).map(row=>({...row,quantity:eligibleOwnedQuantity(row,maxRarityRank)})).filter(row=>row.quantity>0);
     const owned=ownershipMap(eligibleRows),pool=[...owned].map(([id,n])=>({card:data.cardById(id),n:Math.min(2,n)})).filter(r=>r.n>0&&r.card?.battleEnabled&&!r.card.loaner);
     const globalFamilyRoot=c=>{let current=c,guard=0;while(current?.kind==='pokemon'&&current.stage!=='Basic'&&current.evolvesFrom&&guard++<4){const prior=data.CARDS.find(x=>x?.kind==='pokemon'&&x.name===current.evolvesFrom);if(!prior)break;current=prior;}return data.normalizeName(current?.name||c?.name||'');};
     const knownEvolutionParents=new Set(data.CARDS.filter(next=>next?.battleEnabled&&next.kind==='pokemon'&&next.evolvesFrom).map(next=>data.normalizeName(next.evolvesFrom)));
@@ -291,7 +299,7 @@
       if(seed.profile&&!requestedTypes.length)primary.splice(0,primary.length,...seed.profile);
       if(primary.length>3)continue;
       const cards=[],counts=new Map(),idCounts=new Map();
-      const room=c=>Math.min((c.loaner?2:owned.get(c.id)||0)-(idCounts.get(c.id)||0),2-(counts.get(copyLimitKey(c))||0));
+      const room=c=>!expansionAllows(c)?0:Math.min((c.loaner?2:owned.get(c.id)||0)-(idCounts.get(c.id)||0),2-(counts.get(copyLimitKey(c))||0));
       const compatible=c=>c.kind!=='pokemon'||c.attacks.every(a=>[...a.cost].every(s=>s==='C'||primary.includes(ENERGY_CODE[s])||generatedByCard.get(c.id)?.has(ENERGY_CODE[s])));
       function add(c){if(cards.length>=20||room(c)<1)return false;cards.push(c.id);idCounts.set(c.id,(idCounts.get(c.id)||0)+1);counts.set(copyLimitKey(c),(counts.get(copyLimitKey(c))||0)+1);return true;}
       const lineCache=new Map();
@@ -708,5 +716,5 @@
     }catch(error){for(const [key,value] of Object.entries(before)){if(value===undefined)delete state[key];else state[key]=value;}return fail(error.message||'Pocket starter unavailable.');}
   }
 
-  return {STARTER_CLAIM_KEY,STARTER_TRAINERS,STARTER_RECIPES,starterOffer,starterRecipe,claimStarter,BATTLE_DEFAULTS,LOANER_PLAYER_DECK,ENERGY_TYPES,THEMES,FOCUS_RARITIES,gameplayRarityRank,preferredPokemon,pocketNamedPartners,pocketConditionalSupport,deckEnergyTypes,analyzeDeck,ensureBattleState,copyLimitKey,validateDeck,validateLoanerDeck,buildQuickDeck,buildDeckAsync,buildTestSetup,saveDeck};
+  return {compileExpansionFilters,STARTER_CLAIM_KEY,STARTER_TRAINERS,STARTER_RECIPES,starterOffer,starterRecipe,claimStarter,BATTLE_DEFAULTS,LOANER_PLAYER_DECK,ENERGY_TYPES,THEMES,FOCUS_RARITIES,gameplayRarityRank,preferredPokemon,pocketNamedPartners,pocketConditionalSupport,deckEnergyTypes,analyzeDeck,ensureBattleState,copyLimitKey,validateDeck,validateLoanerDeck,buildQuickDeck,buildDeckAsync,buildTestSetup,saveDeck};
 });
