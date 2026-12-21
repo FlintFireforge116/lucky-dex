@@ -1,0 +1,2786 @@
+{
+  "boosterBenchmark": 600,
+  "seed": 20261214,
+  "runsPerType": 14,
+  "assumptions": [
+    "Raw base coins before player modifiers; items/cards/boosters not monetised.",
+    "Ball Drop forced standard event and equal chassis cells; varied aim, no charge or nudge, random offered perk. Main-ball flight time excludes all UI and decision time.",
+    "Quiz assumes correct answers consecutively then misses; 50% time remaining. Not a player skill estimate.",
+    "Tile scenario assumes 120 seconds and 100 moves; not observed solve time.",
+    "Voltorb clear/bust endpoints, not probability or expected value. Picross catalogue totals finite and replay pays zero.",
+    "All pending activities need separate reward/time audits; no new balance recommendation based on unmeasured rates."
+  ],
+  "inventory": [
+    {
+      "id": "berryPicker",
+      "name": "Berry Picker",
+      "venue": "Kalos Amie Garden",
+      "source": "arcade-amie.js",
+      "status": "pilot",
+      "kind": "skill or time"
+    },
+    {
+      "id": "tilePuzzle",
+      "name": "Tile Puzzle",
+      "venue": "Kalos Amie Garden",
+      "source": "arcade-amie.js",
+      "status": "pilot",
+      "kind": "skill or time"
+    },
+    {
+      "id": "voltorb",
+      "name": "Voltorb Flip",
+      "venue": "Game Corner",
+      "source": "arcade-classics.js",
+      "status": "pilot",
+      "kind": "risk/clear"
+    },
+    {
+      "id": "ballDrop",
+      "name": "Poké Ball Drop",
+      "venue": "Game Corner",
+      "source": "arcade-ball-drop.js",
+      "status": "pilot",
+      "kind": "mixed rewards/variance"
+    },
+    {
+      "id": "roulette",
+      "name": "Mauville Roulette",
+      "venue": "Game Corner",
+      "source": "arcade-roulette.js",
+      "status": "pending",
+      "kind": "wager: measure net, not gross"
+    },
+    {
+      "id": "slotMachine",
+      "name": "Mauville Slot Machine",
+      "venue": "Game Corner",
+      "source": "arcade-slot-machine.js",
+      "status": "pending",
+      "kind": "wager: measure net, not gross"
+    },
+    {
+      "id": "berry",
+      "name": "Berry Blender",
+      "venue": "Lilycove Contest Hall",
+      "source": "berry-blender.js",
+      "status": "pending",
+      "kind": "skill or time"
+    },
+    {
+      "id": "fossil",
+      "name": "Fossil Dig",
+      "venue": "Oreburgh Mining Museum",
+      "source": "arcade-fossil-museum.js",
+      "status": "pending",
+      "kind": "mixed rewards"
+    },
+    {
+      "id": "museum",
+      "name": "Museum Collection",
+      "venue": "Oreburgh Mining Museum",
+      "source": "arcade-fossil-museum.js",
+      "status": "collection/non-earner",
+      "kind": "collection"
+    },
+    {
+      "id": "unown",
+      "name": "Unown Decoder",
+      "venue": "Ruins of Alph",
+      "source": "arcade-unown.js",
+      "status": "pending",
+      "kind": "skill or time"
+    },
+    {
+      "id": "quiz",
+      "name": "Who's That Pokémon?",
+      "venue": "Indigo Plateau",
+      "source": "arcade-quiz.js",
+      "status": "pilot",
+      "kind": "skill or time"
+    },
+    {
+      "id": "dash",
+      "name": "Pokémon Dash",
+      "venue": "Pokémon Challenge Course",
+      "source": "arcade-dash.js",
+      "status": "pending",
+      "kind": "skill or time"
+    },
+    {
+      "id": "powerTrial",
+      "name": "Power Trial",
+      "venue": "Pokémon Challenge Course",
+      "source": "arcade-power-trial.js",
+      "status": "pending",
+      "kind": "skill or time"
+    },
+    {
+      "id": "impactTrial",
+      "name": "Impact Trial",
+      "venue": "Pokémon Challenge Course",
+      "source": "arcade-impact-trial.js",
+      "status": "pending",
+      "kind": "skill or time"
+    },
+    {
+      "id": "targetRange",
+      "name": "Target Range",
+      "venue": "Pokémon Challenge Course",
+      "source": "arcade-target-range.js",
+      "status": "pending",
+      "kind": "skill or time"
+    },
+    {
+      "id": "elementalGauntlet",
+      "name": "Elemental Gauntlet",
+      "venue": "Pokémon Challenge Course",
+      "source": "arcade-elemental-gauntlet.js",
+      "status": "pending",
+      "kind": "skill or time"
+    },
+    {
+      "id": "enduranceExpedition",
+      "name": "Endurance Expedition",
+      "venue": "Pokémon Challenge Course",
+      "source": "arcade-endurance-expedition.js",
+      "status": "pending",
+      "kind": "skill or time"
+    },
+    {
+      "id": "ekansHoop",
+      "name": "Ekans’ Hoop Hurl",
+      "venue": "Pokémon Stadium 1 · Kids Club",
+      "source": "arcade-ekans-hoop.js",
+      "status": "pending",
+      "kind": "skill or time"
+    },
+    {
+      "id": "digDigDig",
+      "name": "Dig! Dig! Dig!",
+      "venue": "Pokémon Stadium 1 · Kids Club",
+      "source": "arcade-dig-dig-dig.js",
+      "status": "pending",
+      "kind": "skill or time"
+    },
+    {
+      "id": "magikarpSplash",
+      "name": "Magikarp’s Splash",
+      "venue": "Pokémon Stadium 1 · Kids Club",
+      "source": "arcade-magikarp-splash.js",
+      "status": "pending",
+      "kind": "skill or time"
+    },
+    {
+      "id": "rockHarden",
+      "name": "Rock Harden",
+      "venue": "Pokémon Stadium 1 · Kids Club",
+      "source": "arcade-rock-harden.js",
+      "status": "pending",
+      "kind": "skill or time"
+    },
+    {
+      "id": "clefairy",
+      "name": "Clefairy Says",
+      "venue": "Pokémon Stadium 1 · Kids Club",
+      "source": "clefairy-memory.js",
+      "status": "pending",
+      "kind": "skill or time"
+    },
+    {
+      "id": "thunderingDynamo",
+      "name": "Thundering Dynamo",
+      "venue": "Pokémon Stadium 1 · Kids Club",
+      "source": "arcade-thundering-dynamo.js",
+      "status": "pending",
+      "kind": "skill or time"
+    },
+    {
+      "id": "snoreWar",
+      "name": "Snore War",
+      "venue": "Pokémon Stadium 1 · Kids Club",
+      "source": "arcade-snore-war.js",
+      "status": "pending",
+      "kind": "skill or time"
+    },
+    {
+      "id": "runRattataRun",
+      "name": "Run, Rattata, Run",
+      "venue": "Pokémon Stadium 1 · Kids Club",
+      "source": "arcade-run-rattata-run.js",
+      "status": "pending",
+      "kind": "skill or time"
+    },
+    {
+      "id": "sushiGoRound",
+      "name": "Sushi-Go-Round",
+      "venue": "Pokémon Stadium 1 · Kids Club",
+      "source": "arcade-sushi-go-round.js",
+      "status": "pending",
+      "kind": "skill or time"
+    },
+    {
+      "id": "clearCutChallenge",
+      "name": "Clear Cut Challenge",
+      "venue": "Pokémon Stadium 2 · Kids Club",
+      "source": "arcade-clear-cut.js",
+      "status": "pending",
+      "kind": "skill or time"
+    },
+    {
+      "id": "gutsyGolbat",
+      "name": "Gutsy Golbat",
+      "venue": "Pokémon Stadium 2 · Kids Club",
+      "source": "arcade-gutsy-golbat.js",
+      "status": "pending",
+      "kind": "skill or time"
+    },
+    {
+      "id": "furretFrolic",
+      "name": "Furret’s Frolic",
+      "venue": "Pokémon Stadium 2 · Kids Club",
+      "source": "arcade-furret-frolic.js",
+      "status": "pending",
+      "kind": "skill or time"
+    },
+    {
+      "id": "topsyTurvy",
+      "name": "Topsy-Turvy",
+      "venue": "Pokémon Stadium 2 · Kids Club",
+      "source": "arcade-topsy-turvy.js",
+      "status": "pending",
+      "kind": "skill or time"
+    },
+    {
+      "id": "barrierBall",
+      "name": "Barrier Ball",
+      "venue": "Pokémon Stadium 2 · Kids Club",
+      "source": "arcade-barrier-ball.js",
+      "status": "pending",
+      "kind": "skill or time"
+    },
+    {
+      "id": "pichuPowerPlant",
+      "name": "Pichu’s Power Plant",
+      "venue": "Pokémon Stadium 2 · Kids Club",
+      "source": "arcade-pichu-power-plant.js",
+      "status": "pending",
+      "kind": "skill or time"
+    },
+    {
+      "id": "rampageRollout",
+      "name": "Rampage Rollout",
+      "venue": "Pokémon Stadium 2 · Kids Club",
+      "source": "arcade-rampage-rollout.js",
+      "status": "pending",
+      "kind": "skill or time"
+    },
+    {
+      "id": "streamingStampede",
+      "name": "Streaming Stampede",
+      "venue": "Pokémon Stadium 2 · Kids Club",
+      "source": "arcade-streaming-stampede.js",
+      "status": "pending",
+      "kind": "skill or time"
+    },
+    {
+      "id": "delibirdDelivery",
+      "name": "Delibird’s Delivery",
+      "venue": "Pokémon Stadium 2 · Kids Club",
+      "source": "arcade-delibird-delivery.js",
+      "status": "pending",
+      "kind": "skill or time"
+    },
+    {
+      "id": "eggEmergency",
+      "name": "Egg Emergency",
+      "venue": "Pokémon Stadium 2 · Kids Club",
+      "source": "arcade-egg-emergency.js",
+      "status": "pending",
+      "kind": "skill or time"
+    },
+    {
+      "id": "eagerEevee",
+      "name": "Eager Eevee",
+      "venue": "Pokémon Stadium 2 · Kids Club",
+      "source": "arcade-eager-eevee.js",
+      "status": "pending",
+      "kind": "skill or time"
+    },
+    {
+      "id": "iceCreamScoop",
+      "name": "Ice Cream Scoop",
+      "venue": "Dream World",
+      "source": "arcade-ice-cream-scoop.js",
+      "status": "pending",
+      "kind": "skill or time"
+    },
+    {
+      "id": "wailordWaterSpout",
+      "name": "Wailord’s Water Spout",
+      "venue": "Dream World",
+      "source": "arcade-wailord-water-spout.js",
+      "status": "pending",
+      "kind": "skill or time"
+    },
+    {
+      "id": "pokemonSeek",
+      "name": "Pokémon Seek",
+      "venue": "Dream World",
+      "source": "arcade-pokemon-seek.js",
+      "status": "pending",
+      "kind": "skill or time"
+    },
+    {
+      "id": "picross",
+      "name": "Pokémon Picross",
+      "venue": "Pokémon Picross",
+      "source": "arcade-picross.js",
+      "status": "pilot",
+      "kind": "finite first-clear"
+    },
+    {
+      "id": "fishing",
+      "name": "Fishing",
+      "venue": "Fishing Lodge",
+      "source": "arcade-fishing.js",
+      "status": "pending",
+      "kind": "mixed rewards"
+    },
+    {
+      "id": "pikachuBeach",
+      "name": "Pikachu’s Beach",
+      "venue": "Summer Beach House",
+      "source": "arcade-pikachu-beach.js",
+      "status": "pending",
+      "kind": "skill or time"
+    }
+  ],
+  "scenarios": {
+    "berry": [
+      {
+        "mode": "easy",
+        "durationSeconds": 60,
+        "minCoins": 20,
+        "maxCoins": 70,
+        "scoreAtCap": 1668
+      },
+      {
+        "mode": "normal",
+        "durationSeconds": 60,
+        "minCoins": 20,
+        "maxCoins": 100,
+        "scoreAtCap": 2388
+      },
+      {
+        "mode": "hard",
+        "durationSeconds": 60,
+        "minCoins": 20,
+        "maxCoins": 140,
+        "scoreAtCap": 3348
+      },
+      {
+        "mode": "unlimited",
+        "durationSeconds": null,
+        "minCoins": 20,
+        "maxCoins": 150,
+        "scoreAtCap": 3588
+      }
+    ],
+    "tile": [
+      {
+        "mode": "easy",
+        "elapsedSeconds": 120,
+        "moves": 100,
+        "coins": 25
+      },
+      {
+        "mode": "normal",
+        "elapsedSeconds": 120,
+        "moves": 100,
+        "coins": 36
+      },
+      {
+        "mode": "hard",
+        "elapsedSeconds": 120,
+        "moves": 100,
+        "coins": 76
+      }
+    ],
+    "quiz": [
+      {
+        "mode": "normal",
+        "remainingFraction": 0.5,
+        "score": 0,
+        "correct": 0,
+        "coins": 100
+      },
+      {
+        "mode": "normal",
+        "remainingFraction": 0.5,
+        "score": 1010,
+        "correct": 5,
+        "coins": 625
+      },
+      {
+        "mode": "normal",
+        "remainingFraction": 0.5,
+        "score": 1784,
+        "correct": 8,
+        "coins": 1088
+      },
+      {
+        "mode": "normal",
+        "remainingFraction": 0.5,
+        "score": 2370,
+        "correct": 10,
+        "coins": 1432
+      }
+    ],
+    "voltorb": [
+      {
+        "level": 1,
+        "bank": 288,
+        "clearCoins": 2400,
+        "bustCoins": 0
+      },
+      {
+        "level": 2,
+        "bank": 1728,
+        "clearCoins": 2400,
+        "bustCoins": 0
+      },
+      {
+        "level": 3,
+        "bank": 1728,
+        "clearCoins": 2400,
+        "bustCoins": 0
+      },
+      {
+        "level": 4,
+        "bank": 10368,
+        "clearCoins": 2400,
+        "bustCoins": 0
+      },
+      {
+        "level": 5,
+        "bank": 10368,
+        "clearCoins": 2400,
+        "bustCoins": 0
+      }
+    ],
+    "picross": {
+      "count": 312,
+      "bySize": {
+        "10x10": {
+          "count": 154,
+          "firstClearCoins": 150,
+          "replayCoins": 0
+        },
+        "15x15": {
+          "count": 86,
+          "firstClearCoins": 300,
+          "replayCoins": 0
+        },
+        "20x15": {
+          "count": 69,
+          "firstClearCoins": 450,
+          "replayCoins": 0
+        },
+        "5x5": {
+          "count": 3,
+          "firstClearCoins": 60,
+          "replayCoins": 0
+        }
+      },
+      "totalFirstClearCoins": 80130
+    }
+  },
+  "ballDrop": {
+    "overall": {
+      "runs": 56,
+      "medianCoins": 660,
+      "meanCoins": 776.43,
+      "minCoins": 105,
+      "maxCoins": 2570,
+      "packAffordable": 36,
+      "zeroCoins": 0,
+      "meanCards": 0.482,
+      "meanBoosters": 0.125,
+      "medianMainFlightSeconds": 17.67,
+      "physicsAssists": 0
+    },
+    "byType": {
+      "pokeBall": {
+        "runs": 14,
+        "medianCoins": 767.5,
+        "meanCoins": 890.71,
+        "minCoins": 240,
+        "maxCoins": 2570,
+        "packAffordable": 10,
+        "zeroCoins": 0,
+        "meanCards": 0.286,
+        "meanBoosters": 0,
+        "medianMainFlightSeconds": 17.21,
+        "physicsAssists": 0
+      },
+      "heavyBall": {
+        "runs": 14,
+        "medianCoins": 405,
+        "meanCoins": 477.86,
+        "minCoins": 105,
+        "maxCoins": 1250,
+        "packAffordable": 4,
+        "zeroCoins": 0,
+        "meanCards": 0.5,
+        "meanBoosters": 0.214,
+        "medianMainFlightSeconds": 9.76,
+        "physicsAssists": 0
+      },
+      "sportBall": {
+        "runs": 14,
+        "medianCoins": 780,
+        "meanCoins": 836.07,
+        "minCoins": 500,
+        "maxCoins": 1875,
+        "packAffordable": 12,
+        "zeroCoins": 0,
+        "meanCards": 0.429,
+        "meanBoosters": 0.214,
+        "medianMainFlightSeconds": 24.15,
+        "physicsAssists": 0
+      },
+      "lureBall": {
+        "runs": 14,
+        "medianCoins": 767.5,
+        "meanCoins": 901.07,
+        "minCoins": 235,
+        "maxCoins": 2320,
+        "packAffordable": 10,
+        "zeroCoins": 0,
+        "meanCards": 0.714,
+        "meanBoosters": 0.071,
+        "medianMainFlightSeconds": 19.61,
+        "physicsAssists": 0
+      }
+    },
+    "rows": [
+      {
+        "seed": 20261214,
+        "event": "standard",
+        "type": "pokeBall",
+        "manual": 3,
+        "landed": 3,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 2,
+        "pickups": 1,
+        "combos": 1,
+        "chainDrops": 3,
+        "masterChains": 0,
+        "pinChains": [
+          14,
+          16,
+          17
+        ],
+        "mainSeconds": [
+          5.323999999999636,
+          5.187999999999651,
+          5.269999999999642
+        ],
+        "coins": 640,
+        "cards": 0,
+        "boosters": 0,
+        "jackpots": 0,
+        "worstSeconds": 5.323999999999636,
+        "slots": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "seed": 20269133,
+        "event": "standard",
+        "type": "pokeBall",
+        "manual": 3,
+        "landed": 3,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 2,
+        "pickups": 2,
+        "combos": 0,
+        "chainDrops": 3,
+        "masterChains": 0,
+        "pinChains": [
+          13,
+          14,
+          11
+        ],
+        "mainSeconds": [
+          7.00999999999945,
+          6.617999999999493,
+          4.045999999999776
+        ],
+        "coins": 750,
+        "cards": 0,
+        "boosters": 0,
+        "jackpots": 0,
+        "worstSeconds": 7.00999999999945,
+        "slots": [
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "seed": 20277052,
+        "event": "standard",
+        "type": "pokeBall",
+        "manual": 3,
+        "landed": 4,
+        "bonusBalls": 1,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 2,
+        "pickups": 1,
+        "combos": 0,
+        "chainDrops": 3,
+        "masterChains": 2,
+        "pinChains": [
+          11,
+          19,
+          21
+        ],
+        "mainSeconds": [
+          5.213999999999648,
+          7.155999999999434,
+          7.061999999999444
+        ],
+        "coins": 785,
+        "cards": 0,
+        "boosters": 0,
+        "jackpots": 0,
+        "worstSeconds": 7.155999999999434,
+        "slots": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          2,
+          1
+        ]
+      },
+      {
+        "seed": 20284971,
+        "event": "standard",
+        "type": "pokeBall",
+        "manual": 3,
+        "landed": 3,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 3,
+        "pickups": 1,
+        "combos": 0,
+        "chainDrops": 3,
+        "masterChains": 0,
+        "pinChains": [
+          15,
+          14,
+          17
+        ],
+        "mainSeconds": [
+          5.039999999999667,
+          9.61599999999988,
+          6.117999999999548
+        ],
+        "coins": 2570,
+        "cards": 0,
+        "boosters": 0,
+        "jackpots": 1,
+        "worstSeconds": 9.61599999999988,
+        "slots": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "seed": 20292890,
+        "event": "standard",
+        "type": "pokeBall",
+        "manual": 4,
+        "landed": 4,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 2,
+        "pickups": 1,
+        "combos": 0,
+        "chainDrops": 4,
+        "masterChains": 0,
+        "pinChains": [
+          11,
+          13,
+          12,
+          13
+        ],
+        "mainSeconds": [
+          4.411999999999736,
+          4.579999999999718,
+          4.949999999999677,
+          6.197999999999539
+        ],
+        "coins": 635,
+        "cards": 0,
+        "boosters": 0,
+        "jackpots": 0,
+        "worstSeconds": 6.197999999999539,
+        "slots": [
+          0,
+          1,
+          2,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "seed": 20300809,
+        "event": "standard",
+        "type": "pokeBall",
+        "manual": 3,
+        "landed": 4,
+        "bonusBalls": 1,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 3,
+        "pickups": 1,
+        "combos": 0,
+        "chainDrops": 1,
+        "masterChains": 0,
+        "pinChains": [
+          7,
+          9,
+          6
+        ],
+        "mainSeconds": [
+          3.037999999999887,
+          4.309999999999747,
+          3.111999999999879
+        ],
+        "coins": 240,
+        "cards": 0,
+        "boosters": 0,
+        "jackpots": 0,
+        "worstSeconds": 4.309999999999747,
+        "slots": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          2
+        ]
+      },
+      {
+        "seed": 20308728,
+        "event": "standard",
+        "type": "pokeBall",
+        "manual": 4,
+        "landed": 4,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 3,
+        "pickups": 3,
+        "combos": 1,
+        "chainDrops": 2,
+        "masterChains": 0,
+        "pinChains": [
+          7,
+          11,
+          8,
+          6
+        ],
+        "mainSeconds": [
+          3.265999999999862,
+          4.681999999999706,
+          3.8759999999997947,
+          2.675999999999927
+        ],
+        "coins": 520,
+        "cards": 1,
+        "boosters": 0,
+        "jackpots": 0,
+        "worstSeconds": 4.681999999999706,
+        "slots": [
+          0,
+          1,
+          2,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "seed": 20316647,
+        "event": "standard",
+        "type": "pokeBall",
+        "manual": 3,
+        "landed": 3,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 3,
+        "pickups": 0,
+        "combos": 0,
+        "chainDrops": 2,
+        "masterChains": 0,
+        "pinChains": [
+          12,
+          7,
+          8
+        ],
+        "mainSeconds": [
+          6.317999999999526,
+          2.9499999999998967,
+          4.475999999999729
+        ],
+        "coins": 380,
+        "cards": 0,
+        "boosters": 0,
+        "jackpots": 0,
+        "worstSeconds": 6.317999999999526,
+        "slots": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "seed": 20324566,
+        "event": "standard",
+        "type": "pokeBall",
+        "manual": 5,
+        "landed": 5,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 3,
+        "pickups": 3,
+        "combos": 0,
+        "chainDrops": 3,
+        "masterChains": 0,
+        "pinChains": [
+          9,
+          4,
+          15,
+          6,
+          12
+        ],
+        "mainSeconds": [
+          4.711999999999703,
+          2.4059999999999566,
+          6.445999999999512,
+          2.629999999999932,
+          5.395999999999628
+        ],
+        "coins": 935,
+        "cards": 2,
+        "boosters": 0,
+        "jackpots": 0,
+        "worstSeconds": 6.445999999999512,
+        "slots": [
+          1,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "seed": 20332485,
+        "event": "standard",
+        "type": "pokeBall",
+        "manual": 3,
+        "landed": 3,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 2,
+        "pickups": 1,
+        "combos": 0,
+        "chainDrops": 3,
+        "masterChains": 0,
+        "pinChains": [
+          10,
+          13,
+          14
+        ],
+        "mainSeconds": [
+          5.153999999999654,
+          6.64599999999949,
+          4.947999999999677
+        ],
+        "coins": 1000,
+        "cards": 0,
+        "boosters": 0,
+        "jackpots": 0,
+        "worstSeconds": 6.64599999999949,
+        "slots": [
+          0,
+          0,
+          2,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "seed": 20340404,
+        "event": "standard",
+        "type": "pokeBall",
+        "manual": 4,
+        "landed": 4,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 2,
+        "pickups": 2,
+        "combos": 0,
+        "chainDrops": 4,
+        "masterChains": 0,
+        "pinChains": [
+          14,
+          15,
+          17,
+          9
+        ],
+        "mainSeconds": [
+          4.537999999999722,
+          4.777999999999696,
+          6.717999999999482,
+          4.439999999999733
+        ],
+        "coins": 990,
+        "cards": 0,
+        "boosters": 0,
+        "jackpots": 0,
+        "worstSeconds": 6.717999999999482,
+        "slots": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "seed": 20348323,
+        "event": "standard",
+        "type": "pokeBall",
+        "manual": 3,
+        "landed": 3,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 2,
+        "pickups": 0,
+        "combos": 0,
+        "chainDrops": 2,
+        "masterChains": 0,
+        "pinChains": [
+          5,
+          11,
+          12
+        ],
+        "mainSeconds": [
+          2.875999999999905,
+          4.579999999999718,
+          5.3979999999996275
+        ],
+        "coins": 285,
+        "cards": 0,
+        "boosters": 0,
+        "jackpots": 0,
+        "worstSeconds": 5.3979999999996275,
+        "slots": [
+          0,
+          1,
+          0,
+          0,
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "seed": 20356242,
+        "event": "standard",
+        "type": "pokeBall",
+        "manual": 3,
+        "landed": 3,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 2,
+        "pickups": 1,
+        "combos": 0,
+        "chainDrops": 3,
+        "masterChains": 0,
+        "pinChains": [
+          13,
+          13,
+          15
+        ],
+        "mainSeconds": [
+          7.171999999999432,
+          4.605999999999715,
+          7.73599999999937
+        ],
+        "coins": 1350,
+        "cards": 1,
+        "boosters": 0,
+        "jackpots": 1,
+        "worstSeconds": 7.73599999999937,
+        "slots": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "seed": 20364161,
+        "event": "standard",
+        "type": "pokeBall",
+        "manual": 3,
+        "landed": 4,
+        "bonusBalls": 1,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 2,
+        "pickups": 1,
+        "combos": 0,
+        "chainDrops": 3,
+        "masterChains": 0,
+        "pinChains": [
+          13,
+          14,
+          10
+        ],
+        "mainSeconds": [
+          5.3439999999996335,
+          6.797999999999473,
+          3.6039999999998247
+        ],
+        "coins": 1390,
+        "cards": 0,
+        "boosters": 0,
+        "jackpots": 1,
+        "worstSeconds": 6.797999999999473,
+        "slots": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "seed": 20261214,
+        "event": "standard",
+        "type": "heavyBall",
+        "manual": 3,
+        "landed": 3,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 2,
+        "pickups": 0,
+        "combos": 0,
+        "chainDrops": 2,
+        "masterChains": 0,
+        "pinChains": [
+          8,
+          7,
+          12
+        ],
+        "mainSeconds": [
+          3.4679999999998397,
+          2.039999999999997,
+          4.64599999999971
+        ],
+        "coins": 670,
+        "cards": 0,
+        "boosters": 0,
+        "jackpots": 0,
+        "worstSeconds": 4.64599999999971,
+        "slots": [
+          0,
+          0,
+          1,
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "seed": 20269133,
+        "event": "standard",
+        "type": "heavyBall",
+        "manual": 3,
+        "landed": 3,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 2,
+        "pickups": 0,
+        "combos": 1,
+        "chainDrops": 3,
+        "masterChains": 0,
+        "pinChains": [
+          11,
+          11,
+          11
+        ],
+        "mainSeconds": [
+          3.4619999999998403,
+          3.3079999999998573,
+          3.1979999999998694
+        ],
+        "coins": 420,
+        "cards": 0,
+        "boosters": 0,
+        "jackpots": 0,
+        "worstSeconds": 3.4619999999998403,
+        "slots": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "seed": 20277052,
+        "event": "standard",
+        "type": "heavyBall",
+        "manual": 3,
+        "landed": 3,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 2,
+        "pickups": 2,
+        "combos": 1,
+        "chainDrops": 3,
+        "masterChains": 0,
+        "pinChains": [
+          11,
+          17,
+          10
+        ],
+        "mainSeconds": [
+          2.999999999999891,
+          4.565999999999719,
+          3.509999999999835
+        ],
+        "coins": 530,
+        "cards": 0,
+        "boosters": 1,
+        "jackpots": 0,
+        "worstSeconds": 4.565999999999719,
+        "slots": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "seed": 20284971,
+        "event": "standard",
+        "type": "heavyBall",
+        "manual": 3,
+        "landed": 3,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 3,
+        "pickups": 1,
+        "combos": 0,
+        "chainDrops": 3,
+        "masterChains": 0,
+        "pinChains": [
+          9,
+          11,
+          9
+        ],
+        "mainSeconds": [
+          1.9360000000000015,
+          4.499999999999726,
+          2.1179999999999883
+        ],
+        "coins": 150,
+        "cards": 3,
+        "boosters": 0,
+        "jackpots": 0,
+        "worstSeconds": 4.499999999999726,
+        "slots": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "seed": 20292890,
+        "event": "standard",
+        "type": "heavyBall",
+        "manual": 3,
+        "landed": 3,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 2,
+        "pickups": 0,
+        "combos": 1,
+        "chainDrops": 3,
+        "masterChains": 0,
+        "pinChains": [
+          12,
+          11,
+          10
+        ],
+        "mainSeconds": [
+          3.1799999999998714,
+          2.893999999999903,
+          2.8679999999999057
+        ],
+        "coins": 450,
+        "cards": 2,
+        "boosters": 0,
+        "jackpots": 0,
+        "worstSeconds": 3.1799999999998714,
+        "slots": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "seed": 20300809,
+        "event": "standard",
+        "type": "heavyBall",
+        "manual": 3,
+        "landed": 3,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 3,
+        "pickups": 1,
+        "combos": 0,
+        "chainDrops": 3,
+        "masterChains": 0,
+        "pinChains": [
+          11,
+          11,
+          11
+        ],
+        "mainSeconds": [
+          3.28199999999986,
+          3.4259999999998443,
+          3.8339999999997993
+        ],
+        "coins": 295,
+        "cards": 0,
+        "boosters": 1,
+        "jackpots": 0,
+        "worstSeconds": 3.8339999999997993,
+        "slots": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "seed": 20308728,
+        "event": "standard",
+        "type": "heavyBall",
+        "manual": 3,
+        "landed": 3,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 3,
+        "pickups": 1,
+        "combos": 0,
+        "chainDrops": 0,
+        "masterChains": 0,
+        "pinChains": [
+          6,
+          6,
+          6
+        ],
+        "mainSeconds": [
+          2.781999999999915,
+          1.9800000000000015,
+          1.8660000000000014
+        ],
+        "coins": 105,
+        "cards": 1,
+        "boosters": 0,
+        "jackpots": 0,
+        "worstSeconds": 2.781999999999915,
+        "slots": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "seed": 20316647,
+        "event": "standard",
+        "type": "heavyBall",
+        "manual": 4,
+        "landed": 5,
+        "bonusBalls": 1,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 3,
+        "pickups": 1,
+        "combos": 0,
+        "chainDrops": 3,
+        "masterChains": 0,
+        "pinChains": [
+          10,
+          11,
+          12,
+          7
+        ],
+        "mainSeconds": [
+          3.5679999999998286,
+          4.041999999999777,
+          3.055999999999885,
+          2.1619999999999835
+        ],
+        "coins": 650,
+        "cards": 0,
+        "boosters": 1,
+        "jackpots": 0,
+        "worstSeconds": 4.041999999999777,
+        "slots": [
+          2,
+          0,
+          2,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "seed": 20324566,
+        "event": "standard",
+        "type": "heavyBall",
+        "manual": 3,
+        "landed": 3,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 3,
+        "pickups": 1,
+        "combos": 0,
+        "chainDrops": 1,
+        "masterChains": 0,
+        "pinChains": [
+          12,
+          7,
+          5
+        ],
+        "mainSeconds": [
+          4.177999999999762,
+          2.6079999999999344,
+          1.9100000000000015
+        ],
+        "coins": 230,
+        "cards": 0,
+        "boosters": 0,
+        "jackpots": 0,
+        "worstSeconds": 4.177999999999762,
+        "slots": [
+          0,
+          0,
+          2,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "seed": 20332485,
+        "event": "standard",
+        "type": "heavyBall",
+        "manual": 3,
+        "landed": 3,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 2,
+        "pickups": 1,
+        "combos": 0,
+        "chainDrops": 3,
+        "masterChains": 0,
+        "pinChains": [
+          12,
+          9,
+          9
+        ],
+        "mainSeconds": [
+          3.127999999999877,
+          2.8859999999999038,
+          3.5319999999998326
+        ],
+        "coins": 1250,
+        "cards": 1,
+        "boosters": 0,
+        "jackpots": 1,
+        "worstSeconds": 3.5319999999998326,
+        "slots": [
+          0,
+          0,
+          2,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "seed": 20340404,
+        "event": "standard",
+        "type": "heavyBall",
+        "manual": 4,
+        "landed": 4,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 2,
+        "pickups": 2,
+        "combos": 0,
+        "chainDrops": 3,
+        "masterChains": 0,
+        "pinChains": [
+          6,
+          11,
+          8,
+          9
+        ],
+        "mainSeconds": [
+          1.6520000000000012,
+          3.6699999999998174,
+          2.9039999999999018,
+          2.7959999999999137
+        ],
+        "coins": 1040,
+        "cards": 0,
+        "boosters": 0,
+        "jackpots": 0,
+        "worstSeconds": 3.6699999999998174,
+        "slots": [
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "seed": 20348323,
+        "event": "standard",
+        "type": "heavyBall",
+        "manual": 3,
+        "landed": 3,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 2,
+        "pickups": 1,
+        "combos": 0,
+        "chainDrops": 0,
+        "masterChains": 0,
+        "pinChains": [
+          7,
+          6,
+          7
+        ],
+        "mainSeconds": [
+          2.2459999999999742,
+          1.8500000000000014,
+          1.9540000000000015
+        ],
+        "coins": 205,
+        "cards": 0,
+        "boosters": 0,
+        "jackpots": 0,
+        "worstSeconds": 2.2459999999999742,
+        "slots": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "seed": 20356242,
+        "event": "standard",
+        "type": "heavyBall",
+        "manual": 3,
+        "landed": 3,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 2,
+        "pickups": 1,
+        "combos": 0,
+        "chainDrops": 2,
+        "masterChains": 0,
+        "pinChains": [
+          9,
+          4,
+          10
+        ],
+        "mainSeconds": [
+          3.1499999999998747,
+          1.6620000000000013,
+          2.9339999999998985
+        ],
+        "coins": 305,
+        "cards": 0,
+        "boosters": 0,
+        "jackpots": 0,
+        "worstSeconds": 3.1499999999998747,
+        "slots": [
+          0,
+          2,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "seed": 20364161,
+        "event": "standard",
+        "type": "heavyBall",
+        "manual": 3,
+        "landed": 3,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 2,
+        "pickups": 0,
+        "combos": 0,
+        "chainDrops": 2,
+        "masterChains": 0,
+        "pinChains": [
+          10,
+          6,
+          9
+        ],
+        "mainSeconds": [
+          3.637999999999821,
+          3.6519999999998194,
+          3.711999999999813
+        ],
+        "coins": 390,
+        "cards": 0,
+        "boosters": 0,
+        "jackpots": 0,
+        "worstSeconds": 3.711999999999813,
+        "slots": [
+          0,
+          0,
+          3,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "seed": 20261214,
+        "event": "standard",
+        "type": "sportBall",
+        "manual": 3,
+        "landed": 3,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 2,
+        "pickups": 0,
+        "combos": 0,
+        "chainDrops": 3,
+        "masterChains": 0,
+        "pinChains": [
+          14,
+          13,
+          16
+        ],
+        "mainSeconds": [
+          8.211999999999412,
+          12.6700000000009,
+          9.19599999999974
+        ],
+        "coins": 1875,
+        "cards": 0,
+        "boosters": 0,
+        "jackpots": 1,
+        "worstSeconds": 12.6700000000009,
+        "slots": [
+          0,
+          0,
+          1,
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "seed": 20269133,
+        "event": "standard",
+        "type": "sportBall",
+        "manual": 3,
+        "landed": 3,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 2,
+        "pickups": 2,
+        "combos": 0,
+        "chainDrops": 3,
+        "masterChains": 1,
+        "pinChains": [
+          12,
+          16,
+          20
+        ],
+        "mainSeconds": [
+          8.165999999999396,
+          12.556000000000862,
+          9.471999999999833
+        ],
+        "coins": 690,
+        "cards": 0,
+        "boosters": 0,
+        "jackpots": 0,
+        "worstSeconds": 12.556000000000862,
+        "slots": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "seed": 20277052,
+        "event": "standard",
+        "type": "sportBall",
+        "manual": 3,
+        "landed": 3,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 2,
+        "pickups": 1,
+        "combos": 0,
+        "chainDrops": 3,
+        "masterChains": 1,
+        "pinChains": [
+          14,
+          13,
+          25
+        ],
+        "mainSeconds": [
+          11.466000000000498,
+          7.139999999999436,
+          9.889999999999972
+        ],
+        "coins": 825,
+        "cards": 0,
+        "boosters": 0,
+        "jackpots": 0,
+        "worstSeconds": 11.466000000000498,
+        "slots": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "seed": 20284971,
+        "event": "standard",
+        "type": "sportBall",
+        "manual": 3,
+        "landed": 3,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 3,
+        "pickups": 2,
+        "combos": 0,
+        "chainDrops": 3,
+        "masterChains": 1,
+        "pinChains": [
+          15,
+          15,
+          18
+        ],
+        "mainSeconds": [
+          10.890000000000306,
+          4.999999999999671,
+          6.095999999999551
+        ],
+        "coins": 1170,
+        "cards": 0,
+        "boosters": 0,
+        "jackpots": 0,
+        "worstSeconds": 10.890000000000306,
+        "slots": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          2,
+          0
+        ]
+      },
+      {
+        "seed": 20292890,
+        "event": "standard",
+        "type": "sportBall",
+        "manual": 3,
+        "landed": 3,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 2,
+        "pickups": 0,
+        "combos": 0,
+        "chainDrops": 3,
+        "masterChains": 2,
+        "pinChains": [
+          9,
+          20,
+          18
+        ],
+        "mainSeconds": [
+          5.453999999999621,
+          8.749999999999591,
+          6.481999999999508
+        ],
+        "coins": 605,
+        "cards": 0,
+        "boosters": 0,
+        "jackpots": 0,
+        "worstSeconds": 8.749999999999591,
+        "slots": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "seed": 20300809,
+        "event": "standard",
+        "type": "sportBall",
+        "manual": 3,
+        "landed": 8,
+        "bonusBalls": 5,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 3,
+        "pickups": 3,
+        "combos": 0,
+        "chainDrops": 1,
+        "masterChains": 0,
+        "pinChains": [
+          3,
+          7,
+          14
+        ],
+        "mainSeconds": [
+          1.7340000000000013,
+          4.947999999999677,
+          7.753999999999368
+        ],
+        "coins": 500,
+        "cards": 3,
+        "boosters": 3,
+        "jackpots": 0,
+        "worstSeconds": 7.753999999999368,
+        "slots": [
+          1,
+          0,
+          0,
+          3,
+          1,
+          2,
+          1
+        ]
+      },
+      {
+        "seed": 20308728,
+        "event": "standard",
+        "type": "sportBall",
+        "manual": 3,
+        "landed": 5,
+        "bonusBalls": 2,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 3,
+        "pickups": 1,
+        "combos": 0,
+        "chainDrops": 3,
+        "masterChains": 1,
+        "pinChains": [
+          12,
+          16,
+          18
+        ],
+        "mainSeconds": [
+          7.3959999999994075,
+          9.447999999999825,
+          10.118000000000048
+        ],
+        "coins": 635,
+        "cards": 0,
+        "boosters": 0,
+        "jackpots": 0,
+        "worstSeconds": 10.118000000000048,
+        "slots": [
+          0,
+          0,
+          1,
+          0,
+          2,
+          2,
+          0
+        ]
+      },
+      {
+        "seed": 20316647,
+        "event": "standard",
+        "type": "sportBall",
+        "manual": 3,
+        "landed": 4,
+        "bonusBalls": 1,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 3,
+        "pickups": 0,
+        "combos": 0,
+        "chainDrops": 3,
+        "masterChains": 1,
+        "pinChains": [
+          17,
+          13,
+          26
+        ],
+        "mainSeconds": [
+          8.825999999999617,
+          7.2419999999994245,
+          13.488000000001174
+        ],
+        "coins": 810,
+        "cards": 0,
+        "boosters": 0,
+        "jackpots": 0,
+        "worstSeconds": 13.488000000001174,
+        "slots": [
+          0,
+          1,
+          0,
+          2,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "seed": 20324566,
+        "event": "standard",
+        "type": "sportBall",
+        "manual": 3,
+        "landed": 3,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 3,
+        "pickups": 1,
+        "combos": 0,
+        "chainDrops": 3,
+        "masterChains": 1,
+        "pinChains": [
+          13,
+          9,
+          20
+        ],
+        "mainSeconds": [
+          6.561999999999499,
+          3.791999999999804,
+          8.14799999999939
+        ],
+        "coins": 1015,
+        "cards": 1,
+        "boosters": 0,
+        "jackpots": 0,
+        "worstSeconds": 8.14799999999939,
+        "slots": [
+          0,
+          1,
+          0,
+          2,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "seed": 20332485,
+        "event": "standard",
+        "type": "sportBall",
+        "manual": 4,
+        "landed": 4,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 2,
+        "pickups": 1,
+        "combos": 0,
+        "chainDrops": 3,
+        "masterChains": 2,
+        "pinChains": [
+          26,
+          7,
+          10,
+          18
+        ],
+        "mainSeconds": [
+          8.71599999999958,
+          4.137999999999766,
+          5.891999999999573,
+          10.906000000000311
+        ],
+        "coins": 780,
+        "cards": 1,
+        "boosters": 0,
+        "jackpots": 0,
+        "worstSeconds": 10.906000000000311,
+        "slots": [
+          0,
+          0,
+          0,
+          2,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "seed": 20340404,
+        "event": "standard",
+        "type": "sportBall",
+        "manual": 3,
+        "landed": 3,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 2,
+        "pickups": 0,
+        "combos": 0,
+        "chainDrops": 3,
+        "masterChains": 0,
+        "pinChains": [
+          11,
+          14,
+          13
+        ],
+        "mainSeconds": [
+          2.293999999999969,
+          6.729999999999481,
+          5.665999999999598
+        ],
+        "coins": 525,
+        "cards": 0,
+        "boosters": 0,
+        "jackpots": 0,
+        "worstSeconds": 6.729999999999481,
+        "slots": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "seed": 20348323,
+        "event": "standard",
+        "type": "sportBall",
+        "manual": 3,
+        "landed": 8,
+        "bonusBalls": 5,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 2,
+        "pickups": 2,
+        "combos": 0,
+        "chainDrops": 2,
+        "masterChains": 0,
+        "pinChains": [
+          7,
+          16,
+          15
+        ],
+        "mainSeconds": [
+          3.0219999999998888,
+          5.9699999999995645,
+          9.871999999999966
+        ],
+        "coins": 870,
+        "cards": 0,
+        "boosters": 0,
+        "jackpots": 0,
+        "worstSeconds": 9.871999999999966,
+        "slots": [
+          0,
+          1,
+          1,
+          1,
+          2,
+          2,
+          1
+        ]
+      },
+      {
+        "seed": 20356242,
+        "event": "standard",
+        "type": "sportBall",
+        "manual": 3,
+        "landed": 3,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 2,
+        "pickups": 0,
+        "combos": 0,
+        "chainDrops": 3,
+        "masterChains": 1,
+        "pinChains": [
+          14,
+          12,
+          21
+        ],
+        "mainSeconds": [
+          9.537999999999855,
+          5.9339999999995685,
+          7.239999999999425
+        ],
+        "coins": 625,
+        "cards": 1,
+        "boosters": 0,
+        "jackpots": 0,
+        "worstSeconds": 9.537999999999855,
+        "slots": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "seed": 20364161,
+        "event": "standard",
+        "type": "sportBall",
+        "manual": 3,
+        "landed": 3,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 2,
+        "pickups": 1,
+        "combos": 0,
+        "chainDrops": 3,
+        "masterChains": 1,
+        "pinChains": [
+          16,
+          11,
+          24
+        ],
+        "mainSeconds": [
+          6.783999999999475,
+          7.3959999999994075,
+          11.41000000000048
+        ],
+        "coins": 780,
+        "cards": 0,
+        "boosters": 0,
+        "jackpots": 0,
+        "worstSeconds": 11.41000000000048,
+        "slots": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "seed": 20261214,
+        "event": "standard",
+        "type": "lureBall",
+        "manual": 4,
+        "landed": 4,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 2,
+        "pickups": 2,
+        "combos": 1,
+        "chainDrops": 4,
+        "masterChains": 0,
+        "pinChains": [
+          14,
+          16,
+          17,
+          12
+        ],
+        "mainSeconds": [
+          5.323999999999636,
+          5.187999999999651,
+          5.269999999999642,
+          3.9239999999997894
+        ],
+        "coins": 610,
+        "cards": 1,
+        "boosters": 0,
+        "jackpots": 0,
+        "worstSeconds": 5.323999999999636,
+        "slots": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "seed": 20269133,
+        "event": "standard",
+        "type": "lureBall",
+        "manual": 3,
+        "landed": 3,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 2,
+        "pickups": 2,
+        "combos": 0,
+        "chainDrops": 3,
+        "masterChains": 0,
+        "pinChains": [
+          13,
+          14,
+          11
+        ],
+        "mainSeconds": [
+          7.00999999999945,
+          6.617999999999493,
+          4.045999999999776
+        ],
+        "coins": 750,
+        "cards": 0,
+        "boosters": 0,
+        "jackpots": 0,
+        "worstSeconds": 7.00999999999945,
+        "slots": [
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "seed": 20277052,
+        "event": "standard",
+        "type": "lureBall",
+        "manual": 3,
+        "landed": 4,
+        "bonusBalls": 1,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 2,
+        "pickups": 1,
+        "combos": 0,
+        "chainDrops": 3,
+        "masterChains": 2,
+        "pinChains": [
+          11,
+          19,
+          21
+        ],
+        "mainSeconds": [
+          5.213999999999648,
+          7.155999999999434,
+          7.061999999999444
+        ],
+        "coins": 785,
+        "cards": 0,
+        "boosters": 0,
+        "jackpots": 0,
+        "worstSeconds": 7.155999999999434,
+        "slots": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          2,
+          1
+        ]
+      },
+      {
+        "seed": 20284971,
+        "event": "standard",
+        "type": "lureBall",
+        "manual": 3,
+        "landed": 3,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 3,
+        "pickups": 2,
+        "combos": 0,
+        "chainDrops": 3,
+        "masterChains": 0,
+        "pinChains": [
+          15,
+          14,
+          17
+        ],
+        "mainSeconds": [
+          5.039999999999667,
+          9.61599999999988,
+          6.117999999999548
+        ],
+        "coins": 2320,
+        "cards": 1,
+        "boosters": 0,
+        "jackpots": 1,
+        "worstSeconds": 9.61599999999988,
+        "slots": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "seed": 20292890,
+        "event": "standard",
+        "type": "lureBall",
+        "manual": 4,
+        "landed": 4,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 2,
+        "pickups": 2,
+        "combos": 0,
+        "chainDrops": 4,
+        "masterChains": 0,
+        "pinChains": [
+          11,
+          13,
+          12,
+          13
+        ],
+        "mainSeconds": [
+          4.411999999999736,
+          4.579999999999718,
+          4.949999999999677,
+          6.197999999999539
+        ],
+        "coins": 650,
+        "cards": 0,
+        "boosters": 0,
+        "jackpots": 0,
+        "worstSeconds": 6.197999999999539,
+        "slots": [
+          0,
+          1,
+          2,
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "seed": 20300809,
+        "event": "standard",
+        "type": "lureBall",
+        "manual": 3,
+        "landed": 8,
+        "bonusBalls": 5,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 3,
+        "pickups": 3,
+        "combos": 0,
+        "chainDrops": 1,
+        "masterChains": 0,
+        "pinChains": [
+          7,
+          9,
+          7
+        ],
+        "mainSeconds": [
+          3.037999999999887,
+          4.1359999999997665,
+          3.2599999999998626
+        ],
+        "coins": 310,
+        "cards": 2,
+        "boosters": 1,
+        "jackpots": 0,
+        "worstSeconds": 6.4879999999995075,
+        "slots": [
+          2,
+          1,
+          0,
+          1,
+          0,
+          1,
+          3
+        ]
+      },
+      {
+        "seed": 20308728,
+        "event": "standard",
+        "type": "lureBall",
+        "manual": 4,
+        "landed": 4,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 3,
+        "pickups": 3,
+        "combos": 1,
+        "chainDrops": 2,
+        "masterChains": 0,
+        "pinChains": [
+          7,
+          11,
+          8,
+          6
+        ],
+        "mainSeconds": [
+          3.265999999999862,
+          4.681999999999706,
+          3.8759999999997947,
+          2.675999999999927
+        ],
+        "coins": 235,
+        "cards": 2,
+        "boosters": 0,
+        "jackpots": 0,
+        "worstSeconds": 4.681999999999706,
+        "slots": [
+          0,
+          1,
+          2,
+          1,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "seed": 20316647,
+        "event": "standard",
+        "type": "lureBall",
+        "manual": 3,
+        "landed": 3,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 3,
+        "pickups": 0,
+        "combos": 0,
+        "chainDrops": 2,
+        "masterChains": 0,
+        "pinChains": [
+          12,
+          7,
+          8
+        ],
+        "mainSeconds": [
+          6.317999999999526,
+          2.9499999999998967,
+          4.475999999999729
+        ],
+        "coins": 380,
+        "cards": 0,
+        "boosters": 0,
+        "jackpots": 0,
+        "worstSeconds": 6.317999999999526,
+        "slots": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "seed": 20324566,
+        "event": "standard",
+        "type": "lureBall",
+        "manual": 5,
+        "landed": 5,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 3,
+        "pickups": 3,
+        "combos": 0,
+        "chainDrops": 3,
+        "masterChains": 0,
+        "pinChains": [
+          9,
+          4,
+          15,
+          6,
+          12
+        ],
+        "mainSeconds": [
+          4.711999999999703,
+          2.4059999999999566,
+          6.445999999999512,
+          2.629999999999932,
+          5.395999999999628
+        ],
+        "coins": 960,
+        "cards": 2,
+        "boosters": 0,
+        "jackpots": 0,
+        "worstSeconds": 6.445999999999512,
+        "slots": [
+          1,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "seed": 20332485,
+        "event": "standard",
+        "type": "lureBall",
+        "manual": 4,
+        "landed": 4,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 2,
+        "pickups": 2,
+        "combos": 0,
+        "chainDrops": 4,
+        "masterChains": 0,
+        "pinChains": [
+          10,
+          13,
+          14,
+          12
+        ],
+        "mainSeconds": [
+          5.153999999999654,
+          6.64599999999949,
+          4.947999999999677,
+          5.517999999999614
+        ],
+        "coins": 1250,
+        "cards": 0,
+        "boosters": 0,
+        "jackpots": 0,
+        "worstSeconds": 6.64599999999949,
+        "slots": [
+          0,
+          0,
+          2,
+          1,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "seed": 20340404,
+        "event": "standard",
+        "type": "lureBall",
+        "manual": 4,
+        "landed": 4,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 2,
+        "pickups": 2,
+        "combos": 0,
+        "chainDrops": 4,
+        "masterChains": 0,
+        "pinChains": [
+          14,
+          15,
+          17,
+          9
+        ],
+        "mainSeconds": [
+          4.537999999999722,
+          4.777999999999696,
+          6.717999999999482,
+          4.439999999999733
+        ],
+        "coins": 990,
+        "cards": 0,
+        "boosters": 0,
+        "jackpots": 0,
+        "worstSeconds": 6.717999999999482,
+        "slots": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "seed": 20348323,
+        "event": "standard",
+        "type": "lureBall",
+        "manual": 3,
+        "landed": 3,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 2,
+        "pickups": 0,
+        "combos": 0,
+        "chainDrops": 2,
+        "masterChains": 0,
+        "pinChains": [
+          5,
+          11,
+          12
+        ],
+        "mainSeconds": [
+          2.875999999999905,
+          4.579999999999718,
+          5.3979999999996275
+        ],
+        "coins": 285,
+        "cards": 0,
+        "boosters": 0,
+        "jackpots": 0,
+        "worstSeconds": 5.3979999999996275,
+        "slots": [
+          0,
+          1,
+          0,
+          0,
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "seed": 20356242,
+        "event": "standard",
+        "type": "lureBall",
+        "manual": 3,
+        "landed": 3,
+        "bonusBalls": 0,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 2,
+        "pickups": 2,
+        "combos": 0,
+        "chainDrops": 3,
+        "masterChains": 0,
+        "pinChains": [
+          13,
+          13,
+          15
+        ],
+        "mainSeconds": [
+          7.171999999999432,
+          4.605999999999715,
+          7.73599999999937
+        ],
+        "coins": 1350,
+        "cards": 2,
+        "boosters": 0,
+        "jackpots": 1,
+        "worstSeconds": 7.73599999999937,
+        "slots": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "seed": 20364161,
+        "event": "standard",
+        "type": "lureBall",
+        "manual": 4,
+        "landed": 5,
+        "bonusBalls": 1,
+        "assists": 0,
+        "timeouts": 0,
+        "pickupsOffered": 2,
+        "pickups": 2,
+        "combos": 0,
+        "chainDrops": 4,
+        "masterChains": 0,
+        "pinChains": [
+          13,
+          14,
+          10,
+          15
+        ],
+        "mainSeconds": [
+          5.3439999999996335,
+          6.797999999999473,
+          3.6039999999998247,
+          5.725999999999591
+        ],
+        "coins": 1740,
+        "cards": 0,
+        "boosters": 0,
+        "jackpots": 1,
+        "worstSeconds": 6.797999999999473,
+        "slots": [
+          0,
+          0,
+          1,
+          2,
+          1,
+          0,
+          1
+        ]
+      }
+    ]
+  }
+}

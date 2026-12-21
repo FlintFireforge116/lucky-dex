@@ -1,0 +1,338 @@
+[
+  {
+    "id": "berryPicker",
+    "name": "Berry Picker",
+    "venue": "Kalos Amie Garden",
+    "source": "arcade-amie.js",
+    "status": "initial quantitative audit documented in IB–IF",
+    "kind": "skill or time"
+  },
+  {
+    "id": "tilePuzzle",
+    "name": "Tile Puzzle",
+    "venue": "Kalos Amie Garden",
+    "source": "arcade-amie.js",
+    "status": "initial quantitative audit documented in IB–IF",
+    "kind": "skill or time"
+  },
+  {
+    "id": "voltorb",
+    "name": "Voltorb Flip",
+    "venue": "Game Corner",
+    "source": "arcade-classics.js",
+    "status": "initial quantitative audit documented in IB–IF",
+    "kind": "risk/clear"
+  },
+  {
+    "id": "ballDrop",
+    "name": "Poké Ball Drop",
+    "venue": "Game Corner",
+    "source": "arcade-ball-drop.js",
+    "status": "initial quantitative audit documented in IB–IF",
+    "kind": "mixed rewards/variance"
+  },
+  {
+    "id": "roulette",
+    "name": "Mauville Roulette",
+    "venue": "Game Corner",
+    "source": "arcade-roulette.js",
+    "status": "initial quantitative audit documented in IB–IF",
+    "kind": "wager: measure net, not gross"
+  },
+  {
+    "id": "slotMachine",
+    "name": "Mauville Slot Machine",
+    "venue": "Game Corner",
+    "source": "arcade-slot-machine.js",
+    "status": "initial quantitative audit documented in IB–IF",
+    "kind": "wager: measure net, not gross"
+  },
+  {
+    "id": "berry",
+    "name": "Berry Blender",
+    "venue": "Lilycove Contest Hall",
+    "source": "berry-blender.js",
+    "status": "initial quantitative audit documented in IB–IF",
+    "kind": "skill or time"
+  },
+  {
+    "id": "fossil",
+    "name": "Fossil Dig",
+    "venue": "Oreburgh Mining Museum",
+    "source": "arcade-fossil-museum.js",
+    "status": "initial quantitative audit documented in IB–IF",
+    "kind": "mixed rewards"
+  },
+  {
+    "id": "museum",
+    "name": "Museum Collection",
+    "venue": "Oreburgh Mining Museum",
+    "source": "arcade-fossil-museum.js",
+    "status": "collection/non-earner",
+    "kind": "collection"
+  },
+  {
+    "id": "unown",
+    "name": "Unown Decoder",
+    "venue": "Ruins of Alph",
+    "source": "arcade-unown.js",
+    "status": "initial quantitative audit documented in IB–IF",
+    "kind": "skill or time"
+  },
+  {
+    "id": "quiz",
+    "name": "Who's That Pokémon?",
+    "venue": "Indigo Plateau",
+    "source": "arcade-quiz.js",
+    "status": "initial quantitative audit documented in IB–IF",
+    "kind": "skill or time"
+  },
+  {
+    "id": "dash",
+    "name": "Pokémon Dash",
+    "venue": "Pokémon Challenge Course",
+    "source": "arcade-dash.js",
+    "status": "initial quantitative audit documented in IB–IF",
+    "kind": "skill or time"
+  },
+  {
+    "id": "powerTrial",
+    "name": "Power Trial",
+    "venue": "Pokémon Challenge Course",
+    "source": "arcade-power-trial.js",
+    "status": "initial quantitative audit documented in IB–IF",
+    "kind": "skill or time"
+  },
+  {
+    "id": "impactTrial",
+    "name": "Impact Trial",
+    "venue": "Pokémon Challenge Course",
+    "source": "arcade-impact-trial.js",
+    "status": "initial quantitative audit documented in IB–IF",
+    "kind": "skill or time"
+  },
+  {
+    "id": "targetRange",
+    "name": "Target Range",
+    "venue": "Pokémon Challenge Course",
+    "source": "arcade-target-range.js",
+    "status": "initial quantitative audit documented in IB–IF",
+    "kind": "skill or time"
+  },
+  {
+    "id": "elementalGauntlet",
+    "name": "Elemental Gauntlet",
+    "venue": "Pokémon Challenge Course",
+    "source": "arcade-elemental-gauntlet.js",
+    "status": "initial quantitative audit documented in IB–IF",
+    "kind": "skill or time"
+  },
+  {
+    "id": "enduranceExpedition",
+    "name": "Endurance Expedition",
+    "venue": "Pokémon Challenge Course",
+    "source": "arcade-endurance-expedition.js",
+    "status": "initial quantitative audit documented in IB–IF",
+    "kind": "skill or time"
+  },
+  {
+    "id": "ekansHoop",
+    "name": "Ekans’ Hoop Hurl",
+    "venue": "Pokémon Stadium 1 · Kids Club",
+    "source": "arcade-ekans-hoop.js",
+    "status": "initial quantitative audit documented in IB–IF",
+    "kind": "skill or time"
+  },
+  {
+    "id": "digDigDig",
+    "name": "Dig! Dig! Dig!",
+    "venue": "Pokémon Stadium 1 · Kids Club",
+    "source": "arcade-dig-dig-dig.js",
+    "status": "initial quantitative audit documented in IB–IF",
+    "kind": "skill or time"
+  },
+  {
+    "id": "magikarpSplash",
+    "name": "Magikarp’s Splash",
+    "venue": "Pokémon Stadium 1 · Kids Club",
+    "source": "arcade-magikarp-splash.js",
+    "status": "initial quantitative audit documented in IB–IF",
+    "kind": "skill or time"
+  },
+  {
+    "id": "rockHarden",
+    "name": "Rock Harden",
+    "venue": "Pokémon Stadium 1 · Kids Club",
+    "source": "arcade-rock-harden.js",
+    "status": "initial quantitative audit documented in IB–IF",
+    "kind": "skill or time"
+  },
+  {
+    "id": "clefairy",
+    "name": "Clefairy Says",
+    "venue": "Pokémon Stadium 1 · Kids Club",
+    "source": "clefairy-memory.js",
+    "status": "initial quantitative audit documented in IB–IF",
+    "kind": "skill or time"
+  },
+  {
+    "id": "thunderingDynamo",
+    "name": "Thundering Dynamo",
+    "venue": "Pokémon Stadium 1 · Kids Club",
+    "source": "arcade-thundering-dynamo.js",
+    "status": "initial quantitative audit documented in IB–IF",
+    "kind": "skill or time"
+  },
+  {
+    "id": "snoreWar",
+    "name": "Snore War",
+    "venue": "Pokémon Stadium 1 · Kids Club",
+    "source": "arcade-snore-war.js",
+    "status": "initial quantitative audit documented in IB–IF",
+    "kind": "skill or time"
+  },
+  {
+    "id": "runRattataRun",
+    "name": "Run, Rattata, Run",
+    "venue": "Pokémon Stadium 1 · Kids Club",
+    "source": "arcade-run-rattata-run.js",
+    "status": "initial quantitative audit documented in IB–IF",
+    "kind": "skill or time"
+  },
+  {
+    "id": "sushiGoRound",
+    "name": "Sushi-Go-Round",
+    "venue": "Pokémon Stadium 1 · Kids Club",
+    "source": "arcade-sushi-go-round.js",
+    "status": "initial quantitative audit documented in IB–IF",
+    "kind": "skill or time"
+  },
+  {
+    "id": "clearCutChallenge",
+    "name": "Clear Cut Challenge",
+    "venue": "Pokémon Stadium 2 · Kids Club",
+    "source": "arcade-clear-cut.js",
+    "status": "initial quantitative audit documented in IB–IF",
+    "kind": "skill or time"
+  },
+  {
+    "id": "gutsyGolbat",
+    "name": "Gutsy Golbat",
+    "venue": "Pokémon Stadium 2 · Kids Club",
+    "source": "arcade-gutsy-golbat.js",
+    "status": "initial quantitative audit documented in IB–IF",
+    "kind": "skill or time"
+  },
+  {
+    "id": "furretFrolic",
+    "name": "Furret’s Frolic",
+    "venue": "Pokémon Stadium 2 · Kids Club",
+    "source": "arcade-furret-frolic.js",
+    "status": "initial quantitative audit documented in IB–IF",
+    "kind": "skill or time"
+  },
+  {
+    "id": "topsyTurvy",
+    "name": "Topsy-Turvy",
+    "venue": "Pokémon Stadium 2 · Kids Club",
+    "source": "arcade-topsy-turvy.js",
+    "status": "initial quantitative audit documented in IB–IF",
+    "kind": "skill or time"
+  },
+  {
+    "id": "barrierBall",
+    "name": "Barrier Ball",
+    "venue": "Pokémon Stadium 2 · Kids Club",
+    "source": "arcade-barrier-ball.js",
+    "status": "initial quantitative audit documented in IB–IF",
+    "kind": "skill or time"
+  },
+  {
+    "id": "pichuPowerPlant",
+    "name": "Pichu’s Power Plant",
+    "venue": "Pokémon Stadium 2 · Kids Club",
+    "source": "arcade-pichu-power-plant.js",
+    "status": "initial quantitative audit documented in IB–IF",
+    "kind": "skill or time"
+  },
+  {
+    "id": "rampageRollout",
+    "name": "Rampage Rollout",
+    "venue": "Pokémon Stadium 2 · Kids Club",
+    "source": "arcade-rampage-rollout.js",
+    "status": "initial quantitative audit documented in IB–IF",
+    "kind": "skill or time"
+  },
+  {
+    "id": "streamingStampede",
+    "name": "Streaming Stampede",
+    "venue": "Pokémon Stadium 2 · Kids Club",
+    "source": "arcade-streaming-stampede.js",
+    "status": "initial quantitative audit documented in IB–IF",
+    "kind": "skill or time"
+  },
+  {
+    "id": "delibirdDelivery",
+    "name": "Delibird’s Delivery",
+    "venue": "Pokémon Stadium 2 · Kids Club",
+    "source": "arcade-delibird-delivery.js",
+    "status": "initial quantitative audit documented in IB–IF",
+    "kind": "skill or time"
+  },
+  {
+    "id": "eggEmergency",
+    "name": "Egg Emergency",
+    "venue": "Pokémon Stadium 2 · Kids Club",
+    "source": "arcade-egg-emergency.js",
+    "status": "initial quantitative audit documented in IB–IF",
+    "kind": "skill or time"
+  },
+  {
+    "id": "eagerEevee",
+    "name": "Eager Eevee",
+    "venue": "Pokémon Stadium 2 · Kids Club",
+    "source": "arcade-eager-eevee.js",
+    "status": "initial quantitative audit documented in IB–IF",
+    "kind": "skill or time"
+  },
+  {
+    "id": "iceCreamScoop",
+    "name": "Ice Cream Scoop",
+    "venue": "Dream World",
+    "source": "arcade-ice-cream-scoop.js",
+    "status": "initial quantitative audit documented in IB–IF",
+    "kind": "skill or time"
+  },
+  {
+    "id": "wailordWaterSpout",
+    "name": "Wailord’s Water Spout",
+    "venue": "Dream World",
+    "source": "arcade-wailord-water-spout.js",
+    "status": "initial quantitative audit documented in IB–IF",
+    "kind": "skill or time"
+  },
+  {
+    "id": "pokemonSeek",
+    "name": "Pokémon Seek",
+    "venue": "Dream World",
+    "source": "arcade-pokemon-seek.js",
+    "status": "initial quantitative audit documented in IB–IF",
+    "kind": "skill or time"
+  },
+  {
+    "id": "picross",
+    "name": "Pokémon Picross",
+    "venue": "Pokémon Picross",
+    "source": "arcade-picross.js",
+    "status": "initial quantitative audit documented in IB–IF",
+    "kind": "finite first-clear"
+  },
+  {
+    "id": "fishing",
+    "name": "Fishing",
+    "venue": "Fishing Lodge",
+    "source": "arcade-fishing.js",
+    "status": "initial quantitative audit documented in IB–IF",
+    "kind": "mixed rewards"
+  }
+]
