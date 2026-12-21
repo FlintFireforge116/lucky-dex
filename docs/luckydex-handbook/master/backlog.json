@@ -1,0 +1,82 @@
+[
+  {
+    "id": "CPU-OBS-001",
+    "priority": "P0",
+    "area": "CPU",
+    "task": "Classify unsupported observations; reproduce with public-state fixtures; expand only audited support; preserve fair information, five-turn ceiling and budgets.",
+    "acceptance": "Per-reason counts; matched fixtures; hidden-hand invariance; legal fallback; latency and device comparison.",
+    "status": "open"
+  },
+  {
+    "id": "TCG-001",
+    "priority": "P1",
+    "area": "Classic/Pocket",
+    "task": "Verify card candidates and impossible hand conditions, SNAP99 effects, timing and format separation.",
+    "acceptance": "Exact print IDs, expected outcomes, positive and negative fixtures; no silent unsupported effects.",
+    "status": "open"
+  },
+  {
+    "id": "DECK-001",
+    "priority": "P1",
+    "area": "Deck builder",
+    "task": "Verify lm roster recovery, evolution consistency, Trainer recipients and restricted pools.",
+    "acceptance": "Existing Pikachu/Raichu regression, EX roster case, specialist exemptions, ownership and legality.",
+    "status": "open"
+  },
+  {
+    "id": "CUP-001",
+    "priority": "P2",
+    "area": "Cups",
+    "task": "Add expansion and themed cups; improve entry, completion and reward presentation.",
+    "acceptance": "Pool feasibility, locked deck and save/resume, reward settlement and owner approval.",
+    "status": "open"
+  },
+  {
+    "id": "ARC-001",
+    "priority": "P2",
+    "area": "Arcade",
+    "task": "Audit rules and measure active-time earnings and failure distributions; improve weaker games.",
+    "acceptance": "Seeded simulation plus device play; preserve skill, first-clear and repeat reward distinctions.",
+    "status": "open"
+  },
+  {
+    "id": "ECO-001",
+    "priority": "P2",
+    "area": "Economy",
+    "task": "Ledger, fresh/mature save progression, Rank 50 options and reward calibration.",
+    "acceptance": "No rate changes without baseline and approval; transaction idempotency.",
+    "status": "open"
+  },
+  {
+    "id": "COL-001",
+    "priority": "P2",
+    "area": "Collection",
+    "task": "Per-product collation register, unobtainable cards, binder and acquisition audit.",
+    "acceptance": "Exact IDs, slot distributions, ticket entitlements and save integrity.",
+    "status": "open"
+  },
+  {
+    "id": "ADV-001",
+    "priority": "P3",
+    "area": "Adventure",
+    "task": "Verify imported data and provenance; propose FireRed Pallet-to-Pewter vertical slice; migrate saves safely.",
+    "acceptance": "Playable route loop, encounters, gates, battles, rewards and migration fixtures; owner approves scope.",
+    "status": "open"
+  },
+  {
+    "id": "UI-001",
+    "priority": "P3",
+    "area": "UI",
+    "task": "Prototype Battle Hub and Deck Review; establish distinctive game identity before wider rollout.",
+    "acceptance": "Owner approves prototype; S25 Ultra touch, latency, screenshots, accessibility and functionality.",
+    "status": "open"
+  },
+  {
+    "id": "DOC-001",
+    "priority": "Ongoing",
+    "area": "All",
+    "task": "Keep handbook and active roadmap current with each gameplay change.",
+    "acceptance": "Exact source paths, version, evidence and unresolved gaps.",
+    "status": "open"
+  }
+]
