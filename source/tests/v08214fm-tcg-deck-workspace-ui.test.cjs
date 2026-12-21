@@ -37,7 +37,7 @@ function editorHarness(kind,entry={}){
  const storage=new Map();
  const root={document,clearTimeout,setTimeout,localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)}};
  root[classic?'LuckyDexClassicTCGBattleData':'LuckyDexTCGPBattleData']=D;
- if(classic){root.LuckyDexClassicExpansionFilters=require(path.join(assets,'tcg-classic-expansion-filters.js'));root.LuckyDexClassicTCGDecks=K;root.LuckyDexClassicTCGDeckWorkspace=W;root.LuckyDexClassicTCGDeckBuilder=require(path.join(assets,'tcg-classic-deck-builder.js'));root.LuckyDexClassicSetPicker=require(path.join(assets,'tcg-classic-set-picker.js'));}
+ if(classic){root.LuckyDexClassicTCGRulesets=require(path.join(assets,'tcg-classic-rulesets.js'));root.LuckyDexClassicExpansionFilters=require(path.join(assets,'tcg-classic-expansion-filters.js'));root.LuckyDexClassicTCGDecks=K;root.LuckyDexClassicTCGDeckWorkspace=W;root.LuckyDexClassicTCGDeckBuilder=require(path.join(assets,'tcg-classic-deck-builder.js'));root.LuckyDexClassicSetPicker=require(path.join(assets,'tcg-classic-set-picker.js'));}
  else{root.LuckyDexTCGPBattleDecks=K;root.LuckyDexTCGPDeckWorkspace=W;}
  const editor=factory(root);
  const container=new FakeElement();
@@ -104,4 +104,27 @@ test('classic expansion tabs and reset persist without editing saved deck',()=>{
  const h=editorHarness('pocket');const key='luckydex.pocket.expansionFilters.v1';h.act('expansions');h.act('expansion-none');const before=h.storage.get(key);
  h.editor.close();h.reopen({sandbox:true});h.act('expansions');h.act('expansion-all');assert.equal(JSON.parse(h.storage.get(key+'.sandbox')).pokemon,null);assert.equal(h.storage.get(key),before);
  h.editor.close();h.reopen({expansionFilters:{pokemon:['A1']}});h.act('expansions');h.act('expansion-all');assert.equal(h.storage.get(key),before);assert.equal(h.editor.isDirty(),false);h.editor.close();
+ });
+
+ test('Classic normal → Cup → normal restores category preferences on the same editor',()=>{
+ const h=editorHarness('classic',{expansionFilters:{pokemon:[]}});
+ h.act('build-expansions');h.act('expansion-category','trainer');h.act('expansion-unrestricted');
+ const before=JSON.stringify(h.state.tcgClassicBattle.autoBuildOptions);
+ assert.deepEqual(JSON.parse(before).expansionFilters,{pokemon:[]});
+ h.editor.requestLeave(()=>h.editor.close());
+ h.reopen({cupRules:{allowedSets:['base1','base2']}});h.act('build-expansions');h.act('expansion-category','pokemon');
+ const modal=h.elements.get('classicEditorModal');assert.match(modal.innerHTML,/data-set-choice="base1"[^>]*aria-pressed="true"/);assert.doesNotMatch(modal.innerHTML,/data-set-choice="base3"/);
+ const selector={querySelectorAll:()=>[],querySelector:()=>null};const node={dataset:{setBulk:'none'}};
+ h.elements.get(h.actionName).listeners.click({target:{closest:s=>s==='.tcg-set-selector'?selector:s==='[data-set-bulk]'?node:null},stopPropagation(){}});
+ assert.equal(JSON.stringify(h.state.tcgClassicBattle.autoBuildOptions),before);
+ h.editor.requestLeave(()=>h.editor.close());h.reopen({});h.act('build-expansions');h.act('expansion-category','pokemon');
+ assert.match(modal.innerHTML,/data-set-choice="base1"[^>]*aria-pressed="false"/);assert.equal(JSON.stringify(h.b.decks[0]),h.savedBefore);h.editor.close();
+ });
+ test('battle hub routes Classic Cup editors through restricted host and closes editors on home transition',()=>{
+ const ui=fs.readFileSync(path.join(assets,'tcgp-battle-ui.js'),'utf8');
+ assert.match(ui,/openClassicBuilder\(null,\{deck,cupRules:preview.state.ruleset/);
+ assert.match(ui,/openClassicBuilder\(null,\{deck,cupRules:ruleset/);
+ assert.match(ui,/if\(screen==='classic-builder'\)return requestLeave\(\(\)=>renderHome\(true\)\)/);
+ assert.match(ui,/function setBattleLive\(on\).*LuckyDexTCGPDeckEditor\?\.close\(\);root.LuckyDexClassicTCGDeckEditor\?\.close\(\)/);
+ assert.match(ui,/function openClassicBuilder\(prefill,options=\{\}\)/);
  });
