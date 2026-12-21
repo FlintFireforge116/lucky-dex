@@ -1,0 +1,37 @@
+{
+  "physical": {
+    "sets": 204,
+    "prints": 21619,
+    "eligible": 18844,
+    "prices": {
+      "15": 5359,
+      "30": 4859,
+      "60": 4155,
+      "120": 339,
+      "250": 3054,
+      "500": 608,
+      "1000": 470
+    },
+    "excluded": 2775
+  },
+  "pocket": {
+    "sets": 26,
+    "prints": 4534,
+    "eligible": 4314,
+    "prices": {
+      "15": 1314,
+      "30": 1018,
+      "60": 499,
+      "120": 313,
+      "250": 566,
+      "500": 524,
+      "1000": 80
+    },
+    "excluded": 220,
+    "missingArtworkMetadata": 0,
+    "metadataPrints": 4534,
+    "c1Eligible": 217
+  },
+  "unsafe": [],
+  "minimumPriceToSalvageRatio": 15
+}
