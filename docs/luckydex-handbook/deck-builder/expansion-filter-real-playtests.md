@@ -1,0 +1,3 @@
+# Independent expansion filters: real battle smoke tests
+
+Stage 3J uses actual catalogue builders and optimiser playtest with the real engine. Classic Base Set Pokémon / Scarlet & Violet Trainers / no Special Energy; Pocket Genetic Apex Pokémon / Space-Time Smackdown Trainers. Synthetic full ownership within a limited catalogue pool; benchmark has no independent filters. Seed 111, both seat assignments, 80-action cap. Two tests passed. Classic: 35 actions/4 turns completed, 80 actions/13 turns unfinished (null win rate). Pocket: 19 actions/6 turns and 16 actions/4 turns completed. Zero engine errors; deck inputs unchanged. This is not a full optimiser cohort or a deck-strength study. No runtime changes. Browser and Android checks remain outstanding.
