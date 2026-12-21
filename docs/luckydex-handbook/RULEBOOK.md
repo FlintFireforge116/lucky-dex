@@ -1,6 +1,6 @@
 # Rules inventory and homebrew specification
 
-All entries below are REPORTED or VERIFY, not source-verified. Classic and TCG Pocket are distinct formats; never silently apply one format's rules to the other. Compare each against the relevant official rules and historical card wording, recording intentional deviations.
+This is the original audit checklist, not the latest verification register. For source-confirmed configuration and subsequent evidence see [source audit](source-audit/README.md) and [final baseline review](master/FINAL_BASELINE_REVIEW.md). Remaining VERIFY entries are open unless explicitly covered by later evidence. Classic and TCG Pocket are distinct formats; never silently apply one format's rules to the other. Compare each against the relevant official rules and historical card wording, recording intentional deviations.
 
 | Area | Reported behaviour / audit requirement |
 |---|---|

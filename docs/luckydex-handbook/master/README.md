@@ -1,6 +1,6 @@
 # LuckyDex master navigation and development plan
 
-Initial handbook pass: 13 sections prepared. Installation on main and exhaustive implementation verification are not certified. Baseline archive: 1214lk; player-reported current build: 1214lm.
+Initial handbook pass: all 13 sections present in supplied main archive v0.69.1214lm. See [final baseline review](FINAL_BASELINE_REVIEW.md) for checked evidence and remaining limitations. Historical section baselines remain unchanged; exhaustive implementation verification is not certified.
 
 ## Start here
 Read [existing developer instructions](../../../source/AGENTS.md), [active roadmap](../../../source/docs/LUCKYDEX_ACTIVE_ROADMAP.md) and [master rules](../../../source/docs/LUCKYDEX_MASTER_RULES.txt) before implementation. The existing active roadmap remains authoritative until the owner explicitly approves a replacement. This is a companion backlog, not a replacement.

@@ -13,7 +13,7 @@ Verify card candidates and impossible hand conditions, SNAP99 effects, timing an
 Acceptance: Exact print IDs, expected outcomes, positive and negative fixtures; no silent unsupported effects.
 
 ## DECK-001 — Deck builder (P1)
-Verify lm roster recovery, evolution consistency, Trainer recipients and restricted pools.
+lm roster recovery confirmed in source and targeted tests; continue verifying evolution consistency, Trainer recipients and restricted pools, including the exact EX inventory if available.
 
 Acceptance: Existing Pikachu/Raichu regression, EX roster case, specialist exemptions, ownership and legality.
 
