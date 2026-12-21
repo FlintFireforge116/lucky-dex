@@ -1,0 +1,3 @@
+# Real construction through simulated editors
+
+Two regression tests exercise actual asynchronous builders with catalogue ownership fixtures, using Base Set Pokémon / Scarlet & Violet Trainers (Classic), and Genetic Apex Pokémon / Space-Time Smackdown Trainers (Pocket). Competitive construction produces a full editable draft, successful builder results respect category scopes, and the saved deck remains unchanged. The real optimiser module is loaded; candidate comparison is not explicitly enabled by these tests. All 15 workspace tests passed. No runtime changes. Browser rendering, explicit multi-candidate comparison and cancellation during work remain outstanding.

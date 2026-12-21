@@ -40,6 +40,7 @@ function editorHarness(kind,entry={}){
  if(classic){root.LuckyDexClassicTCGRulesets=require(path.join(assets,'tcg-classic-rulesets.js'));root.LuckyDexClassicExpansionFilters=require(path.join(assets,'tcg-classic-expansion-filters.js'));root.LuckyDexClassicTCGDecks=K;root.LuckyDexClassicTCGDeckWorkspace=W;root.LuckyDexClassicTCGDeckBuilder=require(path.join(assets,'tcg-classic-deck-builder.js'));root.LuckyDexClassicSetPicker=require(path.join(assets,'tcg-classic-set-picker.js'));}
  else{root.LuckyDexTCGPBattleDecks=K;root.LuckyDexTCGPDeckWorkspace=W;}
  if(entry.testTimer)root.setTimeout=entry.testTimer;
+ if(entry.testOptimiser)root.LuckyDexDeckOptimizer=require(path.join(assets,"tcg-deck-optimizer.js"));
  const editor=factory(root);
  const container=new FakeElement();
  const host={container,sandbox:false,deck:saved,state:()=>state,owned:()=>[],art:()=>'',save:()=>{},rules:()=>''};
@@ -150,5 +151,27 @@ for(const kind of ['classic','pocket']){
    }
    assert.equal(calls.length,4);
   }finally{if(h)h.editor.close();B.buildDeckAsync=original;}
+ });
+}
+
+for(const kind of ['classic','pocket']){
+ test(`${kind}: real mixed expansion construction through editor`,async()=>{
+  const classic=kind==='classic',D=require(path.join(assets,classic?'tcg-classic-battle-data.js':'tcgp-battle-data.js'));
+  const pokemon=classic?'base1':'A1',trainer=classic?'sv1':'A2';
+  const scopes={pokemon:[pokemon],trainer:[trainer],...(classic?{energy:[]}:{})};
+  const rows=D.CARDS.filter(c=>c.battleEnabled&&!c.loaner&&[pokemon,trainer].includes(c.setId)).map(c=>({gameplayId:c.id,quantity:classic?4:2}));
+  const B=require(path.join(assets,classic?"tcg-classic-deck-builder.js":"tcgp-battle-decks.js"));
+  const original=B.buildDeckAsync, results=[];
+  B.buildDeckAsync=async(...args)=>{const r=await original(...args);if(r?.ok)results.push(r);return r;};
+  const queue=[],h=editorHarness(kind,{owned:()=>rows,expansionFilters:scopes,testTimer:fn=>{queue.push(fn);return 1;},testOptimiser:true});
+  try{
+   h.act('auto-any-type');h.act('auto-type',classic?'Lightning':'Grass');
+   h.act('auto-style','competitive');h.act('run-auto');assert.equal(queue.length,1);await queue.shift()();
+   assert.equal(h.editor.isDirty(),true);assert.equal(JSON.stringify(h.b.decks[0]),h.savedBefore);
+   const html=h.elements.get(classic?'classicMyDeck':'tcgpMyDeck')?.innerHTML||h.container.innerHTML;
+   assert.match(html,new RegExp('aria-valuenow="'+(classic?30:20)+'"'));
+     assert.ok(results.length>0);
+   for(const r of results){assert.equal(r.cards.length,classic?30:20);assert.ok(r.cards.every(id=>{const c=D.cardById(id);return c.kind==='pokemon'?c.setId===pokemon:c.kind==='trainer'?c.setId===trainer:false;}));}
+  }finally{h.editor.close();B.buildDeckAsync=original;}
  });
 }
