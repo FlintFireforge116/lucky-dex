@@ -1339,7 +1339,23 @@ function restrictedRosterIssue(ids){
  const basics=mons.filter(openingBasic).length;
  return mons.length<8||basics<4?`Restricted auto-build needs at least 8 Pokémon and 4 opening Basics for a reliable roster (found ${mons.length} / ${basics}). Try another type or obtain more eligible Pokémon.`:null;
 }
+// Independent expansion scopes narrow the inventory before every generation path.
+// Keep the legacy global set scope and ruleset as additional restrictions.
 function buildDeck(rows,options={}){
+ if(options.expansionFilters!==undefined){
+   const filters=typeof module==='object'&&module.exports?require('./tcg-classic-expansion-filters.js'):globalThis.LuckyDexClassicExpansionFilters;
+   if(!filters)return fail('Classic expansion filter module unavailable.');
+   let allows;try{allows=filters.compile(options.expansionFilters);}catch(e){return fail(e.message);}
+   const eligible=(rows||[]).filter(row=>{const c=classic.cardById(row.gameplayId);return c&&c.id===row.gameplayId&&allows(c);});
+   if((options.cards||[]).some(id=>!allows(classic.cardById(id))))return fail('Existing draft conflicts with independent expansion filters.');
+   if(options.focusCardId&&!allows(classic.cardById(options.focusCardId)))return fail('Selected focus card conflicts with independent expansion filters.');
+   const opts={...options};delete opts.expansionFilters;
+   const result=buildDeck(eligible,opts);
+   if(result?.ok&&result.cards.some(id=>!allows(classic.cardById(id))))return fail('Generated candidate conflicts with independent expansion filters.');
+   if(result?.ok&&(options.cards||[]).some(id=>result.cards.filter(x=>x===id).length<options.cards.filter(x=>x===id).length))return fail('Cannot retain existing draft within independent expansion filters.');
+   return result;
+ }
+
  if(options.ruleset!==undefined){
    const rules=typeof module==='object'&&module.exports?require('./tcg-classic-rulesets.js'):globalThis.LuckyDexClassicTCGRulesets;
    if(!rules)return fail('Classic ruleset module unavailable.');

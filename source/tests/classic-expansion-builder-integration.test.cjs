@@ -1,0 +1,10 @@
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const c=require('../app/src/main/assets/tcg-classic-battle-data.js'),b=require('../app/src/main/assets/tcg-classic-deck-builder.js'),d=require('../app/src/main/assets/tcg-classic-decks.js');
+const rows=c.CARDS.filter(x=>['base1','base2','base3','sv1'].includes(x.setId)&&x.battleEnabled).map(x=>({gameplayId:x.id,quantity:4}));
+const opts={types:['Lightning'],randomSeed:13};const expansionFilters={pokemon:['base1'],trainer:['sv1'],energy:[]};
+for(const style of ['competitive','random'])test(style+' mixed era actual catalogue',()=>{const r=b.buildDeck(rows,{...opts,style,expansionFilters});assert.ok(r.ok,r.errors.join(' '));assert.ok(d.validateDraft(r.cards,rows,{requireFull:true}).ok);const cards=r.cards.map(c.cardById);assert.ok(cards.some(x=>x.kind==='pokemon'));assert.ok(cards.some(x=>x.kind==='trainer'));assert.ok(cards.every(x=>x.kind==='pokemon'?x.setId==='base1':x.kind==='trainer'?x.setId==='sv1':!x.specialEnergy));});
+test('empty Pokémon scope fails closed',()=>assert.equal(b.buildDeck(rows,{...opts,expansionFilters:{pokemon:[]}}).ok,false));
+test('draft and anchor conflicts fail',()=>{assert.equal(b.buildDeck(rows,{...opts,expansionFilters:{pokemon:[]},cards:['base1-58']}).ok,false);assert.equal(b.buildDeck(rows,{...opts,expansionFilters:{pokemon:[]},focusCardId:'base1-58'}).ok,false);});
+test('cup restriction cannot be widened',()=>assert.equal(b.buildDeck(rows,{...opts,expansionFilters,ruleset:{allowedSets:['sv1']}}).ok,false));
+test('invalid filter fails closed',()=>assert.equal(b.buildDeck(rows,{...opts,expansionFilters:{pokemon:'base1'}}).ok,false));
+test('unrestricted option preserves seeded result',()=>assert.deepEqual(b.buildDeck(rows,{...opts,expansionFilters:{}}),b.buildDeck(rows,opts)));
