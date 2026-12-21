@@ -39,6 +39,7 @@ function editorHarness(kind,entry={}){
  root[classic?'LuckyDexClassicTCGBattleData':'LuckyDexTCGPBattleData']=D;
  if(classic){root.LuckyDexClassicTCGRulesets=require(path.join(assets,'tcg-classic-rulesets.js'));root.LuckyDexClassicExpansionFilters=require(path.join(assets,'tcg-classic-expansion-filters.js'));root.LuckyDexClassicTCGDecks=K;root.LuckyDexClassicTCGDeckWorkspace=W;root.LuckyDexClassicTCGDeckBuilder=require(path.join(assets,'tcg-classic-deck-builder.js'));root.LuckyDexClassicSetPicker=require(path.join(assets,'tcg-classic-set-picker.js'));}
  else{root.LuckyDexTCGPBattleDecks=K;root.LuckyDexTCGPDeckWorkspace=W;}
+ if(entry.testTimer)root.setTimeout=entry.testTimer;
  const editor=factory(root);
  const container=new FakeElement();
  const host={container,sandbox:false,deck:saved,state:()=>state,owned:()=>[],art:()=>'',save:()=>{},rules:()=>''};
@@ -128,3 +129,26 @@ test('classic expansion tabs and reset persist without editing saved deck',()=>{
  assert.match(ui,/function setBattleLive\(on\).*LuckyDexTCGPDeckEditor\?\.close\(\);root.LuckyDexClassicTCGDeckEditor\?\.close\(\)/);
  assert.match(ui,/function openClassicBuilder\(prefill,options=\{\}\)/);
  });
+
+for(const kind of ['classic','pocket']){
+ test(`${kind}: construction actions forward category scopes and preserve saved deck on failure`,async()=>{
+  const classic=kind==='classic',B=require(path.join(assets,classic?'tcg-classic-deck-builder.js':'tcgp-battle-decks.js'));
+  const original=B.buildDeckAsync, calls=[],queue=[];
+  const scopes={pokemon:[],trainer:[]};
+  B.buildDeckAsync=async(rows,opts)=>{calls.push(JSON.parse(JSON.stringify(opts)));return {ok:false,errors:['Test restriction failure']};};
+  let h;
+  try{
+   h=editorHarness(kind,{expansionFilters:scopes,testTimer:fn=>{queue.push(fn);return 1;}});
+   for(const [action,id,style] of [['run-auto',undefined,'competitive'],['run-auto',undefined,'random'],['focus-card',h.saved.cards[0],null],['repair',undefined,null]]){
+    if(style)h.act('auto-style',style);
+    h.act(action,id);assert.equal(queue.length,1);await queue.shift()();
+    const opts=calls.at(-1);assert.deepEqual(opts.expansionFilters.pokemon,[]);assert.deepEqual(opts.expansionFilters.trainer,[]);
+    if(style)assert.equal(opts.style,style);
+    if(action==='focus-card')assert.equal(opts[classic?'focusCardId':'cardId'],id);
+    if(action==='repair')assert.deepEqual(opts.cards,h.saved.cards);
+    assert.equal(h.editor.isDirty(),false);assert.equal(JSON.stringify(h.b.decks[0]),h.savedBefore);
+   }
+   assert.equal(calls.length,4);
+  }finally{if(h)h.editor.close();B.buildDeckAsync=original;}
+ });
+}
