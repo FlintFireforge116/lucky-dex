@@ -175,3 +175,38 @@ for(const kind of ['classic','pocket']){
   }finally{h.editor.close();B.buildDeckAsync=original;}
  });
 }
+
+for(const kind of ['classic','pocket']){
+ test(`${kind}: changing expansion scope rejects an in-flight successful result`,async()=>{
+  const classic=kind==='classic',B=require(path.join(assets,classic?'tcg-classic-deck-builder.js':'tcgp-battle-decks.js'));
+  const original=B.buildDeckAsync,queue=[];let resolve,control,h;
+  B.buildDeckAsync=(rows,opts,c)=>{control=c;return new Promise(r=>{resolve=r;});};
+  try{
+   h=editorHarness(kind,{testTimer:fn=>{queue.push(fn);return 1;}});
+   h.act('run-auto');assert.equal(queue.length,1);const pending=queue.shift()();assert.equal(typeof resolve,'function');
+   assert.equal(control.isCancelled(),false);
+   if(classic){h.act('build-expansions');h.act('expansion-category','pokemon');h.act('expansion-unrestricted');}
+   else{h.act('expansions');h.act('expansion-none');}
+   assert.equal(control.isCancelled(),true);
+   resolve({ok:true,cards:Array(classic?30:20).fill(h.saved.cards[0]),energyTypes:['Fire']});await pending;
+   assert.equal(h.editor.isDirty(),false);assert.equal(JSON.stringify(h.b.decks[0]),h.savedBefore);
+   assert.match(h.container.innerHTML,/aria-valuenow="1"/);
+  }finally{if(h)h.editor.close();B.buildDeckAsync=original;}
+ });
+}
+
+for(const kind of ['classic','pocket']){
+ test(`${kind}: optimiser compares real restricted candidates and preserves category scopes`,async()=>{
+  const classic=kind==='classic',D=require(path.join(assets,classic?'tcg-classic-battle-data.js':'tcgp-battle-data.js'));
+  const pokemon=classic?'base1':'A1',trainer=classic?'sv1':'A2';
+  const scopes={pokemon:[pokemon],trainer:[trainer],...(classic?{energy:[]}:{})};
+  const rows=D.CARDS.filter(c=>c.battleEnabled&&!c.loaner&&[pokemon,trainer].includes(c.setId)).map(c=>({gameplayId:c.id,quantity:classic?4:2}));
+  const B=require(path.join(assets,classic?'tcg-classic-deck-builder.js':'tcgp-battle-decks.js'));
+  const O=require(path.join(assets,'tcg-deck-optimizer.js'));
+  const original=B.buildDeckAsync,results=[],calls=[];
+  const result=await O.optimise({format:kind,rows,options:{style:classic?'competitive':'random',types:[classic?'Lightning':'Grass'],expansionFilters:scopes},seed:42,maxCandidates:4,fixedCandidates:true,build:async(r,o)=>{calls.push(o);const v=await original(r,o);if(v.ok)results.push(v);return v;}});
+  assert.equal(calls.length,4);for(const o of calls)assert.deepEqual(o.expansionFilters,scopes);
+  assert.ok(result?.ok,JSON.stringify(result?.errors));assert.ok(results.length>=2);assert.ok(result.optimisation.candidates>=2);
+  for(const v of [...results,result]){assert.equal(v.cards.length,classic?30:20);assert.ok(v.cards.every(id=>{const c=D.cardById(id);return c.kind==='pokemon'?c.setId===pokemon:c.kind==='trainer'?c.setId===trainer:false;}));}
+ });
+}
