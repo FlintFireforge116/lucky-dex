@@ -1362,3 +1362,6 @@ See `SNAP99_FINAL_1214la.md`. Collection-to-owned-deck projection, trade, Dust, 
 
 ### v0.69.1214ld — SNAP99 Psychic Bubble observation
 - Reproduced three-Mew rotation with actual retreat actions on both sides; broken shield persists and return attack deals 90. Confirmed public planner omission fixed without changing printed rules. 27 focused and 83 related checks passed; Android report still requires retest. See SNAP99_MEW_1214ld.md.
+
+### v0.69.1214lo — Independent expansion filters (test release)
+- Consolidate Classic and Pocket category-specific expansion preferences, editor and optimiser integration, Cup isolation and regression coverage. Host targeted suite 107/107; browser rendering, CI and Android acceptance pending. See `docs/luckydex-handbook/deck-builder/expansion-filter-release-1214lo.md`.

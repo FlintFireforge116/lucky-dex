@@ -36,6 +36,9 @@ jobs:
       - name: Verify patch version markers
         run: node source/scripts/verify-patch-version.cjs
 
+      - name: Verify independent expansion filters
+        run: node --test source/tests/classic-expansion-*.test.cjs source/tests/pocket-expansion-*.test.cjs source/tests/v08214fm-tcg-deck-workspace-ui.test.cjs source/tests/v08157-optimizer-matched-playtests.test.cjs source/tests/v08214ll-restricted-roster.test.cjs source/tests/v08214gw-classic-cup-expansions.test.cjs source/tests/v08214jc-pocket-cups.test.cjs source/tests/expansion-filter-real-playtests.test.cjs
+
       - name: Verify restricted player deck roster quality
         run: node --test source/tests/v08214ll-restricted-roster.test.cjs
 
