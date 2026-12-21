@@ -1,0 +1,26 @@
+[
+  {
+    "id": "CPU-OBS-001",
+    "status": "CHECK",
+    "build": "0.69.1214lm",
+    "evidence": "player report",
+    "attempted": 32,
+    "selected": 12,
+    "forced": 0,
+    "fallback": 20,
+    "reasons": {
+      "unsupported-observation": 20
+    },
+    "capSkips": 8,
+    "budgetSkips": 10,
+    "workerFailures": 0,
+    "expanded": 6142,
+    "depthCounts": {
+      "5": 12
+    },
+    "maxMs": 574,
+    "totalMs": 6001,
+    "maxTurnMs": 1642,
+    "rootCause": null
+  }
+]
