@@ -1,0 +1,231 @@
+{
+  "kanto-firered-v1.json": {
+    "schemaVersion": 1,
+    "region": "kanto",
+    "referenceGame": "firered",
+    "source": {
+      "repository": "https://github.com/pret/pokefirered",
+      "commit": "ce6406d8c2eaf46d543c8a2606de0c3cb1951982",
+      "path": "src/data/wild_encounters.json",
+      "gitBlob": "176027bbc114fcaa42464b0f49c90de26538f555"
+    },
+    "coverage": {
+      "kind": "wild-encounters",
+      "sourceSlots": 2176,
+      "summary": {
+        "records": 132,
+        "maps": 124,
+        "sourceSlots": 2176,
+        "species": 113,
+        "methods": {
+          "land": 113,
+          "surf": 50,
+          "rock-smash": 14,
+          "old-rod": 50,
+          "good-rod": 50,
+          "super-rod": 50
+        }
+      }
+    }
+  },
+  "kanto-frlg-world-v1.json": {
+    "schemaVersion": 1,
+    "region": "kanto",
+    "referenceGames": [
+      "firered",
+      "leafgreen"
+    ],
+    "source": {
+      "repository": "https://github.com/pret/pokefirered",
+      "commit": "ce6406d8c2eaf46d543c8a2606de0c3cb1951982",
+      "groupPath": "data/maps/map_groups.json",
+      "groupBlob": "8c382f504d208286161903244772c93138cd7662"
+    },
+    "coverage": {
+      "kind": "world-topology",
+      "summary": {
+        "groups": 43,
+        "maps": 425,
+        "connectionOrder": 63,
+        "connections": 120,
+        "warps": 1294,
+        "dynamicWarps": 19,
+        "selfWarps": 37,
+        "unresolved": [
+          {
+            "mapId": "MAP_BATTLE_COLOSSEUM_2P",
+            "kind": "warp",
+            "index": 0,
+            "destination": "MAP_DYNAMIC",
+            "reason": "dynamic-destination"
+          },
+          {
+            "mapId": "MAP_BATTLE_COLOSSEUM_2P",
+            "kind": "warp",
+            "index": 1,
+            "destination": "MAP_DYNAMIC",
+            "reason": "dynamic-destination"
+          },
+          {
+            "mapId": "MAP_TRADE_CENTER",
+            "kind": "warp",
+            "index": 0,
+            "destination": "MAP_DYNAMIC",
+            "reason": "dynamic-destination"
+          },
+          {
+            "mapId": "MAP_TRADE_CENTER",
+            "kind": "warp",
+            "index": 1,
+            "destination": "MAP_DYNAMIC",
+            "reason": "dynamic-destination"
+          },
+          {
+            "mapId": "MAP_RECORD_CORNER",
+            "kind": "warp",
+            "index": 0,
+            "destination": "MAP_DYNAMIC",
+            "reason": "dynamic-destination"
+          },
+          {
+            "mapId": "MAP_RECORD_CORNER",
+            "kind": "warp",
+            "index": 1,
+            "destination": "MAP_DYNAMIC",
+            "reason": "dynamic-destination"
+          },
+          {
+            "mapId": "MAP_RECORD_CORNER",
+            "kind": "warp",
+            "index": 2,
+            "destination": "MAP_DYNAMIC",
+            "reason": "dynamic-destination"
+          },
+          {
+            "mapId": "MAP_RECORD_CORNER",
+            "kind": "warp",
+            "index": 3,
+            "destination": "MAP_DYNAMIC",
+            "reason": "dynamic-destination"
+          },
+          {
+            "mapId": "MAP_BATTLE_COLOSSEUM_4P",
+            "kind": "warp",
+            "index": 0,
+            "destination": "MAP_DYNAMIC",
+            "reason": "dynamic-destination"
+          },
+          {
+            "mapId": "MAP_BATTLE_COLOSSEUM_4P",
+            "kind": "warp",
+            "index": 1,
+            "destination": "MAP_DYNAMIC",
+            "reason": "dynamic-destination"
+          },
+          {
+            "mapId": "MAP_BATTLE_COLOSSEUM_4P",
+            "kind": "warp",
+            "index": 2,
+            "destination": "MAP_DYNAMIC",
+            "reason": "dynamic-destination"
+          },
+          {
+            "mapId": "MAP_BATTLE_COLOSSEUM_4P",
+            "kind": "warp",
+            "index": 3,
+            "destination": "MAP_DYNAMIC",
+            "reason": "dynamic-destination"
+          },
+          {
+            "mapId": "MAP_UNION_ROOM",
+            "kind": "warp",
+            "index": 0,
+            "destination": "MAP_DYNAMIC",
+            "reason": "dynamic-destination"
+          },
+          {
+            "mapId": "MAP_ROCKET_HIDEOUT_ELEVATOR",
+            "kind": "warp",
+            "index": 0,
+            "destination": "MAP_DYNAMIC",
+            "reason": "dynamic-destination"
+          },
+          {
+            "mapId": "MAP_ROCKET_HIDEOUT_ELEVATOR",
+            "kind": "warp",
+            "index": 1,
+            "destination": "MAP_DYNAMIC",
+            "reason": "dynamic-destination"
+          },
+          {
+            "mapId": "MAP_SILPH_CO_ELEVATOR",
+            "kind": "warp",
+            "index": 0,
+            "destination": "MAP_DYNAMIC",
+            "reason": "dynamic-destination"
+          },
+          {
+            "mapId": "MAP_TRAINER_TOWER_ELEVATOR",
+            "kind": "warp",
+            "index": 0,
+            "destination": "MAP_DYNAMIC",
+            "reason": "dynamic-destination"
+          },
+          {
+            "mapId": "MAP_CELADON_CITY_DEPARTMENT_STORE_ELEVATOR",
+            "kind": "warp",
+            "index": 0,
+            "destination": "MAP_DYNAMIC",
+            "reason": "dynamic-destination"
+          },
+          {
+            "mapId": "MAP_CELADON_CITY_DEPARTMENT_STORE_ELEVATOR",
+            "kind": "warp",
+            "index": 1,
+            "destination": "MAP_DYNAMIC",
+            "reason": "dynamic-destination"
+          }
+        ]
+      },
+      "encounterCrossCheck": [
+        {
+          "game": "firered",
+          "encounterMaps": 124
+        },
+        {
+          "game": "leafgreen",
+          "encounterMaps": 124
+        }
+      ]
+    }
+  },
+  "kanto-leafgreen-v1.json": {
+    "schemaVersion": 1,
+    "region": "kanto",
+    "referenceGame": "leafgreen",
+    "source": {
+      "repository": "https://github.com/pret/pokefirered",
+      "commit": "ce6406d8c2eaf46d543c8a2606de0c3cb1951982",
+      "path": "src/data/wild_encounters.json",
+      "gitBlob": "176027bbc114fcaa42464b0f49c90de26538f555"
+    },
+    "coverage": {
+      "kind": "wild-encounters",
+      "sourceSlots": 2176,
+      "summary": {
+        "records": 132,
+        "maps": 124,
+        "sourceSlots": 2176,
+        "species": 113,
+        "methods": {
+          "land": 113,
+          "surf": 50,
+          "rock-smash": 14,
+          "old-rod": 50,
+          "good-rod": 50,
+          "super-rod": 50
+        }
+      }
+    }
+  }
+}
