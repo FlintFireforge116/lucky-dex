@@ -3336,6 +3336,22 @@ function buildDeckInternal(rows,options={},attempt={}){
    while((pokemonCount()<10||basics()<5)&&cards.length<26&&pokemonCount()<14){
      if(!backups.some(c=>room(c)>0&&addLine([c],1)))break;
    }
+   // A tiny pool may already have maxed out the only Basic name (including
+   // its reprints). Deepen complete, already-owned evolution lines to the
+   // minimum roster only, without adding more evolutions than their parents.
+   // This avoids rejecting a viable 4-4 family just because the backup phase
+   // cannot add a fifth Basic or reserve another full line.
+   for(const line of families){
+     if(pokemonCount()>=8||basics()<4||cards.length>=26)break;
+     if(line.length<2||line.some(c=>c.kind!=='pokemon'||!cards.includes(c.id)||!canFitEnergy(c)))continue;
+     for(let i=1;i<line.length&&pokemonCount()<8&&cards.length<26;i++){
+       const c=line[i],parent=line[i-1];
+       if(c.evolvesFrom&&parentKeys(parent.name).includes(classicCardName(c.evolvesFrom))&&
+          (counts.get(parent.id)||0)>(nameCounts.get(classicCardName(c.name))||0)&&room(c)>0){
+         add(c,1,true);
+       }
+     }
+   }
  }
  // Count playable Trainer names, not print variants or Fossil prerequisites.
  // A full catalogue can still produce a tight core after its real physical
