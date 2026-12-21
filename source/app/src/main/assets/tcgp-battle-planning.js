@@ -13,7 +13,10 @@
   const clone=x=>JSON.parse(JSON.stringify(x));
   const issued=new WeakSet();
   const freeze=x=>{if(x&&typeof x==='object'){Object.values(x).forEach(freeze);Object.freeze(x);}return x;};
-  const fail=msg=>{throw new Error('Planning sandbox: '+msg);};
+  const observationErrors=new WeakMap();
+  const fail=(msg,category)=>{const error=new Error('Planning sandbox: '+msg);if(category)observationErrors.set(error,category);throw error;};
+  const observationKeyCategories=new Map([['battle','battle-fields'],['side','side-fields'],['Pokémon','pokemon-fields'],['Stadium','stadium'],['modifier','modifier'],['modifier filter','modifier'],['visible card','visible-card'],['conditions','status'],['condition','status'],['rules','rules'],['delayed effect','delayed-effect'],['delayed payload','delayed-effect'],['persistent attack effect','attack-effect'],['Pokémon field attackGuard','attack-effect'],['Pokémon field attackGate','attack-effect']]);
+  function countObservationFailure(stats,reason,error){if(reason!=='unsupported-observation')return;const category=observationErrors.get(error)||'other';stats.observationFailures[category]=(stats.observationFailures[category]||0)+1;}
   const sideOf=x=>{if(!SIDES.includes(x))fail('invalid side');return x;};
   const num=x=>{if(!Number.isSafeInteger(x)||x<0)fail('invalid counter');return x;};
   const bool=x=>{if(typeof x!=='boolean')fail('invalid flag');return x;};
@@ -21,7 +24,7 @@
   const card=x=>{if(typeof x!=='string'||!data.cardById(x))fail('unknown scenario/public card');return x;};
   const list=x=>{if(!Array.isArray(x))fail('invalid list');return x;};
   // Reject unclassified metadata by key only, not by inspecting its private value.
-  function keys(obj,allowed,label){if(!obj||typeof obj!=='object'||Array.isArray(obj))fail('invalid '+label);for(const k of Object.keys(obj))if(!allowed.includes(k))fail('unsupported '+label+' field: '+k);}
+  function keys(obj,allowed,label){if(!obj||typeof obj!=='object'||Array.isArray(obj))fail('invalid '+label,observationKeyCategories.get(label));for(const k of Object.keys(obj))if(!allowed.includes(k))fail('unsupported '+label+' field: '+k,observationKeyCategories.get(label));}
   function energyCounts(obj){keys(obj,TYPES,'Energy counts');return Object.fromEntries(Object.keys(obj).sort().map(k=>[k,num(obj[k])]));}
   function conditions(obj){keys(obj,['sleep','confusion','paralysis','poison','burn'],'conditions');return Object.fromEntries(Object.keys(obj).sort().map(k=>{const v=obj[k];if(typeof v==='boolean')return [k,v];keys(v,['amount','appliedTurn','selfDamage',...(['sleep','paralysis'].includes(k)?['recoveryCoins']:[])],'condition');if(v.recoveryCoins!==undefined&&v.recoveryCoins!==2)fail('unsupported status recovery coins');return [k,Object.fromEntries(Object.keys(v).sort().map(p=>[p,num(v[p])]))];}));}
   // Do not retain live UIDs (they can encode original deck-list positions).
@@ -34,9 +37,9 @@
   function publicStadium(r,uid='obs-stadium'){
     if(r==null)return null;
     const id=card(r.cardId),c=data.cardById(id);
-    if(c.kind!=='trainer'||c.trainerType!=='Stadium')fail('unsupported Stadium card');
+    if(c.kind!=='trainer'||c.trainerType!=='Stadium')fail('unsupported Stadium card','stadium');
     const orient=id==='xy9-110'?['xy9DownSide']:id==='xy8-145'?['xy8BenchSide','xy8DamageSide']:id==='xy10-94'?['xy10ChaosSide','xy10ChaosMode']:null;
-    if(!orient&&!plainStadiums.has(id))fail('unsupported Stadium effect');
+    if(!orient&&!plainStadiums.has(id))fail('unsupported Stadium effect','stadium');
     keys(r,['uid','cardId','ownerSide','newMoonBefore',...(orient||[])],'Stadium');
     if(Object.hasOwn(r,'newMoonBefore')&&!Object.hasOwn(Object.getOwnPropertyDescriptor(r,'newMoonBefore'),'value'))fail('unsupported Stadium field: newMoonBefore');
     const out={uid,cardId:id,ownerSide:sideOf(r.ownerSide)};
@@ -147,20 +150,20 @@
   function publicModifiers(raw,refs){
     return list(raw).map(m=>{
       keys(m,['type','stat','amount','scope','duration','ownerSide','sourceSide','sourceUid','targetUid','fromAttack','filter','startsTurn','expiresTurn','neoTrainerModifier'],'modifier');
-      if(m.type!=='modifier'||!['damageReduction','attackDamage'].includes(m.stat)||!Number.isSafeInteger(m.amount)||Math.abs(m.amount)>10000)fail('unsupported modifier stat');
-      if(!Number.isSafeInteger(m.expiresTurn)||m.expiresTurn<0||m.duration!==undefined&&!['turn','opponentTurn','nextOwnTurn'].includes(m.duration))fail('unsupported modifier duration');
-      if(m.scope!==undefined&&!['self','team','both','active','opponentActive'].includes(m.scope))fail('unsupported modifier scope');
+      if(m.type!=='modifier'||!['damageReduction','attackDamage'].includes(m.stat)||!Number.isSafeInteger(m.amount)||Math.abs(m.amount)>10000)fail('unsupported modifier stat','modifier');
+      if(!Number.isSafeInteger(m.expiresTurn)||m.expiresTurn<0||m.duration!==undefined&&!['turn','opponentTurn','nextOwnTurn'].includes(m.duration))fail('unsupported modifier duration','modifier');
+      if(m.scope!==undefined&&!['self','team','both','active','opponentActive'].includes(m.scope))fail('unsupported modifier scope','modifier');
       if(m.filter!==undefined)keys(m.filter,[],'modifier filter');
       const out={type:m.type,stat:m.stat,amount:m.amount,ownerSide:sideOf(m.ownerSide),sourceSide:sideOf(m.sourceSide),expiresTurn:m.expiresTurn};
       for(const k of ['scope','duration'])if(m[k]!==undefined)out[k]=m[k];
       if(m.fromAttack!==undefined)out.fromAttack=bool(m.fromAttack);
       // A public, resolved Trainer source is needed for Legendary Body immunity.
-      if(m.neoTrainerModifier!==undefined){const id=card(m.neoTrainerModifier),c=data.cardById(id),e=c.effect;if(m.fromAttack!==false||c.kind!=='trainer'||c.trainerType==='Stadium'||e?.type!=='modifier'||['stat','amount','scope','duration'].some(k=>e[k]!==m[k]))fail('unsupported Trainer modifier source');out.neoTrainerModifier=id;}
+      if(m.neoTrainerModifier!==undefined){const id=card(m.neoTrainerModifier),c=data.cardById(id),e=c.effect;if(m.fromAttack!==false||c.kind!=='trainer'||c.trainerType==='Stadium'||e?.type!=='modifier'||['stat','amount','scope','duration'].some(k=>e[k]!==m[k]))fail('unsupported Trainer modifier source','modifier');out.neoTrainerModifier=id;}
       if(m.filter!==undefined)out.filter={};
       if(m.startsTurn!==undefined)out.startsTurn=m.startsTurn===null?null:num(m.startsTurn);
       for(const [key,who] of [['sourceUid',out.sourceSide],['targetUid',out.ownerSide]]){
         if(m[key]===null&&key==='targetUid'&&['team','both','active','opponentActive'].includes(m.scope)){out[key]=null;continue;}
-        const found=refs[who].find(x=>x.live===m[key]);if(!found)fail('unsupported modifier reference');out[key]=found.public;
+        const found=refs[who].find(x=>x.live===m[key]);if(!found)fail('unsupported modifier reference','modifier');out[key]=found.public;
       }return out;
     });
   }
@@ -465,7 +468,7 @@
       }
     }
   }
-  function publicSlot(p,uid,turn){if(p===null)return null;keys(p,['uid','cardId','stack','legendHalfUids','vUnionParts','damage','energy','specialEnergy','playedOnSideTurn','benchSlot','conditions','tool','extraTools','temporaryTrainers','evolvedOnTurn','movedToActiveTurn','bw7RetreatAdjustment','dp2RetreatAdjustment','attackGuard','attackGate','energyTypeOverride','weaknessOverride','resistanceOverride','weaknessOverrideExpiresTurn','xy4TrickStickerUntil','typeOverride',...persistentSlotKeys,...energySlotTurns,...slotHistoryKeys],'Pokémon');if(Number(p.bw7RetreatAdjustment||0)!==0||Number(p.dp2RetreatAdjustment||0)!==0)fail('unsupported retreat modifier');const o={uid,cardId:card(p.cardId),stack:list(p.stack).map(card),damage:num(p.damage),energy:energyCounts(p.energy),specialEnergy:list(p.specialEnergy).map((r,i)=>publicRef(r,uid+'-special-'+i,turn)),playedOnSideTurn:num(p.playedOnSideTurn),benchSlot:p.benchSlot===null?null:num(p.benchSlot),conditions:conditions(p.conditions),tool:p.tool?publicRef(p.tool,uid+'-tool',turn):null,extraTools:list(p.extraTools).map((r,i)=>publicRef(r,uid+'-tool-'+i,turn)),temporaryTrainers:list(p.temporaryTrainers).map((r,i)=>publicRef(r,uid+'-temporary-'+i,turn))};for(const k of ['evolvedOnTurn','movedToActiveTurn'])if(p[k]!==undefined)o[k]=num(p[k]);for(const k of ['attackGuard','attackGate'])if(p[k]!==undefined)o[k]=timedSlotEffect(p[k],k);publicTurns(p,o,energySlotTurns,turn);
+  function publicSlot(p,uid,turn){if(p===null)return null;keys(p,['uid','cardId','stack','legendHalfUids','vUnionParts','damage','energy','specialEnergy','playedOnSideTurn','benchSlot','conditions','tool','extraTools','temporaryTrainers','evolvedOnTurn','movedToActiveTurn','bw7RetreatAdjustment','dp2RetreatAdjustment','attackGuard','attackGate','energyTypeOverride','weaknessOverride','resistanceOverride','weaknessOverrideExpiresTurn','xy4TrickStickerUntil','typeOverride',...persistentSlotKeys,...energySlotTurns,...slotHistoryKeys],'Pokémon');if(Number(p.bw7RetreatAdjustment||0)!==0||Number(p.dp2RetreatAdjustment||0)!==0)fail('unsupported retreat modifier','pokemon-fields');const o={uid,cardId:card(p.cardId),stack:list(p.stack).map(card),damage:num(p.damage),energy:energyCounts(p.energy),specialEnergy:list(p.specialEnergy).map((r,i)=>publicRef(r,uid+'-special-'+i,turn)),playedOnSideTurn:num(p.playedOnSideTurn),benchSlot:p.benchSlot===null?null:num(p.benchSlot),conditions:conditions(p.conditions),tool:p.tool?publicRef(p.tool,uid+'-tool',turn):null,extraTools:list(p.extraTools).map((r,i)=>publicRef(r,uid+'-tool-'+i,turn)),temporaryTrainers:list(p.temporaryTrainers).map((r,i)=>publicRef(r,uid+'-temporary-'+i,turn))};for(const k of ['evolvedOnTurn','movedToActiveTurn'])if(p[k]!==undefined)o[k]=num(p[k]);for(const k of ['attackGuard','attackGate'])if(p[k]!==undefined)o[k]=timedSlotEffect(p[k],k);publicTurns(p,o,energySlotTurns,turn);
     if(p.energyTypeOverride!==undefined){const q=p.energyTypeOverride;keys(q,['type','duration','expiresTurn'],'Energy type override');const t=num(q.expiresTurn);if(t>turn||q.duration!==undefined&&q.duration!=='turn')fail('invalid public Energy override');o.energyTypeOverride={type:energy(q.type),expiresTurn:t,...(q.duration===undefined?{}:{duration:q.duration})};}
     // Matchup overrides are public effects, not hidden card information.
     // Preserve even expired type overrides: the resolver checks their timer.
@@ -492,17 +495,17 @@
     if(memoryData&&memoryData.viewer!==viewer)fail('knowledge viewer mismatch');
     if(state?.format!=='classic'||state.phase!=='battle'||state.activeSide!==viewer)fail('requires an ordinary Classic decision on observer turn');
     keys(state,['schema','format','rules','rngState','phase','winner','reason','setupSide','firstSide','activeSide','turnNumber','log','sides','pendingChoice','choiceSide','stadium','modifiers','pendingPrizeClaims','classicOpponent','openingToss','lentalDamOverflow','snap99AttackSerial','snap99WaterfallQueue','snap99EvaluationLast','snap99SecondStadium','delayedEffects','pendingAfterPromotion','promotionQueue','promotionSide','wpChainQueue','sm10GXAttack',...energyBattleTurns],'battle');
-    if(state.snap99WaterfallQueue!==undefined&&list(state.snap99WaterfallQueue).length)fail('unsupported pending Waterfall');
+    if(state.snap99WaterfallQueue!==undefined&&list(state.snap99WaterfallQueue).length)fail('unsupported pending Waterfall','pending-effect');
     // Evolution initializes this queue even if no eligible Eevee exists.
     // Nonempty queues represent pending effects and remain unsupported.
-    if(state.wpChainQueue!==undefined&&list(state.wpChainQueue).length)fail('unsupported pending Chain Reaction');
-    if(state.pendingAfterPromotion!=null||state.promotionSide!=null||state.promotionQueue!==undefined&&list(state.promotionQueue).length)fail('unsupported active promotion');
+    if(state.wpChainQueue!==undefined&&list(state.wpChainQueue).length)fail('unsupported pending Chain Reaction','pending-effect');
+    if(state.pendingAfterPromotion!=null||state.promotionSide!=null||state.promotionQueue!==undefined&&list(state.promotionQueue).length)fail('unsupported active promotion','pending-effect');
     // UI opponent descriptor is ignored entirely; a completed opening toss has no pending choice.
     if(state.openingToss&&state.openingToss.stage!=='done')fail('opening toss not completed');
-    if(state.schema!==1||state.winner||state.reason||state.pendingChoice||state.choiceSide||state.setupSide||state.lentalDamOverflow||state.pendingPrizeClaims?.length)fail('unsupported active effect or nonstandard battle');
-    keys(state.rules,Object.keys(RULES),'rules');if(Object.entries(RULES).some(([k,v])=>state.rules[k]!==v))fail('unsupported rules profile');
+    if(state.schema!==1||state.winner||state.reason||state.pendingChoice||state.choiceSide||state.setupSide||state.lentalDamOverflow||state.pendingPrizeClaims?.length)fail('unsupported active effect or nonstandard battle','pending-effect');
+    keys(state.rules,Object.keys(RULES),'rules');if(Object.entries(RULES).some(([k,v])=>state.rules[k]!==v))fail('unsupported rules profile','rules');
     const observation={schema:1,viewer,firstSide:sideOf(state.firstSide),activeSide:viewer,turnNumber:num(state.turnNumber),stadium:publicStadium(state.stadium),sides:{}};const refs={};publicTurns(state,observation,energyBattleTurns,observation.turnNumber);
-    for(const who of SIDES){const b=state.sides[who];keys(b,sideKeys,'side');if(b.id!==who||b.handLimit!==8)fail('unsupported side bookkeeping');
+    for(const who of SIDES){const b=state.sides[who];keys(b,sideKeys,'side');if(b.id!==who||b.handLimit!==8)fail('unsupported side bookkeeping','side-fields');
       // Virtual birthdays are a public match rule, not a private declaration.
       // Preserve the rule in sampled worlds; never read the other side's declaration.
       if(who===viewer&&b.birthdayDeclared)fail('birthday mechanic not yet supported');
@@ -3218,7 +3221,7 @@
     sideOf(viewer);
     const deck=list(ownDeck).map(card);if(!data.CLASSIC?.validateDeck(deck).ok)fail('invalid planning own deck');
     if(!Number.isInteger(seed)||seed<1||seed>0xffffffff)fail('explicit independent nonzero seed required');
-    let bound=null,turn=null,attempts=0,lastStamp=null;const stats={attempted:0,selected:0,fallback:0,expanded:0,maxMs:0,achievedTurns:0,depthCounts:{},reasons:{},totalMs:0,hypothesisFailures:{},unmappedTypes:{}};
+    let bound=null,turn=null,attempts=0,lastStamp=null;const stats={attempted:0,selected:0,fallback:0,expanded:0,maxMs:0,achievedTurns:0,depthCounts:{},reasons:{},totalMs:0,hypothesisFailures:{},observationFailures:{},unmappedTypes:{}};
     const now=()=>typeof performance!=='undefined'?performance.now():Date.now();
     function choose(state,legal,actionCount){
       if(state?.format!=='classic'||state.phase!=='battle'||state.activeSide!==viewer||!Array.isArray(legal))return null;
@@ -3236,12 +3239,12 @@
         const chosen=mapLiveRoot(publicLiveRoot(r.best?.action,o,viewer)||r.best?.action,legal,state,viewer);
         if(chosen){stats.selected++;const depth=r.best?.achievedTurns??0;stats.achievedTurns=Math.max(stats.achievedTurns,depth);stats.depthCounts[depth]=(stats.depthCounts[depth]||0)+1;return chosen;}
         reason=r.best?'unmapped':r.status;if(r.best)countUnmapped(stats,r.best.action);
-      }catch(error){countHypothesisFailure(stats,reason,error);/* Fail closed; no speculative identities or raw errors. */}
+      }catch(error){countObservationFailure(stats,reason,error);countHypothesisFailure(stats,reason,error);/* Fail closed; no speculative identities or raw errors. */}
       finally{const ms=Math.max(0,Math.round(now()-start));stats.maxMs=Math.max(stats.maxMs,ms);stats.totalMs+=ms;}
       stats.fallback++;stats.reasons[reason]=(stats.reasons[reason]||0)+1;return null;
     }
     Object.defineProperties(choose,{tacticalDifficulty:{value:'Beginner'},tacticalViewer:{value:viewer}});
-    return Object.freeze({choose,summary:()=>freeze({...stats,reasons:{...stats.reasons},depthCounts:{...stats.depthCounts},hypothesisFailures:{...stats.hypothesisFailures},unmappedTypes:{...stats.unmappedTypes}})});
+    return Object.freeze({choose,summary:()=>freeze({...stats,reasons:{...stats.reasons},depthCounts:{...stats.depthCounts},hypothesisFailures:{...stats.hypothesisFailures},observationFailures:{...stats.observationFailures},unmappedTypes:{...stats.unmappedTypes}})});
   }
   // Explicitly opted-in higher-tier sessions: separate horizons and bounded
   // attempts. Only Expert may reuse an explicitly completed checkpoint.
@@ -3421,7 +3424,7 @@
     const quick=options.offlineBenchmark==='quick';if(quick){config.maxNodes=128;config.checkpointRecovery=false;}
     const expert=difficulty==='Expert',turnNodeCap=quick?128:1536,turnMsCap=5000,attemptCap=quick?1:expert?3:2;
     let bound=null,turn=null,attempts=0,lastStamp=null,turnNodes=0,turnMs=0,turnSearchSelections=0;
-    const stats={difficulty,requestedHorizon:ownTurn?1:horizon,attempted:0,selected:0,fallback:0,expanded:0,maxMs:0,forced:0,fourTurnFallback:0,achievedTurns:0,reasons:{},depthCounts:{},totalMs:0,replans:0,budgetSkips:0,capSkips:0,extraAttempts:0,extraSelections:0,extraBudgetSkips:0,extraPolicySkips:0,maxTurnNodes:0,maxTurnMs:0,extensionAttempts:0,extensionSelections:0,extensionCoverageRejections:0,extensionExpanded:0,recoveryAttempts:0,recoveryExpanded:0,recoverySelections:0,checkpointSelections:0,timeCutSearches:0,allocatedMs:0,budgetAllocations:{},hypothesisFailures:{},unmappedTypes:{}};
+    const stats={difficulty,requestedHorizon:ownTurn?1:horizon,attempted:0,selected:0,fallback:0,expanded:0,maxMs:0,forced:0,fourTurnFallback:0,achievedTurns:0,reasons:{},depthCounts:{},totalMs:0,replans:0,budgetSkips:0,capSkips:0,extraAttempts:0,extraSelections:0,extraBudgetSkips:0,extraPolicySkips:0,maxTurnNodes:0,maxTurnMs:0,extensionAttempts:0,extensionSelections:0,extensionCoverageRejections:0,extensionExpanded:0,recoveryAttempts:0,recoveryExpanded:0,recoverySelections:0,checkpointSelections:0,timeCutSearches:0,allocatedMs:0,budgetAllocations:{},hypothesisFailures:{},observationFailures:{},unmappedTypes:{}};
     if(combatReserve)stats.combatReserveSkips=0;
     const now=()=>typeof performance!=='undefined'?performance.now():Date.now();
     function* decision(state,legal,actionCount){
@@ -3473,7 +3476,7 @@
           if(chosen){stats.selected++;turnSearchSelections++;if(extra)stats.extraSelections++;const depth=r.depth||0;stats.achievedTurns=Math.max(stats.achievedTurns,depth);stats.depthCounts[depth]=(stats.depthCounts[depth]||0)+1;if(r.reason==='forced-root')stats.forced++;if(r.reason==='four-turn-fallback')stats.fourTurnFallback++;if(r.extensionSelection)stats.extensionSelections++;if(expert&&r.recoverySelection)stats.recoverySelections++;if(expert&&r.checkpointSelection)stats.checkpointSelections++;return chosen;}
           if(r.hasProposal){reason='unmapped';if(r.action)countUnmapped(stats,r.action);else for(const [k,n] of Object.entries(r.unmappedTypes||{}))stats.unmappedTypes[k]=(stats.unmappedTypes[k]||0)+n;}
         }
-      }catch(error){countHypothesisFailure(stats,reason,error);/* No raw errors or hypothetical card identities leave planner. */}
+      }catch(error){countObservationFailure(stats,reason,error);countHypothesisFailure(stats,reason,error);/* No raw errors or hypothetical card identities leave planner. */}
       finally{const ms=Math.max(0,Math.ceil(now()-start));turnMs+=ms;stats.maxMs=Math.max(stats.maxMs,ms);stats.totalMs+=ms;stats.maxTurnMs=Math.max(stats.maxTurnMs,turnMs);stats.maxTurnNodes=Math.max(stats.maxTurnNodes,turnNodes);}
       stats.fallback++;stats.reasons[reason]=(stats.reasons[reason]||0)+1;return null;
     }
@@ -3489,7 +3492,7 @@
       }finally{inFlight=false;}
     }
     Object.defineProperties(choose,{tacticalDifficulty:{value:difficulty},tacticalViewer:{value:viewer}});
-    return Object.freeze({choose,chooseAsync,summary:()=>freeze({...stats,...(expert?{budgetTurn:turn,remainingTurnMs:Math.max(0,turnMsCap-turnMs),remainingTurnNodes:Math.max(0,turnNodeCap-turnNodes),turnAttempts:attempts}:{}),budgetAllocations:{...stats.budgetAllocations},reasons:{...stats.reasons},depthCounts:{...stats.depthCounts},hypothesisFailures:{...stats.hypothesisFailures},unmappedTypes:{...stats.unmappedTypes}})});
+    return Object.freeze({choose,chooseAsync,summary:()=>freeze({...stats,...(expert?{budgetTurn:turn,remainingTurnMs:Math.max(0,turnMsCap-turnMs),remainingTurnNodes:Math.max(0,turnNodeCap-turnNodes),turnAttempts:attempts}:{}),budgetAllocations:{...stats.budgetAllocations},reasons:{...stats.reasons},depthCounts:{...stats.depthCounts},hypothesisFailures:{...stats.hypothesisFailures},observationFailures:{...stats.observationFailures},unmappedTypes:{...stats.unmappedTypes}})});
   }
   // Shared opt-in profile for the Classic Test Lab and its offline league.
   // A null Beginner session deliberately selects the normal direct legal policy.
