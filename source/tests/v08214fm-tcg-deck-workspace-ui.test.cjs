@@ -34,7 +34,8 @@ function editorHarness(kind,entry={}){
   }
  }
  const document={activeElement:null,getElementById(id){if(!elements.has(id))elements.set(id,new FakeElement());return elements.get(id);}};
- const root={document,clearTimeout,setTimeout};
+ const storage=new Map();
+ const root={document,clearTimeout,setTimeout,localStorage:{getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)}};
  root[classic?'LuckyDexClassicTCGBattleData':'LuckyDexTCGPBattleData']=D;
  if(classic){root.LuckyDexClassicExpansionFilters=require(path.join(assets,'tcg-classic-expansion-filters.js'));root.LuckyDexClassicTCGDecks=K;root.LuckyDexClassicTCGDeckWorkspace=W;root.LuckyDexClassicTCGDeckBuilder=require(path.join(assets,'tcg-classic-deck-builder.js'));root.LuckyDexClassicSetPicker=require(path.join(assets,'tcg-classic-set-picker.js'));}
  else{root.LuckyDexTCGPBattleDecks=K;root.LuckyDexTCGPDeckWorkspace=W;}
@@ -44,7 +45,7 @@ function editorHarness(kind,entry={}){
  editor.open({...host,...entry});
  const actionName=classic?'classicDeckWorkspace':'tcgpDeckWorkspace',attr=classic?'data-classic-deck':'data-deck';
  function act(action,id){const button={dataset:{id,[classic?'classicDeck':'deck']:action}};const event={target:{closest(selector){return selector===`[${attr}]`?button:null;}},stopPropagation(){}};elements.get(actionName).listeners.click(event);}
- return {editor,saved,b,state,savedBefore,act,elements,prefix,kind,attr,container,actionName};
+ return {editor,saved,b,state,savedBefore,act,elements,prefix,kind,attr,container,actionName,storage,reopen:options=>editor.open({...host,...options})};
 }
 for(const kind of ['classic','pocket']){
  test(`${kind}: review/browse navigation does not mutate the draft`,()=>{
@@ -89,3 +90,18 @@ test('classic expansion tabs and reset persist without editing saved deck',()=>{
  h.act('expansion-unrestricted');assert.deepEqual(h.state.tcgClassicBattle.autoBuildOptions.expansionFilters,{});
  assert.equal(h.editor.isDirty(),false);assert.equal(JSON.stringify(h.b.decks[0]),h.savedBefore);h.editor.close();
 });
+
+ test('Pocket expansion controls persist independently and retain the draft across reopening',()=>{
+ const h=editorHarness('pocket');const key='luckydex.pocket.expansionFilters.v1';
+ h.act('expansions');h.act('expansion-none');h.act('expansion-category','trainer');h.act('expansion-toggle','A2');
+ const prefs=JSON.parse(h.storage.get(key));assert.deepEqual(prefs.pokemon,[]);assert.ok(!prefs.trainer.includes('A2'));
+ assert.equal(h.editor.isDirty(),false);assert.match(h.elements.get('tcgpMyDeck').innerHTML,/aria-valuenow="1"/);
+ h.editor.close();h.reopen({});h.act('expansions');
+ assert.match(h.elements.get('tcgpEditorModal').innerHTML,/data-id="A1" aria-pressed="false"/);
+ h.act('expansion-all');assert.equal(JSON.parse(h.storage.get(key)).pokemon,null);assert.equal(JSON.stringify(h.b.decks[0]),h.savedBefore);h.editor.close();
+ });
+ test('Pocket sandbox and explicit host preferences cannot overwrite ordinary preferences',()=>{
+ const h=editorHarness('pocket');const key='luckydex.pocket.expansionFilters.v1';h.act('expansions');h.act('expansion-none');const before=h.storage.get(key);
+ h.editor.close();h.reopen({sandbox:true});h.act('expansions');h.act('expansion-all');assert.equal(JSON.parse(h.storage.get(key+'.sandbox')).pokemon,null);assert.equal(h.storage.get(key),before);
+ h.editor.close();h.reopen({expansionFilters:{pokemon:['A1']}});h.act('expansions');h.act('expansion-all');assert.equal(h.storage.get(key),before);assert.equal(h.editor.isDirty(),false);h.editor.close();
+ });
