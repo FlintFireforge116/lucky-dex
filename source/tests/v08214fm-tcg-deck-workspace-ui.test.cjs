@@ -36,7 +36,7 @@ function editorHarness(kind,entry={}){
  const document={activeElement:null,getElementById(id){if(!elements.has(id))elements.set(id,new FakeElement());return elements.get(id);}};
  const root={document,clearTimeout,setTimeout};
  root[classic?'LuckyDexClassicTCGBattleData':'LuckyDexTCGPBattleData']=D;
- if(classic){root.LuckyDexClassicTCGDecks=K;root.LuckyDexClassicTCGDeckWorkspace=W;root.LuckyDexClassicTCGDeckBuilder=require(path.join(assets,'tcg-classic-deck-builder.js'));root.LuckyDexClassicSetPicker=require(path.join(assets,'tcg-classic-set-picker.js'));}
+ if(classic){root.LuckyDexClassicExpansionFilters=require(path.join(assets,'tcg-classic-expansion-filters.js'));root.LuckyDexClassicTCGDecks=K;root.LuckyDexClassicTCGDeckWorkspace=W;root.LuckyDexClassicTCGDeckBuilder=require(path.join(assets,'tcg-classic-deck-builder.js'));root.LuckyDexClassicSetPicker=require(path.join(assets,'tcg-classic-set-picker.js'));}
  else{root.LuckyDexTCGPBattleDecks=K;root.LuckyDexTCGPDeckWorkspace=W;}
  const editor=factory(root);
  const container=new FakeElement();
@@ -70,4 +70,13 @@ test('shared home exposes distinct edit, library and configuration entry actions
   assert.ok(ui.includes(`data-tcgp-action="${id}"`));assert.ok(ui.includes(`if(action==='${id}')return ${fn}('${arg}')`));
  }
  assert.match(ui,/library:prefill==='library',configure:prefill==='configure'/);
+});
+
+test('classic category scope filters browse but preserves excluded draft',()=>{
+ const h=editorHarness('classic',{expansionFilters:{pokemon:[],trainer:[],energy:[]}});
+ assert.match(h.container.innerHTML,/aria-valuenow="1"/);
+ assert.doesNotMatch(h.elements.get('classicDeckResults').innerHTML,/aria-label="Inspect (?![^"]*Energy)/);
+ assert.match(h.container.innerHTML,/Expansion excluded by category filter/);
+ assert.match(h.container.innerHTML,/aria-label="Remove Charizard"(?! disabled)/);
+ assert.equal(h.editor.isDirty(),false);assert.equal(JSON.stringify(h.b.decks[0]),h.savedBefore);h.editor.close();
 });
