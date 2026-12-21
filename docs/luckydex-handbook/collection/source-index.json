@@ -1,0 +1,1487 @@
+[
+  {
+    "path": "source/FOUNJA_PACK_RARITY_069124_NOTES.txt",
+    "bytes": 1469,
+    "sha256": "d00084bb8a52f83e0afdb218de9c2d8f709b3afc63c486358f1b5a998fcb9045"
+  },
+  {
+    "path": "source/LENTAL_RARITY_FIX_v0.69.127.txt",
+    "bytes": 1086,
+    "sha256": "75e0601b42eb6be7b2711e0caf287757012e67629a6e6049efdcb317869d721a"
+  },
+  {
+    "path": "source/app/src/main/assets/binder-controls.js",
+    "bytes": 2117,
+    "sha256": "5254d0339b75e629f1c1bf4724e6af768083addec678d652857f3599def57862"
+  },
+  {
+    "path": "source/app/src/main/assets/card-acquisition-v0246.js",
+    "bytes": 7960,
+    "sha256": "73eeb33f9d761306a0e9029ffe843052c685ff93eb98768d473d61693431cde6"
+  },
+  {
+    "path": "source/app/src/main/assets/card-rarity-v0253.js",
+    "bytes": 16645,
+    "sha256": "e3593d6dde431706a86f8eab9797383a51fe9b20553a36951d224f3fd2745c56"
+  },
+  {
+    "path": "source/app/src/main/assets/collection-browser-v0280.js",
+    "bytes": 19954,
+    "sha256": "effe5b1817cb4976e0b754e616b492febd4c17ac5bd9271736f1405c6420bb6c"
+  },
+  {
+    "path": "source/app/src/main/assets/collection-cabinet-ui-v1214ji.js",
+    "bytes": 3584,
+    "sha256": "084a3cfe58428e2534c6f688be031b8f883bc1ce8567aa663a863a2b64a0c641"
+  },
+  {
+    "path": "source/app/src/main/assets/collection-cabinet-v1214ji.js",
+    "bytes": 4616,
+    "sha256": "e81a948a67ce3ee9c626de8f7eec63393148d2330540fa7d14fb712257e6af52"
+  },
+  {
+    "path": "source/app/src/main/assets/collection-era-mastery-ui-v1214jf.js",
+    "bytes": 4077,
+    "sha256": "c80841779fc70359157a454f479c4c3470360e560e5cf5dc7a5883cbaf673ba1"
+  },
+  {
+    "path": "source/app/src/main/assets/collection-era-mastery-v1214jf.js",
+    "bytes": 4389,
+    "sha256": "b40559a4bc30a103343ae3478e6f80ace167695c5e1a9a7bc2857411bb3d06b2"
+  },
+  {
+    "path": "source/app/src/main/assets/collection-mastery-ui-v1214je.js",
+    "bytes": 4291,
+    "sha256": "77df28b15a93e9286e75d96854f4bb0613d539ce277bf5d24fde857863b44c9f"
+  },
+  {
+    "path": "source/app/src/main/assets/collection-mastery-v1214je.js",
+    "bytes": 5005,
+    "sha256": "c012592181832a2550e92591b7c8efd868aa239094503e3e2e0c0d7a54dc721a"
+  },
+  {
+    "path": "source/app/src/main/assets/collection-rarity-mastery-ui-v1214jh.js",
+    "bytes": 3482,
+    "sha256": "6bb944fffc18e87b44421d43a110b5f115084259ebfe7cd639f1d88f0c669314"
+  },
+  {
+    "path": "source/app/src/main/assets/collection-rarity-mastery-v1214jh.js",
+    "bytes": 2874,
+    "sha256": "34e529c8e765591d6f2cdd2d0f70260b400a89b86e5c7d510914fbcf60131f0a"
+  },
+  {
+    "path": "source/app/src/main/assets/collection-rarity-snapshot-v1214jh.js",
+    "bytes": 83225,
+    "sha256": "a556d19453ef99d1848e00c3ba780e6c46af12ba15ee5114086dbf0b9b1d4464"
+  },
+  {
+    "path": "source/app/src/main/assets/collection-species-mastery-ui-v1214jg.js",
+    "bytes": 4831,
+    "sha256": "b940480026264c104390bbcad9a0314cd6f22df63b05de639966ee46fb39f1ec"
+  },
+  {
+    "path": "source/app/src/main/assets/collection-species-mastery-v1214jg.js",
+    "bytes": 5142,
+    "sha256": "aae2012a76e2676cd8b5907c8927e813905c010072c21bcb15f17e2969d51bdc"
+  },
+  {
+    "path": "source/app/src/main/assets/collection-species-snapshot-v1214jg.js",
+    "bytes": 1083161,
+    "sha256": "3434dc8d6a6f8453558bc06c585e6ad44687ed1f39bb82f80d40c03dfee0c773"
+  },
+  {
+    "path": "source/app/src/main/assets/collection-trade-v0167.css",
+    "bytes": 11550,
+    "sha256": "af5e2a75215f13c815cad743c14202cf4fa1e62a96cd75df016e39883ed90eed"
+  },
+  {
+    "path": "source/app/src/main/assets/deck-acquisition-v1214iq.js",
+    "bytes": 2264,
+    "sha256": "56d0cd05b968c652b1c10ef849f4ab823b792c5223371f69b91f226a72e471cb"
+  },
+  {
+    "path": "source/app/src/main/assets/dust-card-redemption-ui-v1214im.js",
+    "bytes": 7632,
+    "sha256": "78d14ca7e118ca3a440a3e5ace832d8eb137f792f84125f7b193ee304797139e"
+  },
+  {
+    "path": "source/app/src/main/assets/dust-card-redemption-v1214im.js",
+    "bytes": 6271,
+    "sha256": "c33aadd217138984316b015a341c609fbb1aa7c9ad424ccf68b822184a3a4dae"
+  },
+  {
+    "path": "source/app/src/main/assets/dust-exchange-core.js",
+    "bytes": 5369,
+    "sha256": "0162596a1647fa3c071af64ab266f902d322394c20c284780331931cc083ce02"
+  },
+  {
+    "path": "source/app/src/main/assets/god-pack-v0291.css",
+    "bytes": 13018,
+    "sha256": "df24f4d023433b049e373189e0a1ef427436c82271eb2ff5d117fd0acbd2c6ce"
+  },
+  {
+    "path": "source/app/src/main/assets/god-pack-v0291.js",
+    "bytes": 2186,
+    "sha256": "c2f185541a3aa465525a99c6f41c2e367b865f544a2e93c436e5e75054ddb428"
+  },
+  {
+    "path": "source/app/src/main/assets/pack-flow-v0165.js",
+    "bytes": 88433,
+    "sha256": "05178269e2d5dfef0cd0fc04a3888bae1e73247aeaa20e0920744e497e0ecfc7"
+  },
+  {
+    "path": "source/app/src/main/assets/pack-opening-v0160.css",
+    "bytes": 11336,
+    "sha256": "c344c7623ca210e1346497d519f6970d22cf9ef7a08e634bb8e08031945f0acc"
+  },
+  {
+    "path": "source/app/src/main/assets/pack-opening-v0160.js",
+    "bytes": 30978,
+    "sha256": "99634423498a58fb057e7352a0ecc1f854c707ff2ebf97c0a3456cb1d8a80fc8"
+  },
+  {
+    "path": "source/app/src/main/assets/pack-policy-v0343.js",
+    "bytes": 42094,
+    "sha256": "0362a8c43db52fea760a6591423ff110db2e136b2ff88201ac2bf67b941c052e"
+  },
+  {
+    "path": "source/app/src/main/assets/snap99-collection.js",
+    "bytes": 3529,
+    "sha256": "27072381a068aba7a92b2ba53da1ae7a5437698223b50b653528ab6b70da3448"
+  },
+  {
+    "path": "source/app/src/main/assets/special-pack-tickets-v1214io.js",
+    "bytes": 8717,
+    "sha256": "e721a3db7a5958a2e4f8427f736dfa57f97d1b67f204fe340776f3dfd91ca000"
+  },
+  {
+    "path": "source/app/src/main/assets/tcg-classic-30th-classic-collection.js",
+    "bytes": 45315,
+    "sha256": "0887572e22af2cb5fad257ee0173f2602951be9d4be60044d22bcf3d93c87869"
+  },
+  {
+    "path": "source/app/src/main/assets/tcg-classic-celebrations-collection.js",
+    "bytes": 43285,
+    "sha256": "764f7d00c4008bfe10b0bda9c40e21b76a1b0e559448d3bcef542ede773e3d0b"
+  },
+  {
+    "path": "source/app/src/main/assets/tcg-classic-legendary-collection.js",
+    "bytes": 9496,
+    "sha256": "7452a1e35359ac889dae2f8f1f953ba491ce712db74c81748c1d7a3984d948aa"
+  },
+  {
+    "path": "source/app/src/main/assets/trade-browser-v0169.css",
+    "bytes": 9660,
+    "sha256": "29d39158ca69c31b08663791684283765ab894d79fd585484fc769beef456582"
+  },
+  {
+    "path": "source/app/src/main/assets/trade-v0163.css",
+    "bytes": 21762,
+    "sha256": "49d24e448d4133fa911c49e179777c442b164cb10ce151c22bf8add911f932b7"
+  },
+  {
+    "path": "source/app/src/main/assets/trade-v0163.js",
+    "bytes": 66914,
+    "sha256": "a7735742985f37f32d5d5496eb119481ee3d3a87c102c12698849483902fb433"
+  },
+  {
+    "path": "source/docs/BIRTHDAY_PROMOS_v0.69.977.md",
+    "bytes": 1052,
+    "sha256": "79787cba1a5cc7a6cac4d5a5f7c43d6e9b54f312af936ef8dfb04432cf1447a0"
+  },
+  {
+    "path": "source/docs/BW_PROMOS_STAGE1_v0.69.992.md",
+    "bytes": 1178,
+    "sha256": "c7791fb3228dd092591e7563edae46727c36afa393a76e140da26e25a7013075"
+  },
+  {
+    "path": "source/docs/BW_PROMOS_STAGE2_v0.69.993.md",
+    "bytes": 1545,
+    "sha256": "7fbb3adaca07486b7d12277b61e4bcef2848cabfdd12a2819c2de1981ec15f11"
+  },
+  {
+    "path": "source/docs/BW_PROMOS_STAGE3_v0.69.994.md",
+    "bytes": 1572,
+    "sha256": "a9696e5e719f4fc2a816bf384eae79d685667f6cafa73035a06b8040ff45e2c1"
+  },
+  {
+    "path": "source/docs/BW_PROMOS_STAGE4_XY_STAGE1_v0.69.995.md",
+    "bytes": 1590,
+    "sha256": "3114ae1c80a37db213f1315316a4782a08f674ba151328106b2ecce175b8b50b"
+  },
+  {
+    "path": "source/docs/CARD_RARITY_CHANGES_v06911.csv",
+    "bytes": 107186,
+    "sha256": "9318172324d0e9002fdf079682a9e2822813b51be0c54cd3da317a367359b656"
+  },
+  {
+    "path": "source/docs/DP_PROMOS_COMPLETE_v0.69.990.md",
+    "bytes": 1050,
+    "sha256": "be5ecc02ce078afc766bf906cf2eba65bc6338ed182c85182274b64347abd9cc"
+  },
+  {
+    "path": "source/docs/DP_PROMOS_STAGE1_v0.69.986.md",
+    "bytes": 1313,
+    "sha256": "efaa99da4c7381162b903ba7f1b6853d8d1b566c8350c2e4a411368ae9063572"
+  },
+  {
+    "path": "source/docs/DP_PROMOS_STAGE2_v0.69.987.md",
+    "bytes": 1503,
+    "sha256": "f60d8749242b1056cfbcfac2794837660619cfe26944f7621716c314f1aa0215"
+  },
+  {
+    "path": "source/docs/DP_PROMOS_STAGE3_v0.69.988.md",
+    "bytes": 1211,
+    "sha256": "dae30c10c3f63cfe6eef6369783ac11c176d7dce920ad154414d80a907066708"
+  },
+  {
+    "path": "source/docs/DP_PROMOS_STAGE4_v0.69.989.md",
+    "bytes": 1038,
+    "sha256": "86828884ba14300ece817b47b6dfcd0b6864f2137ed00e31d0732ddcc5055931"
+  },
+  {
+    "path": "source/docs/HGSS_PROMOS_COMPLETE_v0.69.991.md",
+    "bytes": 1221,
+    "sha256": "45a8819aafbdbeff26feb48be948b94453bc5438a50e0d96393e9b6ea2666db3"
+  },
+  {
+    "path": "source/docs/MEGA_PROMOS_STAGE1_v0.69.1050.md",
+    "bytes": 1856,
+    "sha256": "b6c7a1145c8f6cc737ea1990926ac3335b7e4cb9ffb9c72e1fd390279d5535fb"
+  },
+  {
+    "path": "source/docs/MEGA_PROMOS_STAGE2_v0.69.1051.md",
+    "bytes": 2130,
+    "sha256": "703dd1d19c7eb6b7d27c19f965636ea220584585de018d40b8f28ff233d3faad"
+  },
+  {
+    "path": "source/docs/MEGA_PROMOS_STAGE3_v0.69.1052.md",
+    "bytes": 2831,
+    "sha256": "35737b22e00e1b115a1c5253a5d62ed6012606d49268fd307e4998564a86d57a"
+  },
+  {
+    "path": "source/docs/MEGA_PROMOS_STAGE4_v0.69.1053.md",
+    "bytes": 1246,
+    "sha256": "8b88e4ad7b04e3fba143dfb229f450fd61ae6d3f9fc3da2de40eb2bc0dbf0422"
+  },
+  {
+    "path": "source/docs/MEGA_PROMOS_STAGE5_v0.69.1054.md",
+    "bytes": 1522,
+    "sha256": "264b6f365e88005a5b0d82368444209e623305a98983e3833560f85902a845df"
+  },
+  {
+    "path": "source/docs/MEGA_PROMOS_STAGE6_v0.69.1055.md",
+    "bytes": 2208,
+    "sha256": "909a332b1eb80c1c86344e403f0d3980c372cc84c3f0325e565114550aeb932d"
+  },
+  {
+    "path": "source/docs/NINTENDO_PROMOS_COMPLETE_v0.69.985.md",
+    "bytes": 594,
+    "sha256": "1bd595f9a67ad024d75eb34e8c1aea549f41bee8365074d6f47ff98078f11f82"
+  },
+  {
+    "path": "source/docs/NINTENDO_PROMOS_STAGE1_v0.69.982.md",
+    "bytes": 743,
+    "sha256": "381f12811d0fe4a5815e3e77ac2abff3189c141dcce3786fbaf8bffdc268109d"
+  },
+  {
+    "path": "source/docs/NINTENDO_PROMOS_STAGE2_v0.69.983.md",
+    "bytes": 852,
+    "sha256": "a03fa8b8b682027a21356463ba3fa4473f63dd93fa45acd09d1fb16e92988e64"
+  },
+  {
+    "path": "source/docs/NINTENDO_PROMOS_STAGE3_v0.69.984.md",
+    "bytes": 1095,
+    "sha256": "cdba67e4cd0e016b1028b2106f12954d6c6d96f074216a38d5a9f180211a4c70"
+  },
+  {
+    "path": "source/docs/PHYSICAL_FIVE_PACK_NOTES.md",
+    "bytes": 793,
+    "sha256": "453f8626c10f6a70a2bdb70c02d38c436901698a1475dbae5fa91d845e1c1fc0"
+  },
+  {
+    "path": "source/docs/SM_PROMOS_COMPLETE_v0.69.1028.md",
+    "bytes": 1098,
+    "sha256": "365b0199183fafc8e361e813d442d0188973771b38af0149cc1dc2206f0c7477"
+  },
+  {
+    "path": "source/docs/SM_PROMOS_STAGE10_v0.69.1016.md",
+    "bytes": 906,
+    "sha256": "6174185230a4d06fe8197f07c473ff9d509ea982d6fda92450d55cfd8b4bfce3"
+  },
+  {
+    "path": "source/docs/SM_PROMOS_STAGE11_v0.69.1017.md",
+    "bytes": 607,
+    "sha256": "ccb92b7c95bb6fd67e17d6d9605ad479769f5b0eb40f5f527e1741f80957c5a8"
+  },
+  {
+    "path": "source/docs/SM_PROMOS_STAGE12_v0.69.1018.md",
+    "bytes": 896,
+    "sha256": "fc33aa15410e9547deadadcacc81371b735bc7f0a26eeef057e4cb01fa6ce642"
+  },
+  {
+    "path": "source/docs/SM_PROMOS_STAGE13_v0.69.1019.md",
+    "bytes": 896,
+    "sha256": "9b7f7f2be6b4dabdefb78aab4b94a5949cb2200afc036438f381361d406b9f24"
+  },
+  {
+    "path": "source/docs/SM_PROMOS_STAGE14_v0.69.1020.md",
+    "bytes": 929,
+    "sha256": "474b2937f04f950b88b4c82e09c3d11b37f39645ff8c0b9f5b12dcc65a41163e"
+  },
+  {
+    "path": "source/docs/SM_PROMOS_STAGE15_v0.69.1021.md",
+    "bytes": 839,
+    "sha256": "b7e6d8db8b14a3ba115e36255a1ca64b917535de95e6d7cac3ac2f3df1444a31"
+  },
+  {
+    "path": "source/docs/SM_PROMOS_STAGE16_v0.69.1022.md",
+    "bytes": 991,
+    "sha256": "b2619afae96f3a03b1b4cc14e5529a047398443087ead3e406e18c8c1d399ea5"
+  },
+  {
+    "path": "source/docs/SM_PROMOS_STAGE17_v0.69.1023.md",
+    "bytes": 1056,
+    "sha256": "8ffb053ef64fa0213e78ac977e4d3789e5ead7def012482134d49773ad73637c"
+  },
+  {
+    "path": "source/docs/SM_PROMOS_STAGE18_v0.69.1024.md",
+    "bytes": 990,
+    "sha256": "145347d3c7e63db8c9c1cd835f036c11430641a8e6b4ccdbeac4a23fea80b51a"
+  },
+  {
+    "path": "source/docs/SM_PROMOS_STAGE19_v0.69.1025.md",
+    "bytes": 1005,
+    "sha256": "38abd8bd59e8e3f233abb863f5df97732a1b046a11ddbdf70e73258e4eaab7dd"
+  },
+  {
+    "path": "source/docs/SM_PROMOS_STAGE1_v0.69.1007.md",
+    "bytes": 1561,
+    "sha256": "085bbadd9cf04a9d33907ee966e31f6875a3356931368540140f545a7ff9f5e9"
+  },
+  {
+    "path": "source/docs/SM_PROMOS_STAGE20_v0.69.1026.md",
+    "bytes": 1877,
+    "sha256": "fe1de717e3483d0f560ffcda5eb555394f9e748d64cf5ab1310804e5f33f1670"
+  },
+  {
+    "path": "source/docs/SM_PROMOS_STAGE2_v0.69.1008.md",
+    "bytes": 941,
+    "sha256": "51c9be24d9a48b11607a2234fcca867f8237b82b3758550e3accb7baf23a716c"
+  },
+  {
+    "path": "source/docs/SM_PROMOS_STAGE3_v0.69.1009.md",
+    "bytes": 1009,
+    "sha256": "1cb36642a398a8df826f0c3fb35d84d5a7deed36354d865ec83df16a534ed791"
+  },
+  {
+    "path": "source/docs/SM_PROMOS_STAGE4_v0.69.1010.md",
+    "bytes": 1019,
+    "sha256": "00c2a9478ac809aaf5e4eb37af9d1ee63da9ff8101144edff16a81ee12291d46"
+  },
+  {
+    "path": "source/docs/SM_PROMOS_STAGE5_v0.69.1011.md",
+    "bytes": 919,
+    "sha256": "6c91b3ec5f1eab60c980ebab0495df7ae0e362e10c0764998befedd893c7e9f7"
+  },
+  {
+    "path": "source/docs/SM_PROMOS_STAGE6_v0.69.1012.md",
+    "bytes": 2519,
+    "sha256": "5ddf65e0694b7e6be675cb3d3e87a2f3929e320bdcb932f02881e10f98ac84a2"
+  },
+  {
+    "path": "source/docs/SM_PROMOS_STAGE7_v0.69.1013.md",
+    "bytes": 2160,
+    "sha256": "5328e7f4e8afebf383932583d162050e47ef22e9c3b4ad1c26effb01d280c708"
+  },
+  {
+    "path": "source/docs/SM_PROMOS_STAGE8_v0.69.1014.md",
+    "bytes": 1217,
+    "sha256": "176e2a5793be1b45ea2871d0e3bbf16a37e0345a658031e3fdee202436ea3548"
+  },
+  {
+    "path": "source/docs/SM_PROMOS_STAGE9_v0.69.1015.md",
+    "bytes": 797,
+    "sha256": "24ca724916bf3f48f05fc679830574d662339873af7445fa4a437cf1821c2a8e"
+  },
+  {
+    "path": "source/docs/SV_PROMOS_1045_EXPERT_PRESSURE_HOTFIX.md",
+    "bytes": 3732,
+    "sha256": "c16de380061d5e87b0fb65c399606e4efadad7dd90cbbe9d6f1273629e4d1b61"
+  },
+  {
+    "path": "source/docs/SV_PROMOS_GAP1_v0.69.1047.md",
+    "bytes": 1735,
+    "sha256": "c3bf0e24fd559b1e1037bc10a3095176e8f56f50cdc46ef6ec6b2d8ba88687cf"
+  },
+  {
+    "path": "source/docs/SV_PROMOS_GAP2_v0.69.1048.md",
+    "bytes": 2366,
+    "sha256": "d003d0caad37397a6d4aea6ac9265a2667ba1ba042dbe3e413f330c714bb9490"
+  },
+  {
+    "path": "source/docs/SV_PROMOS_GAP3_v0.69.1049.md",
+    "bytes": 2593,
+    "sha256": "90550d15844fca6324daa3c75bd0c3c08f9f8eeddf46996dc64b66b59ee74581"
+  },
+  {
+    "path": "source/docs/SV_PROMOS_STAGE1_v0.69.1043.md",
+    "bytes": 1006,
+    "sha256": "dd1500eac680f43a09effe6bd237d7fc9e0ade9207abb273df29aba104ad3e84"
+  },
+  {
+    "path": "source/docs/SV_PROMOS_STAGE2_v0.69.1044.md",
+    "bytes": 1193,
+    "sha256": "08049a966cc6e41702ab8f31e0da34fd82960ea7932026aa26aa9d63a4a0c712"
+  },
+  {
+    "path": "source/docs/SV_PROMOS_STAGE3_v0.69.1045.md",
+    "bytes": 1933,
+    "sha256": "b795bd8f62dc7625f239a8a2ed8991b6e57e1e1c9a8a45f6dada4e8344424a6e"
+  },
+  {
+    "path": "source/docs/SWSH_PROMOS_GAP_v0.69.1046.md",
+    "bytes": 1084,
+    "sha256": "042e84ecfb72f24f4387fbbe91e4a1bc7bbd5c907c61443747fdc1b1f5b368e7"
+  },
+  {
+    "path": "source/docs/SWSH_PROMOS_MCD_METADATA_HOTFIX.md",
+    "bytes": 470,
+    "sha256": "678e8514029c3b5941d5f0b124af34a44280afd3234ddb5ca920d639396c64b0"
+  },
+  {
+    "path": "source/docs/SWSH_PROMOS_STAGE10_v0.69.1040.md",
+    "bytes": 1825,
+    "sha256": "ac43fff8d9901ebb1b2fdac7351e905680183ef0869b105a7a257203304cd0b4"
+  },
+  {
+    "path": "source/docs/SWSH_PROMOS_STAGE11_v0.69.1041.md",
+    "bytes": 1379,
+    "sha256": "6a608fc6ba6f7ea8f1fb305cd4493023de566e7fecc4d9a880f14ad444dfaebd"
+  },
+  {
+    "path": "source/docs/SWSH_PROMOS_STAGE12_v0.69.1042.md",
+    "bytes": 1208,
+    "sha256": "5f74f9fc76aacb3437da7d165af23ab7a62c699a2ecf5eff2634b963861b3dab"
+  },
+  {
+    "path": "source/docs/SWSH_PROMOS_STAGE1_v0.69.1031.md",
+    "bytes": 1221,
+    "sha256": "ada93927e3e2ada17c1c11de2782f56d8be846844a94911e971d637c80a8e05c"
+  },
+  {
+    "path": "source/docs/SWSH_PROMOS_STAGE2_v0.69.1032.md",
+    "bytes": 1282,
+    "sha256": "9a96c1769aedb94290e83ee20a5d9d617723a085dedc82277ba7eb9474343fe0"
+  },
+  {
+    "path": "source/docs/SWSH_PROMOS_STAGE3_v0.69.1033.md",
+    "bytes": 962,
+    "sha256": "e6c98687fddc5abc49f082f8fa5e61c23db65fc1790feeef2cc7e7f11815a244"
+  },
+  {
+    "path": "source/docs/SWSH_PROMOS_STAGE4_v0.69.1034.md",
+    "bytes": 1346,
+    "sha256": "e57bc81064363db063567c0a12aad07a667f4e76dcb2b0a1a6d5b458c7756ec4"
+  },
+  {
+    "path": "source/docs/SWSH_PROMOS_STAGE5_v0.69.1035.md",
+    "bytes": 1849,
+    "sha256": "81d2a5c18583325eb06b1344c5baa56a6321d19c8e50720cf56028a486019e50"
+  },
+  {
+    "path": "source/docs/SWSH_PROMOS_STAGE6_v0.69.1036.md",
+    "bytes": 2141,
+    "sha256": "8512a3b6289ad4f70100648ac52c601c7435c89ec6d0292f2ce3cd5df43ec776"
+  },
+  {
+    "path": "source/docs/SWSH_PROMOS_STAGE7_v0.69.1037.md",
+    "bytes": 2724,
+    "sha256": "52c14ff7ca5695b58930ee177d611375002a3de3543be62e65a568ac6f1943aa"
+  },
+  {
+    "path": "source/docs/SWSH_PROMOS_STAGE8_v0.69.1038.md",
+    "bytes": 1105,
+    "sha256": "00cda4887ccf2ae6dd085d598470102e2bf4da2c43093b6b4eb3d74f6fc940b7"
+  },
+  {
+    "path": "source/docs/SWSH_PROMOS_STAGE9_v0.69.1039.md",
+    "bytes": 1678,
+    "sha256": "828a8bf0a15ce545333c25177566fbff87514122e8907d6b4a60712af7697edd"
+  },
+  {
+    "path": "source/docs/TCG_COLLECTION_AND_BATTLE_BACKLOG.md",
+    "bytes": 16937,
+    "sha256": "0ae66f1ce285719ad6518669e207aa8e5588f7a0b0a452dfecf7575b915ae77c"
+  },
+  {
+    "path": "source/docs/TCG_LEGENDARY_COLLECTION_v069141.md",
+    "bytes": 3702,
+    "sha256": "c30314498ea5246e33c4daabb91cec322bac2b239ec39c42880ff70e788a9a96"
+  },
+  {
+    "path": "source/docs/TRICK_OR_TRADE_2022_v0.69.1056.md",
+    "bytes": 1700,
+    "sha256": "23a4d8be04ec61cb5bc83274c856248d40a4de4e92be4b467a24828b0dcaefbe"
+  },
+  {
+    "path": "source/docs/TRICK_OR_TRADE_2023_2024_v0.69.1057.md",
+    "bytes": 3269,
+    "sha256": "da8b613f226cc393deefb3954287defec592fc2f35126577cdd80b8ac93ff18d"
+  },
+  {
+    "path": "source/docs/WIZARDS_PROMOS_COMPLETE_v0.69.981.md",
+    "bytes": 1190,
+    "sha256": "e13ba60c0bb5bccd09e79978b703a9fe610a5f3d7261f64f15c13820edaea15d"
+  },
+  {
+    "path": "source/docs/WIZARDS_PROMOS_STAGE1_v0.69.975.md",
+    "bytes": 1381,
+    "sha256": "bec687dc28f7f9b12b4be742d6bf866c80dd61218d64744bd503ada0481b2f40"
+  },
+  {
+    "path": "source/docs/WIZARDS_PROMOS_STAGE2_v0.69.976.md",
+    "bytes": 1326,
+    "sha256": "f52f6ad1691aa67376356d5cb9ff8e70c6d0ccc53e03bffaf2b052c20467c1da"
+  },
+  {
+    "path": "source/docs/WIZARDS_PROMOS_STAGE4_v0.69.978.md",
+    "bytes": 495,
+    "sha256": "00f989f126659f4064d45f9a030b2f49817161ada01f86813757db7b9575d9f2"
+  },
+  {
+    "path": "source/docs/WIZARDS_PROMOS_STAGE5_v0.69.979.md",
+    "bytes": 289,
+    "sha256": "34b8c951ae6eb175888863c154bf7606e12087571a13915f3c1a244124319f4f"
+  },
+  {
+    "path": "source/docs/WIZARDS_PROMOS_STAGE6_v0.69.980.md",
+    "bytes": 564,
+    "sha256": "d1ba9c7452cfe49f3c5b044831af2eb6c3940a8acc4bbfe9080eb1f347ad349f"
+  },
+  {
+    "path": "source/docs/XY_PROMOS_COMPLETE_v0.69.1030.md",
+    "bytes": 1359,
+    "sha256": "521a5a288b549b04c3826322007d6465c9a452b1f90b0de8cd33ce89861d0126"
+  },
+  {
+    "path": "source/docs/XY_PROMOS_STAGE10_v0.69.1005.md",
+    "bytes": 1147,
+    "sha256": "df5f119eebb8e098af013a4b1643b339e9967d58324a97c663831ac60e181214"
+  },
+  {
+    "path": "source/docs/XY_PROMOS_STAGE11_v0.69.1006.md",
+    "bytes": 1464,
+    "sha256": "57c7215bb077dd04e2778a8f728dc2bb7d10f8fae6d054de3ac170559543c8ea"
+  },
+  {
+    "path": "source/docs/XY_PROMOS_STAGE2_v0.69.996.md",
+    "bytes": 907,
+    "sha256": "5dc1b04ba579a5a8fcf2afc90bbfa8194c52560bbe61f03c5b10a6df56c7b501"
+  },
+  {
+    "path": "source/docs/XY_PROMOS_STAGE3_v0.69.997.md",
+    "bytes": 980,
+    "sha256": "2a8a2456241df880d4078f32e1609b42eb72feb7634db961abd1f036d155c916"
+  },
+  {
+    "path": "source/docs/XY_PROMOS_STAGE4_v0.69.998.md",
+    "bytes": 1143,
+    "sha256": "058f059bfb7e836dcf51174aeceec3f4ca2a34b4600117f339fd696fe9f02823"
+  },
+  {
+    "path": "source/docs/XY_PROMOS_STAGE5_v0.69.999.md",
+    "bytes": 1231,
+    "sha256": "aac2a6ab8e029258663f4101c4544cc6f31c6f945fa76c36edf86bea38d84a8f"
+  },
+  {
+    "path": "source/docs/XY_PROMOS_STAGE6_v0.69.1000.md",
+    "bytes": 1483,
+    "sha256": "be542fc5756ec6447670a5bd02e7f0641715eeebe50ca7e1897c5f8804a81164"
+  },
+  {
+    "path": "source/docs/XY_PROMOS_STAGE7_v0.69.1001.md",
+    "bytes": 1718,
+    "sha256": "3ef792484420626cbe94762b6ec567058a5ff404f2475a4e49b169ee09f69829"
+  },
+  {
+    "path": "source/docs/XY_PROMOS_STAGE8_v0.69.1003.md",
+    "bytes": 1020,
+    "sha256": "d8c809e82d89a9459190fdaf98acaffa5c79fa6780d4eec117d42758f4611105"
+  },
+  {
+    "path": "source/docs/XY_PROMOS_STAGE9_v0.69.1004.md",
+    "bytes": 1022,
+    "sha256": "cd663ae9c492f2aca38f118109df801d3f858493527fc75e83b718104be97cea"
+  },
+  {
+    "path": "source/docs/superpowers/plans/2026-10-05-trade-pack-browser.md",
+    "bytes": 18490,
+    "sha256": "486a21dadbdbe62281c27f4121bf74e8f730cfe1f6e6ac844696b97385409034"
+  },
+  {
+    "path": "source/docs/superpowers/plans/2026-10-06-promo-acquisition-routing.md",
+    "bytes": 5158,
+    "sha256": "b9dd1d36d599f82b0862a297a1dd6de46452ec5da56f0071d28f0668b03b0c7f"
+  },
+  {
+    "path": "source/docs/superpowers/plans/2026-10-06-v0253-rarity-museum-tile.md",
+    "bytes": 17242,
+    "sha256": "65c63de7ee8c92f6c95bf0efa562ddb960ddc5081ba33d8340f78489788625a6"
+  },
+  {
+    "path": "source/docs/superpowers/plans/2026-10-07-sealed-booster-collection.md",
+    "bytes": 24960,
+    "sha256": "ef08b9228d25379bd661c26944ce4df4e5cb7899c077b777bb9c7dba3832adc6"
+  },
+  {
+    "path": "source/docs/superpowers/plans/2026-10-10-v0343-pack-policy-rarity-plan.md",
+    "bytes": 16658,
+    "sha256": "2dc40291dccbcd35cce685356859f9bca3d9b4344d461f1a1a6cd45b423d9521"
+  },
+  {
+    "path": "source/docs/superpowers/plans/2026-10-10-v0343-trade-hourly-plan.md",
+    "bytes": 3437,
+    "sha256": "2d03510b458f91c7cccd5ded731f1e38bbe65caeb2243057b4de7bf26477b69a"
+  },
+  {
+    "path": "source/docs/superpowers/plans/2026-10-23-pack-jackpot-tm-clarity.md",
+    "bytes": 1646,
+    "sha256": "d4a4a8a49de13c0302b447afe7fd56c689f802fe848c27477bb1a85482a40155"
+  },
+  {
+    "path": "source/docs/superpowers/specs/2026-10-05-trade-pack-browser-design.md",
+    "bytes": 9782,
+    "sha256": "2133baab334839dd5911e3ddc97e942346239640941b0676b1fef375133f20ac"
+  },
+  {
+    "path": "source/docs/superpowers/specs/2026-10-06-v0253-rarity-museum-tile-design.md",
+    "bytes": 9350,
+    "sha256": "b4235ca32454379d318ea8046bd9802843d4036c5ea0a6a561d734581f0f1b8a"
+  },
+  {
+    "path": "source/docs/superpowers/specs/2026-10-07-sealed-booster-collection-design.md",
+    "bytes": 9142,
+    "sha256": "13194f6c64fd48b419e4bad878ae13bb3cbb0e22b9325a73d2a901fb0bbb564b"
+  },
+  {
+    "path": "source/package-lock.json",
+    "bytes": 1675,
+    "sha256": "103760634f961629c95f010ddc27fdc4bcec54df0adf218978e019ec36f20377"
+  },
+  {
+    "path": "source/package.json",
+    "bytes": 200,
+    "sha256": "67eef6687ad3582f900721b08d9a073a788c4a7e9a344171b9f4df329cd11dbd"
+  },
+  {
+    "path": "source/scripts/audit-collection-economy-v1214jj.cjs",
+    "bytes": 5015,
+    "sha256": "c0dd0b228585933c1d0223d3be87549cdbed77744bf03c66c364fbeabb6dfbf2"
+  },
+  {
+    "path": "source/scripts/audit-v0343-pack-policy.cjs",
+    "bytes": 1890,
+    "sha256": "6a8fb6f60d84074dcf2f79efee9d474ea32d9f6259632431872952fd2e6a0646"
+  },
+  {
+    "path": "source/scripts/generate-rarity-mastery-v1214jh.cjs",
+    "bytes": 4078,
+    "sha256": "02ef398bf35b2630d2e862f1dc69cd68f6f7bf6297f78fa6c3eedc5554fd1a59"
+  },
+  {
+    "path": "source/scripts/packaged_release_manifest.json",
+    "bytes": 47370,
+    "sha256": "9c8a497c045984f67a03e06ae8ce8fe340a3cd33fd2a3d5e047db378717ab40e"
+  },
+  {
+    "path": "source/tests/pack-visual-fallback.test.cjs",
+    "bytes": 669,
+    "sha256": "3c3531a5e6b48a1c78116fd606356c26c188ebe97ca34f46a8d4a62bb7dda80d"
+  },
+  {
+    "path": "source/tests/recovery-trade-refresh.cjs",
+    "bytes": 1250,
+    "sha256": "204a4a86030e1979241c953ff9738643c9579628adf9749ccb4087bb7e237887"
+  },
+  {
+    "path": "source/tests/trade-persistence-resilience.test.cjs",
+    "bytes": 791,
+    "sha256": "82003bffa38b08ae3e4c5a7cb35312a9cd2bec016b48359fe9e53cc23ec1e1c3"
+  },
+  {
+    "path": "source/tests/v024-pack-browser.test.cjs",
+    "bytes": 4823,
+    "sha256": "b9855d24df3928e2b37ce8d6a1fbd061ef2d9e84e5131a33ef1c557fb21c30a0"
+  },
+  {
+    "path": "source/tests/v024-trade-market.test.cjs",
+    "bytes": 10062,
+    "sha256": "16c49edabaa26852c47721126ac67aac3c5e77794c88774605b5f207d8eedfe9"
+  },
+  {
+    "path": "source/tests/v024-trade-ui.test.cjs",
+    "bytes": 1387,
+    "sha256": "c38b93041f4a5d603fa96fc6a9c789a5815ffb8d00f3ea2f161c73e16f068985"
+  },
+  {
+    "path": "source/tests/v0241-pack-layout.test.cjs",
+    "bytes": 1319,
+    "sha256": "20a380d1b04e65b61b5ffec3e7f28feb8c8de2b75ff43c0755d07bd2fba136f5"
+  },
+  {
+    "path": "source/tests/v0242-pack-declutter.test.cjs",
+    "bytes": 4637,
+    "sha256": "63468749f3e67551b8d3755b1339ba56d8bb6c3343ef2d941a5080bd2b4e81be"
+  },
+  {
+    "path": "source/tests/v0245-pull-promos-small-packs.test.cjs",
+    "bytes": 3498,
+    "sha256": "1d23649df031411aec5fe5400603391d5300f9be172293dcc8680895e80343c2"
+  },
+  {
+    "path": "source/tests/v0246-promo-routing.test.cjs",
+    "bytes": 6715,
+    "sha256": "041d5962251f0fef35cf1a4e75e088d27ebc285f9fe86609e43b8e08693da841"
+  },
+  {
+    "path": "source/tests/v0247-trade-dust-promo-search.test.cjs",
+    "bytes": 2255,
+    "sha256": "3e465d2800211777e8dc4c60267c7b06b25def1b46b1edd993d49437c43f85a5"
+  },
+  {
+    "path": "source/tests/v0248-promo-economy-filter.test.cjs",
+    "bytes": 4238,
+    "sha256": "ba87f7a34377700185ed4b2b8e9d82bfb9e63874c1bf576cb8cfb66b959ac0dc"
+  },
+  {
+    "path": "source/tests/v0253-card-rarity.test.cjs",
+    "bytes": 1722,
+    "sha256": "85d00757850fd07e3cf7e4f7c6b0b1b92458862ae7674fc699b0bf6f8c699ffb"
+  },
+  {
+    "path": "source/tests/v0253-rarity-consumers.test.cjs",
+    "bytes": 2238,
+    "sha256": "5056b25d7670854f30e9b1035754de4728e41cb0b657963a5750c2e15bbd3bda"
+  },
+  {
+    "path": "source/tests/v0258-pack-wrapper.test.cjs",
+    "bytes": 1401,
+    "sha256": "550f733122e90894071e19b4199e8f0d04187209d165e57dc4e021e98036e664"
+  },
+  {
+    "path": "source/tests/v0260-sealed-pack-collection.test.cjs",
+    "bytes": 3156,
+    "sha256": "4b3a6e886c353313722c10b0b59168d8fda1a7c40bb5a9ef32c6ed6b0b35ac74"
+  },
+  {
+    "path": "source/tests/v0262-pack-art-build-summary-fit.test.cjs",
+    "bytes": 2228,
+    "sha256": "dde76b72058b9bbf2afa7a8c8e41c9a3147e8093d1a8391a7e452003f06bb502"
+  },
+  {
+    "path": "source/tests/v0264-booster-art-audit-and-slim-pack.test.cjs",
+    "bytes": 3485,
+    "sha256": "ad84d4aa6c34ff5e7f367d6e62b532fe16665983a3154a65aec56470b87950d8"
+  },
+  {
+    "path": "source/tests/v0265-complete-direct-pack-art-audit.test.cjs",
+    "bytes": 2030,
+    "sha256": "838e8c8770adf75aba93103127f5137e671f383e056520a34f412ff92b90adbb"
+  },
+  {
+    "path": "source/tests/v0268-pack-ux.test.cjs",
+    "bytes": 3636,
+    "sha256": "02e3c2b87723033b0279860161407f1091e1c86c13d6778179f65bb7bc12bbd6"
+  },
+  {
+    "path": "source/tests/v0269-pack-picker-polish.test.cjs",
+    "bytes": 2207,
+    "sha256": "5703f5bc7b39a794029af945a7f899488a138772a7245535aac90e8e2e39aba1"
+  },
+  {
+    "path": "source/tests/v0270-trade-artwork-recovery.test.cjs",
+    "bytes": 3537,
+    "sha256": "d5c99fc4e151008d9c868205178159a6c3b4b5a05b4eb979d8a989240405cd1f"
+  },
+  {
+    "path": "source/tests/v0280-collection-browser.test.cjs",
+    "bytes": 2767,
+    "sha256": "9fde013e06e361e6dc1c1b08d62be9754100a6dca90eca0a81e2efbcf2e8cf27"
+  },
+  {
+    "path": "source/tests/v0291-god-pack.test.cjs",
+    "bytes": 3989,
+    "sha256": "82be09a3ae3e49e5f47c110440a11b927287211ffaca6c18c3935378ed4bf43c"
+  },
+  {
+    "path": "source/tests/v0292-god-pack-polish.test.cjs",
+    "bytes": 1063,
+    "sha256": "3ecdb3e88298e4fd2aa15b0899d65259697e02bb3127c6db57ae625aacccdc00"
+  },
+  {
+    "path": "source/tests/v0331-stability-dust.test.cjs",
+    "bytes": 4706,
+    "sha256": "3a5da50c474f801a24e574756ae83a9515f7afed9700860a8ff3859cd56b8844"
+  },
+  {
+    "path": "source/tests/v0342-collection-set-picker.test.cjs",
+    "bytes": 2884,
+    "sha256": "e24bf12bdf986599a135492f0351e00037ee9c66991231dc7b5a783424a72c34"
+  },
+  {
+    "path": "source/tests/v0343-pack-builder.test.cjs",
+    "bytes": 2254,
+    "sha256": "dab4b719974a35bc05b7704c9425ec9e43d36a4cf4288c25ec334bd999f037a6"
+  },
+  {
+    "path": "source/tests/v0343-pack-collation.test.cjs",
+    "bytes": 3402,
+    "sha256": "4ad31c9062d504b648d7b6d6e90b78cac6890bff59bb9982bece013cb09a899e"
+  },
+  {
+    "path": "source/tests/v0343-pack-diagnostics.test.cjs",
+    "bytes": 1877,
+    "sha256": "d6f876c6620171fd5ac5da0e8b9abe53ea1b6a382d5356bd03a9eaa6ce1569ba"
+  },
+  {
+    "path": "source/tests/v0343-pack-entitlement.test.cjs",
+    "bytes": 1179,
+    "sha256": "229883b4ac63788329d5cdabc1beaa11143e0b5e9160131f8a7d068e7b318e68"
+  },
+  {
+    "path": "source/tests/v0343-pack-policy.test.cjs",
+    "bytes": 2158,
+    "sha256": "127e38fce39608c0dc3bdcca20c0f68281015b22d160d82ea1428d093f6840a8"
+  },
+  {
+    "path": "source/tests/v0343-rarity-audit.test.cjs",
+    "bytes": 2129,
+    "sha256": "cff6eea50c202bb97644ddbe54b08e19f7ddaa454e51e77efb50623e1bf762f4"
+  },
+  {
+    "path": "source/tests/v0343-rarity-reveal.test.cjs",
+    "bytes": 1394,
+    "sha256": "f55d5ee519113b7a5a7e16cd9d2a6022270083207ae7eb3b7852594759b715f4"
+  },
+  {
+    "path": "source/tests/v0343-trade-hourly.test.cjs",
+    "bytes": 3489,
+    "sha256": "b07cb8fd8448209a569f195491f10d4eda78e9484401a854fbf215667da29b9b"
+  },
+  {
+    "path": "source/tests/v0344-collation-tightening.test.cjs",
+    "bytes": 4258,
+    "sha256": "df85a251ce37c365859b10aa4732655296e58b63072dff7a36afd08a0f62b130"
+  },
+  {
+    "path": "source/tests/v0345-live-collation.test.cjs",
+    "bytes": 2320,
+    "sha256": "8093ad6876cd3c06b7cd4cf89ff5bc9e3859496a62ce8e516f93d6a1a4e00562"
+  },
+  {
+    "path": "source/tests/v0346-fantastical-wotc-collation.test.cjs",
+    "bytes": 3793,
+    "sha256": "c644f28238bd242d3a08ed8297be303f0cb94cf3817fcfdf77cae8fabd4763a9"
+  },
+  {
+    "path": "source/tests/v0347-pocket-bonus-collation.test.cjs",
+    "bytes": 6350,
+    "sha256": "f87d9aae559bba2a6acc03273f4148cf3d322db6d294c75cf027535466025b8d"
+  },
+  {
+    "path": "source/tests/v03513-special-set-rarity-audit.test.cjs",
+    "bytes": 7132,
+    "sha256": "a97f95995dba2dbd31df5745c3c8a19b6787b71d7ee233dec2a6d8824059190d"
+  },
+  {
+    "path": "source/tests/v03515-catalog-pack-contract-audit.test.cjs",
+    "bytes": 4504,
+    "sha256": "9769aeb27cc12002d5a2dba76923a17a85f49ec80ba001a19db9ccceae05cf02"
+  },
+  {
+    "path": "source/tests/v03515-full-pack-audit.test.cjs",
+    "bytes": 6875,
+    "sha256": "ddb39a9ce8099dd1df197b218797b254f8ed9e30275b67fb9cc074abb1c5b45d"
+  },
+  {
+    "path": "source/tests/v03515-historical-special-collation.test.cjs",
+    "bytes": 6201,
+    "sha256": "8b1750ce9afa5b1c23a5d33da55c4757ad601b87454b71ed22cc9f99aa56a8b1"
+  },
+  {
+    "path": "source/tests/v03517-no-rarity-trade.test.cjs",
+    "bytes": 4484,
+    "sha256": "8c45817a8bf782ef4ff2934506a359745acaca771fe7dfdd4e1a639affdbdca8"
+  },
+  {
+    "path": "source/tests/v0382-dust-bulk-filter.test.cjs",
+    "bytes": 3169,
+    "sha256": "7bb12e9f9d1e153f4ba5e067604733e207b70451d227aa44edde300ba38a656f"
+  },
+  {
+    "path": "source/tests/v0382-dust-bulk-ui.test.cjs",
+    "bytes": 2228,
+    "sha256": "11dacd5e02848918fc6fc67d573d7d65472efc738094f1e67acdf44bc8e77da0"
+  },
+  {
+    "path": "source/tests/v0406-card-binder-runtime.test.cjs",
+    "bytes": 3894,
+    "sha256": "215beb9fee7c126bfe9c75f062ae295285d7a841087756f77810a0cb0159467a"
+  },
+  {
+    "path": "source/tests/v0428-pocket-rare-pack.test.cjs",
+    "bytes": 2264,
+    "sha256": "2c1d6136a7e03724e087ead9277b6c933a90d9520529fa1ecd26f36b8b5d61a2"
+  },
+  {
+    "path": "source/tests/v0440-pack-opening-recovery.test.cjs",
+    "bytes": 2667,
+    "sha256": "0ad702ef5fb4bb11f86251e251783f16f3cd66230b6473e7c2b6ab03d0754222"
+  },
+  {
+    "path": "source/tests/v0556-dust-rarity-multiselect.test.cjs",
+    "bytes": 1797,
+    "sha256": "ed364897bb7271c7a1688076918e9bd0bc3c5abe91be3f9af3941650103a8570"
+  },
+  {
+    "path": "source/tests/v0557-picross-tenpack.test.cjs",
+    "bytes": 2524,
+    "sha256": "b2185a0d3916572259c7e099ef07014235161daedb05c49764e222a8fb78256c"
+  },
+  {
+    "path": "source/tests/v0558-picross-focus-tenpack-animation.test.cjs",
+    "bytes": 3794,
+    "sha256": "17b6948c3ffd1e8d2eb14cc02601c8aee6817972eccb4943a475238f1fcc40bb"
+  },
+  {
+    "path": "source/tests/v06911-achievement-rarity-audit.test.cjs",
+    "bytes": 7903,
+    "sha256": "a4a6ef5b93fbcfda22355d070505d046e851ff048f83e22f49605288889d3bd6"
+  },
+  {
+    "path": "source/tests/v069124-founja-pack-rarity.test.cjs",
+    "bytes": 6545,
+    "sha256": "9ef31b4d4ab195501587c5ecc371033bb64707ef64fabd7dd8351bbc7abe76a8"
+  },
+  {
+    "path": "source/tests/v069127-lental-printed-rarity.test.cjs",
+    "bytes": 2571,
+    "sha256": "38160d7fe84f47c38845111c489200fbf6459253f742ba6a35a8f7df1bfa3e26"
+  },
+  {
+    "path": "source/tests/v069130-rarity-focus.test.cjs",
+    "bytes": 6994,
+    "sha256": "c2ed25d814ed736701ebb1c27387df45981204ca7cbcb41001ead26047d19877"
+  },
+  {
+    "path": "source/tests/v06919-pack-jackpot-tm-clarity.test.cjs",
+    "bytes": 3366,
+    "sha256": "b2aac8f1a4f6189067fdc2d87cd3c71d9301cd18f075f7222ca7e478c0f0f387"
+  },
+  {
+    "path": "source/tests/v06931-tcgp-promotion.test.cjs",
+    "bytes": 2554,
+    "sha256": "6c126b41d0b3d9170b772b1f5ed1d9403871b12f91a62c762eed439b4946d9c4"
+  },
+  {
+    "path": "source/tests/v06972-classic-random-opponents-and-trader.test.cjs",
+    "bytes": 7670,
+    "sha256": "897656435e61eecec2102c6e61a368e5fa963c1ab81ab831f11e10342f1f0afa"
+  },
+  {
+    "path": "source/tests/v07141-legendary-collection.test.cjs",
+    "bytes": 12238,
+    "sha256": "8beb538ceb07e535d336c3615ca1b25ab00a49a12c6a2a5eef86c0a4cc8fdbb2"
+  },
+  {
+    "path": "source/tests/v07523-celebrations-collection.test.cjs",
+    "bytes": 17181,
+    "sha256": "6b7c3ad1617a6fd5b71d2ac19ef9a46cd77772974cad8f4aa8da17058f9a85c5"
+  },
+  {
+    "path": "source/tests/v07622-physical-five-pack.test.cjs",
+    "bytes": 6859,
+    "sha256": "cf63362cf965b88917ca078725ab903ebcf6ce24a44d3be3a556bfb3315e7ea9"
+  },
+  {
+    "path": "source/tests/v07820-tradeoff-metadata.test.cjs",
+    "bytes": 3283,
+    "sha256": "43b09a0bbd5f5d5138736be35b797bf84bb652c705912c71c562448fe4a21722"
+  },
+  {
+    "path": "source/tests/v07936-30th-classic-collection.test.cjs",
+    "bytes": 6997,
+    "sha256": "eecbf441e38e3bc10b2199763552b5f0bff8683440d6780945a711f75e8ca766"
+  },
+  {
+    "path": "source/tests/v07937-30th-classic-collection-complete.test.cjs",
+    "bytes": 6041,
+    "sha256": "eb90c54a9b88ccf16db7ae3c439d24ebaa4fd5103cdcab180640a80ca142470e"
+  },
+  {
+    "path": "source/tests/v07975-wizards-promos-stage1.test.cjs",
+    "bytes": 5851,
+    "sha256": "83239f41fb444f2ab79e5916b7c85b6de154297d5b0e1a72bbe3a6178e166ad3"
+  },
+  {
+    "path": "source/tests/v07976-wizards-promos-stage2.test.cjs",
+    "bytes": 8420,
+    "sha256": "48fe7ffe2f5bed51d4637075b203a4f8c4e890d1083788bf57f23a31ac64c89b"
+  },
+  {
+    "path": "source/tests/v07977-birthday-promos.test.cjs",
+    "bytes": 6426,
+    "sha256": "ff7013ffee1385ad615852e2224d5890393b8ed2cdfae08a6e8e8740aca7b9aa"
+  },
+  {
+    "path": "source/tests/v07978-wizards-promos-stage4.test.cjs",
+    "bytes": 4363,
+    "sha256": "9740a6b141f5f7d19929a7290cb097e0aa1ddd4ed33e0e1080122ac83ad23a7c"
+  },
+  {
+    "path": "source/tests/v07979-wizards-promos-stage5.test.cjs",
+    "bytes": 5788,
+    "sha256": "02c39ae3900cb86906b49a5d270d160155905ab866a0090c638b6130d07f045e"
+  },
+  {
+    "path": "source/tests/v07980-wizards-promos-stage6.test.cjs",
+    "bytes": 4959,
+    "sha256": "b9b4c91bd61986a3ddd1664bd596690e0cb504c4d70d47b97a01f4f0832ac650"
+  },
+  {
+    "path": "source/tests/v07981-wizards-promos-complete.test.cjs",
+    "bytes": 7268,
+    "sha256": "30325bd2282515eadfea7ae1e3efc3bc6109b1ed127d8329708d8c282f2d0965"
+  },
+  {
+    "path": "source/tests/v07982-nintendo-promos-stage1.test.cjs",
+    "bytes": 5201,
+    "sha256": "77c7dee12acaa9dc0be45365bfc6111cacbcfebecd286ae81e7601e2484a7528"
+  },
+  {
+    "path": "source/tests/v07983-nintendo-promos-stage2.test.cjs",
+    "bytes": 5614,
+    "sha256": "943cb6b11f10c4b94f42537e03c5399278bd1d27e9f1edd32d18f06adb7f2fde"
+  },
+  {
+    "path": "source/tests/v07984-nintendo-promos-stage3.test.cjs",
+    "bytes": 7546,
+    "sha256": "49b3f244919def11b1bd2555ee929fc9312e7d7a9c6cdbd8b80f49d85cd6fd84"
+  },
+  {
+    "path": "source/tests/v07985-nintendo-promos-complete.test.cjs",
+    "bytes": 6845,
+    "sha256": "90fdc94cedaa6674a08b8be66c08e137ff7f37f3d41ac34e67a002c23cc751f7"
+  },
+  {
+    "path": "source/tests/v07986-dp-promos-stage1.test.cjs",
+    "bytes": 8481,
+    "sha256": "8b20644d05062babd931ccbc4e0d42972aa16fcea117e01910e8bcee39ae8cb6"
+  },
+  {
+    "path": "source/tests/v07987-dp-promos-stage2.test.cjs",
+    "bytes": 5846,
+    "sha256": "b185722c26d3f61ee3c7705a7d18e410c95dc4f7fb7b895a225ca666299ea808"
+  },
+  {
+    "path": "source/tests/v07988-dp-promos-stage3.test.cjs",
+    "bytes": 6190,
+    "sha256": "4c1bb361339eeebabc77290e446a510816a208ce619b7af52ff1a554c0948eb2"
+  },
+  {
+    "path": "source/tests/v07989-dp-promos-stage4.test.cjs",
+    "bytes": 6758,
+    "sha256": "b6f8b3323febc4533b649e2da66d660a16ba30172dae6e74e42d65b3104f66f5"
+  },
+  {
+    "path": "source/tests/v07990-dp-promos-complete.test.cjs",
+    "bytes": 6251,
+    "sha256": "64830c7eb77ed0d9f86cafb79e52c28afdf3802bec4529853f980be20e901bf2"
+  },
+  {
+    "path": "source/tests/v07991-hgss-promos.test.cjs",
+    "bytes": 6418,
+    "sha256": "eecbc65c34138797606ed2ae78302f34b8510613fc723915d5af4e78bc1d9491"
+  },
+  {
+    "path": "source/tests/v07992-bw-promos-stage1.test.cjs",
+    "bytes": 6188,
+    "sha256": "384ad42838a801e8765d7071dd4be3a80403495daa5bce016879a4dac1861348"
+  },
+  {
+    "path": "source/tests/v07993-bw-promos-stage2.test.cjs",
+    "bytes": 5399,
+    "sha256": "43531305bdbed9fea9571674ef2b14b81f5be19d0c21df8e244e74883318ba8c"
+  },
+  {
+    "path": "source/tests/v07994-bw-promos-stage3.test.cjs",
+    "bytes": 7664,
+    "sha256": "dffb5662199a6bcd09e3b3b2751c8aecf0d504be9aa7084bccabe4f9e0693785"
+  },
+  {
+    "path": "source/tests/v07995-bw-promos-stage4.test.cjs",
+    "bytes": 6947,
+    "sha256": "549d4d3e5799d0b7a986aa80e3e0c40a17859e687ffff6be92277d6701e9d481"
+  },
+  {
+    "path": "source/tests/v07996-xy-promos-stage2.test.cjs",
+    "bytes": 5452,
+    "sha256": "ce1ca4cdceeeb4369fc9cd6c69dc5673306e4bee0d4e6296d54a57078be1e629"
+  },
+  {
+    "path": "source/tests/v07997-xy-promos-stage3.test.cjs",
+    "bytes": 6368,
+    "sha256": "7276ace5cf049de58813d25b5f36b4b3d08ca73ecdb1eaefa18bdad3d5c56e6e"
+  },
+  {
+    "path": "source/tests/v07998-xy-promos-stage4.test.cjs",
+    "bytes": 8216,
+    "sha256": "d8f25e3739f6cd9c1e4edf101ac1db7e91a121640c8a337f47a8308efb0ba295"
+  },
+  {
+    "path": "source/tests/v07999-xy-promos-stage5.test.cjs",
+    "bytes": 7362,
+    "sha256": "c6cfe0c6e8827cb7955a44e079784b2153252c5f1bf88ba99ec988f8aefefe8c"
+  },
+  {
+    "path": "source/tests/v08000-xy-promos-stage6.test.cjs",
+    "bytes": 7403,
+    "sha256": "6cdb5253d56ddb96d187743b24adb468e3b04943f89e27224426cc97596d38c9"
+  },
+  {
+    "path": "source/tests/v08001-xy-promos-stage7.test.cjs",
+    "bytes": 10426,
+    "sha256": "80d152c01cb893aa7cadffc19fa15c5c0cbc402ed50ec65350b8c9505cb4d1fd"
+  },
+  {
+    "path": "source/tests/v08003-xy-promos-stage8.test.cjs",
+    "bytes": 11117,
+    "sha256": "629ebe3ccc3d9472eccaff3407a8c4ffd2cbd866716ac4674e6738bbd3a1fffa"
+  },
+  {
+    "path": "source/tests/v08004-xy-promos-stage9.test.cjs",
+    "bytes": 9897,
+    "sha256": "3c3a75b91e85f59fd122bb44e51c3f55e61564625fde0ec4361c5f5590154d53"
+  },
+  {
+    "path": "source/tests/v08005-xy-promos-stage10.test.cjs",
+    "bytes": 3535,
+    "sha256": "202fda65e70374916478cf1e23a7b2b01203f09b4ad44d74dec36b7faeb0ec0d"
+  },
+  {
+    "path": "source/tests/v08006-xy-promos-stage11.test.cjs",
+    "bytes": 7149,
+    "sha256": "0e38fbceb05e161779d36248c5e1c12f2d023ec1288704ed8d7386626f9cefe7"
+  },
+  {
+    "path": "source/tests/v08007-sm-promos-stage1.test.cjs",
+    "bytes": 6235,
+    "sha256": "896b1d87a86d7192d9a68a0a473e2ac22187f4a7a16d1432b896bbdac9423f8f"
+  },
+  {
+    "path": "source/tests/v08008-sm-promos-stage2.test.cjs",
+    "bytes": 6612,
+    "sha256": "0498752fe24447a91218066337a548593819c7710f73e9ae5269789080eb33a5"
+  },
+  {
+    "path": "source/tests/v08009-sm-promos-stage3.test.cjs",
+    "bytes": 5403,
+    "sha256": "82aac6821bb103dcac2651d24599a6fec21f148d6e9b73e12c8db4f366d596fd"
+  },
+  {
+    "path": "source/tests/v08010-sm-promos-stage4.test.cjs",
+    "bytes": 6776,
+    "sha256": "c1b29a9129837a68c4115aeaa778c487717f7d402a55c4df531883da2d3797b9"
+  },
+  {
+    "path": "source/tests/v08011-sm-promos-stage5.test.cjs",
+    "bytes": 5688,
+    "sha256": "14ee624ce768740d1854d9d5da282433f4b5d9b68ae9cb019135df35cb18c5fc"
+  },
+  {
+    "path": "source/tests/v08012-sm-promos-stage6.test.cjs",
+    "bytes": 6435,
+    "sha256": "0f2f47ff3abda9eb06f4670e0e6e66b1ecf04ddbda8cd89e7c2a233ebeb40242"
+  },
+  {
+    "path": "source/tests/v08013-sm-promos-stage7.test.cjs",
+    "bytes": 6237,
+    "sha256": "613b93358b610a4e0c2ff83195fda07ae948203bf9c7397823bf5a35d7d31e7e"
+  },
+  {
+    "path": "source/tests/v08014-sm-promos-stage8.test.cjs",
+    "bytes": 5484,
+    "sha256": "1202c525387366aba229bc2e28e56c9b5ebfcfa3a0de8c3df52552a61f908f56"
+  },
+  {
+    "path": "source/tests/v08015-sm-promos-stage9.test.cjs",
+    "bytes": 5841,
+    "sha256": "d7d96e6a6e68ddbd21612d5137c84f098309ab5e1986574e3cba16e3c3bc3742"
+  },
+  {
+    "path": "source/tests/v08016-sm-promos-stage10.test.cjs",
+    "bytes": 6121,
+    "sha256": "1375cfe8eab920374e877f8fb85e1ce76e6fbf503c28e9573577612026b3704f"
+  },
+  {
+    "path": "source/tests/v08017-sm-promos-stage11.test.cjs",
+    "bytes": 5191,
+    "sha256": "7c9e3d27b07f8efacdcafbecec8df499b7a077de4a4748533f7bfb914c2fe8de"
+  },
+  {
+    "path": "source/tests/v08018-sm-promos-stage12.test.cjs",
+    "bytes": 6515,
+    "sha256": "fd4b279388637d2f77ea050e7c217715ff070a5984a6ea8c7605d5d8defefdde"
+  },
+  {
+    "path": "source/tests/v08019-sm-promos-stage13.test.cjs",
+    "bytes": 5446,
+    "sha256": "a83efe7e23681e042bd2efe42275c11e8a833cddbc09a1058e5a814297bb269c"
+  },
+  {
+    "path": "source/tests/v08020-sm-promos-stage14.test.cjs",
+    "bytes": 4717,
+    "sha256": "fdebe1a71a8ec7e3cf773824ec1bb6552b3e86d3ebbb00e6f1bbe43f079a9659"
+  },
+  {
+    "path": "source/tests/v08021-sm-promos-stage15.test.cjs",
+    "bytes": 4853,
+    "sha256": "fa1017aff124bf70d556c51e8f3a09affddf3a1147ae02370605e0e2f780a088"
+  },
+  {
+    "path": "source/tests/v08022-sm-promos-stage16.test.cjs",
+    "bytes": 5800,
+    "sha256": "cdc5e42eba23f25ef53bc3a2a12cfc0b8b35dd660abf5aa5511325ca0b511009"
+  },
+  {
+    "path": "source/tests/v08023-sm-promos-stage17.test.cjs",
+    "bytes": 5916,
+    "sha256": "3a95be82eb17493f315f505117a7beb7f4b73cc4692b7576df8cddfd2ddf2ee5"
+  },
+  {
+    "path": "source/tests/v08024-sm-promos-stage18.test.cjs",
+    "bytes": 5217,
+    "sha256": "53dece3e7d87aab7b005b0d98c70510db79f89df897ba64fa4a8765bebe9e460"
+  },
+  {
+    "path": "source/tests/v08025-sm-promos-stage19.test.cjs",
+    "bytes": 6175,
+    "sha256": "d07f44384d93840778e7a55c7f9aee5fae10de384e7c8f6f83aa7331424362b7"
+  },
+  {
+    "path": "source/tests/v08026-sm-promos-stage20.test.cjs",
+    "bytes": 7376,
+    "sha256": "a63156aed38a2f5bc074209bb4fc46b2f862510134fc90dfab07acba2b429fd8"
+  },
+  {
+    "path": "source/tests/v08028-sm-promos-complete.test.cjs",
+    "bytes": 5743,
+    "sha256": "9b3e9cae74407f5c57630a0aa136929b3337869e7f47cdafebda0cdb6df48803"
+  },
+  {
+    "path": "source/tests/v08030-xy-promos-complete.test.cjs",
+    "bytes": 9556,
+    "sha256": "aed9ed68efcd974c3f0b0aac9f1b071d5ed3eb18cf79ab1e2011c9fb82d46a58"
+  },
+  {
+    "path": "source/tests/v08031-swsh-promos-stage1.test.cjs",
+    "bytes": 6275,
+    "sha256": "985bf929c323086710680988f46393aa9818225aacc652420f5409508581dc4e"
+  },
+  {
+    "path": "source/tests/v08032-swsh-promos-stage2.test.cjs",
+    "bytes": 5894,
+    "sha256": "6f6a843f2ab3af4c3090461eb9d47f7e2f77ca18a2e0d5d6ba0b3f64061988ca"
+  },
+  {
+    "path": "source/tests/v08033-swsh-promos-stage3.test.cjs",
+    "bytes": 6497,
+    "sha256": "49258cefd74a71338ef15b96d428c95d15e918cf9ce7df010d47d47d67004749"
+  },
+  {
+    "path": "source/tests/v08034-swsh-promos-stage4.test.cjs",
+    "bytes": 6004,
+    "sha256": "31c5c4154a0e3cc9f8faca7f4f0b2622fb425bb587a4492e1e52d06c53de5132"
+  },
+  {
+    "path": "source/tests/v08035-swsh-promos-stage5.test.cjs",
+    "bytes": 7398,
+    "sha256": "5d3a7721d7ec9188587edee130f3b6c39ddb987b6c1cf241ed1567e26004c22b"
+  },
+  {
+    "path": "source/tests/v08036-swsh-promos-stage6.test.cjs",
+    "bytes": 6496,
+    "sha256": "75362e564afacc49cff35a2ebec393f7fa803cf63da27ac4c822640667891cb5"
+  },
+  {
+    "path": "source/tests/v08037-swsh-promos-stage7.test.cjs",
+    "bytes": 5618,
+    "sha256": "08ce2b3003a445bd1db92efca965dcd4d2311a8eb67049cf4e58e0f4201f6e07"
+  },
+  {
+    "path": "source/tests/v08038-swsh-promos-stage8.test.cjs",
+    "bytes": 6348,
+    "sha256": "5b6dd0e2d99f458e8ec5c6ee3546a64e5c5074b8d19f004d63076f72c5730f8c"
+  },
+  {
+    "path": "source/tests/v08039-swsh-promos-stage9.test.cjs",
+    "bytes": 7501,
+    "sha256": "9ca9db69eb0b5d7f89765aa3da3f88f7d5abfb28b1a3bb640bddc6e6ff4239bf"
+  },
+  {
+    "path": "source/tests/v08040-swsh-promos-stage10.test.cjs",
+    "bytes": 8111,
+    "sha256": "bbe0af483d6f4876d4c0fce2d1ce9864e0765734731f35e0f288044c9f8531ce"
+  },
+  {
+    "path": "source/tests/v08041-swsh-promos-stage11.test.cjs",
+    "bytes": 6517,
+    "sha256": "9c3b1c9ce4d92a11d59b70b59ed516ee31885303137f173ac08c9ad0295fa219"
+  },
+  {
+    "path": "source/tests/v08042-swsh-promos-stage12.test.cjs",
+    "bytes": 7621,
+    "sha256": "d691e9a0f638c8acf2637d34ac36221389acdbe903d906dbc010eb41395e0247"
+  },
+  {
+    "path": "source/tests/v08043-sv-promos-stage1.test.cjs",
+    "bytes": 3921,
+    "sha256": "c6cb021f66efe043ba49f5b2e8826700145ea7ec18438122211373645d627f9a"
+  },
+  {
+    "path": "source/tests/v08044-sv-promos-stage2.test.cjs",
+    "bytes": 17210,
+    "sha256": "1d8d0acd0c39e0a73e6d834be97a4adaadb87a6348ed981023ea8bac008a54e0"
+  },
+  {
+    "path": "source/tests/v08045-sv-promos-stage3.test.cjs",
+    "bytes": 7562,
+    "sha256": "312ee5022582b58e96c74720c67ca017cd50794ca53afb5ad9b6a670d163122a"
+  },
+  {
+    "path": "source/tests/v08046-swsh-promos-gap.test.cjs",
+    "bytes": 5734,
+    "sha256": "2b43374b7b96cb45be3b4ac929f13a6de1fa0ce59ffd46eea6a16f4de0a5231e"
+  },
+  {
+    "path": "source/tests/v08047-sv-promos-gap1.test.cjs",
+    "bytes": 8362,
+    "sha256": "17e8c75841d224b71ecb39ae74b2468673d20d63dd3968e6d71827931f2fe624"
+  },
+  {
+    "path": "source/tests/v08048-sv-promos-gap2.test.cjs",
+    "bytes": 8826,
+    "sha256": "8c76928130b37c314fba0bc54b642dde99978bada89e7ff83af84b4962b2ab38"
+  },
+  {
+    "path": "source/tests/v08049-sv-promos-gap3.test.cjs",
+    "bytes": 9012,
+    "sha256": "62ea7270d3f6ae4adb3926c9b1a270cb216c562b65c029fbf1f5915c7535eff4"
+  },
+  {
+    "path": "source/tests/v08050-mega-promos-stage1.test.cjs",
+    "bytes": 9699,
+    "sha256": "dae4b44d49566e643c7d9d4041836cea9ba8946301cf3b2dc973a33065319333"
+  },
+  {
+    "path": "source/tests/v08051-mega-promos-stage2.test.cjs",
+    "bytes": 6919,
+    "sha256": "0aac3784d8ff759c17510c5594853836759676fb9493406c8acee7e9c73fd2a4"
+  },
+  {
+    "path": "source/tests/v08052-mega-promos-stage3.test.cjs",
+    "bytes": 7682,
+    "sha256": "8f81f24c2c065d2280f9013f3825eec25a545cbd9ef277bc30b5b0da2085f29e"
+  },
+  {
+    "path": "source/tests/v08053-mega-promos-stage4.test.cjs",
+    "bytes": 5285,
+    "sha256": "4dde740c25ce0b4ed33c56133e80a50d3c5d70c3afeefabca9bee89d9fd3c771"
+  },
+  {
+    "path": "source/tests/v08054-mega-promos-stage5.test.cjs",
+    "bytes": 6969,
+    "sha256": "d57797a1c67a9cf495ee6f9ba8ef94de2a5986a268fb42bf93918d7b2ed13ffd"
+  },
+  {
+    "path": "source/tests/v08055-mega-promos-stage6.test.cjs",
+    "bytes": 14647,
+    "sha256": "d875a39a5212b4c1f277206fa4d0f277f4cbf8decae03a47082635a406e709a9"
+  },
+  {
+    "path": "source/tests/v08056-trick-or-trade-2022.test.cjs",
+    "bytes": 13202,
+    "sha256": "08e540195f5acb07a67269a0ad8916fc9cbd9f8481399ba73602fb34be845f81"
+  },
+  {
+    "path": "source/tests/v08057-trick-or-trade-2023-2024.test.cjs",
+    "bytes": 18558,
+    "sha256": "615a5ed721bb1fd953ca8f63d53228894fd8d8d5e0181f431a647ca4cf00a982"
+  },
+  {
+    "path": "source/tests/v08214dl-cpu-acquisition-choices.test.cjs",
+    "bytes": 9043,
+    "sha256": "4ee6136f29f7c67e0c2675613ceb2056d8e8ce1762d1faacbbfff4586683802a"
+  },
+  {
+    "path": "source/tests/v08214gl-pack-menu-latency.test.cjs",
+    "bytes": 5971,
+    "sha256": "fa54e8d5a6c405528e89aee99c8f55ac66796f5bc33b8affaffd21e5872c6cd5"
+  },
+  {
+    "path": "source/tests/v08214hz-post-pack-deck.test.cjs",
+    "bytes": 10514,
+    "sha256": "c58f0b1b11a7a80a7ec9121d877fc6f96dea54f8da7de405900810a30059a973"
+  },
+  {
+    "path": "source/tests/v08214ia-pack-trade-suggestions.test.cjs",
+    "bytes": 7467,
+    "sha256": "57e6e3dc4b18b75b850eac053a5f853050fa8409c6151115b46a896f292743a4"
+  },
+  {
+    "path": "source/tests/v08214im-dust-card-redemption.test.cjs",
+    "bytes": 10195,
+    "sha256": "c66317cf629dd1b89ff48024b41cc034d219879c1091bad0a97cdb0d08387787"
+  },
+  {
+    "path": "source/tests/v08214io-special-pack-tickets.test.cjs",
+    "bytes": 10758,
+    "sha256": "dcbefad95225ccedb0e7e64cd41577e63589f9c444d9f2e63cfef385d6502683"
+  },
+  {
+    "path": "source/tests/v08214ip-relevant-trades.test.cjs",
+    "bytes": 5379,
+    "sha256": "bc19dd1949f94130a4262bbb96d00cab6a0678cb4b98fb0c0e410195f796dc16"
+  },
+  {
+    "path": "source/tests/v08214iq-deck-acquisition.test.cjs",
+    "bytes": 10726,
+    "sha256": "cebadefc293131ca64b29ade3d33c0785c92f4c760e64ff44fa19b28e18ba31c"
+  },
+  {
+    "path": "source/tests/v08214ix-trade-art-challenge-cups.test.cjs",
+    "bytes": 12279,
+    "sha256": "ffe0afcdcc70a49b1d58c9b15d96ad6161824b03857a6342b309693a50e068dc"
+  },
+  {
+    "path": "source/tests/v08214jh-rarity-mastery.test.cjs",
+    "bytes": 6295,
+    "sha256": "4b3cc642620b522371f899d3ae8032cd4ffac657b924b15c065e7ce259f1d8a0"
+  },
+  {
+    "path": "source/tests/v08214jj-collection-economy.test.cjs",
+    "bytes": 855,
+    "sha256": "577f1bc30688ea2fe551fb825504b0c14897367b6f08ba9d356d59ddb921933d"
+  },
+  {
+    "path": "source/tests/v08214ky-snap99-collection.test.cjs",
+    "bytes": 7023,
+    "sha256": "e9aa155f7d7f43765772dac67b8817aa28551e15278f0fea283ad0c76decc218"
+  },
+  {
+    "path": "source/tests/v08214lg-pack-card-cpu-recovery.test.cjs",
+    "bytes": 9166,
+    "sha256": "573c650a0763a6d9946de2989a54efc2e200ed9901eb17ead9d66f3537e374dc"
+  }
+]
