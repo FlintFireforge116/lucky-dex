@@ -1,0 +1,4 @@
+{id:'starter',name:'Pocket Starter Cup',description:'Genetic Apex + Promo A Trainers; single-point Pokémon only.',sets:['A1'],single:true,tiers:['Beginner','Beginner','Intermediate'],first:[450,80],repeat:[180,35]},
+{id:'space-time',name:'Space-Time Cup',description:'Space-Time Smackdown + Promo A Trainers.',sets:['A2'],tiers:['Beginner','Intermediate','Advanced'],first:[750,130],repeat:[450,85]},
+{id:'single-point',name:'Single-Point Cup',description:'Only Pokémon worth one point; all supported expansions.',single:true,tiers:['Intermediate','Advanced','Expert'],first:[900,160],repeat:[550,100]},
+{id:'expert',name:'Pocket Expert Gauntlet',description:'Three Expert opponents; all supported expansions.',tiers:['Expert','Expert','Expert'],first:[1200,220],repeat:[800,150]}

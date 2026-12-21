@@ -1,0 +1,290 @@
+[
+  {
+    "id": "starter",
+    "name": "Starter Cup",
+    "sourceDefinition": "Object.freeze({id:'starter',name:'Starter Cup',tiers:Object.freeze(['Beginner','Beginner','Intermediate']),starter:true}),"
+  },
+  {
+    "id": "classic",
+    "name": "Classic Cup",
+    "sourceDefinition": "Object.freeze({id:'classic',name:'Classic Cup',tiers:TIERS}),"
+  },
+  {
+    "id": "mystery",
+    "name": "Mystery Cup",
+    "sourceDefinition": "Object.freeze({id:'mystery',name:'Mystery Cup',tiers:TIERS,mystery:true}),"
+  },
+  {
+    "id": "second-chance",
+    "name": "Second Chance",
+    "sourceDefinition": "Object.freeze({id:'second-chance',name:'Second Chance',tiers:TIERS,lossLimit:2}),"
+  },
+  {
+    "id": "mixed-type",
+    "name": "Mixed-Type Cup",
+    "sourceDefinition": "Object.freeze({id:'mixed-type',name:'Mixed-Type Cup',tiers:TIERS,mixedTypes:true}),"
+  },
+  {
+    "id": "monotype",
+    "name": "Monotype Cup",
+    "sourceDefinition": "Object.freeze({id:'monotype',name:'Monotype Cup',tiers:TIERS,monotype:true}),"
+  },
+  {
+    "id": "expert-gauntlet",
+    "name": "Expert Gauntlet",
+    "sourceDefinition": "Object.freeze({id:'expert-gauntlet',name:'Expert Gauntlet',tiers:Object.freeze(['Expert','Expert','Expert'])}),"
+  },
+  {
+    "id": "endurance",
+    "name": "Endurance Cup",
+    "sourceDefinition": "Object.freeze({id:'endurance',name:'Endurance Cup',tiers:Object.freeze(['Beginner','Intermediate','Advanced','Advanced','Expert','Expert'])}),"
+  },
+  {
+    "id": "era-vintage",
+    "name": "Vintage Cup",
+    "sourceDefinition": "Object.freeze({id:\"era-vintage\",name:\"Vintage Cup\",eraName:\"Vintage\",eraSets:Object.freeze([\"base1\",\"base2\",\"base3\",\"base4\",\"base5\",\"gym1\",\"gym2\",\"neo1\",\"neo2\",\"neo3\",\"neo4\",\"base6\",\"ecard1\",\"ecard2\",\"ecard3\",\"basep\"]),tiers:TIERS}),",
+    "allowedSets": [
+      "base1",
+      "base2",
+      "base3",
+      "base4",
+      "base5",
+      "gym1",
+      "gym2",
+      "neo1",
+      "neo2",
+      "neo3",
+      "neo4",
+      "base6",
+      "ecard1",
+      "ecard2",
+      "ecard3",
+      "basep"
+    ]
+  },
+  {
+    "id": "era-ex",
+    "name": "EX Cup",
+    "sourceDefinition": "Object.freeze({id:\"era-ex\",name:\"EX Cup\",eraName:\"EX\",eraSets:Object.freeze([\"ex1\",\"ex2\",\"ex3\",\"ex4\",\"ex5\",\"ex6\",\"ex7\",\"ex8\",\"ex9\",\"ex10\",\"ex11\",\"ex12\",\"ex13\",\"ex14\",\"ex15\",\"ex16\",\"tk1a\",\"tk1b\",\"tk2a\",\"tk2b\",\"np\"]),tiers:TIERS}),",
+    "allowedSets": [
+      "ex1",
+      "ex2",
+      "ex3",
+      "ex4",
+      "ex5",
+      "ex6",
+      "ex7",
+      "ex8",
+      "ex9",
+      "ex10",
+      "ex11",
+      "ex12",
+      "ex13",
+      "ex14",
+      "ex15",
+      "ex16",
+      "tk1a",
+      "tk1b",
+      "tk2a",
+      "tk2b",
+      "np"
+    ]
+  },
+  {
+    "id": "era-dp",
+    "name": "Diamond & Pearl / Platinum Cup",
+    "sourceDefinition": "Object.freeze({id:\"era-dp\",name:\"Diamond & Pearl / Platinum Cup\",eraName:\"Diamond & Pearl / Platinum\",eraSets:Object.freeze([\"dp1\",\"dp2\",\"dp3\",\"dp4\",\"dp5\",\"dp6\",\"dp7\",\"pl1\",\"pl2\",\"pl3\",\"pl4\",\"dpp\"]),tiers:TIERS}),",
+    "allowedSets": [
+      "dp1",
+      "dp2",
+      "dp3",
+      "dp4",
+      "dp5",
+      "dp6",
+      "dp7",
+      "pl1",
+      "pl2",
+      "pl3",
+      "pl4",
+      "dpp"
+    ]
+  },
+  {
+    "id": "era-hgss",
+    "name": "HeartGold & SoulSilver / Call of Legends Cup",
+    "sourceDefinition": "Object.freeze({id:\"era-hgss\",name:\"HeartGold & SoulSilver / Call of Legends Cup\",eraName:\"HeartGold & SoulSilver / Call of Legends\",eraSets:Object.freeze([\"hgss1\",\"hgss2\",\"hgss3\",\"hgss4\",\"col1\",\"hgssp\"]),tiers:TIERS}),",
+    "allowedSets": [
+      "hgss1",
+      "hgss2",
+      "hgss3",
+      "hgss4",
+      "col1",
+      "hgssp"
+    ]
+  },
+  {
+    "id": "era-bw",
+    "name": "Black & White Cup",
+    "sourceDefinition": "Object.freeze({id:\"era-bw\",name:\"Black & White Cup\",eraName:\"Black & White\",eraSets:Object.freeze([\"bw1\",\"bw2\",\"bw3\",\"bw4\",\"bw5\",\"bw6\",\"bw7\",\"bw8\",\"bw9\",\"bw10\",\"bw11\",\"bwp\",\"dv1\"]),tiers:TIERS}),",
+    "allowedSets": [
+      "bw1",
+      "bw2",
+      "bw3",
+      "bw4",
+      "bw5",
+      "bw6",
+      "bw7",
+      "bw8",
+      "bw9",
+      "bw10",
+      "bw11",
+      "bwp",
+      "dv1"
+    ]
+  },
+  {
+    "id": "era-xy",
+    "name": "XY Cup",
+    "sourceDefinition": "Object.freeze({id:\"era-xy\",name:\"XY Cup\",eraName:\"XY\",eraSets:Object.freeze([\"xy1\",\"xy2\",\"xy3\",\"xy4\",\"xy5\",\"xy6\",\"xy7\",\"xy8\",\"g1\",\"xy9\",\"xy10\",\"xy11\",\"xy12\",\"xyp\",\"dc1\",\"xy0\"]),tiers:TIERS}),",
+    "allowedSets": [
+      "xy1",
+      "xy2",
+      "xy3",
+      "xy4",
+      "xy5",
+      "xy6",
+      "xy7",
+      "xy8",
+      "g1",
+      "xy9",
+      "xy10",
+      "xy11",
+      "xy12",
+      "xyp",
+      "dc1",
+      "xy0"
+    ]
+  },
+  {
+    "id": "era-sm",
+    "name": "Sun & Moon Cup",
+    "sourceDefinition": "Object.freeze({id:\"era-sm\",name:\"Sun & Moon Cup\",eraName:\"Sun & Moon\",eraSets:Object.freeze([\"sm1\",\"sm2\",\"sm3\",\"sm35\",\"sm4\",\"sm5\",\"sm6\",\"sm7\",\"sm75\",\"sm8\",\"sm9\",\"det1\",\"sm10\",\"sm11\",\"sm115\",\"sma\",\"sm12\",\"smp\"]),tiers:TIERS}),",
+    "allowedSets": [
+      "sm1",
+      "sm2",
+      "sm3",
+      "sm35",
+      "sm4",
+      "sm5",
+      "sm6",
+      "sm7",
+      "sm75",
+      "sm8",
+      "sm9",
+      "det1",
+      "sm10",
+      "sm11",
+      "sm115",
+      "sma",
+      "sm12",
+      "smp"
+    ]
+  },
+  {
+    "id": "era-swsh",
+    "name": "Sword & Shield Cup",
+    "sourceDefinition": "Object.freeze({id:\"era-swsh\",name:\"Sword & Shield Cup\",eraName:\"Sword & Shield\",eraSets:Object.freeze([\"swsh1\",\"swsh2\",\"swsh3\",\"swsh35\",\"swsh4\",\"swsh45\",\"swsh45sv\",\"swsh5\",\"swsh6\",\"swsh7\",\"cel25\",\"cel25c\",\"swsh8\",\"swsh9\",\"swsh9tg\",\"swsh10tg\",\"swsh11tg\",\"swsh12tg\",\"swsh10\",\"pgo\",\"swsh11\",\"swsh12\",\"swsh12pt5\",\"swsh12pt5gg\",\"swshp\",\"tot2022\"]),tiers:TIERS}),",
+    "allowedSets": [
+      "swsh1",
+      "swsh2",
+      "swsh3",
+      "swsh35",
+      "swsh4",
+      "swsh45",
+      "swsh45sv",
+      "swsh5",
+      "swsh6",
+      "swsh7",
+      "cel25",
+      "cel25c",
+      "swsh8",
+      "swsh9",
+      "swsh9tg",
+      "swsh10tg",
+      "swsh11tg",
+      "swsh12tg",
+      "swsh10",
+      "pgo",
+      "swsh11",
+      "swsh12",
+      "swsh12pt5",
+      "swsh12pt5gg",
+      "swshp",
+      "tot2022"
+    ]
+  },
+  {
+    "id": "era-sv",
+    "name": "Scarlet & Violet Cup",
+    "sourceDefinition": "Object.freeze({id:\"era-sv\",name:\"Scarlet & Violet Cup\",eraName:\"Scarlet & Violet\",eraSets:Object.freeze([\"sve\",\"svp\",\"tot2023\",\"tot2024\",\"sv1\",\"sv2\",\"sv3\",\"sv3pt5\",\"sv4\",\"sv4pt5\",\"sv5\",\"sv6\",\"sv6pt5\",\"sv7\",\"sv8\",\"sv8pt5\",\"sv9\",\"sv10\",\"zsv10pt5\",\"rsv10pt5\"]),tiers:TIERS}),",
+    "allowedSets": [
+      "sve",
+      "svp",
+      "tot2023",
+      "tot2024",
+      "sv1",
+      "sv2",
+      "sv3",
+      "sv3pt5",
+      "sv4",
+      "sv4pt5",
+      "sv5",
+      "sv6",
+      "sv6pt5",
+      "sv7",
+      "sv8",
+      "sv8pt5",
+      "sv9",
+      "sv10",
+      "zsv10pt5",
+      "rsv10pt5"
+    ]
+  },
+  {
+    "id": "era-mega",
+    "name": "Mega Evolution Cup",
+    "sourceDefinition": "Object.freeze({id:\"era-mega\",name:\"Mega Evolution Cup\",eraName:\"Mega Evolution\",eraSets:Object.freeze([\"mep\",\"me1\",\"me2\",\"me2pt5\",\"me3\",\"me4\",\"me5\",\"me6\",\"me55\",\"me55c\"]),tiers:TIERS})",
+    "allowedSets": [
+      "mep",
+      "me1",
+      "me2",
+      "me2pt5",
+      "me3",
+      "me4",
+      "me5",
+      "me6",
+      "me55",
+      "me55c"
+    ]
+  },
+  {
+    "id": "challenge-basics",
+    "name": "Basic Basics Cup",
+    "sourceDefinition": "['challenge-basics','Basic Basics Cup','Basic, single-prize Pok\u00e9mon only',{pokemonStages:['Basic'],maxPrizeValue:1,bannedMechanics:['Rule Box']}],"
+  },
+  {
+    "id": "challenge-single",
+    "name": "Single-Prize Cup",
+    "sourceDefinition": "['challenge-single','Single-Prize Cup','Every Pok\u00e9mon gives at most one Prize',{maxPrizeValue:1}],"
+  },
+  {
+    "id": "challenge-underdog",
+    "name": "Underdog Cup",
+    "sourceDefinition": "['challenge-underdog','Underdog Cup','100 HP maximum \u00b7 single prize',{maxHP:100,maxPrizeValue:1,bannedMechanics:['Rule Box']}],"
+  },
+  {
+    "id": "challenge-purist",
+    "name": "Pok\u00e9mon Purist Cup",
+    "sourceDefinition": "['challenge-purist','Pok\u00e9mon Purist Cup','30 Pok\u00e9mon \u00b7 no Trainers or Special Energy',{minPokemon:30,maxTrainers:0,maxSpecialEnergy:0}]"
+  }
+]
