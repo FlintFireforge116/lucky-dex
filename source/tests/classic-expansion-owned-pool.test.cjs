@@ -1,0 +1,13 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');
+const {build}=require('../app/src/main/assets/tcg-classic-expansion-owned-pool.js');
+const cards=[{id:'a-1',name:'Pikachu',setId:'a',kind:'pokemon'},{id:'b-1',name:'Pikachu',setId:'b',kind:'pokemon'},{id:'b-2',setId:'b',kind:'trainer'},{id:'a-3',setId:'a',kind:'energy',specialEnergy:true},{id:'b-3',setId:'b',kind:'energy',specialEnergy:true},{id:'a-4',setId:'a',kind:'energy',basicEnergy:true},{id:'a-5',setId:'a',kind:'trainer',battleEnabled:false},{id:'a-6',setId:'a',kind:'trainer',deckEligible:false}].map(c=>({battleEnabled:true,...c}));
+const lookup=id=>cards.find(c=>c.id===id)||(id==='alias'?cards[0]:undefined);
+const row=(gameplayId,quantity=1)=>({gameplayId,quantity});const rows=cards.map(c=>row(c.id));
+test('independent exact print pools',()=>assert.deepEqual(build(rows,lookup,{pokemon:['a'],trainer:['b'],energy:['b']}).pool.map(c=>c.id),['a-1','b-2','b-3']));
+test('same name ownership cannot cross sets',()=>assert.equal(build([row('b-1',4)],lookup,{pokemon:['a']}).pool.length,0));
+test('duplicate projected rows aggregate exact IDs only',()=>assert.deepEqual([...build([row('a-1',2),row('a-1',3),row('b-1',4)],lookup).owned],[['a-1',5],['b-1',4]]));
+test('format predicate cannot be bypassed',()=>assert.deepEqual(build(rows,lookup,{trainer:['b']},c=>c.setId==='a').pool.map(c=>c.id),['a-1','a-3']));
+test('unready and physical basic energy excluded',()=>assert.deepEqual(build(rows,lookup).pool.map(c=>c.id),['a-1','b-1','b-2','a-3','b-3']));
+test('unknown aliases and invalid quantities excluded',()=>assert.equal(build([row('alias'),row('unknown'),row('a-1',0),row('a-1',-1),row('a-1',1.5),row('a-1',Infinity)],lookup).pool.length,0));
+test('empty selection never widens',()=>assert.equal(build(rows,lookup,{pokemon:[],trainer:[],energy:[]}).pool.length,0));
+test('input rows and independent results unchanged',()=>{const input=[row('a-1',2)];const first=build(input,lookup);first.owned.set('a-1',99);assert.equal(build(input,lookup).owned.get('a-1'),2);assert.deepEqual(input,[row('a-1',2)]);});

@@ -1,0 +1,5 @@
+# Independent expansion filters — stage 1B
+
+Source baseline: 1214lm archive. The Classic battle data `projectOwnedCards` projects raw collection records into gameplay IDs with quantities and variants; the builder currently aggregates by resolved gameplay ID. The new isolated helper consumes those projected rows, uses canonical card metadata rather than row labels, and rejects alias IDs, nonpositive/noninteger quantities, unavailable cards and physical Basic Energy. It intersects category selection with a caller-supplied format predicate. Same-name prints remain separate. Existing projected variant identity is preserved; this does not audit or replace the raw ownership projection or establish physical variant-level filtering where projection merges variants.
+
+No runtime caller or UI is wired yet. Next: integrate with builder candidate and recovery paths, preserve legacy cross-set Energy exceptions only where applicable, and test actual catalogue/ownership fixtures and Cup restrictions. Existing deck validation and copy limits remain authoritative; this helper is not a deck validator. No version bump.
