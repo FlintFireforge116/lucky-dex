@@ -43,8 +43,8 @@ function editorHarness(kind,entry={}){
  const host={container,sandbox:false,deck:saved,state:()=>state,owned:()=>[],art:()=>'',save:()=>{},rules:()=>''};
  editor.open({...host,...entry});
  const actionName=classic?'classicDeckWorkspace':'tcgpDeckWorkspace',attr=classic?'data-classic-deck':'data-deck';
- function act(action){const button={dataset:{[classic?'classicDeck':'deck']:action}};const event={target:{closest(selector){return selector===`[${attr}]`?button:null;}},stopPropagation(){}};elements.get(actionName).listeners.click(event);}
- return {editor,saved,b,savedBefore,act,elements,prefix,kind,attr,container,actionName};
+ function act(action,id){const button={dataset:{id,[classic?'classicDeck':'deck']:action}};const event={target:{closest(selector){return selector===`[${attr}]`?button:null;}},stopPropagation(){}};elements.get(actionName).listeners.click(event);}
+ return {editor,saved,b,state,savedBefore,act,elements,prefix,kind,attr,container,actionName};
 }
 for(const kind of ['classic','pocket']){
  test(`${kind}: review/browse navigation does not mutate the draft`,()=>{
@@ -78,5 +78,14 @@ test('classic category scope filters browse but preserves excluded draft',()=>{
  assert.doesNotMatch(h.elements.get('classicDeckResults').innerHTML,/aria-label="Inspect (?![^"]*Energy)/);
  assert.match(h.container.innerHTML,/Expansion excluded by category filter/);
  assert.match(h.container.innerHTML,/aria-label="Remove Charizard"(?! disabled)/);
+ assert.equal(h.editor.isDirty(),false);assert.equal(JSON.stringify(h.b.decks[0]),h.savedBefore);h.editor.close();
+});
+
+test('classic expansion tabs and reset persist without editing saved deck',()=>{
+ const h=editorHarness('classic',{configure:true,expansionFilters:{pokemon:[]}});
+ h.act('build-expansions');const modal=h.elements.get('classicEditorModal');
+ assert.match(modal.innerHTML,/All categories/);assert.match(modal.innerHTML,/Special Energy/);
+ h.act('expansion-category','pokemon');assert.match(modal.innerHTML,/Use all globally allowed expansions/);
+ h.act('expansion-unrestricted');assert.deepEqual(h.state.tcgClassicBattle.autoBuildOptions.expansionFilters,{});
  assert.equal(h.editor.isDirty(),false);assert.equal(JSON.stringify(h.b.decks[0]),h.savedBefore);h.editor.close();
 });

@@ -1,0 +1,2 @@
+# Classic category expansion controls
+Auto build > Allowed expansions now has global, Pokémon, Trainers and Special Energy tabs. Category selections intersect global sets and format rules. Reset a category to inherit the global pool. Normal preferences persist in autoBuildOptions; Cup edits are session-only. Existing drafts are not modified. Category filters are passed to automatic construction. Presets still store their existing global rules only. Pocket and real-device verification remain pending.
