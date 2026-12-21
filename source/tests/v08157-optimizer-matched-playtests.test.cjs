@@ -10,7 +10,7 @@ function fixture(){
  const c={LuckyDexDeckSynergy:{report:()=>({enablers:[],payoffs:[],dead:[]}),context:()=>({energy:[]}),metadata:()=>({roles:[]})},LuckyDexTCGPBattleCore:core,LuckyDexTCGPBattleAI:{chooseAction:()=>({type:'endTurn'})},LuckyDexTCGPBattleData:{cardById:()=>null},LuckyDexClassicTCGBattleData:{cardById:()=>null,ENERGY_CODE:{}},setTimeout,Date:{now:()=>now}};
  vm.runInNewContext(source,c);const O=c.LuckyDexDeckOptimizer;
  const deck=id=>({ok:true,cards:[id],energyTypes:['Water'],archetypeKey:id});
- const run=async({seed=2,format='classic',benchmark=true,simulate=true,onProgress,isCancelled,order=['a','b']}={})=>{let i=0;now=0;return O.optimise({format,seed,simulate,maxCandidates:2,options:{style:'competitive'},onProgress,isCancelled,build:async()=>i<2?deck(order[i++]):benchmark==='throw'?(()=>{throw Error('benchmark failed')})():benchmark?deck('benchmark'):{ok:false}})};
+ const run=async({seed=2,format='classic',benchmark=true,simulate=true,onProgress,isCancelled,order=['a','b'],options={},calls=[]}={})=>{let i=0;now=0;return O.optimise({format,seed,simulate,maxCandidates:2,options:{style:'competitive',...options},onProgress,isCancelled,build:async(rows,opts)=>(calls.push(opts),i<2?deck(order[i++]):benchmark==='throw'?(()=>{throw Error('benchmark failed')})():benchmark?deck('benchmark'):{ok:false})})};
  return {O,records,outcomes,deck,run};
 }
 test('all candidates in either format receive identical two-seed mirrored fixtures and benchmark Energy',async()=>{
@@ -57,4 +57,12 @@ test('current seed pair cannot also contribute to a history adjustment',async()=
 
 test('unscoreable first fixture stops remaining matches without ranking or learning evidence',async()=>{
  const f=fixture();f.outcomes.set('a','turn-limit');const r=await f.run();assert.equal(f.records.length,1);assert.equal(r.optimisation.totalMatches,8);assert.equal(r.optimisation.attemptedMatches,1);assert.equal(r.optimisation.completedMatches,0);assert.equal(r.optimisation.seriesStopReason,'turn-limit');assert.equal(r.ranking,r.assessment.score);assert.equal(r.memoryBoost,0);assert.equal(r.optimisation.comparablePlaytests,false);
+});
+
+for(const format of ['classic','pocket']) test(`${format}: benchmark does not inherit independent category restrictions`,async()=>{
+ const f=fixture(),calls=[],expansionFilters={pokemon:['old'],trainer:['new']},ruleset={allowedSets:['old','new']};
+ const result=await f.run({format,calls,options:{expansionFilters,ruleset}});
+ assert.equal(calls.length,3);for(const opts of calls.slice(0,2))assert.equal(opts.expansionFilters,expansionFilters);
+ assert.equal(Object.hasOwn(calls[2],'expansionFilters'),false);assert.equal(calls[2].ruleset,ruleset);assert.equal(calls[2].style,'random');
+ assert.equal(result.optimisation.completedMatches,8);assert.equal(result.optimisation.comparablePlaytests,true);
 });

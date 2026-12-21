@@ -245,7 +245,9 @@ async function optimise({build,rows,options={},format='classic',maxCandidates=5,
  if(simulate&&variants.length&&Date.now()<deadline){
   onProgress({stage:'matches',completed:0,total:totalMatches});
   let benchmark=null;
-  try{benchmark=await build(rows,{...options,style:'random',randomSeed:(seed^0xa31f9d73)>>>0,excludeArchetypes:variants.map(v=>v.archetypeKey).filter(Boolean)});}catch(_){/* Plan-only fallback; no valid independent benchmark. */}
+  const benchmarkOptions={...options};
+  delete benchmarkOptions.expansionFilters;
+  try{benchmark=await build(rows,{...benchmarkOptions,style:'random',randomSeed:(seed^0xa31f9d73)>>>0,excludeArchetypes:variants.map(v=>v.archetypeKey).filter(Boolean)});}catch(_){/* Plan-only fallback; no valid independent benchmark. */}
   if(isCancelled())return null;
   // A failed benchmark build is not permission to substitute a candidate's own deck.
   if(benchmark?.ok)against=benchmark;
