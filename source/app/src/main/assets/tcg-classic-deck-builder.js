@@ -1350,6 +1350,8 @@ function buildDeck(rows,options={}){
    if((options.cards||[]).some(id=>!allows(classic.cardById(id))))return fail('Existing draft conflicts with independent expansion filters.');
    if(options.focusCardId&&!allows(classic.cardById(options.focusCardId)))return fail('Selected focus card conflicts with independent expansion filters.');
    const opts={...options};delete opts.expansionFilters;
+   const pokemonSets=options.expansionFilters.pokemon;
+   if(Array.isArray(pokemonSets)&&new Set(pokemonSets).size>1&&SET_IDS.some(id=>!pokemonSets.includes(id)))opts._restrictedRoster=true;
    const result=buildDeck(eligible,opts);
    if(result?.ok&&result.cards.some(id=>!allows(classic.cardById(id))))return fail('Generated candidate conflicts with independent expansion filters.');
    if(result?.ok&&(options.cards||[]).some(id=>result.cards.filter(x=>x===id).length<options.cards.filter(x=>x===id).length))return fail('Cannot retain existing draft within independent expansion filters.');
