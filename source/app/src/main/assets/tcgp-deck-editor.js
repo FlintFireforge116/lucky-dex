@@ -19,7 +19,7 @@
  function art(card,deck=draft){const print=W.selectedPrint(deck,card.id,ownedRows),url=host.art(card.loaner?'P-A-005':print);return url?`<img src="${esc(url)}" alt="${esc(card.name)}" loading="lazy" onerror="this.hidden=true">`:`<span class="tcgp-editor-fallback">${esc(card.name)}</span>`;}
  function counts(){return W.counts(draft.cards);}
  function tile(card,deck=false){
-  const n=counts().get(card.id)||0,row=rows.find(r=>r.gameplayId===card.id),canAdd=W.edit(draft.cards,card.id,1,ownedRows).ok;
+  const n=counts().get(card.id)||0,row=rows.find(r=>r.gameplayId===card.id),canAdd=W.edit(draft.cards,card.id,1,ownedRows,host.expansionFilters).ok;
   return `<article class="tcgp-editor-card${deck?' in-deck':''}">${btn('inspect',art(card),`data-id="${esc(card.id)}" class="tcgp-editor-art" aria-label="Inspect ${esc(card.name)}"`)}<b class="tcgp-editor-card-name">${esc(card.name)}</b><small>${deck?`${esc(card.stage||card.trainerType||'Trainer')} · ×${n}`:`${host.sandbox?'Available':'Owned '+(row?.quantity||0)} · Deck ${n}`}</small><div class="tcgp-editor-stepper">${btn('remove','−',`data-id="${esc(card.id)}" data-tcgp-action="remove-card" data-card-id="${esc(card.id)}" aria-label="Remove ${esc(card.name)}" ${n?'':'disabled'}`)}<b>${n}</b>${btn('add','+',`data-id="${esc(card.id)}" aria-label="Add ${esc(card.name)}" ${canAdd?'':'disabled'}`)}</div></article>`;
  }
  function energy(){if(draft.energyMode!=='manual')draft.energyTypes=K.analyzeDeck(draft.cards).recommendedEnergyTypes;return draft.energyTypes||[];}
@@ -57,7 +57,7 @@ function mount(){
  function filterLabel(){return filterCount()?`Filter cards · ${filterCount()}`:'Filter cards';}
  function renderResults(){
   const filterButton=el('tcgpDeckWorkspace').querySelector('[data-deck="filters"]');filterButton.textContent=filterLabel();filterButton.setAttribute('aria-label',filterLabel()+(filters.owned?' · Owned only default':''));el('tcgpDeckWorkspace').querySelector('[data-deck="clear-filters"]').hidden=!filterCount();
-  const r=W.query(rows,{search,filters,sort,cards:draft.cards,page,pageSize:48,developer});page=r.page;
+  const r=W.query(rows,{search,filters,sort,cards:draft.cards,page,pageSize:48,developer,expansionFilters:host.expansionFilters});page=r.page;
   el('tcgpDeckResults').innerHTML=`<div class="tcgp-editor-result-bar"><b>${host.sandbox?'TEST LAB · ALL PLAYABLE CARDS':'COLLECTION'} · ${r.total}</b><small>${r.total?page*48+1:0}–${Math.min(r.total,(page+1)*48)} of ${r.total}</small></div><div class="tcgp-editor-grid">${r.rows.map(row=>tile(row.card)).join('')||'<p>No matching cards. Change your filters.</p>'}</div><nav class="tcgp-editor-pages">${btn('previous','‹ Previous',page?'':'disabled')}<span>${page+1} / ${r.pages}</span>${btn('next','Next ›',page+1<r.pages?'':'disabled')}</nav>`;
  }
  function showSheet(title,body){sheet=title;el('tcgpEditorModal').innerHTML=`<div class="tcgp-editor-shade"><section class="tcgp-editor-sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}"><header><h2>${esc(title)}</h2>${btn('close-sheet','×','aria-label="Close panel"')}</header>${body}</section></div>`;el('tcgpEditorModal').querySelector('[data-deck="close-sheet"]').focus();}
@@ -123,7 +123,7 @@ function mount(){
   if(action==='select-print'){const canonical=node.dataset.canonical;if(W.ownedPrints(canonical,ownedRows).some(v=>v.id===id)){draft.preferredPrints={...draft.preferredPrints,[canonical]:id};update();inspect(canonical);}return;}
   if(action==='reduce-inspected'||action==='remove-inspected'){cancelBuild();draft.cards=action==='remove-inspected'?draft.cards.filter(cid=>cid!==id):W.edit(draft.cards,id,-1,ownedRows).cards;update();return inspect(id);}
   if(action==='inspect')return inspect(id);
-  if(action==='add'||action==='remove'){cancelBuild();const r=W.edit(draft.cards,id,action==='add'?1:-1,ownedRows);draft.cards=r.cards;message=r.error||'';return update();}
+  if(action==='add'||action==='remove'){cancelBuild();const r=W.edit(draft.cards,id,action==='add'?1:-1,ownedRows,host.expansionFilters);draft.cards=r.cards;message=r.error||'';return update();}
   if(action==='filters')return filterSheet();if(action==='apply-filters'){closeSheet();page=0;return renderResults();}if(action==='reset-filters'){filters={owned:true,enabled:true};return filterSheet();}if(action==='clear-filters'){filters={owned:true,enabled:true};page=0;return renderResults();}
   if(action==='next'||action==='previous'){page+=action==='next'?1:-1;return renderResults();}
   if(action==='sort')return showSheet('Sort cards',`<div class="tcgp-editor-options">${[['number','Card number / set'],['name','Name'],['type','Type'],['hp','HP'],['recent','Recently obtained'],['owned','Number owned'],['stage','Evolution stage']].map(([id,label])=>btn('sort-by',label,`data-id="${id}"`)).join('')}</div>`);

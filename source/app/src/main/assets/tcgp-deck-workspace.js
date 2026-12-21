@@ -18,9 +18,10 @@
   const searchText=new Map();
   function textOf(c,row){return norm([c.name,c.id,row.gameplayId,c.support?.status,c.setId,...typesOf(c),c.stage,c.trainerSubtype,c.trainerType,c.text,...(c.ruleBoxes||[]),...c.attacks?.map(a=>[a.name,a.text,a.cost,JSON.stringify(a.effect)].join(' '))||[],...[].concat(c.abilities||c.ability||[]).map(a=>[a.name,a.text,JSON.stringify(a.effect)].join(' ')),...(row.variants||[]).map(v=>v.id),setText(c),JSON.stringify(c.effect)].join(' '));}
   function query(rows,opts={}){
+    const allows=decks.compileExpansionFilters(opts.expansionFilters);
     const f=opts.filters||{},selected=counts(opts.cards),tokens=norm(opts.search).split(/\s+/).filter(Boolean);
     const results=(rows||[]).filter(row=>{
-      const c=row.card||data.cardById(row.gameplayId);if(!c)return false;
+      const c=row.card||data.cardById(row.gameplayId);if(!c||!allows(c))return false;
       if(!opts.developer&&f.status&&f.status!=='FULL')return false;
       const cat=c.effect?.type==='playFossil'?'Fossil':c.kind==='pokemon'?'Pokémon':c.trainerSubtype||c.trainerType||'Trainer';
       if(f.theme&&!synergy.matchesTheme(c,f.theme))return false;
@@ -47,10 +48,11 @@
     const pageSize=Math.max(1,Math.min(200,Number(opts.pageSize)||48)),pages=Math.max(1,Math.ceil(results.length/pageSize)),page=Math.max(0,Math.min(pages-1,Number(opts.page)||0));
     return {rows:results.slice(page*pageSize,(page+1)*pageSize),total:results.length,pages,page};
   }
-  function edit(cards,id,delta,rows){
+  function edit(cards,id,delta,rows,expansionFilters){
     const list=(cards||[]).map(canonical),card=data.cardById(id),fail=error=>({ok:false,cards:list,error});
     if(!card)return fail('Unknown card.');const count=list.filter(x=>x===card.id).length;
     if(delta<0){const i=list.lastIndexOf(card.id);if(i>=0)list.splice(i,1);return {ok:true,cards:list};}
+    if(!decks.compileExpansionFilters(expansionFilters)(card))return fail('Card is outside the selected expansions.');
     if(!card.battleEnabled)return fail('This card is available for review, not legal battles.');
     if(list.length>=20)return fail('Your deck already has 20 cards.');
     if(list.filter(x=>decks.copyLimitKey(data.cardById(x))===decks.copyLimitKey(card)).length>=2)return fail('Maximum two copies of the same name.');
