@@ -1,0 +1,6 @@
+# Independent expansion filters — foundation
+Status: isolated helper implemented; not connected to runtime. Baseline inspected: 1214lm.
+
+The helper compiles independent Pokémon, Trainer and Special Energy expansion selections. Null or omitted means unrestricted; empty means none. Unknown IDs never widen a selection. A supplied format predicate is intersected with the user selection. Physical Basic Energy is left to existing eligibility rules. Card kind is the printed data kind, so Fossil Trainers remain Trainers. The helper does not change ownership, copy limits, eligibility or saved decks.
+
+Integration must inspect both the outer ruleset filter and inner pool in tcg-classic-deck-builder.js, including V-UNION, rescue paths, staple additions, focus cards and final validation. Existing allowedInSetPool has explicit Neo and Holon Energy exceptions; preserve legacy behavior when new filters are absent, but never silently bypass an explicit new category selection. Alternate print ownership and exact expansion identity must be verified before wiring the helper to owned rows. UI persistence, browsing, automatic construction, Pocket and APK tests remain pending. No version bump or gameplay change in this foundation patch.

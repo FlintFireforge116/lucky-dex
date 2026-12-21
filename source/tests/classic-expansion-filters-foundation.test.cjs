@@ -1,0 +1,12 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const {compile}=require('../app/src/main/assets/tcg-classic-expansion-filters.js');
+const p={kind:'pokemon',setId:'ex1'},t={kind:'trainer',setId:'sv1'},e={kind:'energy',specialEnergy:true,setId:'base1'},b={kind:'energy',basicEnergy:true,setId:'sve'};
+test('default preserves all categories',()=>assert.ok([p,t,e,b].every(compile())));
+test('Pokemon selection leaves Trainers and Energy unrestricted',()=>{const f=compile({pokemon:['ex1']});assert.ok([p,t,e,b].every(f));assert.equal(f({...p,setId:'sv1'}),false);});
+test('Trainer selection leaves Pokemon unrestricted',()=>{const f=compile({trainer:['base1']});assert.equal(f(t),false);assert.ok(f(p));assert.ok(f({...t,setId:'base1'}));});
+test('Special Energy independent of physical Basic Energy',()=>{const f=compile({energy:[]});assert.equal(f(e),false);assert.ok(f(b));});
+test('format predicate always takes precedence',()=>{const f=compile({pokemon:['ex1']},c=>c.setId==='ex1');assert.ok(f(p));assert.equal(f(t),false);assert.equal(f(e),false);});
+test('explicit empty and unknown selection never widen',()=>{assert.equal(compile({pokemon:[]})(p),false);assert.equal(compile({pokemon:['unknown']})(p),false);});
+test('invalid selection rejected and input not mutated',()=>{assert.throws(()=>compile({pokemon:'ex1'}),TypeError);const ids=['ex1'];const f=compile({pokemon:ids});ids.push('sv1');assert.equal(f({...p,setId:'sv1'}),false);});
+test('combined restrictions and null card',()=>{const f=compile({pokemon:['ex1'],trainer:['sv1'],energy:['base1']});assert.ok([p,t,e].every(f));assert.equal(f(null),false);assert.equal(f({...e,setId:'ex1'}),false);});
